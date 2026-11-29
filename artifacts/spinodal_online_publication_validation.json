@@ -1,0 +1,83 @@
+{
+  "status": "passed",
+  "utc": "2026-11-29T14:44:27.187868+00:00",
+  "deployed_commit": "7f45d1e8fb617519bcbd642c8489b9daa631507b",
+  "workflow_run": "https://github.com/NanxiiChen/nonlocal-pino/actions/runs/46274291686",
+  "local_build": {
+    "pages": 9,
+    "local_links": 422,
+    "focused_tests": 12
+  },
+  "source_manifest": "artifacts/spinodal_online_publication.json",
+  "manifest_sha256": "608b4bda439756e4c2b0882166035a37c930d456a3dbf01aab0d4a2683d602fe",
+  "http_checks": [
+    {
+      "url": "https://nanxiichen.github.io/nonlocal-pino/index.html",
+      "verified_url": "https://nanxiichen.github.io/nonlocal-pino/index.html?publication=7f45d1e",
+      "status": 200,
+      "bytes": 23141,
+      "sha256": "2521c206a2892dd7129231f06a6d9db20f541d28861a5c0b7920cee56437d0a7",
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://nanxiichen.github.io/nonlocal-pino/spinodal.html",
+      "verified_url": "https://nanxiichen.github.io/nonlocal-pino/spinodal.html?publication=7f45d1e",
+      "status": 200,
+      "bytes": 77947,
+      "sha256": "02f2eea734f26347078c4cb6febcc772ebbfc7aa16a7be1dc88b82a7cd39b84c",
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://nanxiichen.github.io/nonlocal-pino/training.html",
+      "verified_url": "https://nanxiichen.github.io/nonlocal-pino/training.html?publication=7f45d1e",
+      "status": 200,
+      "bytes": 46596,
+      "sha256": "4ead9c3e8d31a9a813cf20e7d91145feff60156b964026fc7948907a3a4b2ab8",
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "url": "https://nanxiichen.github.io/nonlocal-pino/assets/confined_ch2d_online_fields.png",
+      "status": 200,
+      "bytes": 989832,
+      "sha256": "80546b8fbe8a76c181a8bbc004ab6735a6f8a62b8462534929446b7c2ba2efbe",
+      "content_type": "image/png"
+    },
+    {
+      "url": "https://nanxiichen.github.io/nonlocal-pino/assets/confined_ch2d_online_fields.pdf",
+      "status": 200,
+      "bytes": 379608,
+      "sha256": "419ffc0b51f30134db4b793d194135684042dfe217a9b51dc8dea53cf6db8c21",
+      "content_type": "application/pdf"
+    },
+    {
+      "url": "https://nanxiichen.github.io/nonlocal-pino/assets/confined_ch2d_online_comparison.png",
+      "status": 200,
+      "bytes": 109081,
+      "sha256": "e605903c1cd721a0a25981c6838e789be6d5bde76d2634eeda5d6561e558ecf0",
+      "content_type": "image/png"
+    },
+    {
+      "url": "https://nanxiichen.github.io/nonlocal-pino/assets/confined_ch2d_online_comparison.pdf",
+      "status": 200,
+      "bytes": 25848,
+      "sha256": "4c964a8425d52f59b131e361e6b7f6692aca52c56334785283491a5610f1d022",
+      "content_type": "application/pdf"
+    },
+    {
+      "url": "https://nanxiichen.github.io/nonlocal-pino/assets/confined_ch2d_online_native_convergence.png",
+      "status": 200,
+      "bytes": 114472,
+      "sha256": "b14b3dbc4c56ec0de6c786f93355aa99431fc2d8da22ccb9006bc6b13b6b12e1",
+      "content_type": "image/png"
+    },
+    {
+      "url": "https://nanxiichen.github.io/nonlocal-pino/assets/confined_ch2d_online_native_convergence.pdf",
+      "status": 200,
+      "bytes": 15635,
+      "sha256": "40aa6fe4bc2e5687e3c037301a306bb6d68f64665aeb18cc7366374d179cd208",
+      "content_type": "application/pdf"
+    }
+  ],
+  "live_assets_match": true,
+  "unrelated_drafts_preserved": true
+}
