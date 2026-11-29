@@ -14264,3 +14264,16 @@ ranking. Scope the release to Spinodal content, reproduction and publication
 assets; preserve all unrelated dirty research work. Production defaults and
 new experiments are outside this publication.
 Relation: spinodal-online-publication.
+
+## 2026-11-29 — Verify the published online Spinodal result
+
+Scoped dev 97f7e63 was merged to main 7f45d1e and pushed. Pages run 46274291686
+built and deployed the exact release successfully. The clean tree passes
+9 pages, 422 local links and 12 focused tests; live overview/case/training
+pages and six PDF/PNG assets return HTTP 200 and match approved bytes.
+Publish the current online workflow and FEM64 evidence with its tail and
+uncertainty limits, while retaining historical controls. All unrelated
+drafts remain intact. A documentation-only follow-up records verification
+and closes the task; no further experiment, default change or publication
+remains queued.
+Relation: spinodal-online-publication.

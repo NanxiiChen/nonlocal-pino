@@ -2,13 +2,20 @@
 
 ## Current state
 
-**Active task:** [Publish current online Spinodal results](tasks/spinodal-online-publication.md).
+**Active task:** None.
+
+The current online Spinodal result is published in README and the technical
+report: independent FEM64 mean 4.6871%, worst 11.9636%, and 44/64 below 5%,
+with the uncertain paired gain retained. Pages run 46274291686 deployed
+main 7f45d1e; three live pages and all six PDF/PNG assets pass exact verification.
+[Publication record](tasks/archive/spinodal-online-publication.md).
+
 
 The completed online Spinodal coarse/fine study uses width384,JVP and rolling
 geometry in5h58min. Fresh64-case independent FEM acceptance gives4.6871%mean,
 9.0438%P95,11.9636%worst and44/64below5%. The paired fixed-pool mean is5.0250%;
 its0.3379percentage-point gain interval spans zero. All references and raw
-audits pass. Publication of the existing result is active; no training or
+audits pass. The existing result is now published on Pages; no training or
 production default change is queued.
 [Full64-case evidence](tasks/archive/spinodal-unseen64-fem.md).
 
