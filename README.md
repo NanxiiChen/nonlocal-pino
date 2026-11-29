@@ -27,7 +27,7 @@ schematic, not solver predictions.
 |---|---|---|---:|---|
 | [Ice melting 3D](examples/icemelting3d/README.md#pino-overview) | Initial ellipsoid axes, center and rotation | Driven Allen–Cahn, 5 s |0.100% pooled; 0.171% terminal | Native nonlocal, 8 held-out inputs; historical 5k model separately checked against local FEM |
 | [Electropolish 2D](examples/electropolish2d/README.md#pino-overview) | Initial rough metal/electrolyte interface | Coupled KKS AC/CH, 5 s | 1.547% pooled; 1.326% terminal | Independent local FD101, 64 unseen inputs |
-| [Spinodal 2D](examples/confined_ch2d/README.md#pino-overview) | Positions and radii of two impermeable holes | Confined Cahn–Hilliard, T=3 |4.833% pooled; 5.193% terminal | Native nonlocal, 8 reused reserved development geometries |
+| [Spinodal 2D](examples/confined_ch2d/README.md#pino-overview) | Positions and radii of two impermeable holes | Confined Cahn–Hilliard, T=3 | **4.687% pooled; 4.782% terminal** | Independent local FEM, 64 new acceptance geometries; 44/64 below 5% |
 | [Two-phase flow 2D](examples/channel_nsch2d/README.md#pino-overview) | Independent smooth upper/lower channel profiles | Fully coupled incompressible NS–CH, T=6 |1.643% pooled; 2.196% terminal | Independent local FEM, 3 reused reserved geometries |
 | [Ceramic-particle corrosion 2D](examples/particle_corrosion2d/README.md) | Positions, sizes and shapes of six inert particles around a fixed pit | Coupled KKS AC/CH, 350 s | **2.905% pooled / 5.436% terminal** | Local P1 FEM, 4 development geometries; current default also validated on 64 held-out cases below |
 
@@ -43,7 +43,7 @@ in the existing `confined_ch2d` directory; the full NS–CH operator is
 |---|---|---|
 | Melting |3D initial volume -> patch tokens -> query cross-attention | Adam 10,000, B16; hard IC; tanh latent residual; background rolling core+halo pool |
 | Electropolish | 2D initial image -> patch tokens -> spatial cross-attention -> time FiLM | Adam 10,000, width 96, B8, 16 shared times; original AC/CH + soft IC/BC, five balanced losses; background rolling core+halo pool |
-| Spinodal | Boundary and domain-function point streams -> normalized cross-attention | SOAP 50000, width 256, B16; online rolling geometry pool; hard IC/mass; eliminated chemical potential and resolvent residual |
+| Spinodal | Boundary and domain-function point streams -> normalized cross-attention | Cold SOAP 20k coarse +14k fine, width384, B16; online1024-slot geometry pool; time JVP; hard IC/mass and eliminated chemical potential |
 | Two-phase flow | Boundary and domain-function point streams -> normalized cross-attention | SOAP 20000, width 192, B8; lr 1e-3 to 1e-5; 36 random times in two18-time blocks; online rolling geometry pool; hard flow/initial data; integral spatial derivatives, time JVP and fixed residual normalization |
 | Ceramic-particle corrosion | Boundary and initial-field point streams with coordinate-only queries | Adam 20,000, width 256, B4, 32 random times; rolling geometry/core+halo; original five balanced losses; time JVP; fixed-linear parameter adjoints and autotuning off |
 
@@ -118,7 +118,19 @@ metric gives 4.5990% / 29.3864%. The numerical references themselves differ by
 accuracy in this finite-horizon case. Complete cold times are 2.2464 / 1.9035 h
 on the same GPU. Local AD was omitted after the user reviewed its resource cost;
 no final AD accuracy is claimed. The original SOTA recipe remains unchanged.
-Further Spinodal spatial-error investigation is [deferred to TODO](docs/TODO.md).
+The subsequent [online coarse-to-fine study](examples/confined_ch2d/README.md#independent-fem-generalization)
+uses a calibrated compact graph and evaluates a frozen width384 JVP model on64
+new independent FEM geometries: mean4.6871%,P95 9.0438%,worst11.9636%,44/64below5%.
+On the same64, the historical fixed-pool model gives5.0250%mean. The paired
+gain is only0.3379percentage points with a95%interval spanning zero; this
+does not establish stable superiority or an all-case5%guarantee. Online
+rolling remains the shared workflow preference across examples.
+
+![All64 paired FEM phase errors for the fixed-pool and online coarse-to-fine models](assets/pino-spinodal-online/confined_ch2d_online_comparison.png)
+
+[Editable comparison PDF](assets/pino-spinodal-online/confined_ch2d_online_comparison.pdf) ·
+[Independent FEM/PINO fields](assets/pino-spinodal-online/confined_ch2d_online_fields.png) ·
+[Publication settings and provenance](artifacts/spinodal_online_publication.json).
 
 [Complete cold training costs](docs/PINO_COMPARISON_FIGURES.md#cold-training-wall-clock-cost)
 include initialization, compilation, all updates/evaluations and final writes;
@@ -164,7 +176,7 @@ channels and 64ceramic geometries. Middle is the lower central actual sample.
 Colors show predicted phase; reference interfaces and instantaneous spatial phase
 errors are overlaid. These panel and ranking metrics differ from the channel-
 average metric used for the comparison distributions. Original field checkpoints
-are retained; Spinodal/Melting still use native nonlocal references.
+are retained; the historical Spinodal gallery and Melting still use native nonlocal references. The current Spinodal FEM64 fields are published separately above.
 [Sample IDs, direct inputs and reproduction](artifacts/pino_ranked_main_preview.json).
 
 Run from the repository root, one GPU job at a time:
@@ -176,6 +188,8 @@ python -m examples.electropolish2d.train --config=examples/electropolish2d/confi
 python -m examples.confined_ch2d.train --config=examples/confined_ch2d/configs/train_operator.py
 XLA_PYTHON_CLIENT_MEM_FRACTION=0.97 python -m examples.channel_nsch2d.train
 ```
+
+The Spinodal command above retains the historical production recipe; the current compact rolling study has [separate exact commands](docs/tasks/archive/spinodal-online-cold-jvp.md).
 
 The channel default uses the qualified96 GB GPU preset (~83.50 GiB active memory,
 9.16h training). Its README also records historical smaller-memory controls

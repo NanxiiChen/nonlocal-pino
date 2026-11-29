@@ -91,3 +91,18 @@ manifest, architecture master assets, setup SVGs or workflow on `main`. It can
 also be dispatched manually from `main`. The deploy job publishes
 `website/dist/` to the `github-pages` environment. The report's links and
 assets use relative paths so the same build works under a project subpath.
+
+## Current online Spinodal result
+
+The Spinodal chapter and overview feature the frozen width384 online
+coarse/fine JVP model on64new independent FEM geometries. Its3shared PDF/PNG
+pairs live in `assets/pino-spinodal-online/`; the separate2MiBcollection and
+per-file1MiBlimits do not alter earlier publication budgets. The builder's
+`spinodal-publication.mjs` checks all64raw scalar errors, paired statistics,
+reference gates, model identity and asset byte hashes using
+`artifacts/spinodal_online_publication.json`. The old native8gallery and50k
+spatial-method controls remain clearly labeled historical results.
+
+The current mean4.6871%does not imply every geometry is below5%;20/64exceed
+that value. The paired mean gain is uncertain. Case text, README and overview
+retain these limits and the unchanged-prior generalization scope.

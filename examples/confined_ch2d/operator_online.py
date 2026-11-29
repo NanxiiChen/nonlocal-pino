@@ -162,7 +162,7 @@ def build_input(config,draw_id):
 def replace_slots(bank,slots,updates):
     """Donate the old pool so replacement does not copy its entire dense metric."""
     import jax
-    return jax.tree.map(lambda old,new:old.at[slots].set(new),bank,updates)
+    return jax.tree.map(lambda old,new:old.at[slots].set(new.astype(old.dtype)),bank,updates)
 
 
 def refresh_count(step,c):
@@ -178,11 +178,12 @@ def pool_identities(count,capacity,size):
 
 class RollingGeometryPool:
     """Host controller; network calls and compiled array updates stay functional."""
-    def __init__(self,c,run,start_step,provenance,forbidden_holes,*,on_replace=None):
+    def __init__(self,c,run,start_step,provenance,forbidden_holes,*,on_replace=None,input_builder=None):
         validate_online(c)
         import jax
         self.c=c;self.run=Path(run);self.forbidden=np.asarray(forbidden_holes)
         self.on_replace=on_replace
+        self.input_builder=build_input if input_builder is None else input_builder
         self.capacity=c.operator.train_conditions;self.size=c.operator.online.refresh_size
         self.count=refresh_count(start_step,c);self.draw_ids=pool_identities(0,self.capacity,self.size)
         if self.count:
@@ -202,7 +203,7 @@ class RollingGeometryPool:
     def _submit(self):
         while len(self.batches)<self.c.operator.online.prefetch_batches:
             begin=self.next_batch*self.size
-            jobs=[self.executor.submit(build_input,self.c.to_dict(),draw) for draw in range(begin,begin+self.size)]
+            jobs=[self.executor.submit(self.input_builder,self.c.to_dict(),draw) for draw in range(begin,begin+self.size)]
             self.batches.append((self.next_batch,jobs));self.next_batch+=1
 
     def _collect(self,jobs):
@@ -217,15 +218,21 @@ class RollingGeometryPool:
     def start(self,bank):
         """Reconstruct only the bounded active pool when restoring an online run."""
         if self.count:
+            restored_records=[]
             for begin in range(0,self.capacity,self.size):
                 slots=np.arange(begin,begin+self.size);draws=self.draw_ids[slots]
                 active=slots[draws>=0]
                 if len(active):
-                    jobs=[self.executor.submit(build_input,self.c.to_dict(),int(draw)) for draw in draws[draws>=0]]
-                    updates,_=self._collect(jobs)
+                    jobs=[self.executor.submit(self.input_builder,self.c.to_dict(),int(draw)) for draw in draws[draws>=0]]
+                    updates,records=self._collect(jobs)
+                    restored_records.extend(records)
                     if self.on_replace is not None:self.on_replace(active,updates)
                     bank=self.replace(bank,active,updates)
             for value in bank.values():value.block_until_ready()
+            with (self.run/'online_restored_inputs.json').open('x') as stream:
+                json.dump(dict(refresh_count=self.count,draw_ids=self.draw_ids.tolist(),
+                               records=restored_records),stream,indent=2,allow_nan=False)
+                stream.write('\n')
         self._submit();return bank
 
     def refresh(self,bank,step):

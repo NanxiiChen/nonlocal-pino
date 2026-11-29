@@ -42,7 +42,7 @@ The spatial operator evaluates derivatives from neighboring predictions, avoidin
 | --- | --- | --- | ---: | --- |
 | [01 · Ice melting](ice-melting.html) | Initial ellipsoid | Driven Allen–Cahn | 0.1002% / 0.1711% | Direct nonlocal, 8 held-out shapes |
 | [02 · Electropolish](electropolish.html) | Initial rough interface | KKS AC/CH | 1.547% / 1.326% | Local finite differences, 64 unseen interfaces |
-| [03 · Spinodal decomposition](spinodal.html) | Two hole positions and radii | Confined Cahn–Hilliard | 4.8329% / 5.1935% | Direct nonlocal, 8 reused development geometries |
+| [03 · Spinodal decomposition](spinodal.html#independent-fem-generalization) | Two hole positions and radii | Confined Cahn–Hilliard | **4.6871% /4.7824%** | Independent local FEM,64new acceptance geometries;44/64below5% |
 | [04 · Two-phase flow](two-phase-flow.html) | Upper and lower channel walls | Incompressible NS–CH | 1.6435% / 2.1961% | Local mixed FEM, 3 reused reserved geometries |
 | [05 · Ceramic-particle corrosion](particle-corrosion.html) | Six inert particle shapes and poses | KKS AC/CH | 2.905% / 5.436% | Local P1 FEM, 4 development geometries; current default |
 
@@ -51,6 +51,15 @@ Each row averages per-sample errors from the selected final checkpoint. Time wei
 The five field galleries show **Best / Middle / Worst** samples ranked by equal-point, phase-only relative L² over the complete space-time evaluation grid. Their cohorts contain 64 melting shapes, 64 electropolish interfaces, 8 spinodal geometries, 3 reserved channels and 64 ceramic geometries. Middle is the lower central actual sample. Figure labels show each snapshot’s spatial error, not the ranking score or a channel mean. Original field-model checkpoints are retained; Melting and Spinodal contours still use native nonlocal references. [Sample IDs and reproduction](https://github.com/NanxiiChen/nonlocal-pino/blob/main/artifacts/pino_ranked_main_preview.json).
 
 The [current ceramic SOTA default](particle-corrosion.html#current-sota-default) also completes a 64-case local-FEM evaluation: phase 3.6965%, concentration 4.4839%, and channel mean **4.0902%**. These use equally weighted full space-time node norms, distinct from the four-case quadrature-weighted row above. The actual default entrypoint was validated from a cold start for 20,000 steps; one paired initialization is reported.
+
+The current [Spinodal online coarse/fine result](spinodal.html#independent-fem-generalization)
+uses width384, JVP and20k+14k cold updates in5h58min. On64new FEM cases,
+P95 is9.0438% and worst11.9636%; the mean95%interval4.1927–5.2217%includes5%.
+The same-cohort historical fixed-pool mean is5.0250%; the paired gain's
+95%interval includes zero. Online rolling is the shared workflow preference,
+while the measured accuracy and remaining tail errors are reported separately.
+The original eight-case native Spinodal gallery remains historical; the case
+chapter also shows the current independent FEM/PINO fields and paired errors.
 
 ## Reading the evidence
 

@@ -14251,3 +14251,16 @@ Ceramicstatisticsandold10kprovenance, while currentREADME/site show the new
 Electro-only15klibraryplot and updatedtemporalfigures. No furthertrainingqueued.
 Relation:docs/tasks/archive/electro-library-extension.md;
 artifacts/electropolish15k_publication.json.
+
+## 2026-11-29 — Publish current online Spinodal settings and independent FEM64 evidence
+
+The user requests README/site synchronization and a main push, with online
+rolling geometry as the preferred common workflow. Feature the already
+validated cold width38420k/14k JVP result and the untouched64-case FEM
+acceptance. Preserve its4.6871%mean,11.9636%worst,44/64below5%,uncertain paired
+gain and distinct native monitoring/selection/test roles. Keep historical
+native8and fixed-pool controls as evidence rather than claiming a stable
+ranking. Scope the release to Spinodal content, reproduction and publication
+assets; preserve all unrelated dirty research work. Production defaults and
+new experiments are outside this publication.
+Relation: spinodal-online-publication.

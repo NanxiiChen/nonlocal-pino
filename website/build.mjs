@@ -1,6 +1,7 @@
 import { copyFile, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import MarkdownIt from 'markdown-it';
+import { publishSpinodalAssets } from './spinodal-publication.mjs';
 import { katex } from '@mdit/plugin-katex';
 
 const root = import.meta.dirname;
@@ -432,6 +433,8 @@ for (const kind of ['png', 'pdf']) {
   }
   await writeFile(join(assets, name), data);
 }
+
+await publishSpinodalAssets(root, assets);
 
 await Promise.all(rendered.map(([slug, html]) => writeFile(join(output, `${slug}.html`), html)));
 console.log(`Built ${rendered.length} technical report pages in website/dist/`);

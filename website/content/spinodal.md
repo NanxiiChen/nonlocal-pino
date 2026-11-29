@@ -27,7 +27,7 @@ The modeled parameters are dimensionless, with \(\beta=1\), \(M=0.02\), and \(\e
 
 ## Nonlocal residual and loss
 
-Physical triangle-cell areas define the quadrature. The symmetric graph excludes segments that cross the holes. With \(D_\delta\approx-\Delta\), eliminate the chemical potential before computing the phase residual.
+The current compact graph uses Cartesian cut-cell volumes and an explicit scalar lattice-moment calibration; the historical recipe uses triangle-cell areas. The symmetric graph excludes segments that cross the holes. With \(D_\delta\approx-\Delta\), eliminate the chemical potential before computing the phase residual.
 
 $$
 \mu_\delta=\beta(\phi^3-\phi)+\epsilon^2D_\delta\phi,\qquad
@@ -45,14 +45,111 @@ $$
 
 The loss evaluates \(Pr\). Growing modes retain unit gain, while stiff decaying modes are downweighted. The positive spectral weights preserve the zero set of the residual. The metric is built from the graph and known initial phase.
 
-## Field evolution
+## Current online training
+
+Online rolling geometry is the common workflow for subsequent experiments.
+The current evaluated model starts with random weights and fresh SOAP and
+keeps continuous-time JVP and a pure nonlocal PDE objective. The compact
+graph uses visible quadratic pairs, cut-cell volumes and a scalar lattice
+moment calibration. This empirically qualified sparse graph is not a proof
+of a fully resolved finite-horizon continuum limit.
+
+| Component | Current evaluated setting |
+|---|---|
+| Network | Width 384, four heads, four condition blocks, three time-FiLM layers |
+| Geometry pool | 1024 slots, four CPU geometry workers, 32 replacements every 100 updates |
+| Coarse stage | 20000 updates at \(\delta=0.032,h=0.024\) |
+| Fine stage | 14000 updates at \(\delta=0.016,h=0.012\) |
+| Sampling and optimizer | B16/Nt16, positive-time residuals, SOAP, initial lr 1e-3, FP32/highest |
+| Constraints | Prescribed initial phase and weighted mass; chemical potential eliminated through the graph |
+| Complete cold cost | 5 h 58 min on a 48 GiB RTX 3090; peak active allocation 17.66 GiB |
+
+The graph switch preserves weights, SOAP state, optimizer clock and all
+1024 active geometry identities. Training samples 11856 distinct geometry
+identities over both stages. Workers construct geometry, known initial data
+and operators only; no evolved fields enter a gradient batch.
+
+## Independent FEM generalization
+
+Before new predictions, freeze the current step-34000 model and the
+historical fixed-pool step-40000 control. The 64 new geometries are disjoint
+from training, the 34-case native selection set and previous benchmarks.
+They use the same geometry prior, ambient initial texture and physical
+parameters; the results do not measure new-parameter or new-initial-field
+generalization.
+
+At the original physical triangle centroids and five times
+\(0,0.75,1.5,2.25,3\), compute each sample's equal-query phase-only pooled
+relative L², then summarize across geometries.
+
+| Frozen model on the same new 64 cases | Mean | Median | P95 | Worst | Below 5% |
+|---|---:|---:|---:|---:|---:|
+| Fixed-pool cold 40k, width 256 | 5.0250% | 4.3430% | 10.2770% | 11.6107% | 43/64 |
+| Rolling coarse/fine cold 34k, width 384 | **4.6871%** | **4.1328%** | **9.0438%** | 11.9636% | 44/64 |
+
+The current terminal mean is 4.7824%. Its mean's approximate geometry-bootstrap
+95% interval is **4.1927–5.2217%**. Twenty cases exceed 5%; neither a
+population-mean-below-5% claim nor an all-case guarantee is established.
+The paired mean gain is **0.3379 percentage points**, with a 95% interval of
+**−0.0393 to +0.7257**; 34 cases improve and 30 worsen. This independently
+measured advantage is weaker than on the six reused FEM cases. Width,
+geometry sampling and graph schedule change together, so this is a combined
+recipe comparison rather than an isolated rolling-sampling experiment.
+
+<figure>
+  <a href="assets/confined_ch2d_online_comparison.png"><img src="assets/confined_ch2d_online_comparison.png" width="2007" height="779" alt="Empirical CDF and paired phase-error scatter for all64 new geometries"></a>
+  <figcaption>All 64 paired errors. The empirical CDF uses raw error ratios; the dotted line is 0.05. The scatter diagonal denotes equal errors. Both models were frozen before new predictions. <a href="assets/confined_ch2d_online_comparison.pdf">Editable PDF</a>.</figcaption>
+</figure>
+
+All 64 local references use the independent mixed-P2, BE-started BDF2 solver.
+Each passes spatial/time and physical checks: maximum phase space/time gaps
+0.9369%/0.0010801%, positive-time chemical space gap 1.3730%, mass drift below
+4.62e-16 and no saved energy increase. Six cases require the additional
+0.025/0.018 space pair. All 204 integrations take 2 h 7 min 30 s with eight
+CPU processes; FEniCS exits before JAX GPU inference starts.
+
+Re-scoring identical predictions against the retained spatially coarser
+reference changes the paired mean gain from 0.3379 to 0.3201 percentage
+points; below-five counts remain 44/43. Reference-resolution sensitivity
+is much smaller than the observed geometry-sampling uncertainty in this gap.
+The current PINO conserves its weighted mass to 2.39e-8 and dissipates saved
+graph energy on all 64 cases. Hole-wall mean error is 6.1723%, while the
+interior mean is 4.7027%, using separately named volume-weighted norms.
+
+## Current FEM and PINO fields
+
+<figure>
+  <a href="assets/confined_ch2d_online_fields.png"><img src="assets/confined_ch2d_online_fields.png" width="2007" height="1511" alt="Best, lower-middle and worst of64 independent geometries with FEM, PINO and signed errors"></a>
+  <figcaption>At physical time 3, columns show FEM / PINO / PINO−FEM. Best / lower Middle / Worst are draws2000060 /2000031 /2000055, ranks0/31/63 by full five-time phase error on all64. Their pooled errors are1.9932% /4.0138% /11.9636%. Original triangle-cell centroid values, no display interpolation, common phase/error limits±0.9/±0.2. <a href="assets/confined_ch2d_online_fields.pdf">Editable PDF</a>.</figcaption>
+</figure>
+
+## Training monitors and reproduction
+
+<figure>
+  <a href="assets/confined_ch2d_online_native_convergence.png"><img src="assets/confined_ch2d_online_native_convergence.png" width="2007" height="744" alt="Two native progress monitors across coarse and fine training stages"></a>
+  <figcaption>Two fixed native progress monitors1024/1031 and their mean. Each panel uses its own measured stage-training clock. These curves are not the64-case FEM test error or the34-case checkpoint-selection mean. <a href="assets/confined_ch2d_online_native_convergence.pdf">Editable PDF</a>.</figcaption>
+</figure>
+
+The two native progress monitors, fixed 34-case native checkpoint-selection
+cohort and final new 64-case FEM acceptance cohort have separate roles.
+The selected checkpoint is the fixed final step 34000. No update or model
+selection uses the new FEM cohort.
+
+The validated compact rolling schedule currently uses the research trainer.
+The production command at the end of this chapter retains its historical
+recipe. See the [exact cold/coarse/fine commands](https://github.com/NanxiiChen/nonlocal-pino/blob/main/docs/tasks/archive/spinodal-online-cold-jvp.md),
+[all 64 case errors and FEM reproduction](https://github.com/NanxiiChen/nonlocal-pino/blob/main/docs/tasks/archive/spinodal-unseen64-fem.md),
+[publication manifest and full settings](https://github.com/NanxiiChen/nonlocal-pino/blob/main/artifacts/spinodal_online_publication.json),
+and [paired numerical comparison](https://github.com/NanxiiChen/nonlocal-pino/blob/main/artifacts/spinodal_unseen64_fem_comparison.json).
+
+## Historical native-reference fields
 
 <figure>
   <a href="assets/confined_ch2d.png"><img src="assets/confined_ch2d.png" width="2007" height="1009" alt="Best, middle and worst phase-error geometries from all eight reserved inputs with native nonlocal reference contours"></a>
   <figcaption>The original 50,000-step model: Best / Middle / Worst are geometries 1027 / 1025 / 1026 from all eight reserved inputs. Ranking uses equal-point, phase-only relative L² over all five times and original cell centers; Middle is the lower central actual sample. Columns show t* = 0, 0.75, 1.5, 2.25 and 3. Colors show predicted phase; dashed curves are native nonlocal φ = 0 interfaces. Panel labels give instantaneous original-cell errors; display interpolation does not enter either metric. <a href="assets/confined_ch2d.pdf">Editable PDF</a> · <a href="https://github.com/NanxiiChen/nonlocal-pino/blob/main/artifacts/pino_ranked_main_preview.json">Selection and reproduction</a>.</figcaption>
 </figure>
 
-## References and comparisons
+## Historical native-reference results
 
 Direct integration of the graph dynamics is time-refined. Physical cell areas weight field errors over five saved snapshots. The eight development geometries were reserved from training and reused in configuration studies.
 
@@ -109,8 +206,7 @@ finite-horizon case exposes a substantial spatial-model/discretization gap;
 native fitting accuracy does not establish local-PDE accuracy. Do not subtract
 relative errors to attribute causes. The historical SOTA likewise gives
 4.9174% native /32.2170% local under the same equal-node metric.
-Further horizon, resolution and boundary investigation is deferred by the user
-and recorded in the [research TODO](https://github.com/NanxiiChen/nonlocal-pino/blob/main/docs/TODO.md); no additional Spinodal run is started.
+Subsequent calibrated compact-graph studies reduce the direct gap to2.07% on six known FEM cases. That six-case direct result must not be assumed to cover the tails of the new64. The current online result is reported above; the [archived roadmap](https://github.com/NanxiiChen/nonlocal-pino/blob/main/docs/tasks/archive/spinodal-online-next-steps.md) separates proposed error decomposition and formal-entry integration from completed experiments.
 
 <figure>
   <a href="assets/confined_ch2d_nonlocal_fem_convergence.png"><img src="assets/confined_ch2d_nonlocal_fem_convergence.png" width="2007" height="708" alt="Spinodal phase and chemical-potential convergence for Nonlocal and FEM PINO against local numerical FEM"></a>
@@ -137,9 +233,9 @@ complete training costs. One paired run does not establish a universal ranking.
 [dual-reference norms](https://github.com/NanxiiChen/nonlocal-pino/blob/main/artifacts/spinodal_final_reference_norms.json),
 and [complete timing provenance](https://github.com/NanxiiChen/nonlocal-pino/blob/main/artifacts/pino_training_wall_costs.json).
 
-## Implementation and reproduction
+## Historical production entrypoint
 
-| Component | Selected setting |
+| Component | Historical production setting |
 | --- | --- |
 | Network | Two point streams, width 256, four heads, four spatial cross-attention blocks, three time-FiLM layers |
 | Geometry | Gmsh target spacing 0.035, horizon 0.11, padding 1,536 nodes and 128 neighbors |

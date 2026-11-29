@@ -1834,3 +1834,21 @@ New runs save direct source paths, paired encoder receipts and all actual input
 draws. `docs/tasks/spinodal_threeway_queue.py` waits for verified prior completion,
 then qualifies references, resources and pairing before fresh training. Failures
 remain recorded; no unannounced numerical fallback or default promotion.
+
+### Current online Spinodal publication
+
+The `assets/pino-spinodal-online/` collection has a separate2MiBcombined and
+1MiBper-file budget for three verified PDF/PNG pairs. Publication reads
+`artifacts/spinodal_online_publication.json`; website statistics are recomputed
+from the complete64-case primary/paired artifacts before asset hashes and
+budgets are checked. Preserve the distinction between two native progress
+monitors,34native selection geometries and64new independent FEM tests.
+
+The opt-in compact research route injects `input_builder` into the existing
+rolling pool. Input replacements invalidate cached sparse residual factors;
+restart receipts preserve draw IDs across coarse/fine quadrature. Existing
+production calls retain their original builder. Training uses JVP and known
+inputs only, with fresh initialization and explicit20k/14k stages. The tested
+recipe is documented separately from the historical production entrypoint.
+See `docs/tasks/archive/spinodal-online-cold-jvp.md` and
+`docs/tasks/archive/spinodal-unseen64-fem.md` for actual numerical validation.
