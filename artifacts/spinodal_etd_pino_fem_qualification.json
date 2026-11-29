@@ -1,0 +1,214 @@
+{
+  "status": "passed",
+  "learned_holdout": {
+    "mean": 0.014743074616815748,
+    "worst": 0.01928865948929429,
+    "warm_median_seconds": 0.0006006695330142975
+  },
+  "unlearned": {
+    "learned": {
+      "mean": 0.014743074616815748,
+      "worst": 0.01928865948929429,
+      "warm_median_seconds": 0.0006006695330142975
+    },
+    "matched_etd2": {
+      "mean": 0.03428953878230966,
+      "worst": 0.035794046895664115,
+      "warm_median_seconds": 0.0004918742924928665
+    },
+    "fine_etd2": {
+      "mean": 0.01313215881640884,
+      "worst": 0.017638054746120256,
+      "warm_median_seconds": 0.0016800863668322563
+    }
+  },
+  "threshold": 0.05,
+  "all_cases_below_threshold": true,
+  "direct_control": [
+    {
+      "index": 1024,
+      "association": "development numerical control",
+      "full_graph_fem": 0.009477866306654575,
+      "rom_vs_full_area": 0.0008265240333534862,
+      "full_graph_seconds": 156.26236401684582,
+      "mass_drift": 1.3343601397430849e-11
+    },
+    {
+      "index": 1031,
+      "association": "development numerical control",
+      "full_graph_fem": 0.018273344201024194,
+      "rom_vs_full_area": 0.00044337482217142037,
+      "full_graph_seconds": 149.63552725501359,
+      "mass_drift": 9.203538484710977e-12
+    }
+  ],
+  "frozen": {
+    "frozen_utc": "2026-11-22T15:30:09.373680+00:00",
+    "checkpoint": "reports/spinodal-five-percent-training-feasibility-20261122/etd-pino-dt025/best-native.eqx",
+    "checkpoint_sha256": "4b509298c58579a54741f868089f1d0b468560047dfb1f5c476754a417217c3d",
+    "selected_step": 500,
+    "native_development_mean": 0.004355022218078375,
+    "native_development_indices": [
+      1024,
+      1031
+    ],
+    "withheld_fem_indices": [
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030
+    ],
+    "delta_t": 0.25
+  },
+  "training": {
+    "status": "passed",
+    "steps": 5000,
+    "best_step": 500,
+    "best_native_mean": 0.004355022218078375,
+    "elapsed_seconds": 49.24589960090816,
+    "gpu_memory": {
+      "num_allocs": 496286,
+      "bytes_in_use": 2536344576,
+      "peak_bytes_in_use": 2759643136,
+      "largest_alloc_size": 2470954752,
+      "bytes_limit": 25253068800,
+      "bytes_reserved": 0,
+      "peak_bytes_reserved": 0,
+      "largest_free_block_bytes": 0,
+      "pool_bytes": 4294967296,
+      "peak_pool_bytes": 4294967296
+    }
+  },
+  "heldout_geometry_preparation": [
+    {
+      "index": 1025,
+      "role": "evaluation",
+      "file": "case_1025.npz",
+      "nodes": 23515,
+      "edges": 92984,
+      "oracle_area_relative": 2.9848339709634497e-15,
+      "projected_mass_drift": 4.358492733391728e-17,
+      "integration_seconds": 3.9877736140042543,
+      "elapsed_seconds": 9.958295624703169
+    },
+    {
+      "index": 1026,
+      "role": "evaluation",
+      "file": "case_1026.npz",
+      "nodes": 23538,
+      "edges": 93114,
+      "oracle_area_relative": 2.38704380414162e-15,
+      "projected_mass_drift": 2.6508743117270583e-17,
+      "integration_seconds": 3.5291617959737778,
+      "elapsed_seconds": 9.387893080711365
+    },
+    {
+      "index": 1027,
+      "role": "evaluation",
+      "file": "case_1027.npz",
+      "nodes": 24695,
+      "edges": 97828,
+      "oracle_area_relative": 2.4175815463203838e-15,
+      "projected_mass_drift": 7.489126506443622e-17,
+      "integration_seconds": 4.410901363939047,
+      "elapsed_seconds": 10.656394256278872
+    },
+    {
+      "index": 1028,
+      "role": "evaluation",
+      "file": "case_1028.npz",
+      "nodes": 22906,
+      "edges": 90525,
+      "oracle_area_relative": 1.968380747712555e-15,
+      "projected_mass_drift": 2.6237692574149207e-17,
+      "integration_seconds": 2.8016221430152655,
+      "elapsed_seconds": 7.307553552091122
+    },
+    {
+      "index": 1029,
+      "role": "evaluation",
+      "file": "case_1029.npz",
+      "nodes": 24652,
+      "edges": 97640,
+      "oracle_area_relative": 2.3480952338083693e-15,
+      "projected_mass_drift": 2.970713952610282e-17,
+      "integration_seconds": 4.543907254934311,
+      "elapsed_seconds": 10.748036921024323
+    },
+    {
+      "index": 1030,
+      "role": "evaluation",
+      "file": "case_1030.npz",
+      "nodes": 24559,
+      "edges": 97263,
+      "oracle_area_relative": 2.4532642297295465e-15,
+      "projected_mass_drift": 2.1412992906588713e-17,
+      "integration_seconds": 4.296912496909499,
+      "elapsed_seconds": 10.740792816504836
+    }
+  ],
+  "bank": {
+    "geometries": 192,
+    "parameters": {
+      "delta": 0.008,
+      "spacing": 0.005,
+      "mode_count": 128,
+      "dictionary_width": 20,
+      "snapshots": 61,
+      "max_step": 0.02,
+      "rtol": 1e-08,
+      "quadrature_order": 24
+    },
+    "fem_fields_used": false
+  },
+  "phases": [
+    {
+      "index": 1025,
+      "relative": 0.012926785689426354,
+      "largest_snapshot": 0.01371477002870441,
+      "mass_drift": 3.027030506124018e-09,
+      "maximum_energy_increase": 0.0
+    },
+    {
+      "index": 1026,
+      "relative": 0.018800634101057298,
+      "largest_snapshot": 0.020360478448629395,
+      "mass_drift": 4.205496980760315e-09,
+      "maximum_energy_increase": 0.0
+    },
+    {
+      "index": 1027,
+      "relative": 0.013406506235910562,
+      "largest_snapshot": 0.01421780134998694,
+      "mass_drift": 2.233135500176533e-09,
+      "maximum_energy_increase": 0.0
+    },
+    {
+      "index": 1028,
+      "relative": 0.01928865948929429,
+      "largest_snapshot": 0.022495713710282965,
+      "mass_drift": 7.577555808628199e-10,
+      "maximum_energy_increase": 0.0
+    },
+    {
+      "index": 1029,
+      "relative": 0.014006270450007706,
+      "largest_snapshot": 0.015034823642630375,
+      "mass_drift": 1.1141113553632745e-09,
+      "maximum_energy_increase": 0.0
+    },
+    {
+      "index": 1030,
+      "relative": 0.010029591735198278,
+      "largest_snapshot": 0.013266913986331041,
+      "mass_drift": 4.387252169621986e-09,
+      "maximum_energy_increase": 0.0
+    }
+  ],
+  "full_report": "reports/spinodal-five-percent-training-feasibility-20261122/etd-sealed-audit-matched-output/report.json",
+  "timed_outputs": "All modal steps with five common physical snapshots on device",
+  "cold_first_seconds": 2.499294402077794,
+  "machine": "NVIDIA GeForce RTX 5090 D 32 GB"
+}

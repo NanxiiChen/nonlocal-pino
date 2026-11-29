@@ -52,6 +52,21 @@ Here \(\tau_k\) and \(m_i\) denote the evaluation time and spatial weights. The 
 
 Direct nonlocal integration holds the spatial model fixed and checks temporal refinement. Independent local FD or FEM tests a different discretization of the local PDE. Their mismatch can be measured on common samples but cannot be removed by subtracting reported relative error magnitudes. Report compilation and first-update cost separately from warmed updates, and distinguish active memory from allocator reservation.
 
+## Current Spinodal online schedule
+
+The current Spinodal study starts with random weights and fresh SOAP, then
+uses20000coarse and14000fine JVP updates with a continuously rolling1024-slot
+geometry pool. The graph switch preserves weights, optimizer state and the
+same active geometries. Complete cold training takes5h58min on a48GiB RTX3090.
+Two fixed native progress monitors, a fixed34-case native checkpoint-selection
+cohort and64new independent FEM acceptance geometries have distinct roles.
+FEM is acceptance-only; it never enters a gradient batch or checkpoint choice.
+The64-case mean is4.6871%, but20cases exceed5% and the mean interval includes5%.
+See the [full result and replay settings](spinodal.html#current-online-training).
+
+The cost table below retains the earlier matched spatial-method controls;
+its50k Spinodal row is a historical study with a different graph and GPU.
+
 ## Cold training wall-clock cost
 
 Primary training cost covers the complete cold process: imports/device and model

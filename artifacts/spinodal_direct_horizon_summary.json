@@ -1,0 +1,1183 @@
+{
+  "status": "passed",
+  "selection": {
+    "selected_utc": "2026-11-22T13:37:34.017327+00:00",
+    "candidate": "d040_h014",
+    "space": "d040_h010",
+    "time": "d040_h014_time",
+    "parameters": {
+      "delta": 0.04,
+      "h": 0.014,
+      "max_step": 0.005,
+      "rtol": 1e-08,
+      "visibility": "visible"
+    },
+    "development": [
+      1024,
+      1031
+    ],
+    "held_out": [
+      1025,
+      1026,
+      1027,
+      1028,
+      1029,
+      1030
+    ],
+    "evidence": "reports/spinodal-direct-horizon-20261122/development-selection-evidence.json",
+    "development_equal_node_pct": {
+      "1024": 5.151882333606209,
+      "1031": 13.05916403119934
+    },
+    "reasoning": "The 0.04/0.014 development errors improved over the historical baseline and 0.06/0.019 on both selection geometries. Choose h=0.014 as the lower-cost 0.04 mesh, conditional on the independent per-case 0.010 and time refinement gates."
+  },
+  "gate": "Whole-domain pooled phase improvement exceeds the sum of the two paired refinement differences, all divided by the same local FEM norm.",
+  "cases": [
+    {
+      "index": 1024,
+      "sources": {
+        "baseline": "/root/autodl-tmp/data/confined_ch2d/operator_geometry_smallscale10_1024_v1/case_1024/reference.npz",
+        "local_fem": "/root/autodl-tmp/data/confined_ch2d/operator_threeway_local_20261114_v2/condition_1024.npz"
+      },
+      "source_hashes": {
+        "baseline": "72361a1dc9348c12b7c2e57a2ab97b0a36fdff893d4b29013472ba72695980ef",
+        "local_fem": "97267a004501d905f5bf64444f358e2c37a77c810af5b1fb432691bb54657846"
+      },
+      "acceptance": {
+        "index": 1024,
+        "development": true,
+        "passed": true,
+        "phase_baseline": 0.2154349700540613,
+        "phase_candidate": 0.050998565692935906,
+        "phase_improvement": 0.1644364043611254,
+        "space_sensitivity": 0.0031874979180716097,
+        "time_sensitivity": 4.5509208321817385e-11,
+        "improvement_over_sum": 51.587924522592765
+      },
+      "settings": {
+        "baseline": {
+          "phase_equal_node": 0.2182525874426253,
+          "phase_areas": {
+            "all": 0.2154349700540613,
+            "inner": 0.19489961886655557,
+            "wall": 0.22986005421944067,
+            "outer_wall": 0.2534741639512179,
+            "hole_wall": 0.16697684759249526
+          },
+          "chemical_positive_areas": {
+            "all": 0.22306514901895244,
+            "inner": 0.1988077792724712,
+            "wall": 0.2400758383934094,
+            "outer_wall": 0.24296303586048926,
+            "hole_wall": 0.22950445289210836
+          },
+          "time_seconds": null,
+          "nodes": 1179,
+          "field_path": "/root/autodl-tmp/data/confined_ch2d/operator_geometry_smallscale10_1024_v1/case_1024/reference.npz"
+        },
+        "old_reintegration": {
+          "phase_equal_node": 0.21825258744262516,
+          "phase_areas": {
+            "all": 0.21543497005406112,
+            "inner": 0.19489961886655507,
+            "wall": 0.22986005421944072,
+            "outer_wall": 0.2534741639512179,
+            "hole_wall": 0.1669768475924954
+          },
+          "chemical_positive_areas": {
+            "all": 0.22306514901895183,
+            "inner": 0.19880777927247037,
+            "wall": 0.24007583839340885,
+            "outer_wall": 0.2429630358604887,
+            "hole_wall": 0.22950445289210794
+          },
+          "time_seconds": 26.98591529019177,
+          "nodes": 1179,
+          "field_path": "reports/spinodal-direct-horizon-20261122/old_reintegration/1024/fields.npz"
+        },
+        "old_matched_time": {
+          "phase_equal_node": 0.21825258742692313,
+          "phase_areas": {
+            "all": 0.2154349700394568,
+            "inner": 0.19489961883927343,
+            "wall": 0.22986005421295244,
+            "outer_wall": 0.2534741639557033,
+            "hole_wall": 0.1669768475491484
+          },
+          "chemical_positive_areas": {
+            "all": 0.22306514896360713,
+            "inner": 0.19880777921990286,
+            "wall": 0.24007583833591006,
+            "outer_wall": 0.24296303580232262,
+            "hole_wall": 0.22950445283704962
+          },
+          "time_seconds": 10.497312016785145,
+          "nodes": 1179,
+          "field_path": "reports/spinodal-direct-horizon-20261122/old_matched_time/1024/fields.npz"
+        },
+        "d110_h019": {
+          "phase_equal_node": 0.23423260776826432,
+          "phase_areas": {
+            "all": 0.23108994735860314,
+            "inner": 0.20928874868834751,
+            "wall": 0.24641680395800594,
+            "outer_wall": 0.2707362549521958,
+            "hole_wall": 0.18227254684203847
+          },
+          "chemical_positive_areas": {
+            "all": 0.23569828027233689,
+            "inner": 0.21021327647560328,
+            "wall": 0.25357912516524284,
+            "outer_wall": 0.2561167937363458,
+            "hole_wall": 0.24433263585072668
+          },
+          "time_seconds": 325.9094881005585,
+          "nodes": 3863,
+          "field_path": "reports/spinodal-direct-horizon-20261122/d110_h019/1024/fields.npz"
+        },
+        "d060_h019": {
+          "phase_equal_node": 0.08293584686735261,
+          "phase_areas": {
+            "all": 0.08206926451826306,
+            "inner": 0.07873655157101431,
+            "wall": 0.08452156958307261,
+            "outer_wall": 0.09161698876276402,
+            "hole_wall": 0.06641834185332979
+          },
+          "chemical_positive_areas": {
+            "all": 0.09169166639183242,
+            "inner": 0.08339049557440886,
+            "wall": 0.09760256669131791,
+            "outer_wall": 0.09648897272819901,
+            "hole_wall": 0.10146722681631522
+          },
+          "time_seconds": 128.55291716009378,
+          "nodes": 3863,
+          "field_path": "reports/spinodal-direct-horizon-20261122/d060_h019/1024/fields.npz"
+        },
+        "d060_h014": {
+          "phase_equal_node": 0.08469188400731696,
+          "phase_areas": {
+            "all": 0.08379413425331807,
+            "inner": 0.08049389330017226,
+            "wall": 0.08622510334436052,
+            "outer_wall": 0.09344674248482819,
+            "hole_wall": 0.0678076130863945
+          },
+          "chemical_positive_areas": {
+            "all": 0.09332794669619139,
+            "inner": 0.08499136237048789,
+            "wall": 0.09927010737538414,
+            "outer_wall": 0.09819214659494792,
+            "hole_wall": 0.10301556701981458
+          },
+          "time_seconds": 760.7850448861718,
+          "nodes": 6881,
+          "field_path": "reports/spinodal-direct-horizon-20261122/d060_h014/1024/fields.npz"
+        },
+        "d040_h014": {
+          "phase_equal_node": 0.051518823336062086,
+          "phase_areas": {
+            "all": 0.050998565692935906,
+            "inner": 0.049799985248327114,
+            "wall": 0.05189365194253195,
+            "outer_wall": 0.05571230358504874,
+            "hole_wall": 0.04236203947142394
+          },
+          "chemical_positive_areas": {
+            "all": 0.05749041824865542,
+            "inner": 0.05250278397467338,
+            "wall": 0.06105322241381185,
+            "outer_wall": 0.059323360375603554,
+            "hole_wall": 0.06684832182407872
+          },
+          "time_seconds": 342.5347943790257,
+          "nodes": 6881,
+          "field_path": "reports/spinodal-direct-horizon-20261122/d040_h014/1024/fields.npz"
+        },
+        "d040_h010": {
+          "phase_equal_node": 0.050592839295837924,
+          "phase_areas": {
+            "all": 0.05005289604957566,
+            "inner": 0.04893740750801513,
+            "wall": 0.050886810821516734,
+            "outer_wall": 0.054487209675074505,
+            "hole_wall": 0.04195207180976887
+          },
+          "chemical_positive_areas": {
+            "all": 0.05611186827790001,
+            "inner": 0.051323895811451324,
+            "wall": 0.059536169942860526,
+            "outer_wall": 0.05800965111361249,
+            "hole_wall": 0.0646780420520819
+          },
+          "time_seconds": 2630.020894771442,
+          "nodes": 13429,
+          "field_path": "reports/spinodal-direct-horizon-20261122/d040_h010/1024/fields.npz"
+        },
+        "d060_h014_time": {
+          "phase_equal_node": 0.08469188401101592,
+          "phase_areas": {
+            "all": 0.08379413425650517,
+            "inner": 0.08049389330517814,
+            "wall": 0.08622510334625645,
+            "outer_wall": 0.09344674248360461,
+            "hole_wall": 0.06780761309776329
+          },
+          "chemical_positive_areas": {
+            "all": 0.09332794670675086,
+            "inner": 0.08499136238061906,
+            "wall": 0.09927010738627652,
+            "outer_wall": 0.09819214660694862,
+            "hole_wall": 0.10301556702695634
+          },
+          "time_seconds": 1684.3478463310748,
+          "nodes": 6881,
+          "field_path": "reports/spinodal-direct-horizon-20261122/d060_h014_time/1024/fields.npz"
+        },
+        "d040_h014_time": {
+          "phase_equal_node": 0.05151882333556922,
+          "phase_areas": {
+            "all": 0.05099856569207344,
+            "inner": 0.04979998524895526,
+            "wall": 0.05189365194057871,
+            "outer_wall": 0.05571230357980121,
+            "hole_wall": 0.04236203947888868
+          },
+          "chemical_positive_areas": {
+            "all": 0.05749041825506206,
+            "inner": 0.05250278397998487,
+            "wall": 0.0610532224209726,
+            "outer_wall": 0.0593233603829859,
+            "hole_wall": 0.06684832183057833
+          },
+          "time_seconds": 768.3853678330779,
+          "nodes": 6881,
+          "field_path": "reports/spinodal-direct-horizon-20261122/d040_h014_time/1024/fields.npz"
+        }
+      }
+    },
+    {
+      "index": 1025,
+      "sources": {
+        "baseline": "/root/autodl-tmp/data/confined_ch2d/operator_geometry_smallscale10_1024_v1/case_1025/reference.npz",
+        "local_fem": "/root/autodl-tmp/data/confined_ch2d/operator_threeway_local_20261114_v2/condition_1025.npz"
+      },
+      "source_hashes": {
+        "baseline": "9b59c2048a2367d26a31733fd6bc7a4e60f98ee95c17bf86a0d41a923bf91353",
+        "local_fem": "014d6d4069c09a1a5aff0b3c65a21d2cacabbfb59a825b8f539cbacd3d21e938"
+      },
+      "acceptance": {
+        "index": 1025,
+        "development": false,
+        "passed": true,
+        "phase_baseline": 0.3119700067462829,
+        "phase_candidate": 0.09166516349533271,
+        "phase_improvement": 0.22030484325095018,
+        "space_sensitivity": 0.0038728454837600053,
+        "time_sensitivity": 4.311219316866831e-11,
+        "improvement_over_sum": 56.88449015648543
+      },
+      "settings": {
+        "baseline": {
+          "phase_equal_node": 0.31979092010760124,
+          "phase_areas": {
+            "all": 0.3119700067462829,
+            "inner": 0.291960504749197,
+            "wall": 0.325978719522514,
+            "outer_wall": 0.34808448983333984,
+            "hole_wall": 0.2712865195718588
+          },
+          "chemical_positive_areas": {
+            "all": 0.3137159239622147,
+            "inner": 0.28488609052827146,
+            "wall": 0.3352500645851578,
+            "outer_wall": 0.36229505128426354,
+            "hole_wall": 0.2570203588988847
+          },
+          "time_seconds": null,
+          "nodes": 1181,
+          "field_path": "/root/autodl-tmp/data/confined_ch2d/operator_geometry_smallscale10_1024_v1/case_1025/reference.npz"
+        },
+        "d040_h014": {
+          "phase_equal_node": 0.09403088675944322,
+          "phase_areas": {
+            "all": 0.09166516349533271,
+            "inner": 0.08817155949138762,
+            "wall": 0.09416548279874236,
+            "outer_wall": 0.10052095734457515,
+            "hole_wall": 0.07845149010874133
+          },
+          "chemical_positive_areas": {
+            "all": 0.1049098274043356,
+            "inner": 0.09772381013766283,
+            "wall": 0.11038669148691178,
+            "outer_wall": 0.11676966490596077,
+            "hole_wall": 0.09286630684156273
+          },
+          "time_seconds": 373.05455526150763,
+          "nodes": 6965,
+          "field_path": "reports/spinodal-direct-horizon-20261122/d040_h014/1025/fields.npz"
+        },
+        "d040_h010": {
+          "phase_equal_node": 0.09223180405562342,
+          "phase_areas": {
+            "all": 0.08989237606927751,
+            "inner": 0.08615430394201232,
+            "wall": 0.09255977082241212,
+            "outer_wall": 0.09878754986370641,
+            "hole_wall": 0.07716798281734565
+          },
+          "chemical_positive_areas": {
+            "all": 0.10286965320535892,
+            "inner": 0.09554551955003945,
+            "wall": 0.10843873475788347,
+            "outer_wall": 0.11425047111556376,
+            "hole_wall": 0.09263015482664877
+          },
+          "time_seconds": 2463.9886224921793,
+          "nodes": 13563,
+          "field_path": "reports/spinodal-direct-horizon-20261122/d040_h010/1025/fields.npz"
+        },
+        "d040_h014_time": {
+          "phase_equal_node": 0.09403088673942057,
+          "phase_areas": {
+            "all": 0.09166516347589528,
+            "inner": 0.08817155947428305,
+            "wall": 0.0941654827776723,
+            "outer_wall": 0.10052095732392599,
+            "hole_wall": 0.07845149008601061
+          },
+          "chemical_positive_areas": {
+            "all": 0.10490982737718167,
+            "inner": 0.09772381011529062,
+            "wall": 0.11038669145624566,
+            "outer_wall": 0.11676966487367194,
+            "hole_wall": 0.0928663068152991
+          },
+          "time_seconds": 840.4767911322415,
+          "nodes": 6965,
+          "field_path": "reports/spinodal-direct-horizon-20261122/d040_h014_time/1025/fields.npz"
+        }
+      }
+    },
+    {
+      "index": 1026,
+      "sources": {
+        "baseline": "/root/autodl-tmp/data/confined_ch2d/operator_geometry_smallscale10_1024_v1/case_1026/reference.npz",
+        "local_fem": "/root/autodl-tmp/data/confined_ch2d/operator_threeway_local_20261114_v2/condition_1026.npz"
+      },
+      "source_hashes": {
+        "baseline": "391ce1870d1c2ba592a00ec16186d607d030f458c89ef75e8e5ca9d85619bf18",
+        "local_fem": "e0647392a4cfad36f96766d2b3bad1a505c630704d67e79d8cb3cd4cc86dd3b2"
+      },
+      "acceptance": {
+        "index": 1026,
+        "development": false,
+        "passed": true,
+        "phase_baseline": 0.4141913065699737,
+        "phase_candidate": 0.11574283188531231,
+        "phase_improvement": 0.2984484746846614,
+        "space_sensitivity": 0.004806400172139113,
+        "time_sensitivity": 5.88575738865286e-11,
+        "improvement_over_sum": 62.0939706102613
+      },
+      "settings": {
+        "baseline": {
+          "phase_equal_node": 0.41222707957273536,
+          "phase_areas": {
+            "all": 0.4141913065699737,
+            "inner": 0.3696999146043248,
+            "wall": 0.45049108208987626,
+            "outer_wall": 0.39223622341365294,
+            "hole_wall": 0.6735937142868699
+          },
+          "chemical_positive_areas": {
+            "all": 0.3309932928361914,
+            "inner": 0.3212907171148866,
+            "wall": 0.3392875842692262,
+            "outer_wall": 0.3250124943093381,
+            "hole_wall": 0.4049063629100214
+          },
+          "time_seconds": null,
+          "nodes": 1221,
+          "field_path": "/root/autodl-tmp/data/confined_ch2d/operator_geometry_smallscale10_1024_v1/case_1026/reference.npz"
+        },
+        "d040_h014": {
+          "phase_equal_node": 0.1158205368059919,
+          "phase_areas": {
+            "all": 0.11574283188531231,
+            "inner": 0.10845526257721448,
+            "wall": 0.12192961007189293,
+            "outer_wall": 0.10539639823136096,
+            "hole_wall": 0.18457078165079227
+          },
+          "chemical_positive_areas": {
+            "all": 0.09292759365368497,
+            "inner": 0.09586470992204042,
+            "wall": 0.0902686992479764,
+            "outer_wall": 0.08587936402744449,
+            "hole_wall": 0.11013604052300106
+          },
+          "time_seconds": 364.57189789414406,
+          "nodes": 7012,
+          "field_path": "reports/spinodal-direct-horizon-20261122/d040_h014/1026/fields.npz"
+        },
+        "d040_h010": {
+          "phase_equal_node": 0.11453083309709268,
+          "phase_areas": {
+            "all": 0.11443763183915669,
+            "inner": 0.10701757429870015,
+            "wall": 0.12072619472166536,
+            "outer_wall": 0.10389766032158107,
+            "hole_wall": 0.18407881954292543
+          },
+          "chemical_positive_areas": {
+            "all": 0.09259019471008018,
+            "inner": 0.09594810888630649,
+            "wall": 0.0895366264935289,
+            "outer_wall": 0.08492733594535444,
+            "hole_wall": 0.11026269486726285
+          },
+          "time_seconds": 3514.017106540501,
+          "nodes": 13673,
+          "field_path": "reports/spinodal-direct-horizon-20261122/d040_h010/1026/fields.npz"
+        },
+        "d040_h014_time": {
+          "phase_equal_node": 0.11582053678563337,
+          "phase_areas": {
+            "all": 0.11574283186506086,
+            "inner": 0.10845526255987355,
+            "wall": 0.12192961004924979,
+            "outer_wall": 0.10539639820538742,
+            "hole_wall": 0.1845707816351877
+          },
+          "chemical_positive_areas": {
+            "all": 0.09292759364286754,
+            "inner": 0.09586470991652382,
+            "wall": 0.09026869923220439,
+            "outer_wall": 0.08587936400691079,
+            "hole_wall": 0.1101360405259574
+          },
+          "time_seconds": 808.232193371281,
+          "nodes": 7012,
+          "field_path": "reports/spinodal-direct-horizon-20261122/d040_h014_time/1026/fields.npz"
+        }
+      }
+    },
+    {
+      "index": 1027,
+      "sources": {
+        "baseline": "/root/autodl-tmp/data/confined_ch2d/operator_geometry_smallscale10_1024_v1/case_1027/reference.npz",
+        "local_fem": "/root/autodl-tmp/data/confined_ch2d/operator_threeway_local_20261114_v2/condition_1027.npz"
+      },
+      "source_hashes": {
+        "baseline": "51bc624f665cf6f7a28d0affb623c001dd8aa1de36e3dbf7eaf6ddf6abf5d931",
+        "local_fem": "0b949085bdbc1889fc5e965aae8a73adf0844ba8eee12c9bda3214c62e5627a1"
+      },
+      "acceptance": {
+        "index": 1027,
+        "development": false,
+        "passed": true,
+        "phase_baseline": 0.2260920132096412,
+        "phase_candidate": 0.06282483209463773,
+        "phase_improvement": 0.1632671811150035,
+        "space_sensitivity": 0.0023388018209380894,
+        "time_sensitivity": 4.8782059215235444e-11,
+        "improvement_over_sum": 69.8080428397038
+      },
+      "settings": {
+        "baseline": {
+          "phase_equal_node": 0.2221661746388313,
+          "phase_areas": {
+            "all": 0.2260920132096412,
+            "inner": 0.21546636970338678,
+            "wall": 0.23578563687600063,
+            "outer_wall": 0.2748828654108326,
+            "hole_wall": 0.1166028842754066
+          },
+          "chemical_positive_areas": {
+            "all": 0.27479578675985994,
+            "inner": 0.2773488580405155,
+            "wall": 0.2726278601685812,
+            "outer_wall": 0.2964731794134467,
+            "hole_wall": 0.16027926616093677
+          },
+          "time_seconds": null,
+          "nodes": 1326,
+          "field_path": "/root/autodl-tmp/data/confined_ch2d/operator_geometry_smallscale10_1024_v1/case_1027/reference.npz"
+        },
+        "d040_h014": {
+          "phase_equal_node": 0.061981564897719194,
+          "phase_areas": {
+            "all": 0.06282483209463773,
+            "inner": 0.06372366672979009,
+            "wall": 0.06195494614812523,
+            "outer_wall": 0.0709245940005739,
+            "hole_wall": 0.0364862472073564
+          },
+          "chemical_positive_areas": {
+            "all": 0.07681517929531695,
+            "inner": 0.08060103628123917,
+            "wall": 0.07347684315511555,
+            "outer_wall": 0.07948640913046871,
+            "hole_wall": 0.045872283175571696
+          },
+          "time_seconds": 330.29148614034057,
+          "nodes": 7543,
+          "field_path": "reports/spinodal-direct-horizon-20261122/d040_h014/1027/fields.npz"
+        },
+        "d040_h010": {
+          "phase_equal_node": 0.06127436488240665,
+          "phase_areas": {
+            "all": 0.062114841247633605,
+            "inner": 0.06278454954470535,
+            "wall": 0.06146895775422036,
+            "outer_wall": 0.07025464383221879,
+            "hole_wall": 0.036661246732348454
+          },
+          "chemical_positive_areas": {
+            "all": 0.07517667912770201,
+            "inner": 0.07872592739468501,
+            "wall": 0.07205319917888886,
+            "outer_wall": 0.07805152970301961,
+            "hole_wall": 0.04432488883783299
+          },
+          "time_seconds": 3014.842992277816,
+          "nodes": 14416,
+          "field_path": "reports/spinodal-direct-horizon-20261122/d040_h010/1027/fields.npz"
+        },
+        "d040_h014_time": {
+          "phase_equal_node": 0.06198156487239675,
+          "phase_areas": {
+            "all": 0.06282483206913143,
+            "inner": 0.06372366670245483,
+            "wall": 0.06195494612440909,
+            "outer_wall": 0.07092459397257089,
+            "hole_wall": 0.03648624719687881
+          },
+          "chemical_positive_areas": {
+            "all": 0.0768151792695745,
+            "inner": 0.08060103624941925,
+            "wall": 0.07347684313493279,
+            "outer_wall": 0.07948640910714865,
+            "hole_wall": 0.045872283172203515
+          },
+          "time_seconds": 732.5294010397047,
+          "nodes": 7543,
+          "field_path": "reports/spinodal-direct-horizon-20261122/d040_h014_time/1027/fields.npz"
+        }
+      }
+    },
+    {
+      "index": 1028,
+      "sources": {
+        "baseline": "/root/autodl-tmp/data/confined_ch2d/operator_geometry_smallscale10_1024_v1/case_1028/reference.npz",
+        "local_fem": "/root/autodl-tmp/data/confined_ch2d/operator_threeway_local_20261114_v2/condition_1028.npz"
+      },
+      "source_hashes": {
+        "baseline": "68d3122e776eb3707f63fded7f62e26d7d1b28e485520e95806b614aece4dc44",
+        "local_fem": "3ad6b831ae81e7aebc9ba8c38afd77b6b7e6188b6f82722cf6c89caa3c0c91d7"
+      },
+      "acceptance": {
+        "index": 1028,
+        "development": false,
+        "passed": true,
+        "phase_baseline": 0.4136920341362643,
+        "phase_candidate": 0.11580204141918025,
+        "phase_improvement": 0.29788999271708405,
+        "space_sensitivity": 0.004017235044624032,
+        "time_sensitivity": 5.958019519636276e-11,
+        "improvement_over_sum": 74.15298955376748
+      },
+      "settings": {
+        "baseline": {
+          "phase_equal_node": 0.41555298673097973,
+          "phase_areas": {
+            "all": 0.4136920341362643,
+            "inner": 0.33354023997147497,
+            "wall": 0.47866099742989593,
+            "outer_wall": 0.48242651512922896,
+            "hole_wall": 0.46890035563041726
+          },
+          "chemical_positive_areas": {
+            "all": 0.32534447160086494,
+            "inner": 0.28944512852982773,
+            "wall": 0.34748217285044264,
+            "outer_wall": 0.3300007907955406,
+            "hole_wall": 0.3958158694445991
+          },
+          "time_seconds": null,
+          "nodes": 1152,
+          "field_path": "/root/autodl-tmp/data/confined_ch2d/operator_geometry_smallscale10_1024_v1/case_1028/reference.npz"
+        },
+        "d040_h014": {
+          "phase_equal_node": 0.11610893108619971,
+          "phase_areas": {
+            "all": 0.11580204141918025,
+            "inner": 0.0959745269122485,
+            "wall": 0.1321920301322065,
+            "outer_wall": 0.12019974434272283,
+            "hole_wall": 0.1587765689338853
+          },
+          "chemical_positive_areas": {
+            "all": 0.09354164697683585,
+            "inner": 0.07948255351312747,
+            "wall": 0.1019397542150973,
+            "outer_wall": 0.08877851111411059,
+            "hole_wall": 0.13418636181593474
+          },
+          "time_seconds": 355.59217284433544,
+          "nodes": 6813,
+          "field_path": "reports/spinodal-direct-horizon-20261122/d040_h014/1028/fields.npz"
+        },
+        "d040_h010": {
+          "phase_equal_node": 0.11554076941534365,
+          "phase_areas": {
+            "all": 0.11521472181513404,
+            "inner": 0.09498779201965694,
+            "wall": 0.1318715758874634,
+            "outer_wall": 0.11911057700487979,
+            "hole_wall": 0.15992261513979034
+          },
+          "chemical_positive_areas": {
+            "all": 0.09296956586782952,
+            "inner": 0.07852771042882184,
+            "wall": 0.10156193588699353,
+            "outer_wall": 0.08791111269379492,
+            "hole_wall": 0.13476190002949368
+          },
+          "time_seconds": 2635.5504607800394,
+          "nodes": 13199,
+          "field_path": "reports/spinodal-direct-horizon-20261122/d040_h010/1028/fields.npz"
+        },
+        "d040_h014_time": {
+          "phase_equal_node": 0.11610893107533034,
+          "phase_areas": {
+            "all": 0.11580204140773157,
+            "inner": 0.09597452689781918,
+            "wall": 0.13219203012260983,
+            "outer_wall": 0.12019974432946504,
+            "hole_wall": 0.15877656893112627
+          },
+          "chemical_positive_areas": {
+            "all": 0.09354164697253846,
+            "inner": 0.07948255351269043,
+            "wall": 0.10193975420872262,
+            "outer_wall": 0.08877851110584035,
+            "hole_wall": 0.13418636181299964
+          },
+          "time_seconds": 799.3096682969481,
+          "nodes": 6813,
+          "field_path": "reports/spinodal-direct-horizon-20261122/d040_h014_time/1028/fields.npz"
+        }
+      }
+    },
+    {
+      "index": 1029,
+      "sources": {
+        "baseline": "/root/autodl-tmp/data/confined_ch2d/operator_geometry_smallscale10_1024_v1/case_1029/reference.npz",
+        "local_fem": "/root/autodl-tmp/data/confined_ch2d/operator_threeway_local_20261114_v2/condition_1029.npz"
+      },
+      "source_hashes": {
+        "baseline": "9f910acd1327767e2484fe7ca214950672a76035b9e56bfc60d5c9838472885f",
+        "local_fem": "2c4f6146495ae7bb3b27ffe8d3719d80d8a205e64505a411cfc03eec5f6be8f2"
+      },
+      "acceptance": {
+        "index": 1029,
+        "development": false,
+        "passed": true,
+        "phase_baseline": 0.3140522218309357,
+        "phase_candidate": 0.08730001563480917,
+        "phase_improvement": 0.22675220619612652,
+        "space_sensitivity": 0.0036646409755567563,
+        "time_sensitivity": 4.434161732584053e-11,
+        "improvement_over_sum": 61.87569395335064
+      },
+      "settings": {
+        "baseline": {
+          "phase_equal_node": 0.31423698382305315,
+          "phase_areas": {
+            "all": 0.3140522218309357,
+            "inner": 0.2945953040392556,
+            "wall": 0.32836732963203896,
+            "outer_wall": 0.3307427446236902,
+            "hole_wall": 0.3205680525628894
+          },
+          "chemical_positive_areas": {
+            "all": 0.3147778558563915,
+            "inner": 0.30610561006223186,
+            "wall": 0.32105873398004336,
+            "outer_wall": 0.33725965940159136,
+            "hole_wall": 0.2592624984215343
+          },
+          "time_seconds": null,
+          "nodes": 1276,
+          "field_path": "/root/autodl-tmp/data/confined_ch2d/operator_geometry_smallscale10_1024_v1/case_1029/reference.npz"
+        },
+        "d040_h014": {
+          "phase_equal_node": 0.0877220724292899,
+          "phase_areas": {
+            "all": 0.08730001563480917,
+            "inner": 0.08734219016838907,
+            "wall": 0.08726725063624648,
+            "outer_wall": 0.08641802667158212,
+            "hole_wall": 0.08995766290424329
+          },
+          "chemical_positive_areas": {
+            "all": 0.10426050825807681,
+            "inner": 0.104392952302827,
+            "wall": 0.10416216665777488,
+            "outer_wall": 0.10866916750610424,
+            "hole_wall": 0.08731780654621545
+          },
+          "time_seconds": 498.8182074762881,
+          "nodes": 7341,
+          "field_path": "reports/spinodal-direct-horizon-20261122/d040_h014/1029/fields.npz"
+        },
+        "d040_h010": {
+          "phase_equal_node": 0.08559487098613235,
+          "phase_areas": {
+            "all": 0.08520550035649549,
+            "inner": 0.08530070876430856,
+            "wall": 0.08513149213051352,
+            "outer_wall": 0.0845405263647694,
+            "hole_wall": 0.0870144221963309
+          },
+          "chemical_positive_areas": {
+            "all": 0.10091634040338378,
+            "inner": 0.10095694510476244,
+            "wall": 0.10088621362289736,
+            "outer_wall": 0.1054111048488918,
+            "hole_wall": 0.08390042008708361
+          },
+          "time_seconds": 3517.7872586417943,
+          "nodes": 14344,
+          "field_path": "reports/spinodal-direct-horizon-20261122/d040_h010/1029/fields.npz"
+        },
+        "d040_h014_time": {
+          "phase_equal_node": 0.08772207240478094,
+          "phase_areas": {
+            "all": 0.08730001561076416,
+            "inner": 0.0873421901452114,
+            "wall": 0.08726725061152733,
+            "outer_wall": 0.08641802664925768,
+            "hole_wall": 0.08995766287207242
+          },
+          "chemical_positive_areas": {
+            "all": 0.1042605082235434,
+            "inner": 0.1043929522691352,
+            "wall": 0.10416216662261582,
+            "outer_wall": 0.10866916747019291,
+            "hole_wall": 0.08731780651352403
+          },
+          "time_seconds": 1109.3229690697044,
+          "nodes": 7341,
+          "field_path": "reports/spinodal-direct-horizon-20261122/d040_h014_time/1029/fields.npz"
+        }
+      }
+    },
+    {
+      "index": 1030,
+      "sources": {
+        "baseline": "/root/autodl-tmp/data/confined_ch2d/operator_geometry_smallscale10_1024_v1/case_1030/reference.npz",
+        "local_fem": "/root/autodl-tmp/data/confined_ch2d/operator_threeway_local_20261114_v2/condition_1030.npz"
+      },
+      "source_hashes": {
+        "baseline": "3bc863d9869ac499e27c3fb8bb837d49d7d1e4fc858a048b6c97487b222d3bd9",
+        "local_fem": "581a4ebe6f98908d157e2c3b50b252effdaf29dbaed774b477d731f5b61018de"
+      },
+      "acceptance": {
+        "index": 1030,
+        "development": false,
+        "passed": true,
+        "phase_baseline": 0.2220431117944931,
+        "phase_candidate": 0.057291520746948536,
+        "phase_improvement": 0.16475159104754455,
+        "space_sensitivity": 0.003808456523110745,
+        "time_sensitivity": 6.109103211840587e-11,
+        "improvement_over_sum": 43.25941162910098
+      },
+      "settings": {
+        "baseline": {
+          "phase_equal_node": 0.2196720854391912,
+          "phase_areas": {
+            "all": 0.2220431117944931,
+            "inner": 0.20608354861212697,
+            "wall": 0.23707209218116587,
+            "outer_wall": 0.24856502256890595,
+            "hole_wall": 0.1792961135964243
+          },
+          "chemical_positive_areas": {
+            "all": 0.21849582268961845,
+            "inner": 0.20090653595015706,
+            "wall": 0.23484666262315734,
+            "outer_wall": 0.23668488407288207,
+            "hole_wall": 0.22052182767766523
+          },
+          "time_seconds": null,
+          "nodes": 1295,
+          "field_path": "/root/autodl-tmp/data/confined_ch2d/operator_geometry_smallscale10_1024_v1/case_1030/reference.npz"
+        },
+        "d040_h014": {
+          "phase_equal_node": 0.05661334349811431,
+          "phase_areas": {
+            "all": 0.057291520746948536,
+            "inner": 0.054453252037317434,
+            "wall": 0.06002170322534816,
+            "outer_wall": 0.06276883808600109,
+            "hole_wall": 0.046354392430623254
+          },
+          "chemical_positive_areas": {
+            "all": 0.0633976716279114,
+            "inner": 0.059275889629307285,
+            "wall": 0.06728547071529833,
+            "outer_wall": 0.06580034933771244,
+            "hole_wall": 0.07755494013591545
+          },
+          "time_seconds": 421.8335315268487,
+          "nodes": 7393,
+          "field_path": "reports/spinodal-direct-horizon-20261122/d040_h014/1030/fields.npz"
+        },
+        "d040_h010": {
+          "phase_equal_node": 0.05589950623409792,
+          "phase_areas": {
+            "all": 0.056529870734601174,
+            "inner": 0.05372483002078264,
+            "wall": 0.059227884170183674,
+            "outer_wall": 0.06159088608197079,
+            "hole_wall": 0.04772258213383763
+          },
+          "chemical_positive_areas": {
+            "all": 0.062124968154635606,
+            "inner": 0.05802187501758937,
+            "wall": 0.06599136675006083,
+            "outer_wall": 0.06432829233643414,
+            "hole_wall": 0.07736862629196102
+          },
+          "time_seconds": 4707.193463537842,
+          "nodes": 14248,
+          "field_path": "reports/spinodal-direct-horizon-20261122/d040_h010/1030/fields.npz"
+        },
+        "d040_h014_time": {
+          "phase_equal_node": 0.056613343475412164,
+          "phase_areas": {
+            "all": 0.0572915207238927,
+            "inner": 0.05445325201859119,
+            "wall": 0.06002170319827345,
+            "outer_wall": 0.06276883805810866,
+            "hole_wall": 0.04635439240725392
+          },
+          "chemical_positive_areas": {
+            "all": 0.06339767161542446,
+            "inner": 0.05927588961691185,
+            "wall": 0.06728547070268326,
+            "outer_wall": 0.0658003493271041,
+            "hole_wall": 0.07755494011033975
+          },
+          "time_seconds": 940.6209460478276,
+          "nodes": 7393,
+          "field_path": "reports/spinodal-direct-horizon-20261122/d040_h014_time/1030/fields.npz"
+        }
+      }
+    },
+    {
+      "index": 1031,
+      "sources": {
+        "baseline": "/root/autodl-tmp/data/confined_ch2d/operator_geometry_smallscale10_1024_v1/case_1031/reference.npz",
+        "local_fem": "/root/autodl-tmp/data/confined_ch2d/operator_threeway_local_20261114_v2/condition_1031.npz"
+      },
+      "source_hashes": {
+        "baseline": "7505eb69ff4b6298d1b0aa76d91021cc4dea56bec539328c3cb2d552ab638d5c",
+        "local_fem": "515f1a8251b46b78c339ca590bc29bba059bd581fcddf22607f29918ebab1011"
+      },
+      "acceptance": {
+        "index": 1031,
+        "development": true,
+        "passed": true,
+        "phase_baseline": 0.4314721151227692,
+        "phase_candidate": 0.12973719287613306,
+        "phase_improvement": 0.3017349222466361,
+        "space_sensitivity": 0.005763754237679792,
+        "time_sensitivity": 5.7575354485234736e-11,
+        "improvement_over_sum": 52.35041377371537
+      },
+      "settings": {
+        "baseline": {
+          "phase_equal_node": 0.43516756744005336,
+          "phase_areas": {
+            "all": 0.4314721151227692,
+            "inner": 0.35642867311829685,
+            "wall": 0.4797519853682964,
+            "outer_wall": 0.41382455461200934,
+            "hole_wall": 0.6550561390081246
+          },
+          "chemical_positive_areas": {
+            "all": 0.3908372336558064,
+            "inner": 0.3792084552429714,
+            "wall": 0.39880994379346174,
+            "outer_wall": 0.3873094541236847,
+            "hole_wall": 0.4304728133905966
+          },
+          "time_seconds": null,
+          "nodes": 1180,
+          "field_path": "/root/autodl-tmp/data/confined_ch2d/operator_geometry_smallscale10_1024_v1/case_1031/reference.npz"
+        },
+        "old_reintegration": {
+          "phase_equal_node": 0.4351675674400541,
+          "phase_areas": {
+            "all": 0.4314721151227699,
+            "inner": 0.35642867311829735,
+            "wall": 0.4797519853682972,
+            "outer_wall": 0.4138245546120102,
+            "hole_wall": 0.6550561390081255
+          },
+          "chemical_positive_areas": {
+            "all": 0.390837233655807,
+            "inner": 0.37920845524297175,
+            "wall": 0.39880994379346263,
+            "outer_wall": 0.3873094541236855,
+            "hole_wall": 0.43047281339059773
+          },
+          "time_seconds": 29.89953153207898,
+          "nodes": 1180,
+          "field_path": "reports/spinodal-direct-horizon-20261122/old_reintegration/1031/fields.npz"
+        },
+        "old_matched_time": {
+          "phase_equal_node": 0.4351675674470015,
+          "phase_areas": {
+            "all": 0.43147211513004363,
+            "inner": 0.35642867312201576,
+            "wall": 0.4797519853776509,
+            "outer_wall": 0.41382455462919887,
+            "hole_wall": 0.6550561390014404
+          },
+          "chemical_positive_areas": {
+            "all": 0.3908372336609133,
+            "inner": 0.3792084552357941,
+            "wall": 0.39880994380678325,
+            "outer_wall": 0.38730945415252876,
+            "hole_wall": 0.4304728133634095
+          },
+          "time_seconds": 12.02744660153985,
+          "nodes": 1180,
+          "field_path": "reports/spinodal-direct-horizon-20261122/old_matched_time/1031/fields.npz"
+        },
+        "d110_h019": {
+          "phase_equal_node": 0.4590900339102594,
+          "phase_areas": {
+            "all": 0.4551688157244156,
+            "inner": 0.3740134894314719,
+            "wall": 0.507196455307375,
+            "outer_wall": 0.437118608101552,
+            "hole_wall": 0.6933366864329636
+          },
+          "chemical_positive_areas": {
+            "all": 0.40548620175286315,
+            "inner": 0.3937266064951971,
+            "wall": 0.41355368791797886,
+            "outer_wall": 0.4010093136133416,
+            "hole_wall": 0.44799974596728986
+          },
+          "time_seconds": 261.04836710728705,
+          "nodes": 3754,
+          "field_path": "reports/spinodal-direct-horizon-20261122/d110_h019/1031/fields.npz"
+        },
+        "d060_h019": {
+          "phase_equal_node": 0.2011245035551868,
+          "phase_areas": {
+            "all": 0.19970958354992505,
+            "inner": 0.18543707257419742,
+            "wall": 0.2096998188286157,
+            "outer_wall": 0.18521743069167326,
+            "hole_wall": 0.27680953757617077
+          },
+          "chemical_positive_areas": {
+            "all": 0.19499176262843423,
+            "inner": 0.20169057014682795,
+            "wall": 0.19014090562548247,
+            "outer_wall": 0.1908664507498059,
+            "hole_wall": 0.18801779927337506
+          },
+          "time_seconds": 92.01082422956824,
+          "nodes": 3754,
+          "field_path": "reports/spinodal-direct-horizon-20261122/d060_h019/1031/fields.npz"
+        },
+        "d060_h014": {
+          "phase_equal_node": 0.20324874935333803,
+          "phase_areas": {
+            "all": 0.20185655581148595,
+            "inner": 0.18758937468739212,
+            "wall": 0.21184965763342145,
+            "outer_wall": 0.1868333169907157,
+            "hole_wall": 0.28028552712715704
+          },
+          "chemical_positive_areas": {
+            "all": 0.1967253121259955,
+            "inner": 0.20369052303910049,
+            "wall": 0.19167692952351295,
+            "outer_wall": 0.19231050842043548,
+            "hole_wall": 0.18982480892602227
+          },
+          "time_seconds": 699.3593318257481,
+          "nodes": 6746,
+          "field_path": "reports/spinodal-direct-horizon-20261122/d060_h014/1031/fields.npz"
+        },
+        "d040_h014": {
+          "phase_equal_node": 0.1305916403119934,
+          "phase_areas": {
+            "all": 0.12973719287613306,
+            "inner": 0.12377715462496318,
+            "wall": 0.13399991827440405,
+            "outer_wall": 0.11886796031344134,
+            "hole_wall": 0.17571925820205034
+          },
+          "chemical_positive_areas": {
+            "all": 0.12429292557986077,
+            "inner": 0.13015664352110629,
+            "wall": 0.11999900363705335,
+            "outer_wall": 0.12154104734748354,
+            "hole_wall": 0.11540361106191993
+          },
+          "time_seconds": 284.1968619953841,
+          "nodes": 6746,
+          "field_path": "reports/spinodal-direct-horizon-20261122/d040_h014/1031/fields.npz"
+        },
+        "d040_h010": {
+          "phase_equal_node": 0.12901824886029398,
+          "phase_areas": {
+            "all": 0.12820326737137094,
+            "inner": 0.12249517012870936,
+            "wall": 0.13229071597573105,
+            "outer_wall": 0.11790786622630975,
+            "hole_wall": 0.17219988050179533
+          },
+          "chemical_positive_areas": {
+            "all": 0.12277071904925899,
+            "inner": 0.12873744534597936,
+            "wall": 0.11839590627992924,
+            "outer_wall": 0.12006986319232621,
+            "hole_wall": 0.1133941375481455
+          },
+          "time_seconds": 2328.582634964958,
+          "nodes": 13091,
+          "field_path": "reports/spinodal-direct-horizon-20261122/d040_h010/1031/fields.npz"
+        },
+        "d060_h014_time": {
+          "phase_equal_node": 0.20324874933958575,
+          "phase_areas": {
+            "all": 0.20185655579778217,
+            "inner": 0.1875893746765361,
+            "wall": 0.21184965761780117,
+            "outer_wall": 0.1868333169746304,
+            "hole_wall": 0.2802855271116896
+          },
+          "chemical_positive_areas": {
+            "all": 0.19672531210467603,
+            "inner": 0.20369052302076177,
+            "wall": 0.19167692949994963,
+            "outer_wall": 0.19231050839366787,
+            "hole_wall": 0.18982480891188577
+          },
+          "time_seconds": 1559.8530312292278,
+          "nodes": 6746,
+          "field_path": "reports/spinodal-direct-horizon-20261122/d060_h014_time/1031/fields.npz"
+        },
+        "d040_h014_time": {
+          "phase_equal_node": 0.13059164029447182,
+          "phase_areas": {
+            "all": 0.1297371928586714,
+            "inner": 0.12377715461130694,
+            "wall": 0.13399991825430457,
+            "outer_wall": 0.11886796029491441,
+            "hole_wall": 0.17571925817728565
+          },
+          "chemical_positive_areas": {
+            "all": 0.12429292555825798,
+            "inner": 0.13015664350179132,
+            "wall": 0.11999900361367509,
+            "outer_wall": 0.12154104732233037,
+            "hole_wall": 0.11540361104394713
+          },
+          "time_seconds": 643.2755996007472,
+          "nodes": 6746,
+          "field_path": "reports/spinodal-direct-horizon-20261122/d040_h014_time/1031/fields.npz"
+        },
+        "d110_h035_radial": {
+          "phase_equal_node": 0.43475273967140016,
+          "phase_areas": {
+            "all": 0.43106178465059813,
+            "inner": 0.3560542394520711,
+            "wall": 0.47931534666454984,
+            "outer_wall": 0.4135152076800606,
+            "hole_wall": 0.6543163741862521
+          },
+          "chemical_positive_areas": {
+            "all": 0.39054634855311193,
+            "inner": 0.378906325160127,
+            "wall": 0.3985264273483641,
+            "outer_wall": 0.3870344011243263,
+            "hole_wall": 0.4301660358796855
+          },
+          "time_seconds": 28.512267226353288,
+          "nodes": 1180,
+          "field_path": "reports/spinodal-direct-horizon-20261122/d110_h035_radial/1031/fields.npz"
+        },
+        "d060_h019_radial": {
+          "phase_equal_node": 0.20111780936855123,
+          "phase_areas": {
+            "all": 0.19970263010180073,
+            "inner": 0.1854277885657292,
+            "wall": 0.2096943779262958,
+            "outer_wall": 0.1852157968765558,
+            "hole_wall": 0.2767951883696544
+          },
+          "chemical_positive_areas": {
+            "all": 0.19498660232139695,
+            "inner": 0.20168250861222836,
+            "wall": 0.19013790507741496,
+            "outer_wall": 0.19086393156443138,
+            "hole_wall": 0.1880133792399139
+          },
+          "time_seconds": 92.72480886615813,
+          "nodes": 3754,
+          "field_path": "reports/spinodal-direct-horizon-20261122/d060_h019_radial/1031/fields.npz"
+        }
+      }
+    }
+  ],
+  "grouped": {
+    "all": {
+      "baseline": 0.31963329814938385,
+      "candidate": 0.08929847489060172
+    },
+    "development": {
+      "baseline": 0.32671007744133934,
+      "candidate": 0.09105523182402775
+    },
+    "holdout": {
+      "baseline": 0.317274371718732,
+      "candidate": 0.08871288924612637
+    }
+  },
+  "invariants": {
+    "max_nonlocal_mass_drift": 2.7477477758386382e-14,
+    "max_nonlocal_saved_energy_increase": 0.0,
+    "max_fem_mass_drift": 3.491673096489567e-16,
+    "max_fem_saved_energy_increase": 0.0
+  },
+  "numerical_graph_checks": {
+    "exchange": 2.7755575615628914e-17,
+    "constants": 1.4217960142559605e-11,
+    "weighted_conservation": 8.743006318923108e-16
+  },
+  "completed_direct_solves": 38,
+  "paths": {
+    "complete_metrics": "reports/spinodal-direct-horizon-20261122/results.json",
+    "csv": "reports/spinodal-direct-horizon-20261122/results.csv",
+    "baseline": "reports/spinodal-direct-horizon-20261122/baseline-replay.json",
+    "wall": "reports/spinodal-direct-horizon-20261122/wall-1031-three-horizons.json",
+    "figures": "reports/spinodal-direct-horizon-20261122/figures/figures.json",
+    "report": "reports/spinodal-direct-horizon-20261122/report.md"
+  }
+}

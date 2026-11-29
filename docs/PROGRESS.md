@@ -2,7 +2,16 @@
 
 ## Current state
 
-**Active task:** none. The Electropolish15k studies and publication are complete.
+**Active task:** [Publish current online Spinodal results](tasks/spinodal-online-publication.md).
+
+The completed online Spinodal coarse/fine study uses width384,JVP and rolling
+geometry in5h58min. Fresh64-case independent FEM acceptance gives4.6871%mean,
+9.0438%P95,11.9636%worst and44/64below5%. The paired fixed-pool mean is5.0250%;
+its0.3379percentage-point gain interval spans zero. All references and raw
+audits pass. Publication of the existing result is active; no training or
+production default change is queued.
+[Full64-case evidence](tasks/archive/spinodal-unseen64-fem.md).
+
 [Completed task](tasks/archive/electro-library-extension.md) ·
 [Verified deployment](../artifacts/electropolish15k_publication.json).
 

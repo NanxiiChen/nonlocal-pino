@@ -1,0 +1,278 @@
+{
+  "status": "passed",
+  "metric": "Per-case equal-node pooled relative L2 of phase across 5 physical times",
+  "held_out": [
+    1025,
+    1026,
+    1027,
+    1028,
+    1029,
+    1030
+  ],
+  "development": [
+    1024,
+    1031
+  ],
+  "compact_graph": {
+    "delta": 0.016,
+    "spacing": 0.012
+  },
+  "matched_inputs": {
+    "identical_geometry_features": 1032,
+    "graph": {
+      "kind": "cartesian",
+      "spacing": 0.012,
+      "delta": 0.016,
+      "order": 32
+    },
+    "compact_nodes": [
+      3976,
+      4443
+    ],
+    "maximum_degree": 7
+  },
+  "direct_audit": "reports/spinodal-spatial-only-bdf-20261123/compact-audit.json",
+  "paired_receipt": "reports/spinodal-spatial-only-bdf-20261123/jvp-paired-audit.json",
+  "frozen_checkpoints": "reports/spinodal-spatial-only-bdf-20261123/fem-freeze.json",
+  "follow_up_freeze": "reports/spinodal-spatial-only-bdf-20261123/fem-long-freeze.json",
+  "cases": [
+    {
+      "index": 1025,
+      "old_direct": 0.31979092010760124,
+      "intermediate_direct": 0.09403088675944322,
+      "compact_direct": 0.022003809506755036,
+      "fine_direct": 0.011457105779342017,
+      "matched-historical": 0.33447169926453435,
+      "matched-cartesian": 0.07869156741674255,
+      "selected-cartesian": 0.05609440777468381,
+      "long-cartesian": 0.04760330857809573
+    },
+    {
+      "index": 1026,
+      "old_direct": 0.41222707957273536,
+      "intermediate_direct": 0.1158205368059919,
+      "compact_direct": 0.02785794649556396,
+      "fine_direct": 0.017130367103981643,
+      "matched-historical": 0.40100506899439603,
+      "matched-cartesian": 0.1086460957976923,
+      "selected-cartesian": 0.09366014572045946,
+      "long-cartesian": 0.08758036432603768
+    },
+    {
+      "index": 1027,
+      "old_direct": 0.2221661746388313,
+      "intermediate_direct": 0.061981564897719194,
+      "compact_direct": 0.018153338659302982,
+      "fine_direct": 0.012321926202797604,
+      "matched-historical": 0.22283915802959964,
+      "matched-cartesian": 0.0412398748915435,
+      "selected-cartesian": 0.032515044796653486,
+      "long-cartesian": 0.02807975983431109
+    },
+    {
+      "index": 1028,
+      "old_direct": 0.41555298673097973,
+      "intermediate_direct": 0.11610893108619971,
+      "compact_direct": 0.018492064653003543,
+      "fine_direct": 0.01779505451027396,
+      "matched-historical": 0.40983144288213735,
+      "matched-cartesian": 0.05737685035696816,
+      "selected-cartesian": 0.0544808060172447,
+      "long-cartesian": 0.05444971250441867
+    },
+    {
+      "index": 1029,
+      "old_direct": 0.31423698382305315,
+      "intermediate_direct": 0.0877220724292899,
+      "compact_direct": 0.02157563512970667,
+      "fine_direct": 0.011992053247929513,
+      "matched-historical": 0.29783227772072274,
+      "matched-cartesian": 0.09966738091431802,
+      "selected-cartesian": 0.07662899315515213,
+      "long-cartesian": 0.0662462276712677
+    },
+    {
+      "index": 1030,
+      "old_direct": 0.2196720854391912,
+      "intermediate_direct": 0.05661334349811431,
+      "compact_direct": 0.015982563449966607,
+      "fine_direct": 0.008741337672021244,
+      "matched-historical": 0.2235072165278533,
+      "matched-cartesian": 0.03213494780699324,
+      "selected-cartesian": 0.028585714364846686,
+      "long-cartesian": 0.027993282069153882
+    }
+  ],
+  "summaries": {
+    "old_direct": {
+      "mean": 0.317274371718732,
+      "worst": 0.41555298673097973,
+      "below_five": 0
+    },
+    "intermediate_direct": {
+      "mean": 0.08871288924612637,
+      "worst": 0.11610893108619971,
+      "below_five": 0
+    },
+    "compact_direct": {
+      "mean": 0.020677559649049798,
+      "worst": 0.02785794649556396,
+      "below_five": 6
+    },
+    "fine_direct": {
+      "mean": 0.01323964075272433,
+      "worst": 0.01779505451027396,
+      "below_five": 6
+    },
+    "matched-historical": {
+      "mean": 0.3149144772365406,
+      "worst": 0.40983144288213735,
+      "below_five": 0
+    },
+    "matched-cartesian": {
+      "mean": 0.06962611953070963,
+      "worst": 0.1086460957976923,
+      "below_five": 2
+    },
+    "selected-cartesian": {
+      "mean": 0.056994185304840045,
+      "worst": 0.09366014572045946,
+      "below_five": 2
+    },
+    "long-cartesian": {
+      "mean": 0.05199210916388079,
+      "worst": 0.08758036432603768,
+      "below_five": 3
+    }
+  },
+  "runs": {
+    "matched-historical": {
+      "report": "reports/spinodal-spatial-only-bdf-20261123/fem-matched-historical/report.json",
+      "checkpoint": "reports/spinodal-spatial-only-bdf-20261123/jvp-2k-historical/model-final.eqx",
+      "sha256": "6e890e3783ae7bfaf0e9fc9ab9e48176c519882532ebead32642973b6d5b951d",
+      "step": 52000,
+      "device": "NVIDIA GeForce RTX 5090 D",
+      "training": {
+        "status": "passed",
+        "end_step": 52000,
+        "best_step": 52000,
+        "native_mean": 0.03903958841700084,
+        "wall_seconds": 944.5270847454667,
+        "first_step_seconds": 116.63059442304075,
+        "warm_median_seconds": 0.2923385929316282,
+        "max_gpu_memory": {
+          "num_allocs": 1276956,
+          "bytes_in_use": 1310507520,
+          "peak_bytes_in_use": 3055339520,
+          "largest_alloc_size": 1439834368,
+          "bytes_limit": 25253068800,
+          "bytes_reserved": 0,
+          "peak_bytes_reserved": 0,
+          "largest_free_block_bytes": 0,
+          "pool_bytes": 4294967296,
+          "peak_pool_bytes": 4294967296
+        },
+        "training_labels": false
+      },
+      "max_mass_drift": 1.6494275434588773e-08,
+      "max_saved_energy_increase": 0.0,
+      "warm_query_seconds": 0.002697328416009744
+    },
+    "matched-cartesian": {
+      "report": "reports/spinodal-spatial-only-bdf-20261123/fem-matched-cartesian/report.json",
+      "checkpoint": "reports/spinodal-spatial-only-bdf-20261123/jvp-2k-cartesian/model-final.eqx",
+      "sha256": "0e2c7fd7d5944981f54b710cbc3562c848ad66d0ab269fb92c12c1e312c3d812",
+      "step": 52000,
+      "device": "NVIDIA GeForce RTX 5090 D",
+      "training": {
+        "status": "passed",
+        "end_step": 52000,
+        "best_step": 52000,
+        "native_mean": 0.0490477271239069,
+        "wall_seconds": 1580.3047573529184,
+        "first_step_seconds": 274.6229876112193,
+        "warm_median_seconds": 0.5460781492292881,
+        "max_gpu_memory": {
+          "num_allocs": 1276956,
+          "bytes_in_use": 540467456,
+          "peak_bytes_in_use": 5272349696,
+          "largest_alloc_size": 4428785152,
+          "bytes_limit": 25253068800,
+          "bytes_reserved": 0,
+          "peak_bytes_reserved": 0,
+          "largest_free_block_bytes": 0,
+          "pool_bytes": 9663676416,
+          "peak_pool_bytes": 9663676416
+        },
+        "training_labels": false
+      },
+      "max_mass_drift": 2.4910256640772277e-08,
+      "max_saved_energy_increase": 0.0,
+      "warm_query_seconds": 0.00553157739341259
+    },
+    "selected-cartesian": {
+      "report": "reports/spinodal-spatial-only-bdf-20261123/fem-selected-cartesian/report.json",
+      "checkpoint": "reports/spinodal-spatial-only-bdf-20261123/jvp-extension-cartesian/best-native.eqx",
+      "sha256": "fff776217b99427c3d31cbdccfaca8ca3c6ffb355e0d4aa194cdbc782ccec0f0",
+      "step": 56000,
+      "device": "NVIDIA GeForce RTX 5090 D",
+      "training": {
+        "status": "passed",
+        "end_step": 56000,
+        "best_step": 56000,
+        "native_mean": 0.03742255839130061,
+        "wall_seconds": 2387.2988710850477,
+        "first_step_seconds": 30.732453538104892,
+        "warm_median_seconds": 0.5417216066271067,
+        "max_gpu_memory": {
+          "num_allocs": 2550156,
+          "bytes_in_use": 542266624,
+          "peak_bytes_in_use": 5273445120,
+          "largest_alloc_size": 4428785152,
+          "bytes_limit": 25253068800,
+          "bytes_reserved": 0,
+          "peak_bytes_reserved": 0,
+          "largest_free_block_bytes": 0,
+          "pool_bytes": 9663676416,
+          "peak_pool_bytes": 9663676416
+        },
+        "training_labels": false
+      },
+      "max_mass_drift": 2.3133981158505445e-08,
+      "max_saved_energy_increase": 0.0,
+      "warm_query_seconds": 0.00542174248645703
+    },
+    "long-cartesian": {
+      "report": "reports/spinodal-spatial-only-bdf-20261123/fem-long-cartesian/report.json",
+      "checkpoint": "reports/spinodal-spatial-only-bdf-20261123/jvp-long-cartesian/best-native.eqx",
+      "sha256": "d125b7ad980dc45ea5d73502618eec4502de7424b6791fc3248ca2f122c7f3e9",
+      "step": 65000,
+      "device": "NVIDIA GeForce RTX 5090 D",
+      "training": {
+        "status": "passed",
+        "end_step": 68000,
+        "best_step": 65000,
+        "native_mean": 0.03370451609259545,
+        "wall_seconds": 6757.901960959658,
+        "first_step_seconds": 30.956992581486702,
+        "warm_median_seconds": 0.5370625425130129,
+        "max_gpu_memory": {
+          "num_allocs": 7643260,
+          "bytes_in_use": 542248704,
+          "peak_bytes_in_use": 5274387200,
+          "largest_alloc_size": 4428785152,
+          "bytes_limit": 25253068800,
+          "bytes_reserved": 0,
+          "peak_bytes_reserved": 0,
+          "largest_free_block_bytes": 0,
+          "pool_bytes": 9663676416,
+          "peak_pool_bytes": 9663676416
+        },
+        "training_labels": false
+      },
+      "max_mass_drift": 2.9508920952130735e-08,
+      "max_saved_energy_increase": 0.0,
+      "warm_query_seconds": 0.005428300549586614
+    }
+  }
+}

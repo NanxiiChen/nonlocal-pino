@@ -283,3 +283,15 @@ The two time-fusion convergence PNG/PDF pairs now use cold elapsed wall time.
 The unchanged metric observations and clock reconstruction are recorded in
 [`pino_time_fusion_wall_clock.json`](../artifacts/pino_time_fusion_wall_clock.json);
 prior step-axis provenance remains in the temporal publication manifest.
+
+## Online Spinodal independent FEM64 figures
+
+The current online coarse/fine result has three shared PDF/PNG pairs under
+`assets/pino-spinodal-online/`: independent FEM/PINO/error fields, all64 paired
+model errors and two native progress monitors. Their separate budget is2MiB
+combined and1MiBper file; the six selected files total1,634,476bytes.
+The [publication manifest](../artifacts/spinodal_online_publication.json)
+records complete settings, fixed64cohort, all numerical sources, font audits
+and byte hashes. `scripts/publish_spinodal_online.py` recomputes raw errors
+and copies the approved files; the website verifies statistics and hashes.
+Historical main figures and their approved budgets are preserved.

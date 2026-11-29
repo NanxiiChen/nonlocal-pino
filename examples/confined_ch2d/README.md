@@ -24,8 +24,9 @@ Each hole center is sampled within x:[0.22, 0.78], y:[0.27, 0.73], with radius
 The chosen fixed small-scale10 mode field evolves to dimensionless time3,
 with \(\beta=1\), \(M=0.02\), \(\epsilon=0.06\). No fluid or elasticity is coupled.
 
-The native regional nonlocal operator uses positive symmetric visible pairs,
-physical triangle-cell areas and horizon 0.11. Pairs cannot pass through holes.
+The current regional nonlocal operator uses positive symmetric visible pairs,
+Cartesian cut-cell volumes and a0.032-to-0.016 horizon schedule. The historical
+production recipe below uses triangle-cell areas and horizon0.11. Pairs cannot pass through holes.
 It models closed no-exchange dynamics without a separate Neumann penalty;
 finite-horizon fields need not have pointwise zero local AD normal derivative.
 
@@ -39,7 +40,85 @@ the wall-band thickness is illustrative.
 [Source/style specification](../../artifacts/spinodal_setup_materials.json) ·
 [Regeneration](../../assets/pino-setups/README.md).
 
-### Important strategies
+### Current online rolling recipe
+
+The current evaluated workflow starts from random weights and fresh SOAP,
+uses continuous-time **JVP**, and trains only nonlocal PDE residuals. Geometry
+workers build known inputs; FEM fields enter final acceptance only.
+
+| Component | Current evaluated setting |
+|---|---|
+| Network | Two point streams; width 384, four heads, four condition blocks and three time-FiLM layers |
+| Online geometry | 1024 slots; four geometry workers replace 32 every 100 updates; 64-input bounded prefetch |
+| Coarse stage | 20000 updates, \(\delta=0.032,h=0.024\) |
+| Fine stage | 14000 updates, \(\delta=0.016,h=0.012\), same weights, SOAP state and active geometry identities |
+| Spatial operator | Visible quadratic kernel, Cartesian cut-cell volumes, order-32 quadrature and scalar lattice-moment calibration |
+| Sampling / output | B16, 16 positive physical times; exact initial phase and volume-weighted mass |
+| Optimizer | SOAP, initial lr 1e-3, decay 0.95/1000 updates, FP32/highest; fresh seed 42 |
+| Cost | 5 h 58 min on the 48 GiB RTX 3090; 17.66 GiB peak active allocation |
+
+### Independent FEM generalization
+
+The frozen 34000-step model is evaluated on **64 new geometries**, excluded
+from training, native validation and earlier parameter selection. Both models
+use the same independent mixed-P2 FEM fields at physical times 0, 0.75, 1.5,
+2.25 and 3. Each sample uses equal-query pooled phase relative L2 before
+statistics are taken across geometries.
+
+| Frozen model on the same new 64 cases | Mean | Median | P95 | Worst | Below 5% |
+|---|---:|---:|---:|---:|---:|
+| Historical fixed-pool cold 40k, width 256 | 5.0250% | 4.3430% | 10.2770% | 11.6107% | 43/64 |
+| Current rolling coarse/fine cold 34k, width 384 | **4.6871%** | **4.1328%** | **9.0438%** | 11.9636% | 44/64 |
+
+The current terminal mean is 4.7824%. Its pooled mean's geometry-bootstrap
+95% interval is 4.1927–5.2217%; 20/64 cases exceed 5%. The paired mean gain
+is only 0.3379 percentage points (95% interval −0.0393 to +0.7257), with
+34 cases improving and 30 worsening. This does not establish a stable
+advantage or an all-case 5% guarantee. Width, sampling and schedule change
+together. Online rolling remains the preferred common workflow across cases.
+
+![Independent FEM, current PINO and signed errors for best, lower-middle and worst of all 64 new geometries](../../assets/pino-spinodal-online/confined_ch2d_online_fields.png)
+
+At t=3, columns show FEM / PINO / PINO−FEM. Rows are draws
+2000060 / 2000031 / 2000055, ranks 0/31/63 by the complete five-time phase
+error; their pooled errors are 1.9932% / 4.0138% / 11.9636%. The displayed
+values are original triangle-cell centroid values, with common phase/error
+limits ±0.9/±0.2 and no display interpolation.
+[Editable PDF](../../assets/pino-spinodal-online/confined_ch2d_online_fields.pdf).
+
+![All 64 paired phase errors for the historical fixed pool and current rolling stages](../../assets/pino-spinodal-online/confined_ch2d_online_comparison.png)
+
+The empirical CDF and paired scatter include all 64 cases. The dotted
+threshold is 0.05; the diagonal denotes equal errors.
+[Editable PDF](../../assets/pino-spinodal-online/confined_ch2d_online_comparison.pdf).
+
+All 64 FEM references pass separate mesh/time and physical checks after
+204 integrations, including six spatial refinements. Maximum phase space/time
+sensitivities are 0.9369%/0.0010801%; reference preparation took 2 h 7 min 30 s.
+Current-model mass drift is below 2.39e-8 and every saved graph-energy history
+decreases. These checks use five saved times. Geometry generalization here
+holds the ambient initial function and physical parameters fixed.
+
+### Training monitors and reproduction
+
+![Coarse and fine native-reference convergence against each stage's recorded training time](../../assets/pino-spinodal-online/confined_ch2d_online_native_convergence.png)
+
+These are the two fixed native progress monitors 1024/1031, with each stage's
+own elapsed-time clock. They are separate from the fixed 34-case native
+checkpoint-selection cohort and the new 64-case FEM acceptance cohort.
+[Editable PDF](../../assets/pino-spinodal-online/confined_ch2d_online_native_convergence.pdf).
+
+The tested compact rolling schedule currently uses the research trainer;
+the production `train_operator.py` command retains its historical recipe.
+[Exact training and graph-switch commands](../../docs/tasks/archive/spinodal-online-cold-jvp.md),
+[64-case FEM reproduction and every per-case error](../../docs/tasks/archive/spinodal-unseen64-fem.md),
+[publication inputs and full configuration](../../artifacts/spinodal_online_publication.json),
+[primary result](../../artifacts/spinodal_unseen64_fem_results.json),
+and [paired comparison](../../artifacts/spinodal_unseen64_fem_comparison.json).
+
+### Historical native-reference recipe
+
+#### Historical settings
 
 | Component | Selected operator recipe |
 |---|---|
@@ -59,7 +138,7 @@ hole identities. Different geometries have different physical queries, padded
 to fixed tensor shapes; all times within one geometry share spatial work.
 This is **one global-time operator**, separate from the30-window single-IVP PINN.
 
-### Representative results
+#### Historical native-reference results
 
 Accepted fixed-budget50000 checkpoint:
 `/root/autodl-tmp/tf-logs/confined_ch2d/20261031-confined-width256-online-cold50k-01-train/model_final.eqx`.
@@ -93,7 +172,7 @@ the table above retains its historical physical-cell weighted pooled metric.
 The [older error-ranked gallery](../../assets/pino/confined_ch2d.png) remains
 historical; the current figure uses the explicit equal-point phase ranking above.
 
-### Run and reproduce
+#### Historical production entrypoint
 
 ```bash
 source .venv/bin/activate
