@@ -23,11 +23,32 @@ schematic, not solver predictions.
 
 ## Diffusion around an insulating baffle
 
-A tracer starts to the left of a thin wall and can diffuse around its tip through
-an opening. The nonlocal PINN drops any pair whose connecting segment crosses
-the solid, so cross-wall exchange is zero for any network weights. The local AD
-PINN with a Neumann loss samples the wall separately and penalizes the normal
-concentration gradient there.
+A tracer starts to the left of a thin wall. It can reach the right chamber by
+diffusing through the opening above the tip. Sealing that opening provides a
+zero-transfer control.
+
+### Direct integration with and without visibility
+
+On the same particles, we switched only the rule that removes bonds crossing
+the wall. With the tip sealed, the right chamber gained **13.7555%** of the
+initial total mass when those bonds were present. With visibility on, the
+right chamber stayed empty at all 51 times, matching independent local FEM.
+With the tip open, the filtered graph transported **0.5956%** around the tip
+by time 0.025, compared with **0.7494%** in FEM.
+
+![Right-chamber mass with the tip open or sealed. Removing bonds across the wall eliminates sealed-chamber leakage. The detail shows the remaining open-tip difference from FEM.](assets/pino-studies/thin-baffle-visibility/thin-baffle-visibility.png)
+
+[Paper figure (PDF)](assets/pino-studies/thin-baffle-visibility/thin-baffle-visibility.pdf) ·
+[Exchange by path (CSV)](assets/pino-studies/thin-baffle-visibility/mass_exchange.csv) ·
+[Endpoints (CSV)](assets/pino-studies/thin-baffle-visibility/endpoints.csv) ·
+[FEM curves (CSV)](assets/pino-studies/thin-baffle-visibility/reference.csv) ·
+[Reproduce the experiment](assets/pino-studies/thin-baffle-visibility/README.md).
+
+### Trained PINN comparison
+
+The nonlocal PINN uses the same visible bonds. Both local AD PINNs evaluate
+the PDE inside the fluid. One also penalizes the normal concentration gradient
+at wall points.
 
 ![Bonds across the wall are removed and bonds across the opening are kept. Four curves show tracer mass in the right half over time.](assets/pino-studies/thin-baffle-wall-treatment.png)
 

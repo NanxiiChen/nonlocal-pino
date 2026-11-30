@@ -51,11 +51,46 @@ This is a no-exchange condition for the regional dynamics. The full-ball Taylor 
 
 A passive tracer starts in the left half of a chamber of height 0.60. An
 impermeable baffle rises to 0.48, leaving an opening of height 0.12 above its
-tip. The nonlocal PINN keeps visible particle pairs within its horizon and
-removes every bond that intersects the solid. This enforces zero exchange
-through the baffle for any predicted concentration. Both local AD controls
-evaluate the PDE inside the fluid. The Neumann control also samples the walls
-and penalizes the normal concentration gradient.
+tip. The right chamber initially contains zero tracer. Its mass measures
+how much tracer has reached it by any route.
+
+### Direct integration with and without visibility
+
+We integrated the same diffusion operator on 5,904 fluid particles with
+spacing 0.01, horizon 0.08 and diffusivity 1. Visibility removes a bond
+when its segment enters the baffle. To seal the opening, we used the
+same zero-width impermeable continuation as in the independent FEM. This
+preserves the particles and fluid volumes. Without the visibility filter,
+both geometries therefore have the same radius-based graph.
+
+<figure>
+  <a href="assets/thin-baffle-visibility/thin-baffle-visibility.pdf"><img src="assets/thin-baffle-visibility/thin-baffle-visibility.png" width="2007" height="814" alt="Open and sealed right-chamber mass over time. Restoring blocked bonds sends tracer through the wall in both cases. Filtering keeps the sealed chamber empty and allows transport around the open tip."></a>
+  <figcaption>Right-chamber tracer mass as a percentage of the initial total at 51 common times. The two main panels share a vertical scale. The fine-scale view shows the open-tip discrepancy between the filtered graph and FEM. The tip sketch shows four actual candidate bonds. <a href="assets/thin-baffle-visibility/thin-baffle-visibility.pdf">Editable PDF</a> · <a href="assets/thin-baffle-visibility/mass_exchange.csv">Signed exchange by path (CSV)</a> · <a href="assets/thin-baffle-visibility/endpoints.csv">Endpoints (CSV)</a> · <a href="assets/thin-baffle-visibility/reference.csv">FEM curves (CSV)</a>.</figcaption>
+</figure>
+
+| Geometry | Visibility | Through the opening | Through the solid | Right mass at time 0.025 | Local FEM |
+|---|---|---:|---:|---:|---:|
+| Open | Off | 0.2847% | 13.4708% | 13.7555% | 0.7494% |
+| Open | On | 0.5956% | 0% | 0.5956% | 0.7494% |
+| Sealed | Off | 0% | 13.7555% | 13.7555% | 0% |
+| Sealed | On | 0% | 0% | 0% | 0% |
+
+For each bond crossing the chamber midpoint, we accumulated its signed
+left-to-right exchange once. With visibility on, all 7,596 solid-crossing
+bonds across the open cut were removed and 3,160 opening bonds remained.
+Their net transfer reached 0.10% of the initial total at time **0.01276**,
+earlier than **0.01618** with visibility off. Open FEM reached the same
+inventory at **0.01152**. The filtered graph still underpredicted the FEM
+endpoint by **0.1538 percentage points**. In the sealed control, removing
+all cross-cut bonds gave zero exchange at all 51 times. These measurements
+test the discrete exchange paths and the resulting chamber inventories.
+[Configuration, time-step checks and reproduction commands](https://github.com/NanxiiChen/nonlocal-pino/tree/main/assets/pino-studies/thin-baffle-visibility).
+
+### Trained PINN comparison
+
+The nonlocal PINN uses the visible graph above. Both local AD controls
+evaluate the PDE inside the fluid. The Neumann control also samples the
+walls and penalizes the normal concentration gradient.
 
 <figure>
   <a href="assets/thin-baffle-wall-treatment.pdf"><img src="assets/thin-baffle-wall-treatment.png" width="1535" height="566" alt="At the baffle tip, a bond across the solid is omitted and a bond across the opening is kept. The right panel compares three PINN right-side tracer mass curves with local FEM."></a>

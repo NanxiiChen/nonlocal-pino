@@ -1,0 +1,36 @@
+{
+  "source_sha256": {
+    "fem-opening.json": "b1bb52d72cd648d8dd9a9f25a572cc3ff84e1e9448996f235eac4cb3009a4f75",
+    "fem.json": "10e47a6ad0a6076403671bbef10c9fa9008bb0f21cf474a8be5067eb0ec5afbd",
+    "thin-baffle-wall-treatment.csv": "bad5ac14d3a3df97438664aa7baeb0662f814433c53987913961c4f827205a34"
+  },
+  "equation": "c_t = Laplacian(c), zero normal flux on all walls",
+  "method": "boundary-fitted triangular P1, consistent mass, Crank-Nicolson",
+  "mesh": "fixed diagonal from SW to NE in each retained square; solid squares removed",
+  "initial": "0.5*(1+cos(pi*y/0.36)) on the left for 0<=y<0.36, zero elsewhere",
+  "initial_total_mass": 0.0882,
+  "right_mass_definition": "exact P1 integral over material x>0.5 divided by initial total mass",
+  "open_mesh": {
+    "h": 0.005,
+    "dt": 6.25e-05,
+    "triangles": 47232,
+    "vertices": 24033
+  },
+  "sealed_geometry": {
+    "x": 0.5,
+    "bottom": 0.48,
+    "top": 0.6,
+    "shared_vertices": 25
+  },
+  "seal_method": "Duplicate all 25 shared interface vertices on the right. Preserve triangles, coordinates and initial field. Natural Neumann on both traces.",
+  "refinement_discrepancy_pp": {
+    "space_max_abs_pp": 0.008020286954567215,
+    "time_max_abs_pp": 2.514251924972538e-06,
+    "space_final_abs_pp": 0.008020286954567215,
+    "time_final_abs_pp": 2.514251924972538e-06
+  },
+  "max_relative_total_mass_drift": {
+    "opened": 8.811293846231401e-15,
+    "sealed": 1.038473917591558e-14
+  }
+}

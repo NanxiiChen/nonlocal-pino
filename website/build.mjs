@@ -122,6 +122,13 @@ for (const extension of ['png', 'pdf', 'csv']) {
   const name = `thin-baffle-wall-treatment.${extension}`;
   await copyFile(join(root, '..', 'assets', 'pino-studies', name), join(assets, name));
 }
+const baffleVisibility = 'thin-baffle-visibility';
+await mkdir(join(assets, baffleVisibility), { recursive: true });
+for (const name of ['thin-baffle-visibility.png', 'thin-baffle-visibility.pdf',
+  'mass_exchange.csv', 'endpoints.csv', 'reference.csv']) {
+  await copyFile(join(root, '..', 'assets', 'pino-studies', baffleVisibility, name),
+    join(assets, baffleVisibility, name));
+}
 
 const katexRoot = join(root, 'node_modules', 'katex');
 const katexDist = join(katexRoot, 'dist');

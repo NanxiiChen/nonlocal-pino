@@ -22,7 +22,7 @@ The auxiliary fields depend on the PDE. Training evaluates physical residuals at
 | Chapter | Contents |
 | --- | --- |
 | [Conditional architecture](architecture.html) | 2D/3D patch encoding, weighted point streams, cross-attention and shared spatial features |
-| [Nonlocal spatial calculus](spatial-calculus.html) | Interior Taylor moments, weighted graph assembly, [diffusion around an insulating baffle](spatial-calculus.html#diffusion-around-an-insulating-baffle) and moment-corrected channel stencils |
+| [Nonlocal spatial calculus](spatial-calculus.html) | Interior Taylor moments, weighted graph assembly, [bond visibility and tracer transport around an open or sealed baffle](spatial-calculus.html#diffusion-around-an-insulating-baffle), and moment-corrected channel stencils |
 | [Training and validation](training.html) | Sampling and rolling pools, hard lifts, inverse-gradient balancing, residual preconditioning and evaluation protocols |
 
 The spatial operator evaluates derivatives from neighboring predictions, avoiding repeated coordinate Hessians for Laplacians in the loss. Time differentiation still uses a JVP. Parameter gradients remain part of training, and the channel still uses an AD curl to recover velocity from its streamfunction.
