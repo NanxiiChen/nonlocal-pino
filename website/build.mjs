@@ -118,6 +118,10 @@ for (const kind of ['png', 'pdf']) {
     join(assets, `architecture.${kind}`));
 }
 await copyFile(join(root, 'spatial-neighborhood.svg'), join(assets, 'spatial-neighborhood.svg'));
+for (const extension of ['png', 'pdf', 'csv']) {
+  const name = `thin-baffle-wall-treatment.${extension}`;
+  await copyFile(join(root, '..', 'assets', 'pino-studies', name), join(assets, name));
+}
 
 const katexRoot = join(root, 'node_modules', 'katex');
 const katexDist = join(katexRoot, 'dist');
