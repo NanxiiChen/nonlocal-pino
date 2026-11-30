@@ -69,12 +69,13 @@ an exact, universal enforcement of every Neumann condition. The channel also
 uses moment-corrected gradient stencils and retains an AD streamfunction curl.
 Time JVP and backpropagation to network parameters remain part of training.
 
-Residual normalization/preconditioning, fixed or inverse-gradient-norm
-weighting, and Adam/SOAP are selected per case. Causal weighting is available
-but disabled in the five selected recipes. Initial/boundary conditions use
-their documented hard lifts or soft losses; a hard-imposed term is not added
-again as a duplicate penalty. The diagram is a schematic of these mechanisms,
-not one combined preset. See [training and validation](training.html).
+Each case selects its residual scaling, loss weights and optimizer. The
+Ceramic corrosion experiments with rolling geometries use adaptive causal
+weights on the phase and concentration PDE losses in the temporal-architecture
+comparison. The initial and reservoir conditions retain their own loss
+terms. The [Ceramic comparison](particle-corrosion.html#time-film-versus-joint-query)
+and [training chapter](training.html#balancing-and-preconditioning) give the
+settings for each study.
 
 ## Source implementations
 

@@ -1,0 +1,77 @@
+{
+  "status": "passed",
+  "checked_utc": "2026-11-18T20:03:32.789830+00:00",
+  "completed_formal_runs": 12,
+  "passed_train_probe_and_audit_stages": 26,
+  "same_gpu": "GPU-9acc3371-b9e5-93ac-315c-091eced3f011, NVIDIA GeForce RTX 4080 SUPER, 32760 MiB, 595.71.05",
+  "asset_bytes": 230968,
+  "checks": [
+    {
+      "example": "electropolish2d",
+      "formal_runs": 6,
+      "final_steps": 15000,
+      "test_samples": 64,
+      "channels": 2,
+      "history_rounds": 61,
+      "source_files_equal_current": 39,
+      "sota_configuration_equal": true,
+      "production_entrypoints_unchanged": true,
+      "final_norms_and_cold_clocks_recomputed": true,
+      "final_weights_only": true,
+      "all_initial_states_paired": true,
+      "all_evaluations_cover64": true,
+      "all_subprocesses_terminal": true,
+      "figure_pdf_and_source_byte_checks": true,
+      "published_manifest": "/root/nonlocal-pinn/artifacts/electropolish_time_derivative_results.json"
+    },
+    {
+      "example": "icemelting3d",
+      "formal_runs": 6,
+      "final_steps": 10000,
+      "test_samples": 64,
+      "channels": 1,
+      "history_rounds": 42,
+      "source_files_equal_current": 54,
+      "sota_configuration_equal": true,
+      "production_entrypoints_unchanged": true,
+      "final_norms_and_cold_clocks_recomputed": true,
+      "final_weights_only": true,
+      "all_initial_states_paired": true,
+      "all_evaluations_cover64": true,
+      "all_subprocesses_terminal": true,
+      "figure_pdf_and_source_byte_checks": true,
+      "published_manifest": "/root/nonlocal-pinn/artifacts/melting_time_derivative_results.json"
+    }
+  ],
+  "qualification": "One paired seed42; across-case sampleSD is not cross-seed or confidence uncertainty. Electropolish local-FD references; Melting native nonlocal graph references.",
+  "timing_scope": "Per-process cold launch through final exit, including imports/setup/compilation/training/all evaluations/writes/teardown; offline references, separate resource probes and post-training audits excluded.",
+  "git_operations": "None authorized or performed",
+  "archived_task": "docs/tasks/archive/pino-time-derivatives.md",
+  "final_document_links_passed": true,
+  "terminal_owners": [
+    {
+      "journal": "/root/autodl-tmp/tf-logs/electro-time-derivatives-20261118-02/journal.json",
+      "pid": 40265,
+      "status": "complete",
+      "owner_process_absent": true
+    },
+    {
+      "journal": "/root/autodl-tmp/tf-logs/electro-time-25-20261118-02/journal.json",
+      "pid": 63014,
+      "status": "complete",
+      "owner_process_absent": true
+    },
+    {
+      "journal": "/root/autodl-tmp/tf-logs/melting-time-derivatives-20261118-01/journal.json",
+      "pid": 64350,
+      "status": "complete",
+      "owner_process_absent": true
+    },
+    {
+      "journal": "/root/autodl-tmp/tf-logs/melting-time-25-20261118-01/journal.json",
+      "pid": 97173,
+      "status": "complete",
+      "owner_process_absent": true
+    }
+  ]
+}

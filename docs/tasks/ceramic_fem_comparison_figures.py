@@ -145,7 +145,7 @@ def log_axis(ax):
     ax.tick_params(which='minor', length=1.5)
 
 
-def save(fig, path, size_mm):
+def save(fig, path, size_mm, *, edit_label=None):
     fig.canvas.draw()
     for text in fig.findobj(Text):
         if text.get_visible() and text.get_text():
@@ -179,7 +179,8 @@ def save(fig, path, size_mm):
         # Edit two labels in a separate throwaway copy, preserving vector/text content.
         edit = fitz.open(stream=doc.tobytes(), filetype='pdf')
         p = edit[0]
-        method_labels=[('Local AD','Local FE'),('Joint (x, t)','Joint query')]
+        method_labels = [edit_label] if edit_label is not None else [
+            ('Local AD', 'Local FE'), ('Joint (x, t)', 'Joint query')]
         matched_methods=[(a,b) for a,b in method_labels if p.search_for(a)]
         if (not matched_methods and p.search_for('Nonlocal')
                 and p.search_for('FEM PINO')):

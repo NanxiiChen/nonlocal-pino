@@ -1,6 +1,7 @@
 import { copyFile, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import MarkdownIt from 'markdown-it';
+import { publishTimeDerivativeAssets } from './time-derivative-assets.mjs';
 import { publishSpinodalAssets } from './spinodal-publication.mjs';
 import { katex } from '@mdit/plugin-katex';
 
@@ -315,6 +316,40 @@ if (threeMethodBytes !== threeMethod.collection_bytes || threeMethodBytes >= thr
 
 const timeFusion = JSON.parse(await readFile(join(root, '..', 'artifacts', 'pino_time_fusion_figures.json'), 'utf8'));
 const fusionClocks = JSON.parse(await readFile(join(root, '..', 'artifacts', 'pino_time_fusion_wall_clock.json'), 'utf8'));
+const artifacts = join(root, '..', 'artifacts');
+const coreFusion = JSON.parse(await readFile(join(artifacts, 'pino_core_jvp_fusion_figures.json'), 'utf8'));
+const optimizedTimeExamples = new Set();
+const expected = { electropolish2d: [15000, 61, false], particle_corrosion2d: [20000, 41, true] };
+if (coreFusion.status !== 'passed' || coreFusion.schema !== 'pino_core_jvp_fusion_v1' ||
+    coreFusion.cases.length !== Object.keys(expected).length) {
+  throw new Error('Require both audited optimized temporal-control figures');
+}
+let bytes = 0;
+for (const item of coreFusion.cases) {
+  const spec = expected[item.example];
+  if (!spec || optimizedTimeExamples.has(item.example) ||
+      item.budget !== spec[0] || item.observations !== spec[1] ||
+      item.causal !== spec[2] || item.test_count !== 64 ||
+      JSON.stringify(item.arms.map(arm => arm.method)) !== JSON.stringify(['decoder_film', 'joint_query']) ||
+      item.arms.some(arm => !Number.isFinite(arm.final_mean) || arm.final_mean <= 0 ||
+                           !Number.isFinite(arm.cold_seconds) || arm.cold_seconds <= 0)) {
+    throw new Error(`Invalid optimized temporal-control record: ${item.example}`);
+  }
+  optimizedTimeExamples.add(item.example);
+  for (const kind of ['png', 'pdf']) {
+    const name = `${item.example}_optimized_time_fusion_convergence.${kind}`;
+    if (item.figure[kind] !== `assets/pino-studies/${name}`) {
+      throw new Error(`Unexpected optimized temporal asset path: ${name}`);
+    }
+    const data = await readFile(join(root, '..', item.figure[kind]));
+    if (data.length !== item.figure.bytes[kind] || data.length >= 1024 ** 2) {
+      throw new Error(`Optimized temporal figure differs from its record: ${name}`);
+    }
+    bytes += data.length;
+    await writeFile(join(assets, name), data);
+  }
+}
+if (bytes >= 2 * 1024 ** 2) throw new Error('Optimized temporal figures exceed their size budget');
 if (fusionClocks.schema !== 'pino_time_fusion_clock_v1' || fusionClocks.status !== 'passed') {
   throw new Error('Qualified cold wall-clock evidence is required for temporal figures');
 }
@@ -411,6 +446,43 @@ for (const kind of ['png', 'pdf']) {
 }
 if (libraryBytes >= libraryStudy.publication.maximum_collection_bytes) throw new Error('Library figure budget exceeded');
 
+const ceramicLibrary = JSON.parse(await readFile(join(root, '..', 'artifacts', 'ceramic_library20k_results.json'), 'utf8'));
+if (ceramicLibrary.status !== 'passed' || ceramicLibrary.example !== 'particle_corrosion2d' ||
+    ceramicLibrary.budget !== 20000 || ceramicLibrary.seed !== 42 ||
+    JSON.stringify(ceramicLibrary.counts) !== JSON.stringify([32, 64, 128, 256]) ||
+    JSON.stringify(ceramicLibrary.fixed.map(record => record.count)) !== JSON.stringify([32, 64, 128, 256]) ||
+    JSON.stringify(ceramicLibrary.test_ids) !== JSON.stringify(Array.from({ length: 64 }, (_, i) => i)) ||
+    ceramicLibrary.publication.visual_review !== 'passed' || ceramicLibrary.rolling_repeat.seed !== 44 ||
+    ceramicLibrary.publication.maximum_file_bytes !== 192 * 1024 ||
+    ceramicLibrary.publication.maximum_collection_bytes !== 256 * 1024) {
+  throw new Error('Require the complete reviewed Ceramic20k library and independent rolling repeat');
+}
+for (const record of [...ceramicLibrary.fixed, ceramicLibrary.online, ceramicLibrary.rolling_repeat]) {
+  if (record.budget !== 20000 || record.sample_count !== 64 || record.channel_errors.length !== 64 ||
+      record.channel_errors.some(row => row.length !== 2 || row.some(v => !Number.isFinite(v) || v <= 0)) ||
+      !Number.isFinite(record.mean) || !Number.isFinite(record.sample_std) || record.sample_std < 0) {
+    throw new Error('Incomplete Ceramic final20k endpoint');
+  }
+  const samples = record.channel_errors.map(row => (row[0] + row[1]) / 2);
+  const mean = samples.reduce((a, b) => a + b, 0) / 64;
+  const sd = Math.sqrt(samples.reduce((a, b) => a + (b - mean) ** 2, 0) / 63);
+  if (Math.abs(mean - record.mean) > 1e-12 || Math.abs(sd - record.sample_std) > 1e-12) {
+    throw new Error('Ceramic displayed mean/SD differs from its per-case data');
+  }
+}
+let ceramicLibraryBytes = 0;
+for (const kind of ['png', 'pdf']) {
+  const name = `particle_corrosion2d_library_size_error.${kind}`;
+  if (ceramicLibrary.publication[kind] !== `assets/pino-library-size/${name}`) throw new Error('Unexpected Ceramic library path');
+  const data = await readFile(join(root, '..', ceramicLibrary.publication[kind]));
+  if (data.length !== ceramicLibrary.publication.bytes[kind] || data.length >= ceramicLibrary.publication.maximum_file_bytes) {
+    throw new Error(`Ceramic library figure differs from its record: ${name}`);
+  }
+  ceramicLibraryBytes += data.length;
+  await writeFile(join(assets, name), data);
+}
+if (ceramicLibraryBytes >= ceramicLibrary.publication.maximum_collection_bytes) throw new Error('Ceramic library figure budget exceeded');
+
 const timeAccuracy = JSON.parse(await readFile(join(root, '..', 'artifacts', 'ceramic_time_derivative_accuracy.json'), 'utf8'));
 const accuracyIntervals = [null, 25, 50, 100, 150, 200];
 if (timeAccuracy.schema !== 'ceramic_time_derivative_accuracy_v1' ||
@@ -434,6 +506,7 @@ for (const kind of ['png', 'pdf']) {
   await writeFile(join(assets, name), data);
 }
 
+await publishTimeDerivativeAssets(root, assets);
 await publishSpinodalAssets(root, assets);
 
 await Promise.all(rendered.map(([slug, html]) => writeFile(join(output, `${slug}.html`), html)));

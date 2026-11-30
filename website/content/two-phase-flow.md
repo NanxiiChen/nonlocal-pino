@@ -142,7 +142,10 @@ only approximately divergence-free. The nonlocal default remains unchanged.
 | Online pool | 16 slots, two CPU workers, replace two slots every 50 updates |
 | Optimizer | SOAP, 20,000 cold updates, \(10^{-3}\) to \(10^{-5}\), ordinary FP32 |
 
-The qualified RTX PRO 6000 96 GB run used 83.50 GiB peak active memory and 9.16 h of training wall time.
+The 20,000-update nonlocal run on the 96 GB RTX PRO 6000 used 83.50 GiB
+of peak active memory. The trainer recorded 9.16 h internally. External
+process timestamps give approximately 9.18 h including startup and teardown.
+[Timing record](https://github.com/NanxiiChen/nonlocal-pino/blob/main/artifacts/pino_training_wall_costs.json).
 
 ~~~bash
 source .venv/bin/activate
