@@ -1,0 +1,12 @@
+{
+  "ceramic-fields-64.pdf": {
+    "server_path": "reports/ceramic-full64/ceramic-fields-64.pdf",
+    "bytes": 16485207,
+    "sha256": "b15d0b973eb99766905eaeb550dad43713585d2ab9df4af17ae4e9847c03585c"
+  },
+  "ceramic-full64-delivery.zip": {
+    "server_path": "reports/ceramic-full64-delivery.zip",
+    "bytes": 17176005,
+    "sha256": "ac7dd5e3b25d5f03ec82e93fe7efd086b0c3e04e6e58731393d31c53a5c6f409"
+  }
+}

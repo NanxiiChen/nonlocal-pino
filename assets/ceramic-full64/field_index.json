@@ -1,0 +1,649 @@
+{
+  "source": "/root/nonlocal-pinn/artifacts/ceramic_component_comparison_figures.json",
+  "reference_manifest": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/manifest.json",
+  "frozen_cohort": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/cohort.json",
+  "backend": "local_p1_lumped_fem",
+  "length_scale_um": 50.0,
+  "physical_times_seconds": [
+    0.0,
+    35.0,
+    70.0,
+    105.00000000000001,
+    140.0,
+    175.0,
+    210.00000000000003,
+    245.00000000000003,
+    280.0,
+    315.0,
+    350.0
+  ],
+  "channels": [
+    "phi",
+    "c"
+  ],
+  "methods": {
+    "nonlocal_replay": {
+      "label": "Nonlocal PINO",
+      "seed": 42,
+      "checkpoint_step": 20000,
+      "checkpoint": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-old-source-pro6000-20261113-01/model_final.eqx",
+      "checkpoint_sha256": "6e405f89771252b6c40394bd25d8f0448d44bc369aa609251fce857478791d8d",
+      "evaluation": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/summary.json",
+      "configuration": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-old-source-pro6000-20261113-01/config.json",
+      "initial_inputs": "/root/autodl-tmp/data/particle_corrosion2d/20261107-spaced-six-01/inputs64/manifest.json",
+      "online_refresh": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-old-source-pro6000-20261113-01/online_refresh.jsonl",
+      "distinct_training_geometries": 380,
+      "development_manifest": "/root/autodl-tmp/data/particle_corrosion2d/20261107-spaced-six-01/local_dev4/manifest.json",
+      "development_geometries": 4,
+      "test_overlap": 0
+    },
+    "fem_weak": {
+      "label": "FEM PINO",
+      "seed": 42,
+      "checkpoint_step": 20000,
+      "checkpoint": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-fem-comparison-20261113-01-fem_weak/model_final.eqx",
+      "checkpoint_sha256": "1631cb70c4e60e358e501cd404554ae30038b22937347ce08f66574363747cb6",
+      "evaluation": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/summary.json",
+      "configuration": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-fem-comparison-20261113-01-fem_weak/config.json",
+      "initial_inputs": "/root/autodl-tmp/data/particle_corrosion2d/20261107-spaced-six-01/inputs64/manifest.json",
+      "online_refresh": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-fem-comparison-20261113-01-fem_weak/online_refresh.jsonl",
+      "distinct_training_geometries": 380,
+      "development_manifest": "/root/autodl-tmp/data/particle_corrosion2d/20261107-spaced-six-01/local_dev4/manifest.json",
+      "development_geometries": 4,
+      "test_overlap": 0
+    },
+    "local_ad": {
+      "label": "Local AD PINO",
+      "seed": 42,
+      "checkpoint_step": 20000,
+      "checkpoint": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-fem-comparison-20261113-02-local_ad/model_final.eqx",
+      "checkpoint_sha256": "afea007aad6f238a7946d697cded32bb025c95e9c3116e579513c410366e0950",
+      "evaluation": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/summary.json",
+      "configuration": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-fem-comparison-20261113-02-local_ad/config.json",
+      "initial_inputs": "/root/autodl-tmp/data/particle_corrosion2d/20261107-spaced-six-01/inputs64/manifest.json",
+      "online_refresh": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-fem-comparison-20261113-02-local_ad/online_refresh.jsonl",
+      "distinct_training_geometries": 380,
+      "development_manifest": "/root/autodl-tmp/data/particle_corrosion2d/20261107-spaced-six-01/local_dev4/manifest.json",
+      "development_geometries": 4,
+      "test_overlap": 0
+    }
+  },
+  "cases": [
+    {
+      "test_id": 0,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_000.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_000.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_000.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_000.npz"
+      }
+    },
+    {
+      "test_id": 1,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_001.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_001.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_001.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_001.npz"
+      }
+    },
+    {
+      "test_id": 2,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_002.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_002.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_002.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_002.npz"
+      }
+    },
+    {
+      "test_id": 3,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_003.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_003.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_003.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_003.npz"
+      }
+    },
+    {
+      "test_id": 4,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_004.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_004.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_004.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_004.npz"
+      }
+    },
+    {
+      "test_id": 5,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_005.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_005.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_005.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_005.npz"
+      }
+    },
+    {
+      "test_id": 6,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_006.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_006.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_006.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_006.npz"
+      }
+    },
+    {
+      "test_id": 7,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_007.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_007.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_007.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_007.npz"
+      }
+    },
+    {
+      "test_id": 8,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_008.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_008.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_008.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_008.npz"
+      }
+    },
+    {
+      "test_id": 9,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_009.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_009.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_009.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_009.npz"
+      }
+    },
+    {
+      "test_id": 10,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_010.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_010.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_010.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_010.npz"
+      }
+    },
+    {
+      "test_id": 11,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_011.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_011.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_011.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_011.npz"
+      }
+    },
+    {
+      "test_id": 12,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_012.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_012.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_012.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_012.npz"
+      }
+    },
+    {
+      "test_id": 13,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_013.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_013.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_013.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_013.npz"
+      }
+    },
+    {
+      "test_id": 14,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_014.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_014.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_014.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_014.npz"
+      }
+    },
+    {
+      "test_id": 15,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_015.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_015.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_015.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_015.npz"
+      }
+    },
+    {
+      "test_id": 16,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_016.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_016.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_016.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_016.npz"
+      }
+    },
+    {
+      "test_id": 17,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_017.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_017.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_017.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_017.npz"
+      }
+    },
+    {
+      "test_id": 18,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_018.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_018.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_018.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_018.npz"
+      }
+    },
+    {
+      "test_id": 19,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_019.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_019.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_019.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_019.npz"
+      }
+    },
+    {
+      "test_id": 20,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_020.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_020.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_020.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_020.npz"
+      }
+    },
+    {
+      "test_id": 21,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_021.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_021.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_021.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_021.npz"
+      }
+    },
+    {
+      "test_id": 22,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_022.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_022.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_022.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_022.npz"
+      }
+    },
+    {
+      "test_id": 23,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_023.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_023.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_023.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_023.npz"
+      }
+    },
+    {
+      "test_id": 24,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_024.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_024.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_024.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_024.npz"
+      }
+    },
+    {
+      "test_id": 25,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_025.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_025.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_025.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_025.npz"
+      }
+    },
+    {
+      "test_id": 26,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_026.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_026.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_026.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_026.npz"
+      }
+    },
+    {
+      "test_id": 27,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_027.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_027.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_027.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_027.npz"
+      }
+    },
+    {
+      "test_id": 28,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_028.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_028.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_028.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_028.npz"
+      }
+    },
+    {
+      "test_id": 29,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_029.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_029.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_029.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_029.npz"
+      }
+    },
+    {
+      "test_id": 30,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_030.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_030.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_030.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_030.npz"
+      }
+    },
+    {
+      "test_id": 31,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_031.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_031.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_031.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_031.npz"
+      }
+    },
+    {
+      "test_id": 32,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_032.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_032.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_032.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_032.npz"
+      }
+    },
+    {
+      "test_id": 33,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_033.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_033.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_033.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_033.npz"
+      }
+    },
+    {
+      "test_id": 34,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_034.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_034.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_034.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_034.npz"
+      }
+    },
+    {
+      "test_id": 35,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_035.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_035.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_035.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_035.npz"
+      }
+    },
+    {
+      "test_id": 36,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_036.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_036.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_036.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_036.npz"
+      }
+    },
+    {
+      "test_id": 37,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_037.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_037.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_037.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_037.npz"
+      }
+    },
+    {
+      "test_id": 38,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_038.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_038.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_038.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_038.npz"
+      }
+    },
+    {
+      "test_id": 39,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_039.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_039.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_039.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_039.npz"
+      }
+    },
+    {
+      "test_id": 40,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_040.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_040.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_040.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_040.npz"
+      }
+    },
+    {
+      "test_id": 41,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_041.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_041.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_041.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_041.npz"
+      }
+    },
+    {
+      "test_id": 42,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_042.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_042.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_042.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_042.npz"
+      }
+    },
+    {
+      "test_id": 43,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_043.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_043.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_043.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_043.npz"
+      }
+    },
+    {
+      "test_id": 44,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_044.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_044.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_044.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_044.npz"
+      }
+    },
+    {
+      "test_id": 45,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_045.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_045.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_045.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_045.npz"
+      }
+    },
+    {
+      "test_id": 46,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_046.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_046.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_046.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_046.npz"
+      }
+    },
+    {
+      "test_id": 47,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_047.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_047.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_047.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_047.npz"
+      }
+    },
+    {
+      "test_id": 48,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_048.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_048.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_048.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_048.npz"
+      }
+    },
+    {
+      "test_id": 49,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_049.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_049.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_049.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_049.npz"
+      }
+    },
+    {
+      "test_id": 50,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_050.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_050.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_050.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_050.npz"
+      }
+    },
+    {
+      "test_id": 51,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_051.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_051.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_051.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_051.npz"
+      }
+    },
+    {
+      "test_id": 52,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_052.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_052.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_052.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_052.npz"
+      }
+    },
+    {
+      "test_id": 53,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_053.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_053.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_053.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_053.npz"
+      }
+    },
+    {
+      "test_id": 54,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_054.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_054.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_054.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_054.npz"
+      }
+    },
+    {
+      "test_id": 55,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_055.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_055.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_055.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_055.npz"
+      }
+    },
+    {
+      "test_id": 56,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_056.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_056.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_056.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_056.npz"
+      }
+    },
+    {
+      "test_id": 57,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_057.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_057.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_057.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_057.npz"
+      }
+    },
+    {
+      "test_id": 58,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_058.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_058.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_058.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_058.npz"
+      }
+    },
+    {
+      "test_id": 59,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_059.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_059.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_059.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_059.npz"
+      }
+    },
+    {
+      "test_id": 60,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_060.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_060.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_060.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_060.npz"
+      }
+    },
+    {
+      "test_id": 61,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_061.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_061.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_061.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_061.npz"
+      }
+    },
+    {
+      "test_id": 62,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_062.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_062.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_062.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_062.npz"
+      }
+    },
+    {
+      "test_id": 63,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_063.npz",
+      "predictions": {
+        "nonlocal_replay": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_063.npz",
+        "fem_weak": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-01/fem_weak-eval64/prediction_063.npz",
+        "local_ad": "/root/autodl-tmp/tf-logs/ceramic-fem-comparison-20261113-02/local_ad-eval64/prediction_063.npz"
+      }
+    }
+  ]
+}
