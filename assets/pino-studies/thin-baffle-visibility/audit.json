@@ -1,0 +1,228 @@
+{
+  "candidate_graph": {
+    "material_points": 5904,
+    "unique_positive_candidate_pairs": 508950,
+    "weight_max_abs_difference": 1.4210854715202004e-14,
+    "open_solid_pairs": 7646,
+    "sealed_solid_pairs": 10806,
+    "open_cut_solid_pairs": 7596,
+    "open_cut_visible_pairs": 3160
+  },
+  "arrival_threshold_pct": 0.1,
+  "cases": {
+    "open_on": {
+      "components": 1,
+      "right_inventory_max_defect_pp": 2.886579864025407e-15,
+      "total_mass_max_relative_drift": 6.293781318736715e-15,
+      "opening_rate_max_defect_pct_per_time": 2.1316282072803006e-14,
+      "solid_rate_max_defect_pct_per_time": 0.0,
+      "accumulation_max_defect_pp": 1.3322676295501878e-15,
+      "time_resolution": {
+        "exponential_51_crossings": {
+          "right_mass_pct": {
+            "time": 0.012755587415790965,
+            "bracket": [
+              0.0125,
+              0.013000000000000001
+            ]
+          },
+          "opening_cumulative_pct": {
+            "time": 0.012755587415790968,
+            "bracket": [
+              0.0125,
+              0.013000000000000001
+            ]
+          },
+          "solid_cumulative_pct": null
+        },
+        "rk2_8_substeps_per_output": {
+          "dt": 6.25e-05,
+          "steps": 400,
+          "threshold_crossings": {
+            "right_mass_pct": {
+              "time": 0.01275959582022761,
+              "bracket": [
+                0.012750000000000001,
+                0.012812500000000001
+              ]
+            },
+            "opening_cumulative_pct": {
+              "time": 0.012759595820227614,
+              "bracket": [
+                0.012750000000000001,
+                0.012812500000000001
+              ]
+            },
+            "solid_cumulative_pct": null
+          },
+          "max_abs_diff_vs_exponential_pp": {
+            "right_mass_pct": 1.3167064030206177e-06,
+            "opening_cumulative_pct": 1.3167064049079968e-06,
+            "solid_cumulative_pct": 0.0
+          }
+        },
+        "rk2_16_substeps_per_output": {
+          "dt": 3.125e-05,
+          "steps": 800,
+          "threshold_crossings": {
+            "right_mass_pct": {
+              "time": 0.01275960920099571,
+              "bracket": [
+                0.012750000000000001,
+                0.012781250000000001
+              ]
+            },
+            "opening_cumulative_pct": {
+              "time": 0.01275960920099571,
+              "bracket": [
+                0.012750000000000001,
+                0.012781250000000001
+              ]
+            },
+            "solid_cumulative_pct": null
+          },
+          "max_abs_diff_vs_exponential_pp": {
+            "right_mass_pct": 3.29199249748946e-07,
+            "opening_cumulative_pct": 3.291992513032582e-07,
+            "solid_cumulative_pct": 0.0
+          }
+        },
+        "step_halving_max_abs_diff_pp": {
+          "right_mass_pct": 9.875071532716717e-07,
+          "opening_cumulative_pct": 9.875071536047386e-07,
+          "solid_cumulative_pct": 0.0
+        }
+      }
+    },
+    "open_off": {
+      "components": 1,
+      "right_inventory_max_defect_pp": 5.1514348342607263e-14,
+      "total_mass_max_relative_drift": 7.709882115452476e-15,
+      "opening_rate_max_defect_pct_per_time": 2.1316282072803006e-14,
+      "solid_rate_max_defect_pct_per_time": 4.547473508864641e-13,
+      "accumulation_max_defect_pp": 4.973799150320701e-14,
+      "time_resolution": {
+        "exponential_51_crossings": {
+          "right_mass_pct": {
+            "time": 6.301875213566173e-05,
+            "bracket": [
+              0.0,
+              0.0005
+            ]
+          },
+          "opening_cumulative_pct": {
+            "time": 0.01617798238531459,
+            "bracket": [
+              0.016,
+              0.0165
+            ]
+          },
+          "solid_cumulative_pct": {
+            "time": 6.301876927521299e-05,
+            "bracket": [
+              0.0,
+              0.0005
+            ]
+          }
+        },
+        "rk2_8_substeps_per_output": {
+          "dt": 6.25e-05,
+          "steps": 400,
+          "threshold_crossings": {
+            "right_mass_pct": {
+              "time": 5.529706524829204e-05,
+              "bracket": [
+                0.0,
+                6.25e-05
+              ]
+            },
+            "opening_cumulative_pct": {
+              "time": 0.01618018314275614,
+              "bracket": [
+                0.016125,
+                0.0161875
+              ]
+            },
+            "solid_cumulative_pct": {
+              "time": 5.5297065248292056e-05,
+              "bracket": [
+                0.0,
+                6.25e-05
+              ]
+            }
+          },
+          "max_abs_diff_vs_exponential_pp": {
+            "right_mass_pct": 0.00030406530226123607,
+            "opening_cumulative_pct": 6.764814146631437e-07,
+            "solid_cumulative_pct": 0.0003040493527206589
+          }
+        },
+        "rk2_16_substeps_per_output": {
+          "dt": 3.125e-05,
+          "steps": 800,
+          "threshold_crossings": {
+            "right_mass_pct": {
+              "time": 5.518517778206196e-05,
+              "bracket": [
+                3.125e-05,
+                6.25e-05
+              ]
+            },
+            "opening_cumulative_pct": {
+              "time": 0.016180209054571154,
+              "bracket": [
+                0.01615625,
+                0.0161875
+              ]
+            },
+            "solid_cumulative_pct": {
+              "time": 5.51851777940499e-05,
+              "bracket": [
+                3.125e-05,
+                6.25e-05
+              ]
+            }
+          },
+          "max_abs_diff_vs_exponential_pp": {
+            "right_mass_pct": 7.28808090237898e-05,
+            "opening_cumulative_pct": 1.6904770328007857e-07,
+            "solid_cumulative_pct": 7.287654782317521e-05
+          }
+        },
+        "step_halving_max_abs_diff_pp": {
+          "right_mass_pct": 0.00023118449323744628,
+          "opening_cumulative_pct": 5.074337113830651e-07,
+          "solid_cumulative_pct": 0.0002311728048974837
+        }
+      }
+    },
+    "sealed_on": {
+      "components": 2,
+      "right_inventory_max_defect_pp": 0.0,
+      "total_mass_max_relative_drift": 4.090957857178865e-15,
+      "opening_rate_max_defect_pct_per_time": 0.0,
+      "solid_rate_max_defect_pct_per_time": 0.0,
+      "accumulation_max_defect_pp": 0.0
+    },
+    "sealed_off": {
+      "components": 1,
+      "right_inventory_max_defect_pp": 5.1514348342607263e-14,
+      "total_mass_max_relative_drift": 7.709882115452476e-15,
+      "opening_rate_max_defect_pct_per_time": 0.0,
+      "solid_rate_max_defect_pct_per_time": 4.547473508864641e-13,
+      "accumulation_max_defect_pp": 4.618527782440651e-14,
+      "open_vs_sealed_radius_only_field_defect": 0.0
+    }
+  },
+  "original_nonlocal_field": {
+    "name": "h010-d080.npz",
+    "sha256": "ff807a6bdba4431b19917930c7ebcb94d2fc96a2097e65ae680ecdac574c84bb",
+    "all_51_by_5904_max_abs_concentration_difference": 5.440092820663267e-15
+  },
+  "original_fem_mass": {
+    "name": "fem-opening.json",
+    "sha256": "b1bb52d72cd648d8dd9a9f25a572cc3ff84e1e9448996f235eac4cb3009a4f75",
+    "open_51_snapshots_max_defect_pp": 1.1102230246251565e-16,
+    "sealed_51_snapshots_max_defect_pp": 0.0
+  }
+}

@@ -1,0 +1,232 @@
+{
+  "candidate_bonds": {
+    "count": 508950,
+    "coefficient_sum": 8367295.742033269,
+    "exchange_conductance_sum": 836.7295742033269,
+    "coefficient_min": 0.05245237206498809,
+    "coefficient_mean": 16.440309936208408,
+    "coefficient_max": 71.38322427602203
+  },
+  "candidate_cut": {
+    "count": 10756,
+    "coefficient_sum": 79141.91953530663,
+    "exchange_conductance_sum": 7.914191953530664,
+    "coefficient_min": 0.05245237206498809,
+    "coefficient_mean": 7.357932273643234,
+    "coefficient_max": 71.38322427602203
+  },
+  "geometry": {
+    "open": {
+      "restored_by_removing_filter": {
+        "count": 7646,
+        "coefficient_sum": 46836.685922806995,
+        "exchange_conductance_sum": 4.6836685922807,
+        "coefficient_min": 0.05245237206498809,
+        "coefficient_mean": 6.125645556213313,
+        "coefficient_max": 48.39915518564785
+      },
+      "restored_cut": {
+        "count": 7596,
+        "coefficient_sum": 46317.18478144506,
+        "exchange_conductance_sum": 4.631718478144506,
+        "coefficient_min": 0.05245237206498809,
+        "coefficient_mean": 6.097575668963278,
+        "coefficient_max": 48.39915518564785
+      },
+      "restored_same_side": {
+        "count": 50,
+        "coefficient_sum": 519.5011413619443,
+        "exchange_conductance_sum": 0.05195011413619443,
+        "coefficient_min": 0.05245237206498809,
+        "coefficient_mean": 10.390022827238885,
+        "coefficient_max": 48.39915518564785
+      },
+      "visible_cut": {
+        "count": 3160,
+        "coefficient_sum": 32824.73475386157,
+        "exchange_conductance_sum": 3.2824734753861575,
+        "coefficient_min": 0.05245237206498809,
+        "coefficient_mean": 10.3875742891967,
+        "coefficient_max": 71.38322427602203
+      }
+    },
+    "sealed": {
+      "restored_by_removing_filter": {
+        "count": 10806,
+        "coefficient_sum": 79661.42067666858,
+        "exchange_conductance_sum": 7.966142067666858,
+        "coefficient_min": 0.05245237206498809,
+        "coefficient_mean": 7.37196193565321,
+        "coefficient_max": 71.38322427602203
+      },
+      "restored_cut": {
+        "count": 10756,
+        "coefficient_sum": 79141.91953530663,
+        "exchange_conductance_sum": 7.914191953530664,
+        "coefficient_min": 0.05245237206498809,
+        "coefficient_mean": 7.357932273643234,
+        "coefficient_max": 71.38322427602203
+      },
+      "restored_same_side": {
+        "count": 50,
+        "coefficient_sum": 519.5011413619443,
+        "exchange_conductance_sum": 0.05195011413619443,
+        "coefficient_min": 0.05245237206498809,
+        "coefficient_mean": 10.390022827238885,
+        "coefficient_max": 48.39915518564785
+      },
+      "visible_cut": {
+        "count": 0,
+        "coefficient_sum": 0.0,
+        "exchange_conductance_sum": 0.0,
+        "coefficient_min": null,
+        "coefficient_mean": null,
+        "coefficient_max": null
+      }
+    }
+  },
+  "cases": [
+    {
+      "geometry": "open",
+      "visibility": "on",
+      "nodes": 5904,
+      "bonds": 501304,
+      "connected_components": 1,
+      "min_degree": 55,
+      "mean_degree": 169.81842818428186,
+      "max_degree": 192,
+      "active_opening_cut": {
+        "count": 3160,
+        "coefficient_sum": 32824.73475386157,
+        "exchange_conductance_sum": 3.2824734753861575,
+        "coefficient_min": 0.05245237206498809,
+        "coefficient_mean": 10.3875742891967,
+        "coefficient_max": 71.38322427602203
+      },
+      "active_solid_cut": {
+        "count": 0,
+        "coefficient_sum": 0.0,
+        "exchange_conductance_sum": 0.0,
+        "coefficient_min": null,
+        "coefficient_mean": null,
+        "coefficient_max": null
+      },
+      "max_constant_defect": 1.1743939154484906e-12,
+      "max_volume_conservation_defect": 1.5406512871019018e-16,
+      "max_cut_row_defect": 2.7755575615628914e-16,
+      "min_concentration": 0.0,
+      "max_concentration": 0.999524110790929,
+      "max_abs_total_mass_drift_relative": 6.1364367857682974e-15,
+      "max_abs_balance_defect_pp": 2.5814337440131058e-15,
+      "operator_setup_seconds": 0.16458304002298974,
+      "expm_multiply_seconds": 1.19239104600274
+    },
+    {
+      "geometry": "open",
+      "visibility": "off",
+      "nodes": 5904,
+      "bonds": 508950,
+      "connected_components": 1,
+      "min_degree": 55,
+      "mean_degree": 172.40853658536585,
+      "max_degree": 192,
+      "active_opening_cut": {
+        "count": 3160,
+        "coefficient_sum": 32824.73475386157,
+        "exchange_conductance_sum": 3.2824734753861575,
+        "coefficient_min": 0.05245237206498809,
+        "coefficient_mean": 10.3875742891967,
+        "coefficient_max": 71.38322427602203
+      },
+      "active_solid_cut": {
+        "count": 7596,
+        "coefficient_sum": 46317.18478144506,
+        "exchange_conductance_sum": 4.631718478144506,
+        "coefficient_min": 0.05245237206498809,
+        "coefficient_mean": 6.097575668963278,
+        "coefficient_max": 48.39915518564785
+      },
+      "max_constant_defect": 1.1743939154484906e-12,
+      "max_volume_conservation_defect": 1.6117342920354827e-16,
+      "max_cut_row_defect": 2.7755575615628914e-16,
+      "min_concentration": 0.0,
+      "max_concentration": 0.999524110790929,
+      "max_abs_total_mass_drift_relative": 6.765814917641969e-15,
+      "max_abs_balance_defect_pp": 4.917016655263059e-14,
+      "operator_setup_seconds": 0.15161114299553446,
+      "expm_multiply_seconds": 1.2233655690215528
+    },
+    {
+      "geometry": "sealed",
+      "visibility": "on",
+      "nodes": 5904,
+      "bonds": 498144,
+      "connected_components": 2,
+      "min_degree": 55,
+      "mean_degree": 168.7479674796748,
+      "max_degree": 192,
+      "active_opening_cut": {
+        "count": 0,
+        "coefficient_sum": 0.0,
+        "exchange_conductance_sum": 0.0,
+        "coefficient_min": null,
+        "coefficient_mean": null,
+        "coefficient_max": null
+      },
+      "active_solid_cut": {
+        "count": 0,
+        "coefficient_sum": 0.0,
+        "exchange_conductance_sum": 0.0,
+        "coefficient_min": null,
+        "coefficient_mean": null,
+        "coefficient_max": null
+      },
+      "max_constant_defect": 1.1743939154484906e-12,
+      "max_volume_conservation_defect": 1.5406512871019018e-16,
+      "max_cut_row_defect": 1.1743939154484907e-16,
+      "min_concentration": 0.0,
+      "max_concentration": 0.999524110790929,
+      "max_abs_total_mass_drift_relative": 3.933613324210447e-15,
+      "max_abs_balance_defect_pp": 0.0,
+      "operator_setup_seconds": 0.11584267200669274,
+      "expm_multiply_seconds": 1.220121908991132
+    },
+    {
+      "geometry": "sealed",
+      "visibility": "off",
+      "nodes": 5904,
+      "bonds": 508950,
+      "connected_components": 1,
+      "min_degree": 55,
+      "mean_degree": 172.40853658536585,
+      "max_degree": 192,
+      "active_opening_cut": {
+        "count": 0,
+        "coefficient_sum": 0.0,
+        "exchange_conductance_sum": 0.0,
+        "coefficient_min": null,
+        "coefficient_mean": null,
+        "coefficient_max": null
+      },
+      "active_solid_cut": {
+        "count": 10756,
+        "coefficient_sum": 79141.91953530663,
+        "exchange_conductance_sum": 7.914191953530664,
+        "coefficient_min": 0.05245237206498809,
+        "coefficient_mean": 7.357932273643234,
+        "coefficient_max": 71.38322427602203
+      },
+      "max_constant_defect": 1.1743939154484906e-12,
+      "max_volume_conservation_defect": 1.6117342920354827e-16,
+      "max_cut_row_defect": 3.0531133177191805e-16,
+      "min_concentration": 0.0,
+      "max_concentration": 0.999524110790929,
+      "max_abs_total_mass_drift_relative": 6.765814917641969e-15,
+      "max_abs_balance_defect_pp": 5.310377987684104e-14,
+      "operator_setup_seconds": 0.12750224900082685,
+      "expm_multiply_seconds": 1.2261051230016164
+    }
+  ],
+  "graph_build_seconds": 0.12870899800327606,
+  "elapsed_seconds": 6.36632505300804
+}
