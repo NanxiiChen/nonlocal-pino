@@ -72,6 +72,10 @@ The earlier fixed-pool 10,000-step result was 1.740% pooled and 1.540%
 terminal phase L2. Its same-trajectory 5,000-step checkpoint scored 3.934%
 pooled phase. [Historical budget and reference audit](../../docs/tasks/archive/electro-time-reference-audit.md).
 
+The separate, paired 15,000-update studies report the two-channel mean on
+64 local-FD profiles. See the [optimized temporal architectures](#controlled-time-feature-fusion-study)
+and [JVP/BDF2 controls](#opt-in-time-derivative-comparison).
+
 ![Best, middle and worst phase-error samples from 64 unseen interfaces](../../assets/pino-main/electropolish2d.png)
 
 Rows are **Best / Middle / Worst**, inputs **30 / 5 / 56**, selected from all
@@ -1664,51 +1668,61 @@ The completed historical two-method results below remain unchanged.
 
 ### Controlled time-feature fusion study
 
-The selected comparison uses two cold **15,000-update** nonlocal runs: spatial
-cross-attention followed by time FiLM in every pointwise hidden decoder layer,
-and joint spatial/time Fourier queries with unmodulated decoder layers. Both
-encode each condition once; joint queries repeat attention for each sampled time.
-Time differentiation uses JVP in both. Width 96, batch 8, 16 shared random times,
-rolling 256-core/halo sampling, Adam and the original per-step learning-rate decay
-are unchanged. Positive-time reference fields never enter training.
+Both architectures use optimized time JVP. Time derivatives are computed at
+the PDE core points, with field values retained on the full spatial stencil.
+FiLM reuses spatial cross-attention to the initial-interface patch tokens across sampled times and
+modulates each decoder layer. The joint model adds time to the attention query
+and repeats cross-attention for every sampled time. Both runs use Adam and the same five loss terms.
 
-All 61 evaluations, including step zero, cover the same 64 local-FD test inputs.
-The shared initial backbone and every actual condition/time/core draw match.
-The temporal modules have different capacities: 320,706 versus 264,738 stored numeric
-entries (including frozen frequencies), with 263,106 shared entries. This is
-one paired initialization, not an equal-capacity or cross-seed accuracy study.
-Only the final 15k weights enter the final comparison.
+Both runs start cold on the same RTX PRO 5000 72 GB with seed 42, matched
+training draws, and 15,000 updates. All 61 evaluations use
+the same 64 local finite-difference test cases. The metric computes an equal-point
+space-time relative L² norm per physical channel and sample, then averages
+over phase, concentration and samples. The table uses the final checkpoint.
 
-| Temporal conditioning | Phase | Concentration | Channel mean |
-|---|---:|---:|---:|
-| Decoder FiLM | 1.3960% | 1.6711% | 1.5335% |
-| Joint (x,t) query | 1.5403% | 1.8522% | 1.6963% |
+| Temporal architecture | Phase | Concentration | Channel mean | Complete cold wall time |
+|---|---:|---:|---:|---:|
+| Decoder FiLM | 1.5378% | 1.8461% | 1.6919% | 1239.902 s |
+| Joint space-time query | 1.4322% | 1.7262% | 1.5792% | 2051.952 s |
 
-![Electropolish 15k temporal comparison](../../assets/pino-studies/electropolish2d_time_fusion_convergence.png)
+![Optimized JVP convergence for FiLM and joint space-time queries](../../assets/pino-studies/electropolish2d_optimized_time_fusion_convergence.png)
 
-All 61 actual 64-case means, every 250 updates. Thin solid curves show raw means; thicker curves are log-LOWESS (span 0.22). Shading is the pointwise 95% whole-case-trajectory bootstrap interval (2,000 resamples, seed 20261114), conditional on this reused cohort and one training realization. The horizontal axis measures seconds from cold process launch, including setup, compilation, all training evaluations, writes and teardown. Intermediate observation times are reconstructed from original file timestamps and trainer counters; no subsecond accuracy or error at elapsed zero is claimed. The final existing observation is placed at complete process exit; no warm-step-rate extrapolation is used. [Editable PDF](../../assets/pino-studies/electropolish2d_time_fusion_convergence.pdf).
+Thin lines show the measured means and thick lines show log-LOWESS trends.
+Shading gives the pointwise 95% bootstrap interval over the 64 case
+trajectories for this training seed. Wall time includes startup, compilation,
+training, in-training evaluation, final saves and process exit.
+[Editable PDF](../../assets/pino-studies/electropolish2d_optimized_time_fusion_convergence.pdf) · [Checkpoints, metrics and reproduction record](../../artifacts/pino_core_jvp_fusion_figures.json).
 
-![Electropolish 15k temporal comparison](../../assets/pino-studies/electropolish2d_time_fusion_distribution.png)
+[Historical 15k architecture comparison](../../artifacts/pino_time_fusion_figures.json).
 
-Final 15k weights, 64 test inputs, all 101×51 nodes and 21 uniform times in [0,1]. Each channel/sample uses its own equal-point full-space-time relative L2 norm. Violins show unsmoothed sample errors with log-error Gaussian KDE, Scott bandwidth, three-bandwidth tails and quartiles. Density tails do not add observations; plotted values are raw ratios. [Editable PDF](../../assets/pino-studies/electropolish2d_time_fusion_distribution.pdf).
+### Opt-in time-derivative comparison
 
-| Temporal conditioning | Complete cold process | Warm inclusive median | Active peak |
-|---|---:|---:|---:|
-| Decoder FiLM | 1283.698 s (21.39 min) | 63.41 ms | 12.03 GiB |
-| Joint (x,t) query | 2146.986 s (35.78 min) | 113.63 ms | 31.59 GiB |
+The completed comparison uses final 15k weights, one paired seed 42 and all 64 local-FD
+test cases throughout training. Each physical-channel relative L2 is computed over
+the full 101×51 grid and 21 times, then averaged over the two channels and 64 cases.
+One across-case sample SD describes the distribution of those channel-mean errors;
+it is not cross-seed variability or a confidence interval.
 
-Accuracy is close in this realization; decoder FiLM uses about 40% less complete
-cold training time. This does not establish a stable cross-seed accuracy ranking.
+| Time derivative | Phase | Concentration | Channel mean ± sample SD | Complete cold time (s) |
+|---|---:|---:|---:|---:|
+| JVP | 1.3222% | 1.5806% | 1.4514% ± 0.7009% | 3013.8 |
+| BDF2, 25 intervals | 1.4530% | 1.7385% | 1.5957% ± 0.6522% | 3671.1 |
+| BDF2, 50 intervals | 1.4788% | 1.7697% | 1.6242% ± 0.5414% | 3510.4 |
+| BDF2, 100 intervals | 1.3325% | 1.5918% | 1.4622% ± 0.6804% | 3528.4 |
+| BDF2, 150 intervals | 1.4779% | 1.7579% | 1.6179% ± 0.5392% | 3498.9 |
+| BDF2, 200 intervals | 1.6892% | 2.0292% | 1.8592% ± 0.5762% | 3591.1 |
 
-Both runs use the same NVIDIA RTX 6000D and driver, with CUDA command capture
-explicitly disabled and no overlapping GPU training. Complete cold times exclude
-offline reference construction and post-training independent inference/audits.
-Warm inclusive time sums the update, condition preparation and spatial transfer
-after the first update; it excludes evaluation. Active memory is allocator use,
-not reserved memory. The production defaults and earlier derivative/5k ablations
-remain separate from these 15k research controls.
+![Electropolish time-derivative accuracy and complete cold cost](../../assets/pino-time-derivatives/electropolish2d_time_derivatives.png)
 
-[Weights, configurations, paired inputs, measured timings and figure reproduction](../../artifacts/pino_time_fusion_figures.json) · [Cold-clock evidence](../../artifacts/pino_time_fusion_wall_clock.json).
+The plotted errors are raw ratios. Shading is one sample SD across the 64 test cases. The
+horizontal JVP control retains its continuous sampler and has no assigned FD grid.
+[Editable 170 mm PDF](../../assets/pino-time-derivatives/electropolish2d_time_derivatives.pdf).
+
+JVP had the lowest channel mean in this paired run. Among the BDF2 runs,
+100 intervals came closest, at 1.4622%. All six cold process times include
+setup, compilation, training, evaluations and final writes on the same RTX 4080 SUPER.
+[Per-interface errors](../../artifacts/electropolish_time_derivative_results.json) ·
+[Time-derivative study](https://nanxiichen.github.io/nonlocal-pino/electropolish.html#time-derivative-comparison).
 
 ### Historical 10,000-step derivative comparison
 

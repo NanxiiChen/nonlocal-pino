@@ -299,8 +299,12 @@ XLA_PYTHON_CLIENT_MEM_FRACTION=0.97 python -m examples.channel_nsch2d.train
 ```
 
 The no-argument entry selects this operator via `configs/train_default.py`.
-The qualified96 GB PRO6000 run used about83.50 GiB peak active memory and9.16h
-training wall time. The selected18-time-block configuration and historical
+The 20,000-update run on the 96 GB RTX PRO 6000 used 83.50 GiB of peak
+active memory. The trainer clock recorded 9.16 h. External process timestamps
+give approximately 9.18 h including startup and teardown.
+[Timing record](../../artifacts/pino_training_wall_costs.json).
+
+The selected 18-time-block configuration and historical
 smaller-card controls are given
 in [default training configuration](#default-training-configuration).
 The reference root is
@@ -405,7 +409,7 @@ provenance through `--seed`, not strategy configuration fields.
 | Time gradient blocks |18times each; average both same-parameter gradients before one SOAP update |
 
 The qualified RTX PRO6000 96GB run used **83.50GiB peak active memory** and
-about1.61seconds/warm update (9.16hours training wall time). Set the allocator fraction
+about 1.61 s per warm update (9.16 h on the trainer clock). Set the allocator fraction
 explicitly for this aggressive default:
 
 ```bash

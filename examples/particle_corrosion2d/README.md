@@ -185,64 +185,32 @@ stored model parameters/array entries.
 
 ### Controlled time-feature fusion study
 
-The opt-in temporal controls [train_time_film.py](configs/train_time_film.py)
-and [train_time_joint.py](configs/train_time_joint.py) compare this decoder with
-joint space-time queries. The latter adds a linear projection of the same time
-features to each spatial query **before both heterogeneous attention blocks**,
-then uses three ordinary GELU MLP layers without FiLM. Both domain and boundary
-streams, their measures, spatial features and common initial parameters are
-preserved. The temporal modules have different parameter counts; this is not an
-equal-capacity comparison. These presets retain the accepted Adam/nonlocal
-20k recipe, rolling inputs and five losses, and require all 64 local-FEM cases
-at every 500-step evaluation. Equal-point space-time errors are recorded
-separately from the historical quadrature-weighted metrics. Training figures
-are rendered afterward from saved observations; no reference enters a loss.
-The completed20k control keeps FiLM as the default. Both arms were cold-trained
-on the same RTX PRO6000Blackwell Server GPU, with identical common initial
-parameters, actual geometry/core/time draws, physics and optimizer settings.
-All41evaluations use the same64local-FEM geometries and **equal-point** space-time
-norms; the historical quadrature-weighted diagnostic is not used in these plots.
-The final fixed-budget weights give:
+Both architectures use optimized time JVP. Time derivatives are computed at
+the PDE core points, with field values retained on the full spatial stencil.
+FiLM reuses spatial cross-attention to the domain and wall tokens across sampled times and
+modulates each decoder layer. The joint model adds time to the attention query
+and repeats cross-attention for every sampled time. Both Ceramic runs use the same adaptive causal weighting of the AC and CH residuals.
 
-| Time injection | Phase | Concentration | Channel mean | Complete cold wall time |
+Both runs start cold on the same RTX PRO 5000 72 GB with seed 42, matched
+training draws, and 20,000 updates. All 41 evaluations use
+the same 64 local FEM test cases. The metric computes an equal-point
+space-time relative L² norm per physical channel and sample, then averages
+over phase, concentration and samples. The table uses the final checkpoint.
+
+| Temporal architecture | Phase | Concentration | Channel mean | Complete cold wall time |
 |---|---:|---:|---:|---:|
-| Spatial attention + decoder FiLM |3.6965%|4.4839%|4.0902%|2629.49s|
-| Joint spatial/time query, no FiLM |4.0578%|4.9087%|4.4832%|12475.49s|
+| Decoder FiLM | 3.6922% | 4.4737% | 4.0829% | 2855.894 s |
+| Joint space-time query | 3.5969% | 4.3582% | 3.9775% | 10208.503 s |
 
-FiLM completes the budget **4.74 times as fast**, with slightly lower error in
-this realization. Timing starts before process creation and includes initialization,
-compilation, updates, rolling-pool waits, all in-training64case evaluations,
-final saves and process exit. Qualification probes and later audits/plotting are
-separate. The new FiLM's64final prediction arrays exactly match the accepted
-historical default; the new run supplies dense64case histories and direct cold
-clocks. The temporal modules contain2,248,450versus1,853,442stored model entries,
-so this single-initialization result does not establish an equal-capacity or
-cross-seed accuracy claim.
+![Optimized JVP convergence for FiLM and joint space-time queries](../../assets/pino-studies/particle_corrosion2d_optimized_time_fusion_convergence.png)
 
-The selected figures show phase, concentration and channel mean, with solid raw
-and log-LOWESS curves against **cold wall-clock seconds** and pointwise95%
-whole-geometry bootstrap intervals. Final64case log-KDEviolins use the same
-metric. Separate phase galleries show the first four fixed test cases at actual
-saved times0,0.2,0.5,0.8,1, with local-FEM interfaces overlaid. Editable PDF and
-PNG files, exact sources, checks and reproduction command are in the
-[completion and figure record](../../artifacts/ceramic_time_fusion_validation.json).
-[Experiment record](../../docs/tasks/archive/ceramic-time-fusion-comparison.md).
+Thin lines show the measured means and thick lines show log-LOWESS trends.
+Shading gives the pointwise 95% bootstrap interval over the 64 case
+trajectories for this training seed. Wall time includes startup, compilation,
+training, in-training evaluation, final saves and process exit.
+[Editable PDF](../../assets/pino-studies/particle_corrosion2d_optimized_time_fusion_convergence.pdf) · [Checkpoints, metrics and reproduction record](../../artifacts/pino_core_jvp_fusion_figures.json).
 
-![FiLM versus joint-query convergence over complete cold wall time](../../assets/pino-studies/particle_corrosion2d_time_fusion_convergence.png)
-
-All 41 observations use the same 64 local-FEM cases and equal-point space-time
-norms. Thin solid lines show raw means; thick solid lines show log-LOWESS
-(span 0.22). Shading is the pointwise 95% interval from 2,000 whole-case
-trajectory bootstrap draws, conditional on this monitored cohort and one
-initialization. [Editable PDF](../../assets/pino-studies/particle_corrosion2d_time_fusion_convergence.pdf).
-
-![Final phase, concentration and channel-mean error distributions for FiLM and joint query](../../assets/pino-studies/particle_corrosion2d_time_fusion_distribution.png)
-
-Final 20k weights, 64 samples. The third panel averages the two channel errors
-within each sample; no spatial or temporal quadrature weights are used.
-Violins use log-error KDE and quartiles; tails are fitted density, not additional
-observations. [Editable PDF](../../assets/pino-studies/particle_corrosion2d_time_fusion_distribution.pdf).
-[Selected assets and reproduction](../../artifacts/pino_time_fusion_figures.json).
+[Earlier architecture comparison](../../artifacts/ceramic_time_fusion_validation.json).
 
 ### Time-derivative accuracy
 
@@ -284,20 +252,43 @@ The opt-in `configs/train_fixed_geometry.py` sets
 `operator.geometry_sampling='fixed_library'`. Geometry identities remain fixed;
 the existing background spatial-refresh clock, complete core/halo rows, prescribed
 IC sampling and time resampling remain enabled. The production default continues
-to replace geometries. The study uses nested64/128/256/512geometry banks,
-20ksteps and64local-FEM monitoring cases; only library size changes between arms.
-Final statistics use the per-sample channel mean of equal-point space-time norms,
-with one sample standard deviation across test inputs. Final channel means are
-5.20%,32.79%,32.48%,and32.79% respectively. The three larger banks did not converge
-well in this initialization; the input/metric audits passed, but the cause of
-poor convergence is unresolved. These results do not establish that larger
-libraries generally harm generalization. The rolling-geometry default is unchanged.
-[Completed study](../../docs/tasks/archive/fixed-condition-library-size.md) and
-[final statistics/figure provenance](../../artifacts/fixed_condition_library_results.json).
+to replace geometries.
 
-The library-size graph is no longer displayed here. All historical outcomes and direct inputs remain in the linked record.
+The 20,000-update study compared four nested geometry libraries with two online
+rolling runs. Every run used width 256, Adam, adaptive causal weighting and
+refreshed spatial cores and halos. At each evaluation, all runs used the same
+64 local-FEM geometries held out from the training inputs. The table reports
+the final checkpoint and the sample standard deviation of the channel mean.
 
-Training stability is explicitly deferred in [TODO](../../docs/TODO.md#ceramic-corrosion-training-stability-across-geometry-libraries).
+| Geometry sampling | Phase | Concentration | Channel mean ± sample SD |
+|---|---:|---:|---:|
+| Fixed, 32 | 4.1560% | 4.9679% | 4.5620% ± 0.8216 pp |
+| Fixed, 64 | 3.7566% | 4.5345% | 4.1456% ± 0.5635 pp |
+| Fixed, 128 | 3.4831% | 4.2214% | 3.8523% ± 0.5028 pp |
+| Fixed, 256 | 3.3608% | 4.0743% | 3.7175% ± 0.4741 pp |
+| Rolling, seed 42 | 3.5760% | 4.3319% | 3.9539% ± 0.5363 pp |
+| Rolling, seed 44 | 3.6320% | 4.4045% | 4.0182% ± 0.5089 pp |
+
+![Final errors for four fixed geometry libraries and two rolling runs](../../assets/pino-library-size/particle_corrosion2d_library_size_error.png)
+
+Each shaded band spans one sample standard deviation across geometries.
+[Editable PDF](../../assets/pino-library-size/particle_corrosion2d_library_size_error.pdf).
+
+The fixed-library mean fell from 4.5620% to 3.7175% as the library grew from
+32 to 256 geometries. The seed-42 rolling run sampled 380 distinct geometries
+through 64 slots. All fixed sizes used seed 42. The 32-geometry run restarted
+cold on an RTX 4090 after a disconnect. The other fixed runs and seed-42 rolling
+run used an RTX 4080 SUPER. The seed-44 rolling run used an RTX 4090.
+[Final per-geometry errors and figure provenance](../../artifacts/ceramic_library20k_results.json).
+
+A matched seed-44 repeat on both GPUs extended the rolling runs from 20,000 to
+30,000 updates, preserving the optimizer and sampling state. On the same 64 FEM
+geometries, the mean fell from **4.0182% to 3.8433%** on the RTX 4090 and from
+**4.1818% to 3.9129%** on the RTX 4080 SUPER. On the 4090, 56 of 64 geometries
+improved. Cold states and sampled inputs matched across devices, which used
+different drivers. [Per-device and per-case results](../../artifacts/ceramic_gpu_repeat_results.json) · [Continuation checks](../../artifacts/ceramic_rolling30k_results.json).
+
+[Earlier non-causal fixed-library experiment](../../artifacts/fixed_condition_library_results.json).
 
 ### Physical outputs and residuals
 

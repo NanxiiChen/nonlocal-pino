@@ -25,16 +25,16 @@ schematic, not solver predictions.
 
 | Main example | What varies between samples | Physical model / horizon | Representative phase relative L2 | Reference / evaluation scope |
 |---|---|---|---:|---|
-| [Ice melting 3D](examples/icemelting3d/README.md#pino-overview) | Initial ellipsoid axes, center and rotation | Driven Allen–Cahn, 5 s |0.100% pooled; 0.171% terminal | Native nonlocal, 8 held-out inputs; historical 5k model separately checked against local FEM |
+| [Ice melting 3D](examples/icemelting3d/README.md#pino-overview) | Initial ellipsoid axes, center and rotation | Driven Allen–Cahn, 5 s | 0.1002% pooled / 0.1711% terminal | Native nonlocal, 8 held-out inputs; historical 5k model separately checked against local FEM |
 | [Electropolish 2D](examples/electropolish2d/README.md#pino-overview) | Initial rough metal/electrolyte interface | Coupled KKS AC/CH, 5 s | 1.547% pooled; 1.326% terminal | Independent local FD101, 64 unseen inputs |
-| [Spinodal 2D](examples/confined_ch2d/README.md#pino-overview) | Positions and radii of two impermeable holes | Confined Cahn–Hilliard, T=3 | **4.687% pooled; 4.782% terminal** | Independent local FEM, 64 new acceptance geometries; 44/64 below 5% |
-| [Two-phase flow 2D](examples/channel_nsch2d/README.md#pino-overview) | Independent smooth upper/lower channel profiles | Fully coupled incompressible NS–CH, T=6 |1.643% pooled; 2.196% terminal | Independent local FEM, 3 reused reserved geometries |
+| [Spinodal 2D](examples/confined_ch2d/README.md#independent-fem-generalization) | Positions and radii of two impermeable holes | Confined Cahn–Hilliard, T=3 | **4.6871% pooled / 4.7824% terminal** | Independent local FEM, 64 new acceptance geometries; 44/64 below 5% |
+| [Two-phase flow 2D](examples/channel_nsch2d/README.md#pino-overview) | Independent smooth upper/lower channel profiles | Fully coupled incompressible NS–CH, T=6 | 1.6435% pooled / 2.1961% terminal | Independent local FEM, 3 reused reserved geometries |
 | [Ceramic-particle corrosion 2D](examples/particle_corrosion2d/README.md) | Positions, sizes and shapes of six inert particles around a fixed pit | Coupled KKS AC/CH, 350 s | **2.905% pooled / 5.436% terminal** | Local P1 FEM, 4 development geometries; current default also validated on 64 held-out cases below |
 
 These are means of per-sample errors from the selected final checkpoints, not
 one common benchmark. Targets, quadratures and evaluation populations differ;
 the example READMEs give the definitions, auxiliary-field errors, limitations,
-direct checkpoints and **3–4 sample evolution figures**. Small reused geometry
+direct checkpoints and representative field plots. Small reused geometry
 cohorts do not establish population or cross-seed accuracy. Spinodal remains
 in the existing `confined_ch2d` directory; the full NS–CH operator is
 `channel_nsch2d`, distinct from the prescribed-flow `twophase2d` pilot.
@@ -43,7 +43,7 @@ in the existing `confined_ch2d` directory; the full NS–CH operator is
 |---|---|---|
 | Melting |3D initial volume -> patch tokens -> query cross-attention | Adam 10,000, B16; hard IC; tanh latent residual; background rolling core+halo pool |
 | Electropolish | 2D initial image -> patch tokens -> spatial cross-attention -> time FiLM | Adam 10,000, width 96, B8, 16 shared times; original AC/CH + soft IC/BC, five balanced losses; background rolling core+halo pool |
-| Spinodal | Boundary and domain-function point streams -> normalized cross-attention | Cold SOAP 20k coarse +14k fine, width384, B16; online1024-slot geometry pool; time JVP; hard IC/mass and eliminated chemical potential |
+| Spinodal | Boundary and domain-function point streams -> normalized cross-attention | Cold SOAP, width 384, batch 16, 20k coarse then 14k fine updates, 1,024 rolling geometry slots, time JVP, prescribed initial phase and conserved mass |
 | Two-phase flow | Boundary and domain-function point streams -> normalized cross-attention | SOAP 20000, width 192, B8; lr 1e-3 to 1e-5; 36 random times in two18-time blocks; online rolling geometry pool; hard flow/initial data; integral spatial derivatives, time JVP and fixed residual normalization |
 | Ceramic-particle corrosion | Boundary and initial-field point streams with coordinate-only queries | Adam 20,000, width 256, B4, 32 random times; rolling geometry/core+halo; original five balanced losses; time JVP; fixed-linear parameter adjoints and autotuning off |
 
@@ -56,7 +56,7 @@ constructed **operators/known inputs**, without solving training trajectories.
 
 Melting uses a background rolling spatial pool with 256 cores and 32 initial
 sets, trained cold for 10,000 Adam updates. Its selected final model gives
-0.100% pooled and 0.171% terminal phase L2 on eight native-reference inputs.
+0.1002% pooled and 0.1711% terminal phase L2 on eight native-reference inputs.
 The paired fixed-pool run gives 0.120% and 0.113%; late checkpoints fluctuate.
 The [case comparison](examples/icemelting3d/README.md#spatial-sampling-controls)
 records this endpoint dependence and the reused test cohort.
@@ -109,24 +109,22 @@ The separate local CG2 case005 gives 0.1928% / 0.1208% / 0.0671%; it is not a 64
 study. Cold times are 6.89 / 10.37 / 7.35 minutes. Both reference scopes, component
 figures and timing limitations are reported without changing the SOTA defaults.
 
-The [Spinodal spatial-method comparison](examples/confined_ch2d/README.md#spatial-method-accuracy-and-cost)
-contains matched final 50k Nonlocal/FEM PINO controls on eight reused geometries,
-with all 101 evaluations against independently refined local FEM. Phase errors
-are 31.9216% / 5.5838%; against the native nonlocal reference, the same equal-node
-metric gives 4.5990% / 29.3864%. The numerical references themselves differ by
-31.9633% in phase. Native fitting accuracy therefore does not establish local-PDE
-accuracy in this finite-horizon case. Complete cold times are 2.2464 / 1.9035 h
-on the same GPU. Local AD was omitted after the user reviewed its resource cost;
-no final AD accuracy is claimed. The original SOTA recipe remains unchanged.
-The subsequent [online coarse-to-fine study](examples/confined_ch2d/README.md#independent-fem-generalization)
-uses a calibrated compact graph and evaluates a frozen width384 JVP model on64
-new independent FEM geometries: mean4.6871%,P95 9.0438%,worst11.9636%,44/64below5%.
-On the same64, the historical fixed-pool model gives5.0250%mean. The paired
-gain is only0.3379percentage points with a95%interval spanning zero; this
-does not establish stable superiority or an all-case5%guarantee. Online
-rolling remains the shared workflow preference across examples.
+The Spinodal PINO trained from a cold start for 5 h 58 min on rolling geometries.
+On 64 new geometries held out from training and checkpoint selection, its mean
+space-time phase error against independent FEM was **4.6871%** (95% bootstrap
+interval 4.1927–5.2217%). The 95th percentile was 9.0438%, the worst case
+was 11.9636%, and 44 of 64 cases fell below 5%. The fixed-pool control averaged
+5.0250% on the same cases. The 95% interval for the paired mean gain of
+0.3379 percentage points spans zero.
+[64-case FEM evaluation](examples/confined_ch2d/README.md#independent-fem-generalization).
 
-![All64 paired FEM phase errors for the fixed-pool and online coarse-to-fine models](assets/pino-spinodal-online/confined_ch2d_online_comparison.png)
+On six matched geometries, changing the spatial graph reduced the mean phase
+error of **direct nonlocal integration** against FEM from **31.73% to 2.07%**.
+The original 50k PINO study used eight development geometries and the earlier
+graph. [Direct-solver study](docs/tasks/archive/spinodal-spatial-only-bdf.md#compact-direct-controls)
+· [Historical eight-case tables and figures](https://github.com/NanxiiChen/nonlocal-pino/blob/7f45d1e8fb617519bcbd642c8489b9daa631507b/examples/confined_ch2d/README.md#spatial-method-accuracy-and-cost).
+
+![All 64 paired FEM phase errors for the fixed-pool and online coarse-to-fine models](assets/pino-spinodal-online/confined_ch2d_online_comparison.png)
 
 [Editable comparison PDF](assets/pino-spinodal-online/confined_ch2d_online_comparison.pdf) ·
 [Independent FEM/PINO fields](assets/pino-spinodal-online/confined_ch2d_online_fields.png) ·
@@ -138,41 +136,19 @@ parent-process timing is reported separately from warmed update costs.
 [Direct timing provenance](artifacts/pino_training_wall_costs.json) records GPU
 identity and the approximate historical channel interval.
 
-The [Electropolish temporal-control study](examples/electropolish2d/README.md#controlled-time-feature-fusion-study)
-keeps nonlocal derivatives and compares spatial attention with decoder FiLM to
-joint space-time queries. Final 10k / 64 local-FD phase errors are 1.9713% versus 2.0577%,
-with channel means 2.1638% versus 2.2549%. Cold times are 15.63 versus 23.65 minutes,
-warm inclusive medians 64.61 versus 105.76 ms, and active peaks 12.03 versus 32.45 GiB.
-These models have different temporal capacities; one initialization supports
-close accuracy here, with lower measured training cost for spatial attention/FiLM.
+The [Electropolish temporal comparison](examples/electropolish2d/README.md#controlled-time-feature-fusion-study) uses optimized time JVP. FiLM and joint query give **1.692% / 1.579%** mean error and **20.67 / 34.20 min** of complete cold wall time.
 
-The [Melting temporal control](examples/icemelting3d/README.md#controlled-time-feature-fusion-study)
-finds a different accuracy tradeoff: FiLM/joint-query phase means are
-0.2860% / 0.0935% on the 64 native references, and 0.1928% / 0.1302% on the
-separate local CG2 case005. Cold costs are 6.89 / 14.99 minutes, warm inclusive
-medians 15.81 / 60.44 ms, and active peaks 1.45 / 9.36 GiB. Both cases favor FiLM
-on measured training cost; final accuracy depends on the case. All controls
-use nonlocal derivatives, one initialization, final 10k weights and complete
-64-case histories, with temporal-capacity and reference qualifications explicit. The selected temporal convergence plots use
-elapsed wall-clock seconds from cold launch, including initialization, compilation,
-in-training evaluation and final process completion; raw errors are unchanged.
+The [Ceramic temporal comparison](examples/particle_corrosion2d/README.md#controlled-time-feature-fusion-study) uses optimized time JVP. FiLM and joint query give **4.083% / 3.978%** mean error and **47.60 / 170.14 min** of complete cold wall time. Both Ceramic runs use adaptive causal weighting.
 
-The [Ceramic temporal control](examples/particle_corrosion2d/README.md#controlled-time-feature-fusion-study)
-extends this test to two-stream geometry conditioning and rolling geometry/core-halo
-inputs. Final 20k FiLM/joint-query channel means are **4.0902% / 4.4832%** on
-64 common local-FEM cases. Complete cold times are **2629.49 / 12475.49 s** on
-the same physical GPU: FiLM is **4.74 times as fast** in this paired run.
-All 41 records use equal-point full-space-time norms and direct parent clocks.
-Temporal capacities differ; defaults remain FiLM. The README and website share
-the selected convergence/violin PDF and PNG pairs.
+The separate [Melting temporal control](examples/icemelting3d/README.md#controlled-time-feature-fusion-study) reports 10k FiLM and joint-query phase errors of 0.2860% and 0.0935% on the 64 native references, and 0.1928% and 0.1302% on the local CG2 case. The complete cold wall times are 6.89 and 14.99 min.
 
-The five approved publication main figures are collected in
-[assets/pino-main](assets/pino-main/README.md), with170mmeditable PDF originals,
+The five original field galleries are collected in
+[assets/pino-main](assets/pino-main/README.md), with 170 mm editable PDF originals,
 matching PNG previews and [direct source/configuration records](artifacts/pino_main_figures.json).
 Each shows **Best / Middle / Worst** samples ranked by equal-point, phase-only
 relative L2 over the full space-time evaluation grid. The respective cohorts
-contain64melting shapes,64electropolish profiles,8spinodal geometries,3reserved
-channels and 64ceramic geometries. Middle is the lower central actual sample.
+contain 64 melting shapes, 64 electropolish profiles, 8 historical Spinodal
+geometries, 3 reserved channels and 64 ceramic geometries. Middle is the lower central actual sample.
 Colors show predicted phase; reference interfaces and instantaneous spatial phase
 errors are overlaid. These panel and ranking metrics differ from the channel-
 average metric used for the comparison distributions. Original field checkpoints
@@ -191,8 +167,8 @@ XLA_PYTHON_CLIENT_MEM_FRACTION=0.97 python -m examples.channel_nsch2d.train
 
 The Spinodal command above retains the historical production recipe; the current compact rolling study has [separate exact commands](docs/tasks/archive/spinodal-online-cold-jvp.md).
 
-The channel default uses the qualified96 GB GPU preset (~83.50 GiB active memory,
-9.16h training). Its README also records historical smaller-memory controls
+The channel default used 83.50 GiB of peak active memory on a 96 GB GPU. Its
+trainer recorded 9.16 h, and the complete process took approximately 9.18 h. Its README also records historical smaller-memory controls
 with different time-sampling/budget settings. The other three commands explicitly select PINO; their
 no-argument `train.py` entries retain single-IVP PINN defaults. All launchers
 create fresh runs. Existing evaluation banks and direct artifact paths must be
@@ -200,9 +176,9 @@ available; reference preparation commands are in each example.
 
 The ceramic-particle **SOTA training default** selects the six-particle width-256
 nonlocal recipe with rolling inputs and fixed-linear parameter adjoints. Its
-canonical cold 20k validation gives 4.09% channel-mean space-time relative error
-on 64 held-out local-FEM cases: phase 3.70%, concentration 4.48% (one paired
-initialization). This metric differs from the four-case quadrature-weighted
+canonical cold 20k validation gives 4.0902% channel-mean space-time relative error
+on 64 held-out local-FEM cases, with phase error 3.6965% and concentration
+error 4.4839% for the tested initialization. This metric differs from the four-case quadrature-weighted
 overview above. Training takes 42.72 min on RTX PRO 6000 Blackwell. Its
 input preparation and launch commands are in the [corrosion run guide](examples/particle_corrosion2d/README.md#run-the-documented-case).
 
@@ -333,11 +309,23 @@ The standalone plot shows means ± one across-sample SD. All are final 15k weigh
 with one paired initialization; no universal monotonicity/online advantage follows.
 [Data, reviewed figure and reproduction](artifacts/electropolish_library15k_results.json).
 
-The [15k time-feature comparison](examples/electropolish2d/README.md#controlled-time-feature-fusion-study)
-uses the completed online FiLM baseline and a matched cold joint(x,t)query run.
-Its convergence axis includes full cold training time, with final 64-case violins.
+The Ceramic 20k study used nested libraries of 32, 64, 128 and 256 geometries.
+Mean phase/concentration errors on 64 local-FEM cases were 4.5620%, 4.1456%,
+3.8523% and 3.7175%, respectively. Two rolling runs gave 3.9539% and 4.0182%.
+The repeat used a different seed and GPU. Continuing the second run to 30k
+updates gave 3.8433%.
+[Ceramic library comparison](examples/particle_corrosion2d/README.md#fixed-geometry-library-size-study)
+· [20k data](artifacts/ceramic_library20k_results.json)
+· [30k continuation](artifacts/ceramic_rolling30k_results.json).
 
-[Ceramic library stability](examples/particle_corrosion2d/README.md#fixed-geometry-library-size-study)
-remains [deferred](docs/TODO.md): the earlier 20k means 5.20/32.79/32.48/32.79%
-are retained in the historical record, without a library-size figure here.
-Production defaults are unchanged.
+## Time-derivative comparisons
+
+At 15k updates, continuous-time JVP gave a mean phase/concentration error of
+1.4514% across 64 Electropolish profiles with local finite-difference references.
+At 10k updates on 64 Melting ellipsoids with direct nonlocal references,
+JVP gave 0.1418% phase error and BDF2 with 200 intervals gave 0.0766%.
+The reports give the results and costs for all six time-derivative settings
+and the separate Ceramic comparison against local FEM.
+[Electropolish](https://nanxiichen.github.io/nonlocal-pino/electropolish.html#time-derivative-comparison)
+· [Melting](https://nanxiichen.github.io/nonlocal-pino/ice-melting.html#time-derivative-comparison)
+· [Ceramic](https://nanxiichen.github.io/nonlocal-pino/particle-corrosion.html#time-derivative-accuracy).

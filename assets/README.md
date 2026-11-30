@@ -1,7 +1,8 @@
 # README figures
 
-`pino/` contains six representative evolution figures used by the PINO
-example READMEs:
+The six original PINO evolution figures are stored in `pino/`. For the current
+case displays, see the [ranked galleries](pino-main/README.md) and the
+[Spinodal FEM64 figures](pino-spinodal-online/README.md).
 
 | Figure | Example |
 |---|---|
@@ -95,9 +96,10 @@ distinguish the two cohorts/weightings; full arrays and alternate renders stay e
 Completed three-method comparisons additionally use
 `pino-studies/<example>_three_method_convergence` and `_distribution` PNG/PDF
 pairs. Channel, Electropolish and Melting total510,654/345,294/215,873bytes.
-Spinodal adds262,400bytes with explicit `_nonlocal_fem_` filenames after the
-user-authorized AD omission: two final50k models, eight common local-FEM cases
-and101actual histories. The four cases total1,334,221bytes across sixteen files.
+The archived Spinodal `_nonlocal_fem_` figures add 262,400 bytes. They cover
+two 50k models and 101 evaluations on eight development geometries. The
+[original tables and figures](https://github.com/NanxiiChen/nonlocal-pino/blob/7f45d1e8fb617519bcbd642c8489b9daa631507b/examples/confined_ch2d/README.md#spatial-method-accuracy-and-cost)
+document that experiment. The four cases total1,334,221bytes across sixteen files.
 The separate
 collection budget is4MiB for channel, Electropolish, Melting and Spinodal combined,
 with1MiBper file; only completed, independently audited results are included.
@@ -107,16 +109,19 @@ fonts, commands and exact byte counts. Full histories/bootstrap arrays stay in
 the referenced external provenance. The website copies these same files;
 older two-method figures and their separate budgets remain unchanged.
 
-Temporal controls use `pino-studies/<example>_time_fusion_convergence` and
-`_distribution` PDF/PNG pairs, with a separate2MiBcombined/1MiBper-file budget.
-The [temporal publication record](../artifacts/pino_time_fusion_figures.json)
-accepts only audited final10k/64case Electropolish and Melting comparisons.
-The selected Electropolish/Melting sets total294,876/184,109bytes,
-combined479,695bytes across eight files.
-It records shared backbone/input checks, different time-module capacities,
-direct sources and resources; an empty case list means no figures selected yet.
-The same files are copied into the local website without including raw arrays
-or weights. See the [comparison guide](../docs/PINO_COMPARISON_FIGURES.md).
+The current optimized time-JVP figures compare decoder FiLM with joint space-time
+queries for Electro and Ceramic. The 15k Electropolish runs use 64 local-FD
+profiles. The 20k Ceramic runs use 64 local-FEM geometries and adaptive causal
+weighting. Each figure plots measured error against full cold wall time.
+[Electropolish figure](pino-studies/electropolish2d_optimized_time_fusion_convergence.png) ·
+[Ceramic figure](pino-studies/particle_corrosion2d_optimized_time_fusion_convergence.png) ·
+[Figure and timing data](../artifacts/pino_core_jvp_fusion_figures.json).
+
+The separate Melting 10k comparison uses 64 native nonlocal references.
+Its figures and the earlier Electropolish and Ceramic temporal comparisons
+are recorded in the [original temporal figure manifest](../artifacts/pino_time_fusion_figures.json).
+The [fixed and rolling input library figures](pino-library-size/README.md)
+show how the number of training profiles or geometries affects each case.
 
 `pino-comparisons/` contains two final-weight error distributions and two
 physical-field sheets, separate from the selected SOTA figures above.
@@ -279,19 +284,21 @@ provides exact bytes and shared README/site paths; the
 [reproduction record](../artifacts/channel_fem_comparison_figures.json) includes
 the CPU-only command, direct inputs, all plotted values and font checks.
 
-The two time-fusion convergence PNG/PDF pairs now use cold elapsed wall time.
-The unchanged metric observations and clock reconstruction are recorded in
-[`pino_time_fusion_wall_clock.json`](../artifacts/pino_time_fusion_wall_clock.json);
-prior step-axis provenance remains in the temporal publication manifest.
+The [original temporal wall clocks](../artifacts/pino_time_fusion_wall_clock.json)
+record the launch-to-exit timing for the earlier temporal comparisons.
 
 ## Online Spinodal independent FEM64 figures
 
-The current online coarse/fine result has three shared PDF/PNG pairs under
-`assets/pino-spinodal-online/`: independent FEM/PINO/error fields, all64 paired
-model errors and two native progress monitors. Their separate budget is2MiB
-combined and1MiBper file; the six selected files total1,634,476bytes.
-The [publication manifest](../artifacts/spinodal_online_publication.json)
-records complete settings, fixed64cohort, all numerical sources, font audits
-and byte hashes. `scripts/publish_spinodal_online.py` recomputes raw errors
-and copies the approved files; the website verifies statistics and hashes.
-Historical main figures and their approved budgets are preserved.
+The [three PDF/PNG pairs](pino-spinodal-online/README.md) cover the independent
+FEM and PINO phase fields, the paired errors on all 64 new geometries and two
+native training monitors. The rolling PINO averaged 4.6871% phase error against
+FEM (44/64 below 5%, worst 11.9636%). A separate comparison on six reserved
+geometries found that the compact graph reduced the direct nonlocal solver's
+mean FEM gap from 31.73% to 2.07%.
+[Direct solver and refinement results](../docs/tasks/archive/spinodal-spatial-only-bdf.md#compact-direct-controls).
+
+The six files total 1,634,476 bytes, with a separate 2 MiB collection budget
+and 1 MiB limit per file. The [publication manifest](../artifacts/spinodal_online_publication.json)
+records the cohort, settings, numerical sources, font checks and file hashes.
+`scripts/publish_spinodal_online.py` recomputes the errors and copies the
+approved figures. The site build verifies the statistics and hashes.

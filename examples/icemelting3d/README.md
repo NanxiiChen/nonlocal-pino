@@ -104,6 +104,35 @@ replay check; CPU diagnostic predictions are excluded from this ranking.
 The [historical fixed5k 3D gallery](../../assets/pino/icemelting3d.png) remains
 available; it is not the model shown above.
 
+### Opt-in time-derivative control
+
+The completed comparison uses final 10k weights and one paired seed 42. For each
+of the 64 test ellipsoids, compute the physical phase relative L2 over all
+13,824 volume queries at the five saved times 0/0.25/0.5/0.75/1, then average
+samples. These are native nonlocal-graph references; this table is not an
+independent local-FEM or continuum accuracy certificate. The derived ice
+indicator and latent coordinate are excluded from the main metric.
+
+| Time derivative | Phase mean ± sample SD | Complete cold time (s) |
+|---|---:|---:|
+| JVP | 0.1418% ± 0.0277% | 780.9 |
+| BDF2, 25 intervals | 0.3891% ± 0.0691% | 818.5 |
+| BDF2, 50 intervals | 0.0905% ± 0.0176% | 795.0 |
+| BDF2, 100 intervals | 0.2358% ± 0.0506% | 800.2 |
+| BDF2, 150 intervals | 0.1888% ± 0.0191% | 854.3 |
+| BDF2, 200 intervals | 0.0766% ± 0.0195% | 768.4 |
+
+![Melting time-derivative accuracy and complete cold cost](../../assets/pino-time-derivatives/icemelting3d_time_derivatives.png)
+
+The graph uses raw error ratios and one sample standard deviation across the
+64 test cases. The horizontal JVP control has no assigned FD grid.
+[Editable 170 mm PDF](../../assets/pino-time-derivatives/icemelting3d_time_derivatives.pdf).
+
+The 200-interval run had the lowest phase error in this paired seed. All six
+cold process times include setup, compilation, training, evaluations and final
+writes on the same RTX 4080 SUPER. [Per-ellipsoid errors](../../artifacts/melting_time_derivative_results.json) ·
+[Time-derivative study](https://nanxiichen.github.io/nonlocal-pino/ice-melting.html#time-derivative-comparison).
+
 ### Run and reproduce
 
 ```bash

@@ -14291,3 +14291,8 @@ Relation: website-results-audit.
 ## 2026-11-30 — Verify the live case chapters at the deployed revision
 
 Pages deployed main 3329dca. The public overview and Spinodal chapter omit the superseded FEM tables and figures. All nine HTML pages and 62 linked PNG/PDF files matched the clean build. Retain the historical data link and the unsuccessful coarse BDF2 result in its own Ceramic study. The deployment receipt closes website-results-audit.
+
+## 2026-11-30 — Give the README and website the same historical Spinodal reference
+
+Point both current READMEs to the immutable eight-case comparison already linked by the website. Show the current rolling PINO on 64 previously unused geometries and the change in direct-solver error on six matched geometries. Keep experimental controls identifiable by cohort, metric and budget in the five example READMEs.
+Relation: readme-results-sync.

@@ -2,7 +2,7 @@
 
 ## Current state
 
-**Active task:** None.
+**Active task:** [Synchronize the public READMEs](tasks/readme-results-sync.md).
 
 The five-case results audit is published. The overview and Spinodal chapter
 display the FEM64 result and link the earlier eight-case comparison in the
