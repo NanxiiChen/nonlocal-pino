@@ -86,6 +86,13 @@ def library_data(bundle):
 
 
 def library_figure(data, output):
+    layouts = {
+        'electropolish2d': ('electropolish2d_library_size_error', 'Fixed initial-condition count', 'Online sampling'),
+        'particle_corrosion2d': ('particle_corrosion2d_library_size_error', 'Fixed geometry count', 'Rolling geometry'),
+    }
+    if data['example'] not in layouts:
+        raise ValueError('Unsupported library figure example')
+    filename, xlabel, rolling_label = layouts[data['example']]
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
@@ -99,21 +106,29 @@ def library_figure(data, output):
     means = np.array([r['mean'] for r in data['fixed']])
     spread = np.array([r['sample_std'] for r in data['fixed']])
     online = data['online']
+    repeat = data['rolling_repeat'] if 'rolling_repeat' in data else None
     if np.any(means - spread <= 0) or online['mean'] - online['sample_std'] <= 0:
         raise ValueError('Log-scale SD bands must remain positive; do not silently truncate')
-    base = output / 'electropolish2d_library_size_error'
+    if repeat is not None and repeat['mean']-repeat['sample_std'] <= 0:
+        raise ValueError('Repeat SD band must remain positive')
+    base = output / filename
     with matplotlib.rc_context(style()):
         fig, ax = plt.subplots(figsize=np.asarray(size) / 25.4)
         fig.subplots_adjust(left=.20, right=.97, bottom=.20, top=.91)
         ax.plot(counts, means, 'o-', color='#E64B35', lw=1.25, ms=4, mec='white', mew=.7, label='Fixed library')
         ax.fill_between(counts, means-spread, means+spread, color='#E64B35', alpha=.18, lw=0)
-        ax.axhline(online['mean'], color='#4DBBD5', lw=1.25, label='Online sampling')
+        ax.axhline(online['mean'], color='#4DBBD5', lw=1.25,
+                   label=rolling_label if repeat is None else 'Rolling (original)')
         ax.axhspan(online['mean']-online['sample_std'], online['mean']+online['sample_std'],
                    color='#4DBBD5', alpha=.18, lw=0)
+        if repeat is not None:
+            ax.axhline(repeat['mean'], color='#00A087', lw=1.25, label='Rolling (repeat)')
+            ax.axhspan(repeat['mean']-repeat['sample_std'], repeat['mean']+repeat['sample_std'],
+                       color='#00A087', alpha=.18, lw=0)
         ax.set_xscale('log', base=2)
         ax.set_xticks(counts, [str(x) for x in counts])
         log_axis(ax)
-        ax.set_xlabel('Fixed initial-condition count')
+        ax.set_xlabel(xlabel)
         ax.set_ylabel('Rel. L² error')
         ax.spines[['top', 'right']].set_visible(False)
         ax.legend(loc='upper right', handlelength=2)

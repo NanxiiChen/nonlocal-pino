@@ -213,6 +213,31 @@ more attention queries; parameter count alone does not determine memory or cost.
 [Direct checkpoint/configuration/figure provenance](https://github.com/NanxiiChen/nonlocal-pino/blob/main/artifacts/pino_time_fusion_figures.json)
 and [reproduction guide](https://github.com/NanxiiChen/nonlocal-pino/blob/main/docs/PINO_COMPARISON_FIGURES.md#nonlocal-time-feature-fusion-controls).
 
+## Time-derivative comparison
+
+Six cold runs used the same initialization, ellipsoid draws, spatial sampling
+and exact initial field for 10,000 updates each. The loss differentiated its
+latent field using either JVP or a uniform grid with backward Euler on the
+first interval and BDF2 thereafter. Each update sampled eight times. The
+reported error measures the physical phase against direct nonlocal solutions
+on 64 ellipsoids, at five times and 13,824 volume queries per geometry.
+
+| Time derivative | Mean phase error | Cold time |
+|---|---:|---:|
+| Continuous JVP | 0.1418% | 780.9 s |
+| BDF2, 25 intervals | 0.3891% | 818.5 s |
+| BDF2, 50 intervals | 0.0905% | 795.0 s |
+| BDF2, 100 intervals | 0.2358% | 800.2 s |
+| BDF2, 150 intervals | 0.1888% | 854.3 s |
+| BDF2, 200 intervals | 0.0766% | 768.4 s |
+
+BDF2 with 200 intervals had the lowest mean in this paired seed (0.0766%). The errors at 50, 100 and 150 intervals show that increasing the grid resolution did not consistently improve the trained network. Cold times include setup, compilation, training, evaluation and final writes on the same RTX 4080 SUPER.
+
+<figure>
+  <a href="assets/icemelting3d_time_derivatives.png"><img src="assets/icemelting3d_time_derivatives.png" width="2007" height="755" alt="Final error across 64 cases and cold training time for JVP and five BDF2 time grids"></a>
+  <figcaption>Shading gives one sample standard deviation across geometries. The JVP baseline samples continuous time. <a href="assets/icemelting3d_time_derivatives.pdf">Editable PDF</a> · <a href="https://github.com/NanxiiChen/nonlocal-pino/blob/main/artifacts/melting_time_derivative_results.json">Per-case errors and timing records</a>.</figcaption>
+</figure>
+
 ## Implementation and reproduction
 
 | Component | Selected setting |

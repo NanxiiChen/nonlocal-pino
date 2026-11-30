@@ -75,11 +75,12 @@ external and are linked through the completion provenance.
 
 KaTeX renders standard LaTeX expressions at build time to HTML and MathML.
 
-The completed fixed-library comparison shares one PDF/PNG pair from
-`assets/pino-library-size/` across the Electropolish and Ceramic chapters.
-The builder checks eight final-budget records,64test cases and a separate256KiB
-asset budget against `artifacts/fixed_condition_library_results.json`. All poor
-convergence outcomes remain visible. New15kcontrols are labelled pending.
+The Electropolish and Ceramic chapters each display a fixed-library study with
+its own training budget, rolling controls and 64-case evaluation. The build
+checks their published manifests and copies the corresponding PNG/PDF pairs.
+The two chapters also use the optimized time-JVP architecture comparisons.
+The Electro, Melting and Ceramic time-derivative studies retain their own
+cohorts, metrics and training costs.
 
 The generated site loads its math fonts locally. [KaTeX API](https://katex.org/docs/api)
 
@@ -100,8 +101,7 @@ pairs live in `assets/pino-spinodal-online/`; the separate2MiBcollection and
 per-file1MiBlimits do not alter earlier publication budgets. The builder's
 `spinodal-publication.mjs` checks all64raw scalar errors, paired statistics,
 reference gates, model identity and asset byte hashes using
-`artifacts/spinodal_online_publication.json`. The old native8gallery and50k
-spatial-method controls remain clearly labeled historical results.
+`artifacts/spinodal_online_publication.json`. The eight-case native gallery is labeled historical. The chapter links to the original 50k comparison in the archive.
 
 The current mean4.6871%does not imply every geometry is below5%;20/64exceed
 that value. The paired mean gain is uncertain. Case text, README and overview

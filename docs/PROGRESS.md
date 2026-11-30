@@ -2,7 +2,7 @@
 
 ## Current state
 
-**Active task:** None.
+**Active task:** [Publish the audited technical report](tasks/website-results-audit.md).
 
 The current online Spinodal result is published in README and the technical
 report: independent FEM64 mean 4.6871%, worst 11.9636%, and 44/64 below 5%,

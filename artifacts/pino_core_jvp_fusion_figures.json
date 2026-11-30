@@ -1,0 +1,118 @@
+{
+  "status": "passed",
+  "schema": "pino_core_jvp_fusion_v1",
+  "cases": [
+    {
+      "example": "electropolish2d",
+      "budget": 15000,
+      "observations": 61,
+      "test_count": 64,
+      "causal": false,
+      "reference": "/root/autodl-tmp/tf-logs/electropolish2d/electro-core-jvp-20261120-01-film-core/local_monitor.json",
+      "seed": 42,
+      "gpu": "GPU-3293409c-4dd5-a795-b9f0-45295fff5ef9, NVIDIA RTX PRO 5000 72GB Blackwell, 73415 MiB, 595.104.02",
+      "provenance": "/root/autodl-tmp/tf-logs/electro-core-jvp-20261120-01/figures/provenance.json",
+      "arms": [
+        {
+          "method": "decoder_film",
+          "run": "/root/autodl-tmp/tf-logs/electropolish2d/electro-core-jvp-20261120-01-film-core",
+          "checkpoint": "/root/autodl-tmp/tf-logs/electropolish2d/electro-core-jvp-20261120-01-film-core/model_final.eqx",
+          "configuration": "/root/autodl-tmp/tf-logs/electropolish2d/electro-core-jvp-20261120-01-film-core/config.json",
+          "journal": "/root/autodl-tmp/tf-logs/electro-core-jvp-20261120-01/journal.json",
+          "monitor": "/root/autodl-tmp/tf-logs/electropolish2d/electro-core-jvp-20261120-01-film-core/local_metrics.jsonl",
+          "independent_reload": "/root/autodl-tmp/tf-logs/electro-core-jvp-20261120-01/reloaded-film-core/result.json",
+          "final_channel_means": [
+            0.01537784437872653,
+            0.01846106971275654
+          ],
+          "final_mean": 0.016919457045741534,
+          "cold_seconds": 1239.902208806,
+          "peak_active_gib": 7.732774019241333
+        },
+        {
+          "method": "joint_query",
+          "run": "/root/autodl-tmp/tf-logs/electropolish2d/electro-core-jvp-20261120-01-joint-core",
+          "checkpoint": "/root/autodl-tmp/tf-logs/electropolish2d/electro-core-jvp-20261120-01-joint-core/model_final.eqx",
+          "configuration": "/root/autodl-tmp/tf-logs/electropolish2d/electro-core-jvp-20261120-01-joint-core/config.json",
+          "journal": "/root/autodl-tmp/tf-logs/electro-core-jvp-20261120-01/journal.json",
+          "monitor": "/root/autodl-tmp/tf-logs/electropolish2d/electro-core-jvp-20261120-01-joint-core/local_metrics.jsonl",
+          "independent_reload": "/root/autodl-tmp/tf-logs/electro-core-jvp-20261120-01/reloaded-joint-core/result.json",
+          "final_channel_means": [
+            0.014322232764032428,
+            0.017262219186534013
+          ],
+          "final_mean": 0.01579222597528322,
+          "cold_seconds": 2051.951824181,
+          "peak_active_gib": 17.114311456680298
+        }
+      ],
+      "figure": {
+        "png": "assets/pino-studies/electropolish2d_optimized_time_fusion_convergence.png",
+        "pdf": "assets/pino-studies/electropolish2d_optimized_time_fusion_convergence.pdf",
+        "bytes": {
+          "png": 85428,
+          "pdf": 22150
+        }
+      }
+    },
+    {
+      "example": "particle_corrosion2d",
+      "budget": 20000,
+      "observations": 41,
+      "test_count": 64,
+      "causal": true,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/manifest.json",
+      "seed": 42,
+      "gpu": "GPU-3293409c-4dd5-a795-b9f0-45295fff5ef9, NVIDIA RTX PRO 5000 72GB Blackwell, 73415 MiB, 595.104.02",
+      "provenance": "/root/autodl-tmp/tf-logs/ceramic-core-jvp-causal-joint-20261120-01/figures/provenance.json",
+      "arms": [
+        {
+          "method": "decoder_film",
+          "run": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-core-jvp-causal-20261120-01-film",
+          "checkpoint": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-core-jvp-causal-20261120-01-film/model_final.eqx",
+          "configuration": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-core-jvp-causal-20261120-01-film/config.json",
+          "journal": "/root/autodl-tmp/tf-logs/ceramic-core-jvp-causal-20261120-01/journal.json",
+          "monitor": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-core-jvp-causal-20261120-01-film/metrics.jsonl",
+          "independent_reload": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-core-jvp-causal-20261120-01-film/final_inference_validation.json",
+          "final_channel_means": [
+            0.03692174912549943,
+            0.044737005722674326
+          ],
+          "final_mean": 0.04082937742408688,
+          "cold_seconds": 2855.893866272,
+          "peak_active_gib": 11.649238586425781
+        },
+        {
+          "method": "joint_query",
+          "run": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-core-jvp-causal-joint-20261120-01-joint",
+          "checkpoint": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-core-jvp-causal-joint-20261120-01-joint/model_final.eqx",
+          "configuration": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-core-jvp-causal-joint-20261120-01-joint/config.json",
+          "journal": "/root/autodl-tmp/tf-logs/ceramic-core-jvp-causal-joint-20261120-01/journal.json",
+          "monitor": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-core-jvp-causal-joint-20261120-01-joint/metrics.jsonl",
+          "independent_reload": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-core-jvp-causal-joint-20261120-01-joint/final_inference_validation.json",
+          "final_channel_means": [
+            0.035968763903487765,
+            0.04358178972028089
+          ],
+          "final_mean": 0.03977527681188433,
+          "cold_seconds": 10208.503341003,
+          "peak_active_gib": 31.846492767333984,
+          "early_growth": {
+            "time": 0.1,
+            "reference_mean_ratio": 1.3452207629358637,
+            "prediction_mean_ratio": 1.3240319918957713,
+            "predicted_retractions": 0
+          }
+        }
+      ],
+      "figure": {
+        "png": "assets/pino-studies/particle_corrosion2d_optimized_time_fusion_convergence.png",
+        "pdf": "assets/pino-studies/particle_corrosion2d_optimized_time_fusion_convergence.pdf",
+        "bytes": {
+          "png": 63257,
+          "pdf": 21486
+        }
+      }
+    }
+  ]
+}

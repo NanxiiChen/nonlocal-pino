@@ -14277,3 +14277,13 @@ drafts remain intact. A documentation-only follow-up records verification
 and closes the task; no further experiment, default change or publication
 remains queued.
 Relation: spinodal-online-publication.
+
+## 2026-11-30 — Archive the historical Spinodal FEM display
+
+The overview still presents the original eight-case comparison as a current result. Feature the frozen online model on 64 independent FEM geometries, explain the spatial improvement using the matched six-case direct integrations, and link the historical eight-case data for reproduction. Showing the old tables and plots alongside current performance obscures which graph and cohort they measure.
+Relation: spinodal-website-historical-fem.
+
+## 2026-11-30 — Publish case results with the model, metric and evaluation cohort
+
+Use accepted results from completed studies for the report. Keep the selected production recipe distinct from comparison runs, and keep the numerical sources and published figure pairs alongside the new results. The user authorized a main push and live verification of the Spinodal correction and other stale results.
+Relation: website-results-audit.

@@ -34,7 +34,7 @@ $$
 w_0=1,\qquad w_k=\exp\!\left(-\epsilon_c\sum_{i<k}\ell_i\right).
 $$
 
-All five selected recipes use their documented objectives with causal weighting disabled. See the [shared controller](https://github.com/NanxiiChen/nonlocal-pino/blob/main/src/nonlocal_pinn/training/causal.py) for its adaptation rule.
+The default recipes disable causal weighting. The optimized Ceramic FiLM and joint-query comparison enables adaptive causal weighting in both runs. See the [shared controller](https://github.com/NanxiiChen/nonlocal-pino/blob/main/src/nonlocal_pinn/training/causal.py) for its adaptation rule.
 
 ## Validation protocol
 
@@ -54,18 +54,15 @@ Direct nonlocal integration holds the spatial model fixed and checks temporal re
 
 ## Current Spinodal online schedule
 
-The current Spinodal study starts with random weights and fresh SOAP, then
-uses20000coarse and14000fine JVP updates with a continuously rolling1024-slot
-geometry pool. The graph switch preserves weights, optimizer state and the
-same active geometries. Complete cold training takes5h58min on a48GiB RTX3090.
-Two fixed native progress monitors, a fixed34-case native checkpoint-selection
-cohort and64new independent FEM acceptance geometries have distinct roles.
-FEM is acceptance-only; it never enters a gradient batch or checkpoint choice.
-The64-case mean is4.6871%, but20cases exceed5% and the mean interval includes5%.
-See the [full result and replay settings](spinodal.html#current-online-training).
-
-The cost table below retains the earlier matched spatial-method controls;
-its50k Spinodal row is a historical study with a different graph and GPU.
+The Spinodal model starts from random weights and a fresh SOAP optimizer.
+It takes 20,000 coarse-graph updates and 14,000 fine-graph updates with JVP
+time derivatives. A pool of 1,024 training geometries rolls throughout.
+The graph switch preserves weights, optimizer state and active geometries.
+Training took 5 h 58 min on a 48 GiB RTX 3090. Two fixed geometries tracked
+training progress, and 34 fixed geometries with direct nonlocal references
+served for checkpoint selection. On 64 new geometries reserved for independent
+FEM acceptance, mean phase error was 4.6871% and 20 cases exceeded 5%.
+[Full result and replay settings](spinodal.html#current-online-training).
 
 ## Cold training wall-clock cost
 
@@ -83,7 +80,7 @@ launched post-training evaluations/audits/plots are outside this interval.
 | Melting 3D | 10,000 | 6.89 min | 10.37 min | 7.35 min |
 | Ceramic corrosion | 20,000 | 26.81 min | 28.47 min | 21.01 min |
 | Two-phase flow | 20,000 | approximately 9.18 h* | 10.16 h | 8.03 h |
-| Spinodal | 50,000 | 2.2464 h | Omitted after resource probes | 1.9035 h |
+| Spinodal (historical graph) | 50,000 | 2.2464 h | Omitted after resource probes | 1.9035 h |
 
 *The historical Nonlocal channel interval is reconstructed from external UTC
 records (33,044.11 s), with approximately ten-second exit polling plus monitor
@@ -93,14 +90,15 @@ the current AD/FEM controls. Ceramic's three controls share an older physical
 RTX PRO 6000; Electropolish/Melting and current channel AD/FEM use the current
 RTX PRO 6000. Same model name alone does not establish same-card timing.
 The other table values use recorded pre-launch/post-exit parent timers.
-Spinodal uses this same current physical GPU for both completed controls. Different examples retain their
+Both historical Spinodal controls used that same RTX PRO 6000. Different examples retain their
 declared monitoring cohorts; these totals include that evaluation workload.
 
-For the two 10k temporal controls (both nonlocal), complete cold times are:
+The optimized time-JVP architecture comparisons measure complete cold wall time. Both ceramic architectures use adaptive causal weighting.
 
 | Example | Spatial attention + decoder FiLM | Joint space-time query |
 |---|---:|---:|
-| Electropolish | 15.63 min | 23.65 min |
-| Melting 3D | 6.89 min | 14.99 min |
+| Electropolish | 20.67 min | 34.20 min |
+| Ceramic-particle corrosion | 47.60 min | 170.14 min |
+| Melting 3D (separate 10k study) | 6.89 min | 14.99 min |
 
-[Exact timing provenance](https://github.com/NanxiiChen/nonlocal-pino/blob/main/artifacts/pino_training_wall_costs.json).
+[Spatial-method clocks](https://github.com/NanxiiChen/nonlocal-pino/blob/main/artifacts/pino_training_wall_costs.json) · [Optimized Electropolish and Ceramic measurements](https://github.com/NanxiiChen/nonlocal-pino/blob/main/artifacts/pino_core_jvp_fusion_figures.json) · [Melting temporal measurements](https://github.com/NanxiiChen/nonlocal-pino/blob/main/artifacts/pino_time_fusion_wall_clock.json).

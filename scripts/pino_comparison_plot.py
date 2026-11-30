@@ -73,6 +73,32 @@ def panels(data,distribution):
     return fig,axes,size
 
 
+def draw_log_violin(ax, values, position, color):
+    """Draw one equal-width Scott KDE with quartiles in the original units."""
+    values = np.asarray(values, dtype=float)
+    if values.ndim != 1 or values.size < 2 or not np.isfinite(values).all() or np.any(values <= 0):
+        raise ValueError('Log violins require at least two finite positive observations')
+    logs = np.log10(values)
+    if np.ptp(logs) == 0:
+        raise ValueError('Identical samples do not define a KDE; no fabricated jitter')
+    kde = gaussian_kde(logs, bw_method='scott')
+    bandwidth = float(np.sqrt(kde.covariance[0, 0]))
+    support = np.linspace(logs.min()-3*bandwidth, logs.max()+3*bandwidth, 256)
+    density = kde(support)
+    peak = density.max()
+    width = .32*density/peak
+    ax.fill_betweenx(10**support, position-width, position+width, color=color,
+                     alpha=.85, edgecolor='#333333', linewidth=.6)
+    quartiles = np.quantile(values, [.25, .5, .75])
+    for q in quartiles:
+        half_width = .32*float(kde(np.log10(q))[0])/peak
+        ax.plot([position-half_width, position+half_width], [q, q],
+                color='#333333', lw=.6, ls=(0, (2, 1.5)))
+    return dict(count=len(values), bandwidth_log10=bandwidth, scott_factor=float(kde.factor),
+                quartiles=quartiles.tolist(), support_log10=support.tolist(),
+                density=density.tolist(), raw_values=values.tolist())
+
+
 def render(data,output):
     validate(data);output=Path(output);output.mkdir(parents=True,exist_ok=False)
     methods,labels,colors,suffix=presentation(data)
@@ -124,20 +150,9 @@ def render(data,output):
         fig,axes,size=panels(data,True);densities=[]
         for channel,(ax,field) in enumerate(zip(axes,data['fields'],strict=True)):
             for position,(arm,color) in enumerate(zip(data['arms'],colors,strict=True)):
-                values=np.asarray(arm['final_errors'])[:,channel];logs=np.log10(values)
-                if np.ptp(logs)==0:raise ValueError('Identical samples do not define a KDE; no fabricated jitter')
-                kde=gaussian_kde(logs,bw_method='scott');bandwidth=float(np.sqrt(kde.covariance[0,0]))
-                support=np.linspace(logs.min()-3*bandwidth,logs.max()+3*bandwidth,256)
-                density=kde(support);width=.32*density/density.max()
-                ax.fill_betweenx(10**support,position-width,position+width,color=color,
-                    alpha=.85,edgecolor='#333333',linewidth=.6)
-                quartiles=np.quantile(values,[.25,.5,.75])
-                for q in quartiles:
-                    w=.32*float(kde(np.log10(q))[0])/density.max()
-                    ax.plot([position-w,position+w],[q,q],color='#333333',lw=.6,ls=(0,(2,1.5)))
-                densities.append(dict(method=arm['method'],field=field['key'],count=len(values),
-                    bandwidth_log10=bandwidth,scott_factor=float(kde.factor),quartiles=quartiles.tolist(),
-                    support_log10=support.tolist(),density=density.tolist(),raw_values=values.tolist()))
+                values = np.asarray(arm['final_errors'])[:, channel]
+                densities.append(dict(method=arm['method'], field=field['key'],
+                                      **draw_log_violin(ax, values, position, color)))
             ax.set_xticks(range(len(methods)),tick_labels);ax.margins(x=.12)
         distribution=save(fig,output/(data['example']+'_'+suffix+'_distribution'),size)
         distribution['densities']=densities
