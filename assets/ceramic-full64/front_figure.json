@@ -1,0 +1,478 @@
+{
+  "caption": "Terminal corrosion fronts at 350 s on 24 of 64 independent local FEM test geometries. Gray polygons show the six fitted ceramic particles. The solid Nonlocal PINO and dash-dot local FEM curves are the phase-field 0.5 contours on the common triangular mesh. Rows Q1\u2013Q4 are strata of 16 geometries ordered by increasing minimum particle surface gap. Within each stratum, the 1st, 4th, 7th, 10th, 13th and 16th IDs in numerical order were fixed before loading predictions. Each panel spans 50 by 30 \u00b5m, with depth increasing downward.",
+  "figure_size_mm": [
+    170.0,
+    98.0
+  ],
+  "font": "/root/.local/share/fonts/pino/Helvetica.ttf",
+  "numpy": "2.4.6",
+  "matplotlib": "3.11.0",
+  "checkpoint": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-old-source-pro6000-20261113-01/model_final.eqx",
+  "selection_receipt": "front_selection.json",
+  "front_level": 0.5,
+  "time_seconds": 350,
+  "triangulation": "Piecewise-linear isolines on fitted reference triangles",
+  "method_colors": {
+    "Nonlocal PINO": "#E64B35",
+    "Local FEM": "#333333",
+    "Particle": "#DADADA"
+  },
+  "panels": [
+    {
+      "test_id": 3,
+      "stratum": 1,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_003.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_003.npz",
+      "particle_count": 6,
+      "nodes": 8532,
+      "triangles": 15217,
+      "fronts": {
+        "Nonlocal PINO": {
+          "components": 5,
+          "total_length_um": 34.20936496176897
+        },
+        "Local FEM": {
+          "components": 5,
+          "total_length_um": 35.896809146036915
+        }
+      }
+    },
+    {
+      "test_id": 13,
+      "stratum": 1,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_013.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_013.npz",
+      "particle_count": 6,
+      "nodes": 8300,
+      "triangles": 14753,
+      "fronts": {
+        "Nonlocal PINO": {
+          "components": 4,
+          "total_length_um": 31.309097792043573
+        },
+        "Local FEM": {
+          "components": 4,
+          "total_length_um": 33.82881773783396
+        }
+      }
+    },
+    {
+      "test_id": 27,
+      "stratum": 1,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_027.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_027.npz",
+      "particle_count": 6,
+      "nodes": 8302,
+      "triangles": 14757,
+      "fronts": {
+        "Nonlocal PINO": {
+          "components": 5,
+          "total_length_um": 30.63804665529698
+        },
+        "Local FEM": {
+          "components": 5,
+          "total_length_um": 32.75447794627555
+        }
+      }
+    },
+    {
+      "test_id": 41,
+      "stratum": 1,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_041.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_041.npz",
+      "particle_count": 6,
+      "nodes": 8259,
+      "triangles": 14671,
+      "fronts": {
+        "Nonlocal PINO": {
+          "components": 4,
+          "total_length_um": 34.725720888554825
+        },
+        "Local FEM": {
+          "components": 6,
+          "total_length_um": 28.865812520607335
+        }
+      }
+    },
+    {
+      "test_id": 52,
+      "stratum": 1,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_052.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_052.npz",
+      "particle_count": 6,
+      "nodes": 8336,
+      "triangles": 14825,
+      "fronts": {
+        "Nonlocal PINO": {
+          "components": 3,
+          "total_length_um": 39.38961131805927
+        },
+        "Local FEM": {
+          "components": 3,
+          "total_length_um": 41.4856072462221
+        }
+      }
+    },
+    {
+      "test_id": 63,
+      "stratum": 1,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_063.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_063.npz",
+      "particle_count": 6,
+      "nodes": 8607,
+      "triangles": 15367,
+      "fronts": {
+        "Nonlocal PINO": {
+          "components": 5,
+          "total_length_um": 33.24889260205327
+        },
+        "Local FEM": {
+          "components": 5,
+          "total_length_um": 34.398424103112404
+        }
+      }
+    },
+    {
+      "test_id": 1,
+      "stratum": 2,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_001.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_001.npz",
+      "particle_count": 6,
+      "nodes": 8264,
+      "triangles": 14681,
+      "fronts": {
+        "Nonlocal PINO": {
+          "components": 4,
+          "total_length_um": 33.925235057776185
+        },
+        "Local FEM": {
+          "components": 4,
+          "total_length_um": 34.42318365539142
+        }
+      }
+    },
+    {
+      "test_id": 8,
+      "stratum": 2,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_008.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_008.npz",
+      "particle_count": 6,
+      "nodes": 8364,
+      "triangles": 14881,
+      "fronts": {
+        "Nonlocal PINO": {
+          "components": 4,
+          "total_length_um": 36.48768924538622
+        },
+        "Local FEM": {
+          "components": 4,
+          "total_length_um": 39.389025241308836
+        }
+      }
+    },
+    {
+      "test_id": 20,
+      "stratum": 2,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_020.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_020.npz",
+      "particle_count": 6,
+      "nodes": 8491,
+      "triangles": 15135,
+      "fronts": {
+        "Nonlocal PINO": {
+          "components": 4,
+          "total_length_um": 39.15718394242823
+        },
+        "Local FEM": {
+          "components": 4,
+          "total_length_um": 40.91333541636195
+        }
+      }
+    },
+    {
+      "test_id": 25,
+      "stratum": 2,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_025.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_025.npz",
+      "particle_count": 6,
+      "nodes": 8302,
+      "triangles": 14757,
+      "fronts": {
+        "Nonlocal PINO": {
+          "components": 3,
+          "total_length_um": 41.75184417718795
+        },
+        "Local FEM": {
+          "components": 5,
+          "total_length_um": 40.05190064749455
+        }
+      }
+    },
+    {
+      "test_id": 54,
+      "stratum": 2,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_054.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_054.npz",
+      "particle_count": 6,
+      "nodes": 8295,
+      "triangles": 14743,
+      "fronts": {
+        "Nonlocal PINO": {
+          "components": 6,
+          "total_length_um": 28.211749252984987
+        },
+        "Local FEM": {
+          "components": 6,
+          "total_length_um": 26.883271415666435
+        }
+      }
+    },
+    {
+      "test_id": 60,
+      "stratum": 2,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_060.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_060.npz",
+      "particle_count": 6,
+      "nodes": 8415,
+      "triangles": 14983,
+      "fronts": {
+        "Nonlocal PINO": {
+          "components": 4,
+          "total_length_um": 32.617658825285964
+        },
+        "Local FEM": {
+          "components": 5,
+          "total_length_um": 31.74867628223297
+        }
+      }
+    },
+    {
+      "test_id": 6,
+      "stratum": 3,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_006.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_006.npz",
+      "particle_count": 6,
+      "nodes": 8376,
+      "triangles": 14905,
+      "fronts": {
+        "Nonlocal PINO": {
+          "components": 4,
+          "total_length_um": 39.93451120019557
+        },
+        "Local FEM": {
+          "components": 4,
+          "total_length_um": 41.049283111527366
+        }
+      }
+    },
+    {
+      "test_id": 17,
+      "stratum": 3,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_017.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_017.npz",
+      "particle_count": 6,
+      "nodes": 8339,
+      "triangles": 14831,
+      "fronts": {
+        "Nonlocal PINO": {
+          "components": 4,
+          "total_length_um": 35.88675187618693
+        },
+        "Local FEM": {
+          "components": 4,
+          "total_length_um": 38.23303082325746
+        }
+      }
+    },
+    {
+      "test_id": 28,
+      "stratum": 3,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_028.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_028.npz",
+      "particle_count": 6,
+      "nodes": 8373,
+      "triangles": 14899,
+      "fronts": {
+        "Nonlocal PINO": {
+          "components": 5,
+          "total_length_um": 29.618721585299525
+        },
+        "Local FEM": {
+          "components": 5,
+          "total_length_um": 30.291150841411916
+        }
+      }
+    },
+    {
+      "test_id": 33,
+      "stratum": 3,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_033.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_033.npz",
+      "particle_count": 6,
+      "nodes": 8436,
+      "triangles": 15025,
+      "fronts": {
+        "Nonlocal PINO": {
+          "components": 5,
+          "total_length_um": 34.028445522824626
+        },
+        "Local FEM": {
+          "components": 5,
+          "total_length_um": 36.649328370344925
+        }
+      }
+    },
+    {
+      "test_id": 40,
+      "stratum": 3,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_040.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_040.npz",
+      "particle_count": 6,
+      "nodes": 8589,
+      "triangles": 15331,
+      "fronts": {
+        "Nonlocal PINO": {
+          "components": 4,
+          "total_length_um": 39.805153902111414
+        },
+        "Local FEM": {
+          "components": 5,
+          "total_length_um": 36.92439578854008
+        }
+      }
+    },
+    {
+      "test_id": 61,
+      "stratum": 3,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_061.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_061.npz",
+      "particle_count": 6,
+      "nodes": 8395,
+      "triangles": 14943,
+      "fronts": {
+        "Nonlocal PINO": {
+          "components": 4,
+          "total_length_um": 34.46392225707848
+        },
+        "Local FEM": {
+          "components": 4,
+          "total_length_um": 36.94115107435757
+        }
+      }
+    },
+    {
+      "test_id": 0,
+      "stratum": 4,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_000.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_000.npz",
+      "particle_count": 6,
+      "nodes": 8327,
+      "triangles": 14807,
+      "fronts": {
+        "Nonlocal PINO": {
+          "components": 4,
+          "total_length_um": 35.6469916896539
+        },
+        "Local FEM": {
+          "components": 4,
+          "total_length_um": 37.88382461423717
+        }
+      }
+    },
+    {
+      "test_id": 14,
+      "stratum": 4,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_014.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_014.npz",
+      "particle_count": 6,
+      "nodes": 8388,
+      "triangles": 14929,
+      "fronts": {
+        "Nonlocal PINO": {
+          "components": 4,
+          "total_length_um": 36.915525833604356
+        },
+        "Local FEM": {
+          "components": 5,
+          "total_length_um": 39.73893456535967
+        }
+      }
+    },
+    {
+      "test_id": 34,
+      "stratum": 4,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_034.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_034.npz",
+      "particle_count": 6,
+      "nodes": 8477,
+      "triangles": 15107,
+      "fronts": {
+        "Nonlocal PINO": {
+          "components": 4,
+          "total_length_um": 35.8144844807226
+        },
+        "Local FEM": {
+          "components": 4,
+          "total_length_um": 38.51261902181331
+        }
+      }
+    },
+    {
+      "test_id": 44,
+      "stratum": 4,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_044.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_044.npz",
+      "particle_count": 6,
+      "nodes": 8629,
+      "triangles": 15411,
+      "fronts": {
+        "Nonlocal PINO": {
+          "components": 4,
+          "total_length_um": 42.040825678110814
+        },
+        "Local FEM": {
+          "components": 4,
+          "total_length_um": 43.04113325531566
+        }
+      }
+    },
+    {
+      "test_id": 48,
+      "stratum": 4,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_048.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_048.npz",
+      "particle_count": 6,
+      "nodes": 8538,
+      "triangles": 15229,
+      "fronts": {
+        "Nonlocal PINO": {
+          "components": 3,
+          "total_length_um": 43.70346701393764
+        },
+        "Local FEM": {
+          "components": 4,
+          "total_length_um": 42.158551533445234
+        }
+      }
+    },
+    {
+      "test_id": 57,
+      "stratum": 4,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_057.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_057.npz",
+      "particle_count": 6,
+      "nodes": 8419,
+      "triangles": 14991,
+      "fronts": {
+        "Nonlocal PINO": {
+          "components": 4,
+          "total_length_um": 38.48029739938097
+        },
+        "Local FEM": {
+          "components": 4,
+          "total_length_um": 40.177942101881506
+        }
+      }
+    }
+  ]
+}

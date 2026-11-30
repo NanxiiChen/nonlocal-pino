@@ -1,0 +1,148 @@
+{
+  "checkpoint_updates": 20000,
+  "test_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63
+  ],
+  "shape": "(11 times, native FEM nodes, phi and concentration)",
+  "common_clock_seconds": [
+    0.0,
+    35.0,
+    70.0,
+    105.00000000000001,
+    140.0,
+    175.0,
+    210.00000000000003,
+    245.00000000000003,
+    280.0,
+    315.0,
+    350.0
+  ],
+  "exact_shared_positions_and_times": 192,
+  "alignment": "Identical point coordinates, node order and time arrays for every prediction and its independent FEM",
+  "node_count_range": [
+    8181,
+    8629
+  ],
+  "metric": "100 * sqrt(sum((prediction-FEM)^2) / sum(FEM^2)) separately per ID and channel over all 11 saved times and all nodes with equal weights",
+  "largest_absolute_discrepancy_from_published_relative_l2": 0.0,
+  "methods": {
+    "nonlocal_replay": {
+      "phi": {
+        "mean_pct": 3.817488625958589,
+        "median_pct": 3.758887009454088,
+        "min_pct": 2.8358085620968847,
+        "max_pct": 5.274466399191541,
+        "min_id": 50,
+        "max_id": 30
+      },
+      "concentration": {
+        "mean_pct": 4.620518849296873,
+        "median_pct": 4.577442983510789,
+        "min_pct": 3.4112917953499395,
+        "max_pct": 6.401602007254305,
+        "min_id": 50,
+        "max_id": 30
+      }
+    },
+    "fem_weak": {
+      "phi": {
+        "mean_pct": 5.553496385564092,
+        "median_pct": 5.5993998999469135,
+        "min_pct": 3.769686024023619,
+        "max_pct": 6.726855914970575,
+        "min_id": 50,
+        "max_id": 42
+      },
+      "concentration": {
+        "mean_pct": 6.593689783021088,
+        "median_pct": 6.682939629874952,
+        "min_pct": 4.474424054144645,
+        "max_pct": 7.990389303348289,
+        "min_id": 50,
+        "max_id": 27
+      }
+    },
+    "local_ad": {
+      "phi": {
+        "mean_pct": 32.20699166440732,
+        "median_pct": 32.20115846187192,
+        "min_pct": 31.139264699136625,
+        "max_pct": 33.29465361157475,
+        "min_id": 25,
+        "max_id": 15
+      },
+      "concentration": {
+        "mean_pct": 32.60596766870013,
+        "median_pct": 32.574362704696625,
+        "min_pct": 31.258590176026154,
+        "max_pct": 34.034115388142865,
+        "min_id": 25,
+        "max_id": 15
+      }
+    }
+  },
+  "numpy_version": "2.4.6"
+}

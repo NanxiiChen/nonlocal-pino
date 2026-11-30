@@ -195,6 +195,11 @@ average metric used for the comparison distributions. Original field checkpoints
 are retained; the historical Spinodal gallery and Melting still use native nonlocal references. The current Spinodal FEM64 fields are published separately above.
 [Sample IDs, direct inputs and reproduction](artifacts/pino_ranked_main_preview.json).
 
+The [full Ceramic test-set report](assets/ceramic-full64/README.md) compares the three
+original 20k PINOs against independent FEM on all 64 geometries. It includes
+per-case phase and concentration errors, 24 geometry-selected corrosion fronts
+and particle-wall flux measurements for all 64 cases.
+
 Run from the repository root, one GPU job at a time:
 
 ```bash
