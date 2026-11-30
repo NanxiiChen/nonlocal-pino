@@ -47,6 +47,28 @@ $$
 
 This is a no-exchange condition for the regional dynamics. The full-ball Taylor argument changes near a truncated boundary. A finite-\(\delta\) field can therefore have a nonzero pointwise local normal derivative. Check the local Neumann limit separately from graph conservation, and handle prescribed Dirichlet or traction data through their own constraints. The graph identities apply to the discrete operator. Learned trajectories can still have residual error unless a quantity is also imposed as a hard constraint.
 
+## Diffusion around an insulating baffle
+
+A passive tracer starts in the left half of a chamber of height 0.60. An
+impermeable baffle rises to 0.48, leaving an opening of height 0.12 above its
+tip. The nonlocal PINN keeps visible particle pairs within its horizon and
+removes every bond that intersects the solid. This enforces zero exchange
+through the baffle for any predicted concentration. Both local AD controls
+evaluate the PDE inside the fluid. The Neumann control also samples the walls
+and penalizes the normal concentration gradient.
+
+<figure>
+  <a href="assets/thin-baffle-wall-treatment.pdf"><img src="assets/thin-baffle-wall-treatment.png" width="1535" height="566" alt="At the baffle tip, a bond across the solid is omitted and a bond across the opening is kept. The right panel compares three PINN right-side tracer mass curves with local FEM."></a>
+  <figcaption>Signed tracer mass in the right half as a percentage of the initial total. Each PINN curve averages seeds 45–47 at 51 physical times after 36,000 updates on the same geometry and particle spacing of 0.01. The nonlocal horizon is 0.08. The black dash-dot line is the independent local FEM solution. <a href="assets/thin-baffle-wall-treatment.pdf">Editable PDF</a> · <a href="assets/thin-baffle-wall-treatment.csv">Curve data (CSV)</a>.</figcaption>
+</figure>
+
+At time 0.025, the nonlocal PINN predicts **0.908%** of the initial tracer
+mass in the right half, compared with **0.749%** for FEM. The local AD model
+predicts **2.171%** with the Neumann loss. With interior sampling alone it
+predicts **−1.168%**, an unphysical negative inventory. A separate FEM control
+that seals the opening keeps the right chamber empty at every saved time,
+confirming that the tracer in the reference solution travels around the tip.
+
 ## Moment correction in the channel
 
 At a channel target, build \(B\) from centered, horizon-scaled Taylor monomials of degrees one through three. Let \(a_0\) be the baseline radial derivative coefficients, \(W\) the diagonal kernel-quadrature weights and \(b\) the desired derivative moments. With sufficient local rank, the minimum weighted correction solves

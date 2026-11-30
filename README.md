@@ -21,6 +21,25 @@ time-FiLM decoder layers. Sampling, residual transforms and loss weighting are
 case-dependent; causal weighting is an optional control. Field textures are
 schematic, not solver predictions.
 
+## Diffusion around an insulating baffle
+
+A tracer starts to the left of a thin wall and can diffuse around its tip through
+an opening. The nonlocal PINN drops any pair whose connecting segment crosses
+the solid, so cross-wall exchange is zero for any network weights. The local AD
+PINN with a Neumann loss samples the wall separately and penalizes the normal
+concentration gradient there.
+
+![Bonds across the wall are removed and bonds across the opening are kept. Four curves show tracer mass in the right half over time.](assets/pino-studies/thin-baffle-wall-treatment.png)
+
+The curves show right-side mass as a percentage of the initial total. Each PINN
+line averages three runs trained for 36,000 steps on one geometry. At the final
+time, the nonlocal PINN predicts **0.908%** and the independent local FEM gives
+**0.749%**. The AD runs give **2.171%** with the wall loss and **−1.168%** with
+interior sampling alone. The negative value is an unphysical model prediction.
+[Method and setup](https://nanxiichen.github.io/nonlocal-pino/spatial-calculus.html#diffusion-around-an-insulating-baffle) ·
+[Editable PDF](assets/pino-studies/thin-baffle-wall-treatment.pdf) ·
+[Curve data](assets/pino-studies/thin-baffle-wall-treatment.csv).
+
 ## Physics-only neural-operator examples
 
 | Main example | What varies between samples | Physical model / horizon | Representative phase relative L2 | Reference / evaluation scope |
