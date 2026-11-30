@@ -2,7 +2,12 @@
 
 ## Current state
 
-**Active task:** [Synchronize the public READMEs](tasks/readme-results-sync.md).
+**Active task:** None.
+
+The repository landing page, five case READMEs and two figure indexes match the
+published report. GitHub's rendered Spinodal and landing READMEs show the
+independent FEM64 result and link to the archived eight-case comparison.
+[README publication and verification](tasks/archive/readme-results-sync.md).
 
 The five-case results audit is published. The overview and Spinodal chapter
 display the FEM64 result and link the earlier eight-case comparison in the

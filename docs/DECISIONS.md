@@ -14296,3 +14296,7 @@ Pages deployed main 3329dca. The public overview and Spinodal chapter omit the s
 
 Point both current READMEs to the immutable eight-case comparison already linked by the website. Show the current rolling PINO on 64 previously unused geometries and the change in direct-solver error on six matched geometries. Keep experimental controls identifiable by cohort, metric and budget in the five example READMEs.
 Relation: readme-results-sync.
+
+## 2026-11-30 — Verify the public README rendering and the archived tables
+
+The eight README blobs and their GitHub rendering were verified on main after the push. Both current Spinodal result displays and the pinned historical tables and figures resolved. The figure-index-triggered Pages deployment succeeded. This closes readme-results-sync.
