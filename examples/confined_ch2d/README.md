@@ -2,11 +2,13 @@
 
 ## PINO overview
 
-Learn phase separation and coarsening in an elliptical container with two
-impermeable circular holes. **Only hole positions and radii vary**. Every geometry
-restricts the same fixed10 mode initial function to its domain; the initial
-texture is not independently randomized. This spinodal example remains in the
-existing `confined_ch2d` directory.
+The operator predicts phase separation in an elliptical container with two
+impermeable holes. Hole positions and radii vary across geometries. Each
+domain uses the same ambient ten-mode initial texture. On 64 new geometries
+reserved for independent FEM evaluation, the current rolling model achieved
+**4.6871% mean space-time phase error**. Of the 64 cases, **44 were below
+5%**, with a worst case of **11.9636%**. [FEM results](#independent-fem-generalization)
+· [Online report](https://nanxiichen.github.io/nonlocal-pino/spinodal.html#independent-fem-generalization).
 
 ### Problem setup
 
@@ -25,8 +27,8 @@ The chosen fixed small-scale10 mode field evolves to dimensionless time3,
 with \(\beta=1\), \(M=0.02\), \(\epsilon=0.06\). No fluid or elasticity is coupled.
 
 The current regional nonlocal operator uses positive symmetric visible pairs,
-Cartesian cut-cell volumes and a0.032-to-0.016 horizon schedule. The historical
-production recipe below uses triangle-cell areas and horizon0.11. Pairs cannot pass through holes.
+Cartesian cut-cell volumes and a horizon that decreases from 0.032 to 0.016.
+The historical production recipe below uses triangle-cell areas and horizon 0.11. Pairs cannot pass through holes.
 It models closed no-exchange dynamics without a separate Neumann penalty;
 finite-horizon fields need not have pointwise zero local AD normal derivative.
 
@@ -99,6 +101,16 @@ Current-model mass drift is below 2.39e-8 and every saved graph-energy history
 decreases. These checks use five saved times. Geometry generalization here
 holds the ambient initial function and physical parameters fixed.
 
+### Direct solver agreement with FEM
+
+On the same six reserved geometries, the mean space-time phase error of the
+direct nonlocal solver against local FEM fell from **31.73%** on the original
+graph \((\delta=0.11, h\approx0.035)\) to **2.07%** on the calibrated compact
+graph \((\delta=0.016, h=0.012)\). The comparison used the same initial field,
+physical parameters and evaluation queries on both graphs. It measures the
+effect of the spatial discretization before training a network.
+[Per-geometry results and refinement checks](../../docs/tasks/archive/spinodal-spatial-only-bdf.md#compact-direct-controls).
+
 ### Training monitors and reproduction
 
 ![Coarse and fine native-reference convergence against each stage's recorded training time](../../assets/pino-spinodal-online/confined_ch2d_online_native_convergence.png)
@@ -149,9 +161,7 @@ Accepted fixed-budget50000 checkpoint:
 | Chemical potential |10.7329%|14.2757%|
 
 The reference is independently time-refined **native nonlocal** integration.
-Independent local FEM is now qualified for the [matched spatial-method study](#spatial-method-accuracy-and-cost) below; the table above retains its native target. These8 development
-geometries were reused during configuration studies; they are not a fresh
-blind test. Worst phase errors are9.5686% pooled and10.5862% terminal.
+The eight development geometries were reused during configuration studies. Worst phase errors are9.5686% pooled and10.5862% terminal.
 Recorded training wall time is102.26 min with 20.43 GiB peak active memory on
 RTX6000D; 15994 new online geometries were actually sampled. No evolved labels
 enter the geometry pool or the physical loss.
@@ -183,166 +193,82 @@ The initial input bank and evaluation references are at
 `/root/autodl-tmp/data/confined_ch2d/operator_geometry_smallscale10_1024_v1`.
 Online workers construct new geometry/operator inputs only. No-argument
 `train.py` retains the separate single-IVP time-window configuration.
-[Complete SOTA settings](#geometry-operator-sota),
+[Complete historical production settings](#historical-50k-production-recipe),
 [training and audit](../../docs/tasks/archive/confined-ch-width256-online-cold50k.md),
 [figure sources and regeneration](../../artifacts/pino_readme_figures.json).
 
-### Matched spatial-operator controls
+<a name="matched-spatial-operator-controls"></a>
+<a name="spatial-method-accuracy-and-cost"></a>
 
-The opt-in presets `train_operator_compare_nonlocal.py`,
-`train_operator_compare_local_ad.py`, and `train_operator_compare_fem.py` use
-`train.py` and retain the fixed10-mode/T3 physics, width256 network, two original
-geometry encoder streams, rolling1024 input pool, B16/Nt16 and cold SOAP50k.
-Nonlocal and FEM completed 50k; Local AD was explicitly omitted by the user after resource probes. They do not replace the accepted `train_operator.py` default. Full-field spatial
-quadrature is retained; these are not the unsuccessful core/halo pilots.
+### Historical spatial-method comparison
 
-All three new controls keep the exact initial phase and mass projection,
+The original 50,000-update study compared Nonlocal PINO and FEM PINO on
+eight development geometries. The archived revision contains both FEM error
+tables, the convergence and distribution figures, training costs and
+reproduction instructions. [Historical tables and figures](https://github.com/NanxiiChen/nonlocal-pino/blob/7f45d1e8fb617519bcbd642c8489b9daa631507b/examples/confined_ch2d/README.md#spatial-method-accuracy-and-cost)
+· [Matched model configurations](https://github.com/NanxiiChen/nonlocal-pino/blob/7f45d1e8fb617519bcbd642c8489b9daa631507b/examples/confined_ch2d/README.md#matched-spatial-operator-controls).
 
-$$
-\phi_\theta(x,t)=\phi_0(x)+\frac{t}{T}
-\left[f_\theta(x,t)-\langle f_\theta(\cdot,t)\rangle_\Omega\right].
-$$
+<details>
+<summary>Follow-up studies on spatial discretization and training</summary>
 
-For this matched comparison, PDE collocation uses only the16 positive random
-times. The original SOTA additionally gives20%weight to its initial PDE residual.
-The fixed ambient initial field does not generally satisfy the newly sampled
-wall normals: requiring a classical strong PDE and mass conservation exactly
-at that initial corner is not equivalent to the weak initial-value problem.
-The new loss measure is therefore changed in **all three arms**, with the initial
-field itself unchanged. The unused leading zero remains in the recorded time
-stream. Ordinary FP32 execution and autotune level0 are explicit.
+A [direct-solver follow-up](../../docs/tasks/archive/spinodal-direct-horizon.md)
+reduced the mean direct nonlocal–FEM phase error on those eight geometries
+from 31.96% to 8.93% with the visible
+quadratic kernel at \(\delta=0.04\) and centroid mesh target \(h=0.014\).
+All six held-out cases passed their paired spatial and temporal checks. The
+training presets retain their historical values.
 
-| Arm | Spatial derivatives and walls | Loss metric / field reconstruction |
-|---|---|---|
-| Nonlocal | Original complete regional graph, including its natural no-exchange treatment | Original stable-part resolvent |
-| Local AD | Fourth spatial derivatives of the learned phase correction; known Fourier initial derivatives are analytic. Separate physical normal-derivative MSE for phase and chemical potential at positive times | Retains the original frozen nonlocal resolvent only as a **loss preconditioner**, not a PDE derivative |
-| FEM PINO | Exact signed P1 triangle stiffness and positive lumped nodal mass; natural Neumann conditions for both fields | Same resolvent construction applied to the FEM operator; nodal mass in the hard projection; continuous neural phase and P1-interpolated chemical potential at common evaluation centroids |
+A later [pure nonlocal ETD-PINO research control](../../docs/tasks/archive/spinodal-five-percent-training-feasibility.md)
+uses visible quadratic cut-cell quadrature, a conservative graph Galerkin
+projection and a learned exponential time-step correction. On the six reserved
+FEM evaluation geometries its equal-node phase error is 1.4743% on average and
+1.9289% at worst. Its training uses only nonlocal data and residuals. The
+archived study gives exact commands and comparisons with matched-step and
+finer unlearned ETD2.
 
-Eliminating chemical potential in the local AD arm gives
+The [continuous-time JVP graph comparison](../../docs/tasks/archive/spinodal-spatial-only-bdf.md)
+keeps the original phase network and optimizes the nonlocal residual alone.
+A visible quadratic cut-cell graph with horizon 0.016 and spacing 0.012
+reduces the six-case direct gap to 2.07% and the matched 2000-update PINO
+gap from 31.49% to 6.96%. With longer training the native-selected PINO
+reaches 5.20% against FEM, with three of six cases below 5%. The archive
+records graph and time refinement, per-case errors, costs, and replay commands.
 
-$$
-\Delta\mu=\beta\left[(3\phi^2-1)\Delta\phi+
-6\phi\lvert\nabla\phi\rvert^2\right]-\epsilon^2\Delta^2\phi,
-\qquad r=T(\phi_t-M\Delta\mu).
-$$
+The [compact-graph cold-start trial](../../docs/tasks/archive/spinodal-compact-cold-jvp.md)
+trains the same JVP residual from fresh network and SOAP states. On the
+same six FEM geometries, the fixed 40000-step endpoint reached 7.56%
+mean phase error after 6 h 16 min on an RTX 5090 D. The benchmark record
+also includes the half-budget and native-selected endpoints.
 
-The full-domain mass mean is constant with respect to an independent spatial
-query, but retains its parameter and time dependence. Query rematerialization
-and exact geometry-gradient accumulation reduce AD memory; gradients from all16
-geometries are averaged before one clipped SOAP update. No spatial residual
-columns are dropped. The FEM arm instead uses
-\(D=M_{\rm lump}^{-1}K\), \(\mu=\beta(\phi^3-\phi)+\epsilon^2D\phi\),
-and \(r=T(\dot\phi+MD\mu)\). Its nodal quadrature differs explicitly from the
-centroid quadrature used by the original operator; all signed stiffness entries
-are retained, including entries from obtuse triangles.
+The [online cold coarse-to-fine trial](../../docs/tasks/archive/spinodal-online-cold-jvp.md)
+uses width 384, JVP and pure nonlocal residuals with a rolling 1024-slot pool.
+Fresh weights/SOAP train 20000 updates at horizon 0.032/spacing 0.024, then 14000
+at 0.016/0.012. The six-case FEM mean is 5.4429%, worst 7.2039%, with 2/6 below 5%,
+after 5 h 58 min on the 48 GiB RTX 3090. A fixed 34-case native validation cohort
+selects the final 34000 checkpoint before FEM scoring; its native mean is 3.8646%.
+The known six-case FEM benchmark and all validation geometries stay out of
+gradient batches. Compared with the historical fixed-pool cold endpoint,
+four cases improve and two worsen; this combined width/sampling/schedule
+change is not a single-factor staging ablation. The all-case5%goal remains
+unmet, and the user-cancelled extra stage was not run.
+[Verified per-case results](../../artifacts/spinodal_online_cold_multilevel_results.json).
 
-Independent mixed-P2/BDF2 local references pass mesh/time refinement and
-mass/energy checks on all eight reserved geometries, at the same physical
-centroids and five times. Maximum phase mesh discrepancy is 0.67923%, phase
-time discrepancy 0.0010383%, and positive-time chemical mesh discrepancy 0.74673%;
-mass drift is at most 3.50e-16, with no observed energy increase.
-No evolved reference field enters any training payload. Primary comparison
-metrics take the unweighted space-time norm separately per channel/sample, then
-average; a positive-time chemical diagnostic separately exposes the incompatible
-initial chemical trace. The older native-reference results above keep their
-original meaning. These eight geometries are reused development cases, not a new
-blind test set. The completed two-method results follow; the AD resource probes
-are not a trained accuracy comparison.
+The subsequent [fresh 64-geometry FEM acceptance](../../docs/tasks/archive/spinodal-unseen64-fem.md)
+freezes both checkpoints before new model scores and excludes all training,
+native-selection and legacy benchmark geometries. The rolling model reaches
+4.6871% mean, 9.0438% P95 and 11.9636% worst, with 44/64 below 5%.
+On the same new cases, the historical fixed-pool cold endpoint has 5.0250%
+mean and 43/64 below 5%. The paired mean gain is 0.3379 percentage points,
+with a geometry-bootstrap 95% interval of −0.0393 to +0.7257; 34 cases
+improve and 30 worsen. This independently measured gain is weaker than
+on the reused six-case benchmark. The sample mean is below 5%, while
+the all-case target remains unmet and a stable improvement is unconfirmed.
+All 64 FEM references pass individual space/time and physical checks;
+six need additional spatial refinement. No model update uses this cohort.
+[Independent result](../../artifacts/spinodal_unseen64_fem_results.json) ·
+[Paired model comparison](../../artifacts/spinodal_unseen64_fem_comparison.json).
 
-Implementation checks cover independent fourth-order jets, parameter gradients,
-full-objective accumulation, P1 element energies, signed couplings, mass and
-constant modes, common-field reconstruction and reference identity. GPU resource
-probes precede long training. Exact commands, current status and direct evidence
-are kept in the [active suite record](../../docs/tasks/pino-three-method-suite.md)
-and [inventory](../../artifacts/pino_three_method_suite.json).
-The [comparison figure guide](../../docs/PINO_COMPARISON_FIGURES.md) records
-the common renderer, metric scope and bootstrap conventions.
-
-### Spatial-method accuracy and cost
-
-Both controls use final **50,000-step** weights, one paired initialization
-(seed 42), and all eight geometries 1024–1031 at every 500-step evaluation,
-including step zero: **101 actual records per method**. The final audit verifies
-both cold states, every actual condition/time/online draw, 16,000 new online
-inputs, and 144 source files per run. Future reference fields remain evaluation-only.
-
-The primary metric takes an equal-node space-time norm separately for each
-physical channel and geometry at \(t=0,0.75,1.5,2.25,3\), then averages over
-geometries. The channel-mean row additionally averages the two channel errors;
-it is not a pooled norm or an average of per-time relative errors.
-
-| Final error against independent local mixed-P2 FEM | Nonlocal PINO | FEM PINO |
-|---|---:|---:|
-| Phase |31.9216%|5.5838%|
-| Chemical potential, all five times |46.5728%|45.8887%|
-| Mean of phase and chemical errors |39.2472%|25.7362%|
-| Chemical potential, four positive times only (diagnostic) |31.3091%|14.9354%|
-
-At \(t=0\), the local reference reports the analytic continuum chemical trace,
-whereas each trained model eliminates chemical potential through its own spatial
-operator. The prescribed initial phase is incompatible with generic local wall
-normals. Keep this initial-trace convention visible: the positive-time chemical
-row supplements, and does not replace, the full-time primary metric.
-
-The same final predictions evaluated against both numerical targets give:
-
-| Equal-node phase relative L2 | Nonlocal PINO | FEM PINO |
-|---|---:|---:|
-| Native nonlocal numerical reference |4.5990%|29.3864%|
-| Independent local FEM numerical reference |31.9216%|5.5838%|
-
-The two numerical references themselves differ by **31.9633%** under this same
-phase metric. This confirms a substantial spatial-model/discretization gap at
-the current horizon; fitting the native dynamics well is not equivalent to
-approximating the local PDE well. Relative-error magnitudes cannot be subtracted
-to decompose causes. The original selected SOTA has 4.9174% native / 32.2170%
-local phase error under the same equal-node evaluation; the discrepancy predates
-these controls. Its published 4.8329% retains physical-cell area weights.
-Further horizon/resolution/boundary investigation is [deferred to TODO](../../docs/TODO.md#spinodal-finite-horizon-nonlocal-versus-local-pde-discrepancy) by the user; no additional Spinodal experiment is started.
-
-| Measured resource, same RTX PRO 6000 Blackwell Server GPU | Nonlocal PINO | FEM PINO |
-|---|---:|---:|
-| Complete cold training process |8,086.91 s (2.2464 h)|6,852.67 s (1.9035 h)|
-| Full-run peak active device allocation |20.44 GiB|21.89 GiB|
-
-Complete time includes imports, initialization, in-process preparation, JIT,
-all updates and rolling waits, all in-training evaluations, final writes and
-teardown. Separate reference-bank construction and final audit/plotting are
-outside the training interval. Both controls use GPU
-`GPU-85fe6412-636e-5d3c-d5f0-d1e9523c3faa`; allocator reservation is not active memory.
-The full-size Local AD probes projected about 114 h for nested differentiation
-and 55 h for an exact Taylor-mode implementation of 50k updates. These are
-warm-update projections, not completed cold training times or accuracy results.
-The user chose to omit that arm. No universal speed/accuracy or cross-seed claim
-follows from this single paired study; production defaults are unchanged.
-
-![Spinodal Nonlocal and FEM PINO component convergence against independent local FEM](../../assets/pino-studies/confined_ch2d_nonlocal_fem_convergence.png)
-
-All 101 actual case-mean records are retained as thin solid lines. Thick solid
-lines show log-LOWESS (span 0.12); shading is the 2.5–97.5 percentile interval
-from 2,000 resamples of complete geometry trajectories, paired across methods.
-This is conditional on eight reused geometries and one training run, not
-cross-seed or population-wide confidence coverage.
-[Editable convergence PDF](../../assets/pino-studies/confined_ch2d_nonlocal_fem_convergence.pdf).
-
-![Spinodal final50k phase and chemical-potential error distributions](../../assets/pino-studies/confined_ch2d_nonlocal_fem_distribution.png)
-
-Final-weight distributions use all eight geometries and the same local FEM
-reference/full-time metric. Each panel retains one channel error per geometry.
-Log10 Gaussian KDE uses Scott bandwidth, three-bandwidth tails, equal maximum
-width and quartiles; with eight samples it is a descriptive display. Axes show
-raw error ratios, not percentages, and use automatic limits.
-[Editable distribution PDF](../../assets/pino-studies/confined_ch2d_nonlocal_fem_distribution.pdf).
-Both figures are 170 × 60 mm with embedded editable fonts.
-
-Direct records: [selected figures and reproduction](../../artifacts/pino_three_method_figures.json),
-[paired final audit](/root/autodl-tmp/tf-logs/spinodal-nonlocal-fem-20261115-01/final.json),
-[same-metric dual-reference fields](../../artifacts/spinodal_final_reference_norms.json),
-[complete cold timing](../../artifacts/pino_training_wall_costs.json), and
-[common figure guide](../../docs/PINO_COMPARISON_FIGURES.md).
-The new final checkpoints are `model_final.eqx` under
-`/root/autodl-tmp/tf-logs/confined_ch2d/spinodal-nonlocal-fem-20261115-01-{nonlocal,fem}`;
-load each with its adjacent saved `config.json`.
+</details>
 
 <details>
 <summary>Detailed formulation, single-problem PINN defaults and historical controls</summary>
@@ -368,9 +294,10 @@ See [default window formulation and validation](#default-strategy-sequential-pin
 Chemical-potential accuracy remains unresolved despite the better phase result.
 
 For the random-geometry **neural operator**, `configs/train_operator.py` now
-selects the accepted width256/online/cold50k SOTA. Its fixed10mode/T3problem is
-separate from the single-IVP windowed case above. See the
-[operator SOTA recipe and checkpoint](#geometry-operator-sota).
+loads the historical width-256, 50,000-update production recipe for the
+ten-mode problem at T=3. The current coarse-to-fine experiment uses the
+research trainer. [Production recipe and checkpoint](#historical-50k-production-recipe) ·
+[Current training commands](#training-monitors-and-reproduction).
 
 `configs/train_base.py` remains the explicit legacy simple-pilot foundation,
 not the current CLI default. Its physical/reference/checkpoint records and
@@ -1238,9 +1165,11 @@ See [result and validation limits](../../docs/tasks/archive/chmoderate-results.m
 and [convergence/energy](../../docs/tasks/archive/chmoderate-convergence-energy.png).
 
 
-## Geometry-operator SOTA
+<a name="geometry-operator-sota"></a>
 
-The recommended `configs/train_operator.py` selects the measured
+## Historical 50k production recipe
+
+The production configuration `configs/train_operator.py` selects the measured
 `train_operator_online_width256_cold50k.py` recipe: one global-time geometry
 operator with fixed small-scale10mode initial data and continuously refreshed
 random-hole inputs. Only hole centers/radii vary; the initial ambient function
@@ -1253,7 +1182,7 @@ python -m examples.confined_ch2d.train \
   --config=examples/confined_ch2d/configs/train_operator.py
 ```
 
-| Setting | SOTA value |
+| Setting | Historical production value |
 |---|---|
 | Physical problem | Fixed small-scale10modes, T3, beta1, epsilon0.06, mobility0.02 |
 | Random holes | Both centers x:[0.22,0.78], y:[0.27,0.73]; radii:[0.045,0.12]; clearance0.025 |
@@ -1300,7 +1229,7 @@ Seed is run provenance, not a strategy-config field.
 The8development geometries are reused across these studies, with one run
 initialization; this is not a fresh blind test or cross-seed stability claim.
 References are independently time-refined **native nonlocal** solutions.
-The later [spatial-method comparison](#spatial-method-accuracy-and-cost) supplies qualified local FEM and reports the substantial native/local gap; these SOTA values retain their native target. Worst geometry phi L2
+The [historical spatial-method comparison](#historical-spatial-method-comparison) records the separate local FEM evaluation of the original graph. Worst geometry phi L2
 is9.5686% pooled and10.5862% terminal. Thus the mean phase target is met;
 not every terminal sample is below10%, and mu is less accurate than phi.
 
@@ -1899,7 +1828,7 @@ a cold SOAP beta2=.9 control of the same width128recipe. It changes only
 `train.soap_b2`; the pinned library's inherited `shampoo_beta=-1` also makes
 the Gram-statistics EMA follow .9. Other optimizer, data, architecture, sampler
 and physical settings stay fixed. Use the same `train.py --config=...` entry.
-This historical option does not select the current [operator SOTA](#geometry-operator-sota).
+This historical option does not select the [historical production model](#historical-50k-production-recipe).
 
 `configs/train_operator_smallscale10_512_width128_fp32.py` is a precision-only
 control of that width128/beta09 recipe on the same GPU:
@@ -1923,7 +1852,7 @@ PDE, gradient, SOAP matrices and QR computations use the chosen precision.
 Hard IC/mass identities hold to the selected precision's rounding error.
 Native chemical reconstruction uses an explicit degree-dependent rounding
 bound for FP32; FP64 checks retain their strict thresholds. The historical FP64
-recipe is preserved; the current [operator SOTA](#geometry-operator-sota) explicitly
+recipe is preserved; the [historical production model](#historical-50k-production-recipe) explicitly
 selects FP32 after the completed capacity and online-input studies.
 
 `configs/train_operator_smallscale10_512_width192_fp32.py` provides a moderate
@@ -2000,7 +1929,7 @@ The terminal result and individual geometries are not all below10%; worst
 geometry pooledphase17.26%, mean chemicalpotential21.06%. This is one
 initialization and a reused development cohort, with a native graph/BDF
 reference; local FEM and freshfinal/seed-stability validation remain deferred.
-The current [operator SOTA](#geometry-operator-sota) supersedes this recommendation;
+The [historical production model](#historical-50k-production-recipe) supersedes this recommendation;
 this named preset retains its historical settings for reproducible controls.
 
 | Selected setting | Value |
@@ -2386,16 +2315,16 @@ training trajectories. Fixed16/8evaluation payloads remain separate.
 Complete paired checkpoints are saved every5000updates (10groups), together with
 initial/final model and SOAP files and a pool-state marker for each checkpoint.
 Every saved group is retained. Logs and actual input identities retain the full
-training history. The completed run is now the accepted
-[geometry-operator SOTA](#geometry-operator-sota) and is selected by
-`configs/train_operator.py`. It changes network capacity and sampling together;
+training history. The completed run is the [historical production model](#historical-50k-production-recipe)
+selected by `configs/train_operator.py`. It changes network capacity and sampling together;
 the comparison does not isolate either change's contribution.
 
 </details>
 
 ## Experimental compact core/halo route
 
-The default remains the validated full-coordinate rolling-geometry operator.
+These historical pilots used the original graph and the full-coordinate
+production model as their baseline.
 The optional [full potential preset](configs/train_operator_potential.py) and
 [rolling spatial preset](configs/train_operator_potential_spatial.py) test a
 conservative auxiliary coordinate: \(\phi=\phi_0+\alpha D\chi\), with
@@ -2437,10 +2366,9 @@ replacement. Its explicit5k budget is a convergence pilot, not a replacement for
 the accepted50k recipe. Complete sampled row IDs and small coordinate/volume
 snapshots support independent replay; no dense metric copies or reference
 trajectories enter the row pool. CPU lifecycle, canonical short-training,
-loss/gradient-expectation and real-input replay checks pass. Trained accuracy
-is pending. This control still requires full neural queries, so it does not
+loss/gradient-expectation and real-input replay checks pass. The long training run stopped before this control produced an accuracy result. This control still requires full neural queries, so it does not
 by itself establish compact core/halo training.
-See the [active study](../../docs/tasks/pino-unified-rolling-core-halo.md) for
+See the [study record](../../docs/tasks/pino-unified-rolling-core-halo.md) for
 validation, measured resources, diagnostic limitations and direct run paths.
 
 An additional **experimental, default-off** initial-rate lift is available through
@@ -2478,4 +2406,4 @@ geometries, the full-horizon band occupies59--82%of the domain, so equal slot
 allocation actually undersamples that band. The half-horizon band occupies
 32--44%, making the same allocation a true near-wall density increase.
 This control has **no trained L2 result yet** and is not a default. Its direct
-input, support and frozen-residual diagnostics are recorded in the active study.
+input, support and frozen-residual diagnostics are recorded in the study.
