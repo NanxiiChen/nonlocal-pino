@@ -2,7 +2,13 @@
 
 ## Current state
 
-**Active task:** [Publish the audited technical report](tasks/website-results-audit.md).
+**Active task:** None.
+
+The five-case results audit is published. The overview and Spinodal chapter
+display the FEM64 result and link the earlier eight-case comparison in the
+archive. The report includes the completed temporal and geometry controls
+for Electropolish, Melting and Ceramic, and clarifies the Channel timing.
+[Verified publication](tasks/archive/website-results-audit.md).
 
 The current online Spinodal result is published in README and the technical
 report: independent FEM64 mean 4.6871%, worst 11.9636%, and 44/64 below 5%,
