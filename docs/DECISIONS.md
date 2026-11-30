@@ -14287,3 +14287,7 @@ Relation: spinodal-website-historical-fem.
 
 Use accepted results from completed studies for the report. Keep the selected production recipe distinct from comparison runs, and keep the numerical sources and published figure pairs alongside the new results. The user authorized a main push and live verification of the Spinodal correction and other stale results.
 Relation: website-results-audit.
+
+## 2026-11-30 — Verify the live case chapters at the deployed revision
+
+Pages deployed main 3329dca. The public overview and Spinodal chapter omit the superseded FEM tables and figures. All nine HTML pages and 62 linked PNG/PDF files matched the clean build. Retain the historical data link and the unsuccessful coarse BDF2 result in its own Ceramic study. The deployment receipt closes website-results-audit.
