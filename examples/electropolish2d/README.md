@@ -92,6 +92,28 @@ editable vector;170mmwidth and equal physical scales are retained.
 [Ranked samples, weights and reproduction](../../artifacts/pino_ranked_main_preview.json) ·
 [Publication record](../../artifacts/pino_main_figures.json).
 
+![Roughness histories of all 64 test interfaces for PINO and local FD101, alongside their mean surface recession over five seconds](../../assets/pino-case-coverage/electropolish2d-interface-evolution.png)
+
+**Companion figure.** Each row follows one of the 64 interfaces at 21 times
+over 5 s. The smoothest initial FD101 profile is at the bottom, and each
+sample keeps the same row in both heatmaps. Color gives the RMS variation of
+interface height across the 100 µm specimen width. The median roughness falls
+from 4.20 to 0.99 µm for PINO and from 4.17 to 1.02 µm for FD101.
+The right panel measures how far the mean surface recedes from its own initial
+height. At 5 s its median is 7.27 µm for PINO and 7.26 µm for FD101.
+The shaded band spans the 10th–90th percentiles of the FD101 samples.
+
+At each saved time, both fields cross φ = 0.5 once in each of the 101 vertical
+columns. We linearly interpolate those crossings in height, join them across
+the physical width, and integrate that profile to obtain mean height and RMS
+roughness. The CSV retains every ID, time and measurement.
+[Editable PDF](../../assets/pino-case-coverage/electropolish2d-interface-evolution.pdf) ·
+[64 paired histories (CSV)](../../assets/pino-case-coverage/electropolish2d-interface-evolution.csv) ·
+[Field sources and units](../../assets/pino-case-coverage/electropolish2d-interface-evolution.json) ·
+[Rendering script](../../scripts/render_electropolish_interface_evolution.py).
+
+[Phase-error distributions across cases (violin plot, PDF)](../../assets/pino-case-coverage/phase-error-violins.pdf) · [Phase errors for all 64 test samples by ID (CSV)](../../assets/pino-case-coverage/electropolish2d-phase-errors.csv).
+
 The separate [current nonlocal/local-AD comparison](#current-rolling-nonlocallocal-ad-research-control)
 below includes two cold initializations, convergence curves, three-input
 reference/prediction fields and a complete figure-reproduction manifest.

@@ -1,0 +1,193 @@
+{
+  "case": "electropolish2d",
+  "source_figure": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/electropolish_figure.json",
+  "checkpoint": "/root/autodl-tmp/tf-logs/electropolish2d/pino-spatial-pools-20261111-01-electropolish2d-s42-rolling_pool/model_final.eqx",
+  "checkpoint_sha256": "da4b3d3ac53c5e7caf9b4f44d10f0055bb79a199cdc21d0ed9fc35a39840cd54",
+  "config": "/root/autodl-tmp/tf-logs/electropolish2d/pino-spatial-pools-20261111-01-electropolish2d-s42-rolling_pool/config.json",
+  "selection": "Sort the 64 test IDs, then take zero-based ranks rint(linspace(0, 63, 24)).",
+  "sample_ids": [
+    0,
+    3,
+    5,
+    8,
+    11,
+    14,
+    16,
+    19,
+    22,
+    25,
+    27,
+    30,
+    33,
+    36,
+    38,
+    41,
+    44,
+    47,
+    49,
+    52,
+    55,
+    58,
+    60,
+    63
+  ],
+  "terminal_time_seconds": 5,
+  "reference": "Independent local FD101",
+  "inputs": [
+    {
+      "index": 0,
+      "reference": "/root/autodl-tmp/data/electropolish2d/operator_local_test64_20261029/condition_000/local101.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/electropolish2d/pino-spatial-pools-20261111-01-electropolish2d-s42-rolling_pool/spatial_evaluation64.npz"
+    },
+    {
+      "index": 3,
+      "reference": "/root/autodl-tmp/data/electropolish2d/operator_local_test64_20261029/condition_003/local101.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/electropolish2d/pino-spatial-pools-20261111-01-electropolish2d-s42-rolling_pool/spatial_evaluation64.npz"
+    },
+    {
+      "index": 5,
+      "reference": "/root/autodl-tmp/data/electropolish2d/operator_local_test64_20261029/condition_005/local101.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/electropolish2d/pino-spatial-pools-20261111-01-electropolish2d-s42-rolling_pool/spatial_evaluation64.npz"
+    },
+    {
+      "index": 8,
+      "reference": "/root/autodl-tmp/data/electropolish2d/operator_local_test64_20261029/condition_008/local101.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/electropolish2d/pino-spatial-pools-20261111-01-electropolish2d-s42-rolling_pool/spatial_evaluation64.npz"
+    },
+    {
+      "index": 11,
+      "reference": "/root/autodl-tmp/data/electropolish2d/operator_local_test64_20261029/condition_011/local101.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/electropolish2d/pino-spatial-pools-20261111-01-electropolish2d-s42-rolling_pool/spatial_evaluation64.npz"
+    },
+    {
+      "index": 14,
+      "reference": "/root/autodl-tmp/data/electropolish2d/operator_local_test64_20261029/condition_014/local101.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/electropolish2d/pino-spatial-pools-20261111-01-electropolish2d-s42-rolling_pool/spatial_evaluation64.npz"
+    },
+    {
+      "index": 16,
+      "reference": "/root/autodl-tmp/data/electropolish2d/operator_local_test64_20261029/condition_016/local101.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/electropolish2d/pino-spatial-pools-20261111-01-electropolish2d-s42-rolling_pool/spatial_evaluation64.npz"
+    },
+    {
+      "index": 19,
+      "reference": "/root/autodl-tmp/data/electropolish2d/operator_local_test64_20261029/condition_019/local101.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/electropolish2d/pino-spatial-pools-20261111-01-electropolish2d-s42-rolling_pool/spatial_evaluation64.npz"
+    },
+    {
+      "index": 22,
+      "reference": "/root/autodl-tmp/data/electropolish2d/operator_local_test64_20261029/condition_022/local101.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/electropolish2d/pino-spatial-pools-20261111-01-electropolish2d-s42-rolling_pool/spatial_evaluation64.npz"
+    },
+    {
+      "index": 25,
+      "reference": "/root/autodl-tmp/data/electropolish2d/operator_local_test64_20261029/condition_025/local101.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/electropolish2d/pino-spatial-pools-20261111-01-electropolish2d-s42-rolling_pool/spatial_evaluation64.npz"
+    },
+    {
+      "index": 27,
+      "reference": "/root/autodl-tmp/data/electropolish2d/operator_local_test64_20261029/condition_027/local101.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/electropolish2d/pino-spatial-pools-20261111-01-electropolish2d-s42-rolling_pool/spatial_evaluation64.npz"
+    },
+    {
+      "index": 30,
+      "reference": "/root/autodl-tmp/data/electropolish2d/operator_local_test64_20261029/condition_030/local101.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/electropolish2d/pino-spatial-pools-20261111-01-electropolish2d-s42-rolling_pool/spatial_evaluation64.npz"
+    },
+    {
+      "index": 33,
+      "reference": "/root/autodl-tmp/data/electropolish2d/operator_local_test64_20261029/condition_033/local101.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/electropolish2d/pino-spatial-pools-20261111-01-electropolish2d-s42-rolling_pool/spatial_evaluation64.npz"
+    },
+    {
+      "index": 36,
+      "reference": "/root/autodl-tmp/data/electropolish2d/operator_local_test64_20261029/condition_036/local101.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/electropolish2d/pino-spatial-pools-20261111-01-electropolish2d-s42-rolling_pool/spatial_evaluation64.npz"
+    },
+    {
+      "index": 38,
+      "reference": "/root/autodl-tmp/data/electropolish2d/operator_local_test64_20261029/condition_038/local101.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/electropolish2d/pino-spatial-pools-20261111-01-electropolish2d-s42-rolling_pool/spatial_evaluation64.npz"
+    },
+    {
+      "index": 41,
+      "reference": "/root/autodl-tmp/data/electropolish2d/operator_local_test64_20261029/condition_041/local101.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/electropolish2d/pino-spatial-pools-20261111-01-electropolish2d-s42-rolling_pool/spatial_evaluation64.npz"
+    },
+    {
+      "index": 44,
+      "reference": "/root/autodl-tmp/data/electropolish2d/operator_local_test64_20261029/condition_044/local101.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/electropolish2d/pino-spatial-pools-20261111-01-electropolish2d-s42-rolling_pool/spatial_evaluation64.npz"
+    },
+    {
+      "index": 47,
+      "reference": "/root/autodl-tmp/data/electropolish2d/operator_local_test64_20261029/condition_047/local101.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/electropolish2d/pino-spatial-pools-20261111-01-electropolish2d-s42-rolling_pool/spatial_evaluation64.npz"
+    },
+    {
+      "index": 49,
+      "reference": "/root/autodl-tmp/data/electropolish2d/operator_local_test64_20261029/condition_049/local101.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/electropolish2d/pino-spatial-pools-20261111-01-electropolish2d-s42-rolling_pool/spatial_evaluation64.npz"
+    },
+    {
+      "index": 52,
+      "reference": "/root/autodl-tmp/data/electropolish2d/operator_local_test64_20261029/condition_052/local101.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/electropolish2d/pino-spatial-pools-20261111-01-electropolish2d-s42-rolling_pool/spatial_evaluation64.npz"
+    },
+    {
+      "index": 55,
+      "reference": "/root/autodl-tmp/data/electropolish2d/operator_local_test64_20261029/condition_055/local101.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/electropolish2d/pino-spatial-pools-20261111-01-electropolish2d-s42-rolling_pool/spatial_evaluation64.npz"
+    },
+    {
+      "index": 58,
+      "reference": "/root/autodl-tmp/data/electropolish2d/operator_local_test64_20261029/condition_058/local101.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/electropolish2d/pino-spatial-pools-20261111-01-electropolish2d-s42-rolling_pool/spatial_evaluation64.npz"
+    },
+    {
+      "index": 60,
+      "reference": "/root/autodl-tmp/data/electropolish2d/operator_local_test64_20261029/condition_060/local101.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/electropolish2d/pino-spatial-pools-20261111-01-electropolish2d-s42-rolling_pool/spatial_evaluation64.npz"
+    },
+    {
+      "index": 63,
+      "reference": "/root/autodl-tmp/data/electropolish2d/operator_local_test64_20261029/condition_063/local101.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/electropolish2d/pino-spatial-pools-20261111-01-electropolish2d-s42-rolling_pool/spatial_evaluation64.npz"
+    }
+  ],
+  "physics": {
+    "xy_limits": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        0.5
+      ]
+    ],
+    "reference_grid": "101 × 51"
+  },
+  "figure": {
+    "figure_mm": [
+      170,
+      159
+    ],
+    "colormap": "coolwarm",
+    "display_interpolation": "Bilinear, at native grid points",
+    "level": 0.5,
+    "color_limits": [
+      0,
+      1
+    ]
+  },
+  "font": "/root/.local/share/fonts/pino/Helvetica.ttf",
+  "numpy": "2.4.6",
+  "matplotlib": "3.11.0",
+  "plot_command": "env OPENBLAS_NUM_THREADS=1 XLA_PYTHON_CLIENT_PREALLOCATE=false PYTHONPATH=.:src:/tmp/pino-pdf-audit .venv/bin/python -m scripts.render_melting_electropolish_terminal --assets assets/pino-case-coverage --case electropolish2d",
+  "outputs": {
+    "png": "assets/pino-case-coverage/electropolish2d-terminal24.png",
+    "pdf": "assets/pino-case-coverage/electropolish2d-terminal24.pdf",
+    "csv": "assets/pino-case-coverage/electropolish2d-terminal24.csv"
+  }
+}

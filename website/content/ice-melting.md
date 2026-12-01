@@ -56,6 +56,13 @@ The edge formula follows from the difference of two hyperbolic tangents divided 
   <figcaption>The original rolling-pool 10,000-step model: Best / Middle / Worst are shapes 52 / 33 / 56 from all 64 test inputs. Ranking uses equal-point, phase-only relative L² over five times and all original 24³ volume queries; Middle is the lower central actual sample. Columns show t* = 0, 0.25, 0.5, 0.75 and 1 (0–5 s). Each group pairs predicted φ = 0 surfaces on 128³ visualization queries with fixed XY slices; dashed contours are native nonlocal references. Panel errors use the full original 3D volume at that time. Shape 52 has no positive-phase ice surface in its final frame, labelled Melted. Qualified GPU inference is used. <a href="assets/icemelting3d.pdf">Editable PDF</a> · <a href="https://github.com/NanxiiChen/nonlocal-pino/blob/main/artifacts/pino_ranked_main_preview.json">Selection and reproduction</a>.</figcaption>
 </figure>
 
+<figure>
+  <a href="assets/case-coverage/icemelting3d-solid-fraction.pdf"><img src="assets/case-coverage/icemelting3d-solid-fraction.png" width="2007" height="862" alt="Solid volume fraction histories and paired PINO minus direct differences for all 64 test ellipsoids"></a>
+  <figcaption>Each thin trajectory follows one of the 64 held-out ellipsoids across five saved times. Solid volume fraction is estimated by counting nodes with positive phase (ice), giving each of the 128³ cube nodes equal weight for PINO and the time-refined direct nonlocal solver. The left panel shows both histories and their pointwise medians. In the direct solutions, ice initially fills 6.68–16.55% of the cube and occupies 0–0.325% at 5 s. The right panel shows the paired PINO minus direct difference in percentage points for every geometry. At 5 s, 47 PINO fields and 38 direct solutions retain ice. The coarser 24³ diagnostic grid misses seven of those 38 direct-solver remnants. <a href="assets/case-coverage/icemelting3d-solid-fraction.pdf">Editable PDF</a> · <a href="assets/case-coverage/icemelting3d-solid-fraction.csv">All 320 observations and exact ice-node counts (CSV)</a>.</figcaption>
+</figure>
+
+<p><a href="assets/case-coverage/phase-error-violins.pdf">Phase-error distributions across cases (violin plot, PDF)</a> · <a href="assets/case-coverage/icemelting3d-phase-errors.csv">Phase errors for all 64 test samples by ID (CSV)</a>.</p>
+
 ## References and comparisons
 
 The selected cold 10,000-step rolling model gives **0.1002% pooled / 0.1711% terminal phase L2** and **0.2908% / 8.4058% solid-indicator L2** on eight reference inputs. The native reference integrates the full cubic graph; neural error is measured on a 24³ diagnostic grid at five times.

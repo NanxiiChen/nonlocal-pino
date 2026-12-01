@@ -1,8 +1,9 @@
 # README figures
 
-The six original PINO evolution figures are stored in `pino/`. For the current
-case displays, see the [ranked galleries](pino-main/README.md) and the
-[Spinodal FEM64 figures](pino-spinodal-online/README.md).
+The [five case figure pairs](pino-case-coverage/README.md) show phase evolution
+and compare physical trajectories, mid-channel passage or terminal interfaces across geometries. The [violin figure](pino-case-coverage/phase-error-violins.pdf)
+summarizes the full cohorts. The
+six original PINO evolution figures are stored in `pino/`.
 
 | Figure | Example |
 |---|---|
@@ -227,10 +228,10 @@ are needed to redraw this schematic.
 
 ## Publication main figures
 
-The approved170mmPDF/PNG main-figure pairs now live in
-[pino-main](pino-main/README.md), with exact model/data/style records in
-[the publication manifest](../artifacts/pino_main_figures.json). Each example
-README now embeds this collection. The older `pino/` entries above remain
+The [current figure index](pino-case-coverage/README.md) identifies the
+paired displays in each example README and website chapter. The first ranked
+170 mm PDF/PNG collection is retained in [pino-main](pino-main/README.md),
+with its [publication manifest](../artifacts/pino_main_figures.json). The older `pino/` entries above remain
 historical galleries with their original selections and reference conventions.
 The separate10-file publication budget is9MiB, each file below2MiB; raw fields,
 meshes and weights remain external. See the collection README for regeneration.

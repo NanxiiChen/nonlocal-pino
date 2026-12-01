@@ -4,6 +4,20 @@
 
 **Active task:** None.
 
+The [completed physical-gallery study](tasks/archive/pino-physical-companions.md)
+pairs all 24 held-out channel PINO fields with independently verified FEM
+interfaces at time 4. Mean relative phase error is 2.2281% at that frame and
+1.7016% over 13 frames. The 72 reference solves and checks took 58 minutes
+with 16 CPU workers. The overall violin now includes 280 trajectories.
+[The two channel figures use sample numbers 01–24](tasks/archive/channel-figure-sample-numbers.md).
+[Figures, measurements and reproduction](../assets/pino-case-coverage/README.md).
+
+All five main cases now pair five-frame phase evolution for the best, middle
+and worst sample with a companion drawn from the same cohort. Sample IDs,
+references and downloads are in the [figure index](../assets/pino-case-coverage/README.md).
+The [verification record](tasks/archive/pino-case-coverage.md) covers all ten
+plots in the case READMEs and the locally built website.
+
 The repository landing page, five case READMEs and two figure indexes match the
 published report. GitHub's rendered Spinodal and landing READMEs show the
 independent FEM64 result and link to the archived eight-case comparison.

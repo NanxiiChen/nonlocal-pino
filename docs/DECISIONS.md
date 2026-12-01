@@ -14300,3 +14300,53 @@ Relation: readme-results-sync.
 ## 2026-11-30 — Verify the public README rendering and the archived tables
 
 The eight README blobs and their GitHub rendering were verified on main after the push. Both current Spinodal result displays and the pinned historical tables and figures resolved. The figure-index-triggered Pages deployment succeeded. This closes readme-results-sync.
+
+## 2026-12-01 — Pair each evolution figure with evidence from the same cohort
+
+Use the five principal PINO cases in the repository overview. Select three
+actual inputs by best, lower-central and worst full-trajectory phase error on
+the case's stated reference. Use the 64-geometry independent FEM cohorts
+for current Spinodal and the three-method Ceramic comparison. Preserve the
+three-geometry channel cohort and display all its saved times in the
+companion. Relation: pino-case-coverage.
+
+## 2026-12-01 — Show terminal phase or front across evaluation geometries
+
+Use fixed, error-independent geometry selection for the terminal field
+companions. Show the complete three-geometry channel cohort and retain the
+Ceramic spacing-stratified sample. Report the between-geometry spread of
+full-trajectory phase error separately with empirical intervals and their
+sample counts. Relation: pino-terminal-companions.
+
+## 2026-12-01 — Use one overall descriptive violin figure for the field galleries
+
+Show all 259 full-trajectory phase errors grouped by the five case cohorts.
+Smooth the four 64-geometry cohorts in log-error space and show the three
+channel observations individually. Place the terminal fields or interfaces
+in each case chapter. The user selected a violin summary without a training
+threshold in the artwork. Relation: pino-terminal-companions.
+
+## 2026-12-01 — Compare physical trajectories and use FEM to select channel passage
+
+Use full-volume solid fraction for Melting and measured front roughness
+and recession for Electropolish across all 64 inputs. For Channel, choose
+one common time by the smallest mean physical distance of the three FEM
+droplet centroids to the midpoint. Keep the original reserved cases separate
+from new coefficient draws when quoting test size and computing budgets.
+Relation: pino-physical-companions.
+
+## 2026-12-01 — Match all 24 mid-channel PINO fields to refined local FEM
+
+Use all previously frozen draws 3–26 and time 4, selected on the three older
+references before viewing any new FEM outcomes. Use a single physical-field
+panel per geometry with a PINO background and the matched FEM zero-phase
+contour. Apply the original spatial/time reference checks to the 24 cases.
+Keep IDs 0–2 as a historical cohort. Relation: pino-physical-companions.
+
+## 2026-12-01 — Number the held-out channel figures from 01
+
+Use the frozen draw order for public sample numbers 01–24 in both channel
+figures. Keep the original draw identifiers in the measurement tables so each
+sample can be traced to its FEM files. The sequential labels give readers a
+stable lookup across figures without shuffling or drawing new geometries.
+Relation: channel-figure-sample-numbers.

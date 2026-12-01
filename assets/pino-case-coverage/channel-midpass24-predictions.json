@@ -1,0 +1,83 @@
+{
+  "scope": "Frozen prediction only on 24 new spline-wall geometries; no new FEM",
+  "checkpoint": "/root/autodl-tmp/tf-logs/channel_nsch2d/20261103-pro6000-integral-random-walls-online-width192-b8-time18-nt36-cold20k-lr1e5-04/model_final.eqx",
+  "checkpoint_sha256": "345e6beea2c794773886ba0588df0198769031125b9508a979fb18ef048ccdf4",
+  "config": "/root/autodl-tmp/tf-logs/channel_nsch2d/20261103-pro6000-integral-random-walls-online-width192-b8-time18-nt36-cold20k-lr1e5-04/config.json",
+  "plan": "assets/pino-case-coverage/channel-test-extension.json",
+  "plan_sha256": "87e88fee8b4e5cde9427b92ad488b7e42eaeaeb7db9223d0fa0a2bb7f62a4356",
+  "time_selection": "assets/pino-case-coverage/channel-centroids.csv",
+  "model_time": 4,
+  "original_all_three_replay": [
+    {
+      "id": 0,
+      "maximum_phase_difference": 2.4437904357910156e-06,
+      "relative_phase_difference": 2.572526740638007e-07
+    },
+    {
+      "id": 1,
+      "maximum_phase_difference": 2.1457672119140625e-06,
+      "relative_phase_difference": 2.4561277204183256e-07
+    },
+    {
+      "id": 2,
+      "maximum_phase_difference": 2.5033950805664062e-06,
+      "relative_phase_difference": 2.5619712758215954e-07
+    }
+  ],
+  "checked_encoder_inputs_against_original_bank": [
+    "amplitudes",
+    "boundary",
+    "boundary_weights",
+    "domain",
+    "domain_weights"
+  ],
+  "points_per_case": 3840,
+  "grid": [
+    96,
+    40
+  ],
+  "jax_version": "0.10.1",
+  "backend": "cpu",
+  "construction_and_three_case_replay_seconds": 10.339134507987183,
+  "new24_predictions_seconds": 4.088775788957719,
+  "archive": "/root/autodl-tmp/tf-logs/pino-physical-companions-20261201/channel-midpass24-predictions.npz",
+  "archive_sha256": "adeff775c3dea027eb47e25e4ce324a8947480e0642c91229cf866fe41a551ff",
+  "shown_ids": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26
+  ],
+  "field": "predicted phase with each prediction's own zero contour",
+  "phase_limits": [
+    -1.2,
+    1.2
+  ],
+  "font": "/root/.local/share/fonts/pino/Helvetica.ttf",
+  "figure_mm": [
+    170.0,
+    105.0
+  ],
+  "plot_and_validation_seconds": 5.1988454480306245,
+  "inference_and_figure_wall_seconds": 19.752951226953883
+}

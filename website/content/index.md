@@ -34,12 +34,27 @@ The spatial operator evaluates derivatives from neighboring predictions, avoidin
 | [01 · Ice melting](ice-melting.html) | Initial ellipsoid | Driven Allen–Cahn | 0.1002% / 0.1711% | Direct nonlocal, 8 held-out shapes |
 | [02 · Electropolish](electropolish.html) | Initial rough interface | KKS AC/CH | 1.547% / 1.326% | Local finite differences, 64 unseen interfaces |
 | [03 · Spinodal decomposition](spinodal.html#independent-fem-generalization) | Two hole positions and radii | Confined Cahn–Hilliard | **4.6871% / 4.7824%** | Independent local FEM on 64 unseen geometries, 44 of 64 below 5% |
-| [04 · Two-phase flow](two-phase-flow.html) | Upper and lower channel walls | Incompressible NS–CH | 1.6435% / 2.1961% | Local mixed FEM, 3 reused reserved geometries |
+| [04 · Two-phase flow](two-phase-flow.html) | Upper and lower channel walls | Incompressible NS–CH | 1.7016% / 1.9795% | Independent local mixed FEM, 24 held-out channels, equal-point phase norms |
 | [05 · Ceramic-particle corrosion](particle-corrosion.html) | Six inert particle shapes and poses | KKS AC/CH | 2.905% / 5.436% | Local P1 FEM, 4 development geometries; current default |
 
 Each row averages per-sample errors from the selected final checkpoint. Time weights, diagnostic grids and reference solvers vary by case. The corresponding chapters give the comparison protocol, field images and limitations.
 
-The five original field galleries show **Best / Middle / Worst** samples ranked by equal-point, phase-only relative L² over the complete space-time evaluation grid. Their cohorts contain 64 melting shapes, 64 electropolish interfaces, 8 spinodal geometries, 3 reserved channels and 64 ceramic geometries. Middle is the lower central actual sample. Figure labels show each snapshot’s spatial error, not the ranking score or a channel mean. Original field-model checkpoints are retained; Melting and Spinodal contours still use native nonlocal references. [Sample IDs and reproduction](https://github.com/NanxiiChen/nonlocal-pino/blob/main/artifacts/pino_ranked_main_preview.json).
+## Field evolution across geometries
+
+Each chapter follows the **best, middle and worst** samples at five times, ranked by full space-time phase error. The companion figures compare physical changes across geometries or show a common stage of the dynamics.
+
+| Case | Main figure and companion |
+| --- | --- |
+| [Ice melting](ice-melting.html#field-evolution) | Melting surfaces through time and solid volume fraction histories for 64 ellipsoids |
+| [Electropolish](electropolish.html#field-evolution) | Changing interface roughness and mean recession for 64 profiles |
+| [Confined Spinodal](spinodal.html#independent-fem-generalization) | Phase separation and terminal patterns on 24 unseen geometries at time 3 |
+| [Two-phase flow](two-phase-flow.html#field-evolution) | Droplet evolution and 24 PINO phase fields with independent FEM interfaces at mid-channel passage (time 4) |
+| [Ceramic corrosion](particle-corrosion.html#field-evolution) | Front evolution around particles and 24 terminal PINO and FEM front overlays at 350 s |
+
+<figure>
+  <a href="assets/case-coverage/phase-error-violins.pdf"><img src="assets/case-coverage/phase-error-violins.png" width="1771" height="885" alt="Space-time phase error distributions for four cohorts of 64 geometries and 24 held-out channels."></a>
+  <figcaption>Each observation is one geometry evaluated over the complete trajectory with the field-gallery checkpoint. Solid lines mark medians and dashed lines mark quartiles. The channel violin uses all 24 new FEM-paired geometries. The vertical axis is logarithmic (0.01 = 1%); the smooth violin tails are fitted in log-error space. Melting uses the native nonlocal reference, Electropolish uses local finite differences and the other three use local FEM. <a href="assets/case-coverage/phase-error-violins.pdf">Editable PDF</a> · <a href="assets/case-coverage/phase-error-violins.csv">All 280 geometry errors</a>.</figcaption>
+</figure>
 
 The [current ceramic SOTA default](particle-corrosion.html#current-sota-default) also completes a 64-case local-FEM evaluation: phase 3.6965%, concentration 4.4839%, and channel mean **4.0902%**. These use equally weighted full space-time node norms, distinct from the four-case quadrature-weighted row above. The actual default entrypoint was validated from a cold start for 20,000 steps; one paired initialization is reported.
 

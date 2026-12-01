@@ -70,41 +70,77 @@ not by itself supply all physical BCs or exact mass/energy conservation.
 
 ### Representative results
 
-Selected SOTA/default, fixed-budget20000 checkpoint:
+The frozen Nonlocal PINO was trained for 20,000 updates on rolling geometry inputs.
 `/root/autodl-tmp/tf-logs/channel_nsch2d/20261103-pro6000-integral-random-walls-online-width192-b8-time18-nt36-cold20k-lr1e5-04/model_final.eqx`.
 
-| Relative L2 | Development geometry | Mean of3 reserved geometries |
+**Independent FEM evaluation on 24 unseen channels.** Both figures label the
+random geometries **Sample 01–24** in their original draw order. Draw IDs
+0–2 belong to the earlier controls, so the sample numbers 01–24 correspond to
+draw IDs 3–26 in the archived FEM data. The wall coefficients were fixed
+before evaluation and checked against 818 distinct training and previously
+reserved input vectors. Every new geometry has a
+local mixed FEM solution checked for spatial and temporal refinement. The
+mean full-trajectory phase relative L² error across the 24 geometries is
+**1.7016%**. Each geometry contributes one ratio of norms over 3,840 mapped
+physical points and all 13 saved times. At the terminal time \(t=6\),
+the mean spatial phase error is **1.9795%**. The FEM batch used 16
+concurrent CPU workers and completed in 58.0 minutes. Across both sets of
+evaluation points, the largest instantaneous phase change under spatial
+refinement was 0.7400%, and under time refinement it was 1.3559%.
+
+![PINO phase evolution with FEM interfaces on the best, lower-middle and worst of 24 unseen channels](../../assets/pino-case-coverage/channel-ranked24.png)
+
+Rows show **Samples 05, 23 and 04**. They rank first, 12th and 24th by
+full-trajectory phase error, at **0.9158%, 1.6410% and 2.8305%**, respectively.
+Columns show model times \(0,1.5,3,4.5,6\). Colors show predicted phase on
+a shared scale of −1.2 to 1.2, dashed white curves are the FEM zero-phase
+interfaces, and the panel labels give the spatial error at each time.
+[Editable PDF](../../assets/pino-case-coverage/channel-ranked24.pdf) ·
+[Errors and ranks for all 24 geometries (CSV)](../../assets/pino-case-coverage/channel-ranked24.csv) ·
+[Weights, references and reproduction commands](../../assets/pino-case-coverage/channel-ranked24.json).
+
+![All 24 predicted channel phase fields at t = 4 with their independent FEM zero-phase interfaces](../../assets/pino-case-coverage/channel-midpass24-fem-overlay.png)
+
+**Mid-channel passage on all 24 geometries.** Each panel shows the frozen
+PINO phase and the independent FEM zero-phase interface on the same
+physical coordinates at \(t=4\). This time was fixed using the earlier three
+FEM trajectories, whose droplet centroids were closest on average to
+the channel midpoint \(x=2\). The mean instantaneous phase error on the new
+24 geometries is **2.2281%** (range **1.1484%–3.3957%**).
+[Editable PDF](../../assets/pino-case-coverage/channel-midpass24-fem-overlay.pdf) ·
+[Sample numbers, draw IDs and measurements (CSV)](../../assets/pino-case-coverage/channel-midpass24-fem-overlay.csv) ·
+[FEM contour coordinates and sources](../../assets/pino-case-coverage/channel-midpass24-fem-overlay.json) ·
+[Independent verification](../../assets/pino-case-coverage/channel-midpass24-fem-overlay-validation.json) ·
+[Phase-error distributions across the five cases](../../assets/pino-case-coverage/phase-error-violins.pdf).
+
+Regenerate the overlay from its frozen prediction archive and the 24 completed
+reference directories using the project plotting environment.
+
+```bash
+env MPLBACKEND=Agg OPENBLAS_NUM_THREADS=1 PYTHONPATH=.:src:scripts:/tmp/pino-pdf-audit \
+  .venv/bin/python -m scripts.render_channel_midpass_fem_overlay \
+  --archive /root/autodl-tmp/tf-logs/pino-physical-companions-20261201/channel-midpass24-predictions.npz \
+  --reference-root /root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201 \
+  --output assets/pino-case-coverage
+```
+
+#### Historical benchmark on the development geometry and reserved IDs 0–2
+
+The following table records the original 20,000-step benchmark. The same
+three reserved channels were reused for the 10k/20k training comparison and
+the three-method comparison. Flow and chemical-potential errors use the
+12 positive times. [Original ranked fields](../../assets/pino-main/channel_nsch2d.pdf) ·
+[Original per-time phase errors (CSV)](../../assets/pino-case-coverage/channel_nsch2d_phase_errors.csv) ·
+[Frame selection from the original FEM centroids](../../assets/pino-case-coverage/channel-centroids.csv).
+
+| Relative L2 | Development geometry | Original reserved geometries 0–2 (mean) |
 |---|---:|---:|
-| Phase, pooled13 times |1.4496%|1.6435%|
+| Phase, pooled over 13 times |1.4496%|1.6435%|
 | Phase, terminal t=6 |1.9020%|2.1961%|
 | Velocity |1.3312%|1.5172%|
 | Pressure |4.6703%|5.2840%|
 | Minority-phase field |3.8305%|4.3306%|
 | Chemical potential |11.6744%|13.9541%|
-
-References are independent, spatial/time-refined **local mixed FEM** solutions.
-Each case uses3840 physical queries and13 saved times; flow/muerrors exclude t=0.
-The same3 reserved geometries have been reused for validation, not a broad blind
-test. Worst reserved pressure error is6.5885%; pressure's between-geometry
-response remains less accurate than its total field error suggests. Final
-replay/input/constraint checks and252fresh-time diagnostics completed. Average
-errors improve over10k, with mixed per-case results documented below.
-
-![Best, middle and worst phase-error cases among all three reserved channels](../../assets/pino-main/channel_nsch2d.png)
-
-Rows are **Best / Middle / Worst**, reserved geometries **1 / 2 / 0**, ordered
-by equal-point, phase-only relative L2 over all13saved times and3840spatial
-queries. All three predeclared reserved geometries are shown; the nominal
-development geometry is excluded. These are reused reserved cases, not a new
-blind test cohort. Columns use normalized
-display time \(t^*=t/T=0,0.25,0.5,0.75,1\), with original model horizon \(T=6\).
-The icefire_r phase scale spans[-1.2,1.2]to include actual numerical overshoots.
-White dashed curves are local-FEM \(\phi=0\) interfaces; panel errors are
-instantaneous unweighted phase relative L2 on all3840original queries.
-Full channel geometry and equal spatial scales are preserved, with no droplet
-position corrections. [Editable170mmPDF](../../assets/pino-main/channel_nsch2d.pdf) ·
-[Ranked samples, weights and reproduction](../../artifacts/pino_ranked_main_preview.json) ·
-[Publication record](../../artifacts/pino_main_figures.json).
 
 ### Spatial sampling experiment
 
@@ -175,6 +211,8 @@ XLA_PYTHON_CLIENT_MEM_FRACTION=0.97 python -m examples.channel_nsch2d.train \
 ```
 
 ### Three-method accuracy and cost
+
+**Historical comparison on the three original reserved channels (IDs 0–2).**
 
 ![Nonlocal, local AD and FEM PINO development convergence](../../assets/pino-studies/channel_nsch2d_three_method_convergence.png)
 
