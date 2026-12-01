@@ -130,6 +130,32 @@ for (const name of ['thin-baffle-visibility.png', 'thin-baffle-visibility.pdf',
     join(assets, baffleVisibility, name));
 }
 
+const coverage = join(assets, 'case-coverage');
+await mkdir(coverage, { recursive: true });
+const coverageFiles = [
+  ['pino-case-coverage', ['ceramic-evolution', 'spinodal-evolution'], ['png', 'pdf']],
+  ['pino-case-coverage', ['icemelting3d-solid-fraction', 'electropolish2d-interface-evolution',
+    'spinodal-terminal24', 'channel-midpass', 'channel-midpass24-predictions',
+    'channel-ranked24', 'channel-midpass24-fem-overlay', 'phase-error-violins'], ['png', 'pdf', 'csv']],
+  ['pino-case-coverage', ['channel-centroids'], ['csv']],
+  ['pino-case-coverage', ['channel-test-extension', 'channel-midpass24-predictions', 'icemelting3d-solid-fraction',
+    'electropolish2d-interface-evolution', 'channel-ranked24', 'channel-midpass24-fem-overlay',
+    'channel-midpass24-fem-overlay-validation'], ['json']],
+  ['pino-case-coverage', ['icemelting3d-phase-errors', 'electropolish2d-phase-errors',
+    'spinodal-errors'], ['csv']],
+  ['pino-case-coverage', ['channel_nsch2d_phase_errors'], ['pdf', 'csv']],
+  ['ceramic-full64', ['ceramic_fronts24'], ['png', 'pdf']],
+  ['ceramic-full64', ['front_selection', 'case_errors'], ['csv']],
+];
+for (const [source, stems, extensions] of coverageFiles) {
+  for (const stem of stems) {
+    for (const ext of extensions) {
+      const name = `${stem}.${ext}`;
+      await copyFile(join(root, '..', 'assets', source, name), join(coverage, name));
+    }
+  }
+}
+
 const katexRoot = join(root, 'node_modules', 'katex');
 const katexDist = join(katexRoot, 'dist');
 await copyFile(join(katexDist, 'katex.min.css'), join(vendor, 'katex.min.css'));
@@ -137,8 +163,7 @@ await copyFile(join(katexRoot, 'LICENSE'), join(vendor, 'KaTeX-LICENSE.txt'));
 const fonts = await readdir(join(katexDist, 'fonts'));
 await Promise.all(fonts.map(font => copyFile(join(katexDist, 'fonts', font), join(vendor, 'fonts', font))));
 
-// The README and report use the same approved publication exports. Reject
-// missing/stale approvals instead of silently serving a historical gallery.
+// Keep the original ranked exports available to current and historical sections.
 const manifest = JSON.parse(await readFile(join(root, '..', 'artifacts', 'pino_main_figures.json'), 'utf8'));
 const casePages = pages.filter(page => page.source);
 if (manifest.schema !== 'pino_main_publication_v2' ||

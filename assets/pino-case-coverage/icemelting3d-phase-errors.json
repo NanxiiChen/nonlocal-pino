@@ -1,0 +1,31 @@
+{
+  "source_figure": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_figure.json",
+  "source_figure_sha256": "86f0c8a0685e3dc7d642ab08765398723383a6e8c08854bcf80a5288c667fc50",
+  "checkpoint": "/root/autodl-tmp/tf-logs/icemelting3d/melting-pools-cold10k-20261111-01-rolling_pool/model_final.eqx",
+  "checkpoint_sha256": "4d7a5bd1f3110a3fc84ae3cfa656c88e68c03df2c23cdb1e0e2f0e53b0473f6b",
+  "numerical_reference": "Time-refined native nonlocal solver",
+  "all_saved_phase_scores_checked": 64,
+  "displayed_snapshot_errors_checked": 15,
+  "metric_times": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "displayed_times_seconds": [
+    0.0,
+    1.25,
+    2.5,
+    3.75,
+    5.0
+  ],
+  "selected_ids": [
+    52,
+    33,
+    56
+  ],
+  "main_pdf_sha256": "54939863f7468d712bfdf5bdd9894a6674fbe2525f2c99dcc9c20b0008e61017",
+  "redraw_from_csv": "env OPENBLAS_NUM_THREADS=1 PYTHONPATH=/tmp/pino-pdf-audit .venv/bin/python -m scripts.render_melting_electropolish_errors --assets assets/pino-case-coverage",
+  "verify_with_archived_fields": "env OPENBLAS_NUM_THREADS=1 PYTHONPATH=/tmp/pino-pdf-audit .venv/bin/python -m scripts.render_melting_electropolish_errors --assets assets/pino-case-coverage --verify-fields"
+}

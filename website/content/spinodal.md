@@ -97,9 +97,17 @@ geometry sampling and graph schedule change together, so this is a combined
 recipe comparison rather than an isolated rolling-sampling experiment.
 
 <figure>
-  <a href="assets/confined_ch2d_online_comparison.png"><img src="assets/confined_ch2d_online_comparison.png" width="2007" height="779" alt="Empirical CDF and paired phase-error scatter for all64 new geometries"></a>
-  <figcaption>All 64 paired errors. The empirical CDF uses raw error ratios; the dotted line is 0.05. The scatter diagonal denotes equal errors. Both models were frozen before new predictions. <a href="assets/confined_ch2d_online_comparison.pdf">Editable PDF</a>.</figcaption>
+  <a href="assets/case-coverage/spinodal-evolution.png"><img src="assets/case-coverage/spinodal-evolution.png" width="2007" height="1122" alt="Rolling PINO phase fields at five times for the best, lower-middle and worst independent test geometries"></a>
+  <figcaption><strong>Main figure.</strong> The rolling 34k PINO phase evolves from time 0 to 3 in increments of 0.75. A shared scale of ±0.9 applies to every panel. Each triangle shows its centroid prediction. Ranked by pooled phase error against independent FEM on 64 unseen geometries, draws 2000060, 2000031 and 2000055 place 1st, 32nd and 64th, with errors of 1.9932%, 4.0138% and 11.9636%. <a href="assets/case-coverage/spinodal-evolution.pdf">Editable PDF</a>.</figcaption>
 </figure>
+
+<figure>
+  <a href="assets/case-coverage/spinodal-terminal24.png"><img src="assets/case-coverage/spinodal-terminal24.png" width="2007" height="1417" alt="Terminal PINO phase fields in 24 labeled geometries with their two pore cutouts"></a>
+  <figcaption><strong>Companion figure.</strong> Predicted phase at physical time 3 in 24 of the 64 test geometries. The panels follow 24 evenly spaced positions in sorted draw-ID order, rounded to the nearest index and including both endpoints. The selection uses geometry IDs alone. All panels share the main figure's ±0.9 phase scale. The white cutouts mark the holes. <a href="assets/case-coverage/spinodal-terminal24.pdf">Editable PDF</a> · <a href="assets/case-coverage/spinodal-terminal24.csv">24 panel IDs and source fields (CSV)</a>.</figcaption>
+</figure>
+
+[Phase-error distributions across cases (PDF)](assets/case-coverage/phase-error-violins.pdf) ·
+[All 64 Spinodal IDs, ranks and FEM errors (CSV)](assets/case-coverage/spinodal-errors.csv).
 
 All 64 local references use the independent mixed-P2, BE-started BDF2 solver.
 Each passes spatial/time and physical checks: maximum phase space/time gaps
@@ -135,8 +143,13 @@ document that baseline.
 ## Current FEM and PINO fields
 
 <figure>
-  <a href="assets/confined_ch2d_online_fields.png"><img src="assets/confined_ch2d_online_fields.png" width="2007" height="1511" alt="Best, lower-middle and worst of64 independent geometries with FEM, PINO and signed errors"></a>
-  <figcaption>At physical time 3, columns show FEM / PINO / PINO−FEM. Best / lower Middle / Worst are draws2000060 /2000031 /2000055, ranks0/31/63 by full five-time phase error on all64. Their pooled errors are1.9932% /4.0138% /11.9636%. Original triangle-cell centroid values, no display interpolation, common phase/error limits±0.9/±0.2. <a href="assets/confined_ch2d_online_fields.pdf">Editable PDF</a>.</figcaption>
+  <a href="assets/confined_ch2d_online_fields.png"><img src="assets/confined_ch2d_online_fields.png" width="2007" height="1511" alt="Terminal FEM, PINO and signed phase errors for the three ranked independent geometries"></a>
+  <figcaption>At physical time 3, columns show FEM, PINO and PINO minus FEM for the three geometries in the main figure. Each triangle shows its centroid value. The phase and error scales are ±0.9 and ±0.2. <a href="assets/confined_ch2d_online_fields.pdf">Editable PDF</a>.</figcaption>
+</figure>
+
+<figure>
+  <a href="assets/confined_ch2d_online_comparison.png"><img src="assets/confined_ch2d_online_comparison.png" width="2007" height="779" alt="Empirical CDF and paired phase-error scatter for both frozen models on the 64 new geometries"></a>
+  <figcaption>All 64 paired errors for the fixed-pool and rolling models. The empirical CDF uses raw error ratios, with a dotted line at 0.05. The scatter diagonal denotes equal errors. <a href="assets/confined_ch2d_online_comparison.pdf">Editable PDF</a>.</figcaption>
 </figure>
 
 ## Training monitors and reproduction

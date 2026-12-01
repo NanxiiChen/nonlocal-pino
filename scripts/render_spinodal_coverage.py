@@ -1,0 +1,184 @@
+"""Render the 34k rolling Spinodal field evolution and its complete FEM test cohort."""
+
+import argparse
+import csv
+import hashlib
+import json
+from pathlib import Path
+
+import matplotlib as mpl
+
+mpl.use("Agg")
+from matplotlib import pyplot as plt
+from matplotlib.collections import PolyCollection
+from matplotlib.colors import LinearSegmentedColormap, Normalize
+import numpy as np
+
+from scripts.render_channel_fem_comparison import style
+
+
+def read_json(path):
+    return json.loads(path.read_text())
+
+
+def read_fields(path):
+    with np.load(path, allow_pickle=False) as data:
+        return {key: data[key] for key in data}
+
+
+def save(figure, output, stem):
+    figure.savefig(output / f"{stem}.pdf", metadata={"CreationDate": None, "ModDate": None})
+    figure.savefig(output / f"{stem}.png", dpi=300, pil_kwargs={"optimize": True})
+    plt.close(figure)
+
+
+def draw_phase(axis, data, time_index, geometry, norm, cmap):
+    cx, cy = geometry["center"]
+    a, b = geometry["axes"]
+    cells = PolyCollection(
+        data["triangles"], cmap=cmap, norm=norm, edgecolors="face",
+        linewidths=0.04, antialiaseds=False,
+    )
+    cells.set_array(data["phi"][time_index])
+    axis.add_collection(cells)
+    wall_style = dict(fill=False, linewidth=0.43, edgecolor="#333333")
+    axis.add_patch(mpl.patches.Ellipse((cx, cy), 2 * a, 2 * b, **wall_style))
+    for x, y, radius in data["holes"]:
+        axis.add_patch(mpl.patches.Circle((x, y), radius, **wall_style))
+    axis.set(xlim=(cx - a - 0.006, cx + a + 0.006),
+             ylim=(cy - b - 0.006, cy + b + 0.006), aspect="equal")
+    axis.set_axis_off()
+
+
+def phase_scale(fig, position, norm, cmap, label):
+    bar = fig.colorbar(
+        mpl.cm.ScalarMappable(norm=norm, cmap=cmap),
+        cax=fig.add_axes(position), orientation="horizontal",
+        ticks=[norm.vmin, 0, norm.vmax],
+    )
+    bar.ax.tick_params(length=2, pad=1)
+    bar.set_label(label, labelpad=0)
+
+
+def field_gallery(predictions, selected, geometry, output, times, norm, cmap):
+    fig, axes = plt.subplots(3, len(times), figsize=(170 / 25.4, 95 / 25.4))
+    for row, (rank, case) in enumerate(zip(("Best", "Middle", "Worst"), selected, strict=True)):
+        for col, t in enumerate(times):
+            ax = axes[row, col]
+            draw_phase(ax, predictions[case], col, geometry, norm, cmap)
+            if row == 0:
+                ax.set_title(f"t = {t:g}", pad=3)
+            if col == 0:
+                ax.text(-0.08, 0.5, f"{rank}\n{case}", transform=ax.transAxes,
+                        ha="right", va="center")
+    fig.subplots_adjust(left=0.099, right=0.995, bottom=0.125, top=0.928,
+                        wspace=0.065, hspace=0.05)
+    phase_scale(fig, (0.36, 0.086, 0.37, 0.020), norm, cmap, "Predicted phase")
+    save(fig, output, "spinodal-evolution")
+
+
+def terminal_gallery(predictions, selected, geometry, output, terminal_time, norm, cmap):
+    fig, axes = plt.subplots(4, 6, figsize=(170 / 25.4, 120 / 25.4))
+    for ax, case in zip(axes.flat, selected, strict=True):
+        draw_phase(ax, predictions[case], -1, geometry, norm, cmap)
+        ax.set_title(str(case), fontsize=6, pad=1.6)
+    fig.subplots_adjust(left=0.012, right=0.988, bottom=0.100, top=0.971,
+                        wspace=0.065, hspace=0.11)
+    phase_scale(fig, (0.35, 0.070, 0.30, 0.016), norm, cmap, f"Predicted phase at t = {terminal_time:g}")
+    save(fig, output, "spinodal-terminal24")
+
+
+def error_figure(rows, selected, output):
+    fig, ax = plt.subplots(figsize=(170 / 25.4, 55 / 25.4))
+    ids = np.array([row["index"] for row in rows])
+    errors = 100 * np.array([row["phase"]["pooled"] for row in rows])
+    base = ids[0]
+    ax.scatter(ids - base, errors, s=7, facecolors="none", edgecolors="#3C5488", linewidths=0.8)
+    ax.axhline(5, ls=":", lw=0.7, color="#555555")
+    ax.text(63.6, 5.16, "5%", ha="right", va="bottom", fontsize=5.5)
+    ax.scatter(
+        [row["index"] - base for row in selected],
+        [100 * row["phase"]["pooled"] for row in selected],
+        color="#E64B35", s=9, zorder=3, label="Shown in main figure",
+    )
+    ax.legend(loc="upper left")
+    ax.set(xlabel=f"Test draw ID − {base:,}", ylabel="Phase space-time error (%)",
+           xlim=(-1, 64), xticks=[0, 8, 16, 24, 32, 40, 48, 56, 63])
+    ax.set_ylim(bottom=0, top=errors.max() * 1.14)
+    ax.spines[["top", "right"]].set_visible(False)
+    fig.subplots_adjust(left=0.099, right=0.987, bottom=0.228, top=0.956)
+    save(fig, output, "spinodal-errors")
+
+
+def render(publication, output, font):
+    pub = read_json(publication)
+    current = read_json(Path(pub["primary_result"]))
+    study = Path(pub["raw_study"])
+    rows = sorted(current["rows"], key=lambda row: row["index"])
+    if (pub["status"] != "passed" or current["status"] != "passed" or
+            pub["checkpoint_sha256"] != current["checkpoint_sha256"] or
+            [row["index"] for row in rows] != list(range(2000000, 2000064))):
+        raise ValueError("Expected the published 34k rolling test on 64 independent FEM geometries")
+    times = np.array(read_json(study / "cohort-freeze.json")["physical_times"])
+    np.testing.assert_array_equal(times, [0, 0.75, 1.5, 2.25, 3])
+    ranked = sorted(rows, key=lambda row: (row["phase"]["pooled"], row["index"]))
+    ranks = {row["index"]: rank for rank, row in enumerate(ranked, start=1)}
+    selected = [ranked[index] for index in (0, 31, 63)]
+    selected_ids = [row["index"] for row in selected]
+    np.testing.assert_array_equal(selected_ids, pub["field_selection"]["indices"])
+    positions = np.rint(np.linspace(0, len(rows) - 1, 24)).astype(int)
+    terminal_ids = [rows[index]["index"] for index in positions]
+    displayed = set(selected_ids) | set(terminal_ids)
+    field_data = {}
+    for row in rows:
+        index = row["index"]
+        path = study / row["file"]
+        if hashlib.sha256(path.read_bytes()).hexdigest() != row["sha256"]:
+            raise ValueError(f"Saved prediction differs from publication for {index}")
+        data = read_fields(path)
+        reference = read_fields(study / "fem" / str(index) / "reference.npz")
+        np.testing.assert_array_equal(data["fem"], reference["phi"])
+        np.testing.assert_array_equal(data["points"], reference["points"])
+        np.testing.assert_array_equal(data["time"], times)
+        np.testing.assert_array_equal(reference["time"], times)
+        error = np.linalg.norm(data["phi"] - data["fem"]) / np.linalg.norm(data["fem"])
+        np.testing.assert_allclose(error, row["phase"]["pooled"], rtol=1e-12, atol=0)
+        if index in displayed:
+            query = read_fields(study / "fem" / str(index) / "queries.npz")
+            triangles = query["mesh_points"][query["mesh_cells"]]
+            np.testing.assert_allclose(triangles.mean(axis=1), data["points"], atol=1e-12, rtol=0)
+            np.testing.assert_array_equal(query["points"], data["points"])
+            np.testing.assert_array_equal(query["holes"], data["holes"])
+            data["triangles"] = triangles
+            field_data[index] = data
+    output.mkdir(parents=True, exist_ok=True)
+    with (output / "spinodal-errors.csv").open("w", newline="") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(["draw_id", "rank", "phase_space_time_relative_l2_pct"])
+        for row in rows:
+            writer.writerow([row["index"], ranks[row["index"]], 100 * row["phase"]["pooled"]])
+    terminal_time = times[-1]
+    with (output / "spinodal-terminal24.csv").open("w", newline="") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(["panel", "draw_id", "cohort_id_position", "physical_time", "prediction_file"])
+        for panel, position in enumerate(positions, start=1):
+            row = rows[position]
+            writer.writerow([panel, row["index"], position + 1, terminal_time, study / row["file"]])
+    geometry = read_json(study / "physics-config.json")["geometry"]
+    max_main = max(np.abs(field_data[case]["phi"]).max() for case in selected_ids)
+    max_terminal = max(np.abs(field_data[case]["phi"][-1]).max() for case in terminal_ids)
+    limit = np.ceil(max(max_main, max_terminal) * 10) / 10
+    norm = Normalize(-limit, limit)
+    cmap = LinearSegmentedColormap.from_list("phase", ["#3C5488", "#F7F7F7", "#E64B35"])
+    with mpl.rc_context(style(font.resolve(strict=True))):
+        field_gallery(field_data, selected_ids, geometry, output, times, norm, cmap)
+        terminal_gallery(field_data, terminal_ids, geometry, output, terminal_time, norm, cmap)
+        error_figure(rows, selected, output)
+    print("Draw IDs:", selected_ids, "Times:", times, "Common phase half-range:", limit)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    for key in ("publication", "output", "font"):
+        parser.add_argument("--" + key, type=Path, required=True)
+    render(**vars(parser.parse_args()))

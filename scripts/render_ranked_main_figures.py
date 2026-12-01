@@ -148,10 +148,18 @@ def load(case, spec, root):
 
 
 def render(case, root):
-    spec = read(REPO/'artifacts'/SPECS[case]); style = deepcopy(spec['style'])
+    return render_from_spec(case, root, read(REPO/'artifacts'/SPECS[case]))
+
+
+def render_from_spec(case, root, spec):
+    return render_ranked_fields(case, root, spec, *load(case, spec, root))
+
+
+def render_ranked_fields(case, root, spec, records, selection, fields, times, metric_times):
+    """Render original-node physical fields and labels from an already qualified cohort."""
+    style = deepcopy(spec['style'])
     if case in ('electropolish', 'ceramic'):
         style['colorbar_ticks'] = [0, .5, 1]
-    records, selection, fields, times, metric_times = load(case, spec, root)
     for key in ('font_file', 'math_italic_font_file'):
         path = Path(style[key]).resolve(strict=True)
         with TTFont(path) as face:
@@ -286,6 +294,7 @@ def render(case, root):
         text=texts, numpy_version=np.__version__, matplotlib_version=matplotlib.__version__)
     write(root/f'{case}_figure.json', result)
     print(json.dumps(dict(case=case, count=len(records), selected=[(r['index'], r['error']) for r in selection], outputs=outputs)), flush=True)
+    return result
 
 
 if __name__ == '__main__':

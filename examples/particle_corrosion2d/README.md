@@ -14,7 +14,7 @@ by `train.py` when `--config` is omitted. See the
 [default validation](#reproducible-parameter-gradients) for execution settings,
 timing, metric definition and single-initialization limits.
 
-The historical representative field figure uses the explicit
+The historical development result uses the explicit
 [width256 preset](configs/train_physical_spaced_w256.py): a 50 × 30 μm region,
 350 s of physical evolution, and a cold 20,000-step Adam run with **rolling
 geometry and core/halo inputs**. Its mean phase relative L2 on four development
@@ -30,22 +30,31 @@ and blue electrolyte distinguish the three materials; no future interface is dra
 [Source/style specification](../../artifacts/particle_corrosion_setup_materials.json) ·
 [Regeneration](../../assets/pino-setups/README.md).
 
-![Best, middle and worst phase-error geometries from 64 ceramic layouts](../../assets/pino-main/particle_corrosion2d.png)
+## Field evolution and test-set coverage
 
-Rows are **Best / Middle / Worst**, inputs **50 / 53 / 30**, selected from all
-64 test geometries by equal-point, phase-only relative L2 over all11saved times
-and physical mesh nodes. Middle is the lower central actual sample. Columns use
-actual times
-\(t^*=0,0.2,0.5,0.8,1\), or0,70,175,280,350s. Coolwarm shows predicted phase;
-warm-ivory interiors with dark outlines are inert ceramic; dashed curves are independent **local-FEM**
-\(\phi=0.5\) interfaces. Each panel reports instantaneous unweighted nodal
-phase relative L2; the headline historical volume-weighted metrics remain
-separate. Original physical triangles and equal spatial scales are retained.
-The figure retains its original width256 final20k checkpoint; the current
-execution-default validation is reported separately below.
-[Editable170mmPDF](../../assets/pino-main/particle_corrosion2d.pdf) ·
-[Ranked samples, weights and reproduction](../../artifacts/pino_ranked_main_preview.json) ·
-[Publication record](../../artifacts/pino_main_figures.json).
+![Nonlocal phase at five times on the best, middle and worst of 64 FEM test geometries](../../assets/pino-case-coverage/ceramic-evolution.png)
+
+**Phase evolution.** Rows show test IDs **050, 040 and 030**, ranked first,
+32nd and last by the Nonlocal PINO’s full space-time phase error against
+independent local FEM. This is the final 20k model from the three-method
+comparison. Columns show 0, 70, 175, 280 and 350 s. Colors give predicted
+phase on the material mesh, dashed curves trace the FEM phase = 0.5 front,
+and panel labels give the instantaneous spatial error. Ranking uses all
+11 saved times. [Editable PDF](../../assets/pino-case-coverage/ceramic-evolution.pdf) ·
+[Checkpoint, ranks and reproduction](../../assets/pino-case-coverage/ceramic-evolution.json).
+
+![Nonlocal and independent FEM terminal fronts on 24 of the same 64 Ceramic geometries](../../assets/ceramic-full64/ceramic_fronts24.png)
+
+**Terminal fronts.** Each panel overlays the predicted and FEM fronts at
+350 s on the same six particles. Before inspecting errors, we grouped the
+64 geometries into four equal strata by minimum particle surface gap.
+Within each stratum we took ascending ID ranks 1, 4, 7, 10, 13 and 16.
+[Editable PDF](../../assets/ceramic-full64/ceramic_fronts24.pdf) ·
+[Selection for all 64 IDs](../../assets/ceramic-full64/front_selection.csv) ·
+[Five-cohort phase violins](../../assets/pino-case-coverage/phase-error-violins.pdf) ·
+[All 64 phase and concentration errors (CSV)](../../assets/ceramic-full64/case_errors.csv).
+
+The earlier field-model gallery is available in the [original figure collection](../../assets/pino-main/README.md).
 
 ## Problem setup and parameterized geometry
 

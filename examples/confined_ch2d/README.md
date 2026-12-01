@@ -79,20 +79,35 @@ is only 0.3379 percentage points (95% interval −0.0393 to +0.7257), with
 advantage or an all-case 5% guarantee. Width, sampling and schedule change
 together. Online rolling remains the preferred common workflow across cases.
 
-![Independent FEM, current PINO and signed errors for best, lower-middle and worst of all 64 new geometries](../../assets/pino-spinodal-online/confined_ch2d_online_fields.png)
+![Predicted phase at five physical times for the best, lower-middle and worst of 64 independent geometries](../../assets/pino-case-coverage/spinodal-evolution.png)
 
-At t=3, columns show FEM / PINO / PINO−FEM. Rows are draws
-2000060 / 2000031 / 2000055, ranks 0/31/63 by the complete five-time phase
-error; their pooled errors are 1.9932% / 4.0138% / 11.9636%. The displayed
-values are original triangle-cell centroid values, with common phase/error
-limits ±0.9/±0.2 and no display interpolation.
-[Editable PDF](../../assets/pino-spinodal-online/confined_ch2d_online_fields.pdf).
+**Main figure.** The rolling 34k PINO phase is shown at times 0, 0.75, 1.5,
+2.25 and 3 on a shared scale of ±0.9. Each triangle shows the prediction at
+its centroid. Ranking all 64 unseen geometries by pooled phase error against
+independent FEM gives draws 2000060, 2000031 and 2000055 at ranks 1, 32 and
+64, with errors of 1.9932%, 4.0138% and 11.9636%.
+[Editable PDF](../../assets/pino-case-coverage/spinodal-evolution.pdf).
 
-![All 64 paired phase errors for the historical fixed pool and current rolling stages](../../assets/pino-spinodal-online/confined_ch2d_online_comparison.png)
+![Terminal PINO phase in 24 labeled geometries, with the two holes visible in each domain](../../assets/pino-case-coverage/spinodal-terminal24.png)
 
-The empirical CDF and paired scatter include all 64 cases. The dotted
-threshold is 0.05; the diagonal denotes equal errors.
-[Editable PDF](../../assets/pino-spinodal-online/confined_ch2d_online_comparison.pdf).
+**Companion figure.** The panels show the predicted phase at physical time 3
+for 24 geometries from the same test. Sorting all 64 draw IDs and sampling
+24 evenly spaced positions, rounded to the nearest index, includes both
+endpoints and selects the geometries independently of their errors. The
+panels share the main figure's ±0.9 scale. White cutouts mark the holes.
+[Editable PDF](../../assets/pino-case-coverage/spinodal-terminal24.pdf) ·
+[24 panel IDs and source fields (CSV)](../../assets/pino-case-coverage/spinodal-terminal24.csv) ·
+[Figure source](../../scripts/render_spinodal_coverage.py).
+
+[Phase-error distributions across cases (PDF)](../../assets/pino-case-coverage/phase-error-violins.pdf) ·
+[All 64 Spinodal IDs, ranks and FEM errors (CSV)](../../assets/pino-case-coverage/spinodal-errors.csv).
+
+For terminal FEM, PINO and signed difference fields on the same three geometries,
+see the [field comparison](../../assets/pino-spinodal-online/confined_ch2d_online_fields.png)
+([PDF](../../assets/pino-spinodal-online/confined_ch2d_online_fields.pdf)).
+The [paired model comparison](../../assets/pino-spinodal-online/confined_ch2d_online_comparison.png)
+([PDF](../../assets/pino-spinodal-online/confined_ch2d_online_comparison.pdf))
+shows the error distribution for both frozen checkpoints.
 
 All 64 FEM references pass separate mesh/time and physical checks after
 204 integrations, including six spatial refinements. Maximum phase space/time

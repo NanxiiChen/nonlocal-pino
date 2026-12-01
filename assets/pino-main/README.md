@@ -1,4 +1,8 @@
-# Publication main figures
+# Original ranked field galleries
+
+See the [current main and companion figures](../pino-case-coverage/README.md)
+for the five case chapters. This directory records the original ranked
+exports, including the earlier Spinodal and Ceramic checkpoints.
 
 Five accepted phase galleries, each at 170 mm width with 5–7 pt embedded,
 editable TrueType text. Dense field layers are rasterized; reference interfaces

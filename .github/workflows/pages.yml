@@ -7,6 +7,8 @@ on:
       - .github/workflows/pages.yml
       - website/**
       - assets/pino-main/**
+      - assets/pino-case-coverage/**
+      - assets/ceramic-full64/**
       - assets/pino-spinodal-online/**
       - artifacts/spinodal_online_publication.json
       - artifacts/spinodal_unseen64_fem_results.json

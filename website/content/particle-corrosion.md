@@ -16,7 +16,7 @@ The physical equations, forward nonlocal pair differences, five losses, Adam sch
 
 Repeated GPU updates exposed nondeterministic accumulation in the original path. Under controlled deterministic execution, current and historical sources produced identical 30-step model and optimizer states; no changed PDE or optimizer formula was found. A separate stale default import selected an older high-mobility 5 s case and has been corrected. The new default reproduces low error with identical cold states and complete sampling inputs. This is one paired initialization on the recorded environment, not a cross-seed/device guarantee, and the separate effects of autotuning and accumulation on final convergence were not quantified.
 
-[Configuration, checkpoint, validation and execution provenance](https://github.com/NanxiiChen/nonlocal-pino/blob/main/artifacts/ceramic_execution_validation.json). The historical field image and three-method comparison below retain their original checkpoints, metrics and timings.
+[Configuration, checkpoint, validation and execution provenance](https://github.com/NanxiiChen/nonlocal-pino/blob/main/artifacts/ceramic_execution_validation.json). The field figures below use the frozen Nonlocal checkpoint from the three-method comparison.
 
 ## Setup and boundary data
 
@@ -78,9 +78,16 @@ The objective uses absolute AC and CH residuals with unit prescales. Mouth phase
 ## Field evolution
 
 <figure>
-  <a href="assets/particle_corrosion2d.png"><img src="assets/particle_corrosion2d.png" width="2007" height="824" alt="Best, middle and worst phase-error cases from 64 ceramic geometries, with warm-ivory particles and local-FEM contours"></a>
-  <figcaption>The original width-256, 20,000-step field model: Best / Middle / Worst are inputs 50 / 53 / 30 from all 64 test geometries. Ranking uses equal-point, phase-only relative L² over all 11 saved times and physical mesh nodes; Middle is the lower central actual sample. Columns show t* = 0, 0.2, 0.5, 0.8 and 1 (0, 70, 175, 280 and 350 s). Colors show predicted phase; warm-ivory particles have dark outlines, and dashed curves are local-FEM φ = 0.5 interfaces. Panel labels give instantaneous spatial phase relative L², excluding ceramic interiors. Current-default metrics are reported separately. <a href="assets/particle_corrosion2d.pdf">Editable PDF</a> · <a href="https://github.com/NanxiiChen/nonlocal-pino/blob/main/artifacts/pino_ranked_main_preview.json">Selection and reproduction</a>.</figcaption>
+  <a href="assets/case-coverage/ceramic-evolution.pdf"><img src="assets/case-coverage/ceramic-evolution.png" width="2007" height="824" alt="Predicted corrosion phase for test IDs 050, 040 and 030 at five times, with independent FEM front contours."></a>
+  <figcaption>Best, middle and worst of the 64 independent local FEM geometries for the three-method comparison’s final 20k Nonlocal PINO. IDs 050, 040 and 030 rank first, 32nd and last by phase relative L² over all material nodes and 11 saved times. Columns show 0, 70, 175, 280 and 350 s. Colors give predicted phase, dashed curves trace the FEM phase = 0.5 front, and each panel reports the instantaneous spatial error. <a href="assets/case-coverage/ceramic-evolution.pdf">Editable PDF</a>.</figcaption>
 </figure>
+
+<figure>
+  <a href="assets/case-coverage/ceramic_fronts24.pdf"><img src="assets/case-coverage/ceramic_fronts24.png" width="2007" height="1157" alt="Predicted and independent FEM corrosion fronts at 350 seconds for 24 geometries, arranged by particle-spacing stratum."></a>
+  <figcaption>Terminal fronts at 350 s for 24 of the same 64 geometries. The solid and dash-dot lines show the Nonlocal PINO and independent FEM. Before reading prediction errors, we split the geometries into four groups of 16 by minimum particle surface gap, then selected ascending ID ranks 1, 4, 7, 10, 13 and 16 in each group. <a href="assets/case-coverage/ceramic_fronts24.pdf">Editable PDF</a> · <a href="assets/case-coverage/front_selection.csv">Selection table</a> · <a href="assets/case-coverage/phase-error-violins.pdf">Five-cohort phase violins</a> · <a href="assets/case-coverage/case_errors.csv">All 64 test IDs (CSV)</a>.</figcaption>
+</figure>
+
+The [earlier field gallery](assets/particle_corrosion2d.pdf) retains the original field-model checkpoint.
 
 ## References and comparisons
 

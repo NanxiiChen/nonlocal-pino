@@ -101,6 +101,14 @@ replay check; CPU diagnostic predictions are excluded from this ranking.
 [Editable170mmPDF](../../assets/pino-main/icemelting3d.pdf) ·
 [Ranked samples, weights and reproduction](../../artifacts/pino_ranked_main_preview.json) ·
 [Publication record](../../artifacts/pino_main_figures.json).
+
+![Solid volume fraction histories and paired PINO minus direct differences for all 64 test ellipsoids](../../assets/pino-case-coverage/icemelting3d-solid-fraction.png)
+
+Each thin trajectory follows one of the 64 held-out ellipsoids across five saved times. Solid volume fraction is estimated by counting nodes with positive phase (ice), giving each of the 128³ cube nodes equal weight for PINO and the time-refined direct nonlocal solver. The left panel shows both histories and their pointwise medians. In the direct solutions, ice initially fills 6.68–16.55% of the cube and occupies 0–0.325% at 5 s. The right panel shows the paired PINO minus direct difference in percentage points for every geometry. At 5 s, 47 PINO fields and 38 direct solutions retain ice. The coarser 24³ diagnostic grid misses seven of those 38 direct-solver remnants.
+[Editable PDF](../../assets/pino-case-coverage/icemelting3d-solid-fraction.pdf) · [All 320 observations and exact ice-node counts (CSV)](../../assets/pino-case-coverage/icemelting3d-solid-fraction.csv).
+
+[Phase-error distributions across cases (violin plot, PDF)](../../assets/pino-case-coverage/phase-error-violins.pdf) · [Phase errors for all 64 test samples by ID (CSV)](../../assets/pino-case-coverage/icemelting3d-phase-errors.csv).
+
 The [historical fixed5k 3D gallery](../../assets/pino/icemelting3d.png) remains
 available; it is not the model shown above.
 

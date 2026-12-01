@@ -1,0 +1,57 @@
+{
+  "reference_metric": "Equal-point full space-time phase relative L2 for each test ID",
+  "smoothing": "Gaussian KDE in log10(error), Scott bandwidth, three-bandwidth tails, equal maximum width",
+  "quartiles": "Linear empirical quartiles in raw error.",
+  "statistics": [
+    {
+      "case": "Ice melting",
+      "n": 64,
+      "median": 0.0009709975262314565,
+      "minimum": 0.000704959442908579,
+      "maximum": 0.0013233630011806235,
+      "q25": 0.0008672213759836382,
+      "q75": 0.0011050084579673988,
+      "bandwidth_log10": 0.031057011920114286
+    },
+    {
+      "case": "Electropolish",
+      "n": 64,
+      "median": 0.013952457660395535,
+      "minimum": 0.006069604474984114,
+      "maximum": 0.03832228508051645,
+      "q25": 0.011025344166543858,
+      "q75": 0.018366310942594298,
+      "bandwidth_log10": 0.072314323859135
+    },
+    {
+      "case": "Confined Spinodal",
+      "n": 64,
+      "median": 0.0413280476806257,
+      "minimum": 0.01993206103365792,
+      "maximum": 0.11963586615573121,
+      "q25": 0.03427802313436689,
+      "q75": 0.053937309213984604,
+      "bandwidth_log10": 0.07643620173715641
+    },
+    {
+      "case": "Two-phase channel",
+      "n": 24,
+      "median": 0.016518834529628393,
+      "minimum": 0.009157510568169411,
+      "maximum": 0.028304962835418505,
+      "q25": 0.015431419989337844,
+      "q75": 0.018141879354430776,
+      "bandwidth_log10": 0.05882049627916481
+    },
+    {
+      "case": "Ceramic corrosion",
+      "n": 64,
+      "median": 0.03758887009454088,
+      "minimum": 0.028358085620968847,
+      "maximum": 0.05274466399191541,
+      "q25": 0.0344047283533199,
+      "q75": 0.041870388482734236,
+      "bandwidth_log10": 0.025396752335673622
+    }
+  ]
+}

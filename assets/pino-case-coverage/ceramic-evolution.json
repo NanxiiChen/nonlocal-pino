@@ -1,0 +1,69 @@
+{
+  "field_index": "assets/ceramic-full64/field_index.json",
+  "scores": "assets/ceramic-full64/case_errors.csv",
+  "method": "nonlocal_replay",
+  "checkpoint": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-old-source-pro6000-20261113-01/model_final.eqx",
+  "checkpoint_sha256": "6e405f89771252b6c40394bd25d8f0448d44bc369aa609251fce857478791d8d",
+  "cohort": 64,
+  "rank_rule": "Sort by (phase error, sample ID); first, lower central actual sample, last",
+  "rank_metric": "Phase only; equal-point L2 over the full declared space-time evaluation grid",
+  "ranked_over_times_s": [
+    0.0,
+    35.0,
+    70.0,
+    105.00000000000001,
+    140.0,
+    175.0,
+    210.00000000000003,
+    245.00000000000003,
+    280.0,
+    315.0,
+    350.0
+  ],
+  "displayed_times_s": [
+    0,
+    70,
+    175,
+    280,
+    350
+  ],
+  "selected": [
+    {
+      "test_id": 50,
+      "rank": "Best",
+      "error_pct": 2.83580856209689,
+      "panel_errors_pct": [
+        0.33264665501077006,
+        0.6341812297726453,
+        2.1544987499840897,
+        3.679336545462327,
+        5.788984380141084
+      ]
+    },
+    {
+      "test_id": 40,
+      "rank": "Middle",
+      "error_pct": 3.7492581214167306,
+      "panel_errors_pct": [
+        0.324668424032426,
+        0.6424358444468456,
+        1.7529549512585425,
+        4.340360242657697,
+        9.415714547672415
+      ]
+    },
+    {
+      "test_id": 30,
+      "rank": "Worst",
+      "error_pct": 5.274466399191635,
+      "panel_errors_pct": [
+        0.336549004115393,
+        1.147720195969191,
+        3.8800564651542717,
+        7.342586378299143,
+        10.372767873070886
+      ]
+    }
+  ],
+  "replicate": ".venv/bin/python -m scripts.render_ceramic_matched_gallery --output assets/pino-case-coverage"
+}

@@ -1,0 +1,948 @@
+{
+  "cohort": "24 fresh held-out spline-wall draws, IDs 3\u201326",
+  "cohort_count": 24,
+  "numbering": "Sample 01\u201324 follows the frozen draw order. draw_id and the historical selected.sample_id identify the raw geometry.",
+  "selected": [
+    {
+      "sample_number": 5,
+      "draw_id": 7,
+      "sample_id": 7,
+      "role": "Best",
+      "rank": 1,
+      "phase_relative_l2": 0.009157510568169411,
+      "panel_errors": [
+        0.0009779252228307076,
+        0.006165864304532855,
+        0.01212866624677069,
+        0.012758324709160489,
+        0.007678947037701519
+      ]
+    },
+    {
+      "sample_number": 23,
+      "draw_id": 25,
+      "sample_id": 25,
+      "role": "Middle",
+      "rank": 12,
+      "phase_relative_l2": 0.01640965237231043,
+      "panel_errors": [
+        0.0009779252228307076,
+        0.007515146737311142,
+        0.01711483753321553,
+        0.022777984265736934,
+        0.018435113644411773
+      ]
+    },
+    {
+      "sample_number": 4,
+      "draw_id": 6,
+      "sample_id": 6,
+      "role": "Worst",
+      "rank": 24,
+      "phase_relative_l2": 0.028304962835418505,
+      "panel_errors": [
+        0.0009779252228307076,
+        0.01060854324911667,
+        0.035012069633836136,
+        0.03197486959796093,
+        0.04449523549160725
+      ]
+    }
+  ],
+  "reference": "Independently qualified local mixed FEM, space/time BDF2 checks",
+  "field": "Unclipped physical predicted phase on original mapped queries; white dashed FEM zero contours",
+  "unchanged_original_style": "artifacts/channel_main_figure_icefire_r.json",
+  "checkpoint": "/root/autodl-tmp/tf-logs/channel_nsch2d/20261103-pro6000-integral-random-walls-online-width192-b8-time18-nt36-cold20k-lr1e5-04/model_final.eqx",
+  "checkpoint_sha256": "345e6beea2c794773886ba0588df0198769031125b9508a979fb18ef048ccdf4",
+  "prediction_archive": "/root/autodl-tmp/tf-logs/pino-physical-companions-20261201/channel-ranked24-trajectories.npz",
+  "prediction_sha256": "7fa429c05a5b037516e97f971f07ae31ec5ddd3c8eaac6e0ac1611c3ff64efd6",
+  "prediction_receipt": {
+    "checkpoint": "/root/autodl-tmp/tf-logs/channel_nsch2d/20261103-pro6000-integral-random-walls-online-width192-b8-time18-nt36-cold20k-lr1e5-04/model_final.eqx",
+    "checkpoint_sha256": "345e6beea2c794773886ba0588df0198769031125b9508a979fb18ef048ccdf4",
+    "config": "/root/autodl-tmp/tf-logs/channel_nsch2d/20261103-pro6000-integral-random-walls-online-width192-b8-time18-nt36-cold20k-lr1e5-04/config.json",
+    "config_sha256": "8378a3db92f2e3701668d7a8e99bf56509f61fa43e794f4427081b49f2ebc1b5",
+    "plan": "/root/nonlocal-pinn/assets/pino-case-coverage/channel-test-extension.json",
+    "original_t4_archive": "/root/autodl-tmp/tf-logs/pino-physical-companions-20261201/channel-midpass24-predictions.npz",
+    "original_t4_sha256": "adeff775c3dea027eb47e25e4ce324a8947480e0642c91229cf866fe41a551ff",
+    "scope": "Frozen 20k PINO on 24 new wall draws, IDs 3\u201326",
+    "cpu_replay_of_historical_gpu": [
+      {
+        "source": "/root/autodl-tmp/tf-logs/channel_nsch2d/20261103-pro6000-integral-random-walls-online-width192-b8-time18-nt36-cold20k-lr1e5-04/unseen3/case_000/prediction.npz",
+        "maximum_absolute": 3.2782554626464844e-06,
+        "relative_l2": 2.042019718655645e-07
+      },
+      {
+        "source": "/root/autodl-tmp/tf-logs/channel_nsch2d/20261103-pro6000-integral-random-walls-online-width192-b8-time18-nt36-cold20k-lr1e5-04/unseen3/case_001/prediction.npz",
+        "maximum_absolute": 2.384185791015625e-06,
+        "relative_l2": 1.9629665380714136e-07
+      },
+      {
+        "source": "/root/autodl-tmp/tf-logs/channel_nsch2d/20261103-pro6000-integral-random-walls-online-width192-b8-time18-nt36-cold20k-lr1e5-04/unseen3/case_002/prediction.npz",
+        "maximum_absolute": 2.7418136596679688e-06,
+        "relative_l2": 1.9217688181375554e-07
+      }
+    ],
+    "independent_t4_replay": [
+      {
+        "draw_id": 3,
+        "maximum_absolute": 1.430511474609375e-06,
+        "relative_l2": 1.476804768757288e-07
+      },
+      {
+        "draw_id": 4,
+        "maximum_absolute": 1.5497207641601562e-06,
+        "relative_l2": 1.6153723555880725e-07
+      },
+      {
+        "draw_id": 5,
+        "maximum_absolute": 1.5497207641601562e-06,
+        "relative_l2": 1.558610126082195e-07
+      },
+      {
+        "draw_id": 6,
+        "maximum_absolute": 1.6689300537109375e-06,
+        "relative_l2": 1.4940666829225874e-07
+      },
+      {
+        "draw_id": 7,
+        "maximum_absolute": 1.9073486328125e-06,
+        "relative_l2": 1.6661444866951644e-07
+      },
+      {
+        "draw_id": 8,
+        "maximum_absolute": 2.1457672119140625e-06,
+        "relative_l2": 1.6023943804631058e-07
+      },
+      {
+        "draw_id": 9,
+        "maximum_absolute": 2.0265579223632812e-06,
+        "relative_l2": 1.4898926137685055e-07
+      },
+      {
+        "draw_id": 10,
+        "maximum_absolute": 1.5497207641601562e-06,
+        "relative_l2": 1.6076108044965606e-07
+      },
+      {
+        "draw_id": 11,
+        "maximum_absolute": 1.5497207641601562e-06,
+        "relative_l2": 1.617828343464837e-07
+      },
+      {
+        "draw_id": 12,
+        "maximum_absolute": 1.3113021850585938e-06,
+        "relative_l2": 1.491073951730439e-07
+      },
+      {
+        "draw_id": 13,
+        "maximum_absolute": 1.4901161193847656e-06,
+        "relative_l2": 1.574122791755555e-07
+      },
+      {
+        "draw_id": 14,
+        "maximum_absolute": 1.430511474609375e-06,
+        "relative_l2": 1.6552742162801923e-07
+      },
+      {
+        "draw_id": 15,
+        "maximum_absolute": 1.6689300537109375e-06,
+        "relative_l2": 1.6598906628041782e-07
+      },
+      {
+        "draw_id": 16,
+        "maximum_absolute": 1.430511474609375e-06,
+        "relative_l2": 1.5666718320310927e-07
+      },
+      {
+        "draw_id": 17,
+        "maximum_absolute": 1.6689300537109375e-06,
+        "relative_l2": 1.6237059167836597e-07
+      },
+      {
+        "draw_id": 18,
+        "maximum_absolute": 1.7881393432617188e-06,
+        "relative_l2": 1.5667292682697104e-07
+      },
+      {
+        "draw_id": 19,
+        "maximum_absolute": 1.430511474609375e-06,
+        "relative_l2": 1.528566483715985e-07
+      },
+      {
+        "draw_id": 20,
+        "maximum_absolute": 1.5497207641601562e-06,
+        "relative_l2": 1.5474541515740408e-07
+      },
+      {
+        "draw_id": 21,
+        "maximum_absolute": 1.6689300537109375e-06,
+        "relative_l2": 1.514665137286269e-07
+      },
+      {
+        "draw_id": 22,
+        "maximum_absolute": 1.5497207641601562e-06,
+        "relative_l2": 1.616680923184687e-07
+      },
+      {
+        "draw_id": 23,
+        "maximum_absolute": 1.6689300537109375e-06,
+        "relative_l2": 1.6554109862158764e-07
+      },
+      {
+        "draw_id": 24,
+        "maximum_absolute": 1.9073486328125e-06,
+        "relative_l2": 1.670013441044454e-07
+      },
+      {
+        "draw_id": 25,
+        "maximum_absolute": 1.3113021850585938e-06,
+        "relative_l2": 1.4950731985475096e-07
+      },
+      {
+        "draw_id": 26,
+        "maximum_absolute": 1.7881393432617188e-06,
+        "relative_l2": 1.6684937432318624e-07
+      }
+    ],
+    "times_model_units": [
+      0.0,
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      3.5,
+      4.0,
+      4.5,
+      5.0,
+      5.5,
+      6.0
+    ],
+    "input_dtype": "float32",
+    "warm_inference_seconds": 13.625949858978856,
+    "total_prediction_seconds": 30.261234334029723,
+    "jax": "0.10.1",
+    "equinox": "0.13.8",
+    "backend": "cpu"
+  },
+  "reference_root": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201",
+  "sources": [
+    {
+      "draw_id": 3,
+      "source": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_003/bdf-fine.npz",
+      "source_sha256": "1b50c18fc5a6f6f1266c2ebf3473a83ab6cda84ce8da2b6d40136b56b0166d0d",
+      "gate": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_003/reference-validation.json",
+      "gate_sha256": "12dada819813ef328e3d14c43f658709658d6f06b25475b0ec0ff2feb0dcbe0c",
+      "frame_index": 8,
+      "refinement_max_relative_l2": {
+        "space": {
+          "phi": 0.007400097771113231,
+          "velocity": 0.0038511083022358624,
+          "pressure": 0.007449337353216282
+        },
+        "time": {
+          "phi": 0.012318707489467791,
+          "velocity": 0.003460717786081616,
+          "pressure": 0.0189418975204536
+        }
+      },
+      "solver_seconds": {
+        "coarse": 424.42477669299114,
+        "time": 616.2120847830083,
+        "fine": 1204.0077140479698
+      },
+      "maximum_flux_imbalance": 9.381384558082573e-14,
+      "maximum_wall_speed_l2": 0.0,
+      "sample_number": 1
+    },
+    {
+      "draw_id": 4,
+      "source": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_004/bdf-fine.npz",
+      "source_sha256": "9f00f8ab8b3c7562247489e6d0df6eee39e8cef7623a8c261de41f4bc759c63d",
+      "gate": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_004/reference-validation.json",
+      "gate_sha256": "a62b9ea12fb2da4c0192442680af7af8e563dea343e3aa3500e24df04600375f",
+      "frame_index": 8,
+      "refinement_max_relative_l2": {
+        "space": {
+          "phi": 0.007400097771113231,
+          "velocity": 0.0037803805544652184,
+          "pressure": 0.0072510070408378655
+        },
+        "time": {
+          "phi": 0.012412324329014244,
+          "velocity": 0.00392456874584572,
+          "pressure": 0.01905056904211272
+        }
+      },
+      "solver_seconds": {
+        "coarse": 433.21525756199844,
+        "time": 622.0978402729961,
+        "fine": 1181.0950170810102
+      },
+      "maximum_flux_imbalance": 9.386935673205699e-14,
+      "maximum_wall_speed_l2": 0.0,
+      "sample_number": 2
+    },
+    {
+      "draw_id": 5,
+      "source": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_005/bdf-fine.npz",
+      "source_sha256": "473650cfc609d5f13b9147ab0fe49ecc86342d9751d2ef16ca2012d75beba65b",
+      "gate": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_005/reference-validation.json",
+      "gate_sha256": "d5973edce8f8c057ffbe9e2fc5e8dc841ee7a05e5b124f45703edbe26ee57966",
+      "frame_index": 8,
+      "refinement_max_relative_l2": {
+        "space": {
+          "phi": 0.007400097771113231,
+          "velocity": 0.0038663264771545886,
+          "pressure": 0.007198451057851696
+        },
+        "time": {
+          "phi": 0.013463082736140258,
+          "velocity": 0.0036445663075252302,
+          "pressure": 0.019125361931117777
+        }
+      },
+      "solver_seconds": {
+        "coarse": 424.5664437439991,
+        "time": 612.8473008309957,
+        "fine": 1143.1137038359884
+      },
+      "maximum_flux_imbalance": 9.384160115644136e-14,
+      "maximum_wall_speed_l2": 0.0,
+      "sample_number": 3
+    },
+    {
+      "draw_id": 6,
+      "source": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_006/bdf-fine.npz",
+      "source_sha256": "67fa331b4f8b7160c602c8d8df63f354ff0aaaa2ea1141e00839f5bfeefcfa82",
+      "gate": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_006/reference-validation.json",
+      "gate_sha256": "7605f36c49bdbbddd342d731e8368a84081a0ea09d356b62a0036eac86d715ec",
+      "frame_index": 8,
+      "refinement_max_relative_l2": {
+        "space": {
+          "phi": 0.007400097771113231,
+          "velocity": 0.003851005223564568,
+          "pressure": 0.007829077202292343
+        },
+        "time": {
+          "phi": 0.009406960361327278,
+          "velocity": 0.002831223962006271,
+          "pressure": 0.01839989256776875
+        }
+      },
+      "solver_seconds": {
+        "coarse": 424.4760629860102,
+        "time": 628.9384932430112,
+        "fine": 1135.0315159099991
+      },
+      "maximum_flux_imbalance": 9.386935673205699e-14,
+      "maximum_wall_speed_l2": 0.0,
+      "sample_number": 4
+    },
+    {
+      "draw_id": 7,
+      "source": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_007/bdf-fine.npz",
+      "source_sha256": "add9b8237c7791ee60d154a03f7e74041f9d5570cf2906fd4e47adaf6ac20e3e",
+      "gate": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_007/reference-validation.json",
+      "gate_sha256": "96f5d81368801c0ed84447d925236c28aa6d242a771626d6e09cc3e75f39fd17",
+      "frame_index": 8,
+      "refinement_max_relative_l2": {
+        "space": {
+          "phi": 0.007400097771113231,
+          "velocity": 0.003859037491551026,
+          "pressure": 0.006926449993281952
+        },
+        "time": {
+          "phi": 0.013552578526634294,
+          "velocity": 0.004060089322360144,
+          "pressure": 0.01836367449494958
+        }
+      },
+      "solver_seconds": {
+        "coarse": 434.1420516590006,
+        "time": 604.8350714860135,
+        "fine": 1140.849239225965
+      },
+      "maximum_flux_imbalance": 9.381384558082573e-14,
+      "maximum_wall_speed_l2": 0.0,
+      "sample_number": 5
+    },
+    {
+      "draw_id": 8,
+      "source": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_008/bdf-fine.npz",
+      "source_sha256": "67201c13ed9fbcac0f75af49bd8f6f31d99147f14b48c69db23f0a9fde5da3be",
+      "gate": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_008/reference-validation.json",
+      "gate_sha256": "f52811f45432055b901169047e3c5ee36fdddcc2206bcd766677eec08b5e144f",
+      "frame_index": 8,
+      "refinement_max_relative_l2": {
+        "space": {
+          "phi": 0.007400097771113231,
+          "velocity": 0.003878920024991131,
+          "pressure": 0.0076439037317147145
+        },
+        "time": {
+          "phi": 0.010390314484597181,
+          "velocity": 0.0031213432274315666,
+          "pressure": 0.018373713393504507
+        }
+      },
+      "solver_seconds": {
+        "coarse": 425.43146814598003,
+        "time": 608.6280838780222,
+        "fine": 1190.0227008620277
+      },
+      "maximum_flux_imbalance": 9.381384558082573e-14,
+      "maximum_wall_speed_l2": 0.0,
+      "sample_number": 6
+    },
+    {
+      "draw_id": 9,
+      "source": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_009/bdf-fine.npz",
+      "source_sha256": "38a62f487ec7bbf70271c6c79fbdecb0277f54d64f4a32317f957db6dfc29b14",
+      "gate": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_009/reference-validation.json",
+      "gate_sha256": "487bc84232a4eab2343682221dc10ebb75a2c27c3e8623d485d283cf7ce54c94",
+      "frame_index": 8,
+      "refinement_max_relative_l2": {
+        "space": {
+          "phi": 0.007400097771113231,
+          "velocity": 0.00378012223057478,
+          "pressure": 0.0073490894749011805
+        },
+        "time": {
+          "phi": 0.011808087892585315,
+          "velocity": 0.0034810205399019734,
+          "pressure": 0.018679254176622414
+        }
+      },
+      "solver_seconds": {
+        "coarse": 426.7114529630053,
+        "time": 631.0912840960082,
+        "fine": 1140.173346232972
+      },
+      "maximum_flux_imbalance": 9.386935673205699e-14,
+      "maximum_wall_speed_l2": 0.0,
+      "sample_number": 7
+    },
+    {
+      "draw_id": 10,
+      "source": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_010/bdf-fine.npz",
+      "source_sha256": "44dae901986214ce6a42b9b5121c3b0cb630aac0f61c55703b7feba2db87974c",
+      "gate": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_010/reference-validation.json",
+      "gate_sha256": "f439d09f71c11afad16ccc8e4bfc3e9bac18404c6d37dbaf24a517d2eac9b8b1",
+      "frame_index": 8,
+      "refinement_max_relative_l2": {
+        "space": {
+          "phi": 0.007400097771113231,
+          "velocity": 0.0037221094017300086,
+          "pressure": 0.006849849538051978
+        },
+        "time": {
+          "phi": 0.011846970287327532,
+          "velocity": 0.003544246263811499,
+          "pressure": 0.01719888617945937
+        }
+      },
+      "solver_seconds": {
+        "coarse": 451.2482788769994,
+        "time": 622.7010682289838,
+        "fine": 1145.936317722022
+      },
+      "maximum_flux_imbalance": 9.384160115644136e-14,
+      "maximum_wall_speed_l2": 0.0,
+      "sample_number": 8
+    },
+    {
+      "draw_id": 11,
+      "source": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_011/bdf-fine.npz",
+      "source_sha256": "cb30bcbfc4cdb4fd5cf4557c24814b508ec727e1453929d2e6d91907925fdd8d",
+      "gate": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_011/reference-validation.json",
+      "gate_sha256": "d7db1fdce52f660004bf4b4cec8fe47fc32f2318604983acd77b016363ea0c79",
+      "frame_index": 8,
+      "refinement_max_relative_l2": {
+        "space": {
+          "phi": 0.007400097771113231,
+          "velocity": 0.0038968246531149785,
+          "pressure": 0.007529410449065163
+        },
+        "time": {
+          "phi": 0.011957543895129614,
+          "velocity": 0.0034120337243679767,
+          "pressure": 0.01900266241780229
+        }
+      },
+      "solver_seconds": {
+        "coarse": 440.4991532730055,
+        "time": 611.184849769983,
+        "fine": 1182.2138825370348
+      },
+      "maximum_flux_imbalance": 9.384160115644136e-14,
+      "maximum_wall_speed_l2": 0.0,
+      "sample_number": 9
+    },
+    {
+      "draw_id": 12,
+      "source": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_012/bdf-fine.npz",
+      "source_sha256": "dbebf4c3c7eb8a95f023ed5d585cf6f58722259adbdda31a4984060073610a71",
+      "gate": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_012/reference-validation.json",
+      "gate_sha256": "eb53cdefc09593da0d71a4d8debba7689afd48562e90589e67da947184e40c81",
+      "frame_index": 8,
+      "refinement_max_relative_l2": {
+        "space": {
+          "phi": 0.007400097771113231,
+          "velocity": 0.00389166130432881,
+          "pressure": 0.007336039800279406
+        },
+        "time": {
+          "phi": 0.012109288206184135,
+          "velocity": 0.003346607351871155,
+          "pressure": 0.018853153758637522
+        }
+      },
+      "solver_seconds": {
+        "coarse": 440.0692150190007,
+        "time": 623.4466924520093,
+        "fine": 1135.671377374034
+      },
+      "maximum_flux_imbalance": 9.384160115644136e-14,
+      "maximum_wall_speed_l2": 0.0,
+      "sample_number": 10
+    },
+    {
+      "draw_id": 13,
+      "source": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_013/bdf-fine.npz",
+      "source_sha256": "c6f74242701ac9b14eb5228fd817a37f136b82c4fada85ec4cab36aa72b3fe59",
+      "gate": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_013/reference-validation.json",
+      "gate_sha256": "ca7986c9427c0ab4531c39f70870994d21162d25b0b7a9e2f16ae8e10a67c547",
+      "frame_index": 8,
+      "refinement_max_relative_l2": {
+        "space": {
+          "phi": 0.007400097771113231,
+          "velocity": 0.003763315901622733,
+          "pressure": 0.006452620022161387
+        },
+        "time": {
+          "phi": 0.012912448435873178,
+          "velocity": 0.004551067940066476,
+          "pressure": 0.017305721110493028
+        }
+      },
+      "solver_seconds": {
+        "coarse": 438.0595774629619,
+        "time": 617.4003513770294,
+        "fine": 1143.7956875630189
+      },
+      "maximum_flux_imbalance": 9.384160115644136e-14,
+      "maximum_wall_speed_l2": 0.0,
+      "sample_number": 11
+    },
+    {
+      "draw_id": 14,
+      "source": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_014/bdf-fine.npz",
+      "source_sha256": "3537b3ef218e6de2e767ab5e88b79eb1faee09be1a7d44bcc7107ae2cd9c1e63",
+      "gate": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_014/reference-validation.json",
+      "gate_sha256": "33589f212e22fd481ffd07fb20a91753cf14deea20d1794b61753a4f07b6c91c",
+      "frame_index": 8,
+      "refinement_max_relative_l2": {
+        "space": {
+          "phi": 0.007400097771113231,
+          "velocity": 0.0037464631512796427,
+          "pressure": 0.006844191064103364
+        },
+        "time": {
+          "phi": 0.012906804490980429,
+          "velocity": 0.004364600908613031,
+          "pressure": 0.018559425356853416
+        }
+      },
+      "solver_seconds": {
+        "coarse": 438.21752014703816,
+        "time": 617.131103527965,
+        "fine": 1186.3033553159912
+      },
+      "maximum_flux_imbalance": 9.381384558082573e-14,
+      "maximum_wall_speed_l2": 0.0,
+      "sample_number": 12
+    },
+    {
+      "draw_id": 15,
+      "source": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_015/bdf-fine.npz",
+      "source_sha256": "198974999682d53c4f1cd7aeaf57248298bb1937d05c00c6bd874052b27930e7",
+      "gate": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_015/reference-validation.json",
+      "gate_sha256": "1e7cf5d93020b2fe5abc90311f0d6a1fd6caeceeedeb7fdc992a6a58d921a87c",
+      "frame_index": 8,
+      "refinement_max_relative_l2": {
+        "space": {
+          "phi": 0.007400097771113231,
+          "velocity": 0.00386511394107033,
+          "pressure": 0.007299813498400814
+        },
+        "time": {
+          "phi": 0.012717575532101517,
+          "velocity": 0.0037710353643851105,
+          "pressure": 0.019389854810216448
+        }
+      },
+      "solver_seconds": {
+        "coarse": 466.83853624702897,
+        "time": 625.2639760939637,
+        "fine": 1180.3440808630548
+      },
+      "maximum_flux_imbalance": 9.37860900052101e-14,
+      "maximum_wall_speed_l2": 0.0,
+      "sample_number": 13
+    },
+    {
+      "draw_id": 16,
+      "source": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_016/bdf-fine.npz",
+      "source_sha256": "1156bd4ca687c04734ce68ec8a478097ad668c3cb69eafeac7dd10b3ff2d289d",
+      "gate": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_016/reference-validation.json",
+      "gate_sha256": "04de131abf6a838244c832a099a336603fdc69458a913fea6a61450de4434258",
+      "frame_index": 8,
+      "refinement_max_relative_l2": {
+        "space": {
+          "phi": 0.007400097771113231,
+          "velocity": 0.0037005477436676745,
+          "pressure": 0.006527282491118343
+        },
+        "time": {
+          "phi": 0.013095875341154122,
+          "velocity": 0.004662905027844167,
+          "pressure": 0.017756743644113088
+        }
+      },
+      "solver_seconds": {
+        "coarse": 434.23634404101176,
+        "time": 653.2988304609898,
+        "fine": 1136.5920647640014
+      },
+      "maximum_flux_imbalance": 9.381384558082573e-14,
+      "maximum_wall_speed_l2": 0.0,
+      "sample_number": 14
+    },
+    {
+      "draw_id": 17,
+      "source": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_017/bdf-fine.npz",
+      "source_sha256": "1e75cc8d18203885dafd2763435c6a1195c61066a897ffd635e097d13be25941",
+      "gate": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_017/reference-validation.json",
+      "gate_sha256": "48e4f86848d38dad6fa57a2e11d6d1f87063406da6b727998909134e3b497f34",
+      "frame_index": 8,
+      "refinement_max_relative_l2": {
+        "space": {
+          "phi": 0.007400097771113231,
+          "velocity": 0.0037167453957568032,
+          "pressure": 0.006735502061574164
+        },
+        "time": {
+          "phi": 0.013045220562214044,
+          "velocity": 0.004653000654554439,
+          "pressure": 0.018288591666881564
+        }
+      },
+      "solver_seconds": {
+        "coarse": 436.2021281209891,
+        "time": 628.0294185630046,
+        "fine": 1187.2204073740286
+      },
+      "maximum_flux_imbalance": 9.381384558082573e-14,
+      "maximum_wall_speed_l2": 0.0,
+      "sample_number": 15
+    },
+    {
+      "draw_id": 18,
+      "source": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_018/bdf-fine.npz",
+      "source_sha256": "f1c7b6e13331c45075de408f5b0ded9cdbef587177786c15afecd6d1bf31c569",
+      "gate": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_018/reference-validation.json",
+      "gate_sha256": "2e81cbcf5e67b57fa6cbdf7005b0ae0fe9c114948a78df2e28bea05d0fe0ecfe",
+      "frame_index": 8,
+      "refinement_max_relative_l2": {
+        "space": {
+          "phi": 0.007400097771113231,
+          "velocity": 0.0037617844131996084,
+          "pressure": 0.006952062446424514
+        },
+        "time": {
+          "phi": 0.013558648620581752,
+          "velocity": 0.004201349098338723,
+          "pressure": 0.01872990690453366
+        }
+      },
+      "solver_seconds": {
+        "coarse": 463.5391806769767,
+        "time": 618.3230826610234,
+        "fine": 1139.3528185210307
+      },
+      "maximum_flux_imbalance": 9.384160115644136e-14,
+      "maximum_wall_speed_l2": 0.0,
+      "sample_number": 16
+    },
+    {
+      "draw_id": 19,
+      "source": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_019/bdf-fine.npz",
+      "source_sha256": "b67c40e9e612e73b886018d426f404a369f9ceafc8cca265244330df425f3ee1",
+      "gate": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_019/reference-validation.json",
+      "gate_sha256": "25cfbb142f71aec477bd4d11aac840620b39f179a6921901b744970ee6d118fb",
+      "frame_index": 8,
+      "refinement_max_relative_l2": {
+        "space": {
+          "phi": 0.007400097771113231,
+          "velocity": 0.003933714344974512,
+          "pressure": 0.007559763460499717
+        },
+        "time": {
+          "phi": 0.012073959244340153,
+          "velocity": 0.0029000319947697245,
+          "pressure": 0.019486359022160657
+        }
+      },
+      "solver_seconds": {
+        "coarse": 413.05999985401286,
+        "time": 644.3282358740107,
+        "fine": 1235.0492977310205
+      },
+      "maximum_flux_imbalance": 9.381384558082573e-14,
+      "maximum_wall_speed_l2": 0.0,
+      "sample_number": 17
+    },
+    {
+      "draw_id": 20,
+      "source": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_020/bdf-fine.npz",
+      "source_sha256": "549ed80da88cb4d75e196afacf3052248e312a2a9fdc44bec564279f77d569cc",
+      "gate": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_020/reference-validation.json",
+      "gate_sha256": "a7eb448c0d1dd09d4fcb3b2ac6d05f4301d88cb9867c1ed0cb7b1b7586ad6cc6",
+      "frame_index": 8,
+      "refinement_max_relative_l2": {
+        "space": {
+          "phi": 0.007400097771113231,
+          "velocity": 0.003740464618555553,
+          "pressure": 0.0065954525198539575
+        },
+        "time": {
+          "phi": 0.012493909882146801,
+          "velocity": 0.004127061408182274,
+          "pressure": 0.01731567709343561
+        }
+      },
+      "solver_seconds": {
+        "coarse": 419.35157687199535,
+        "time": 629.668067444989,
+        "fine": 1211.4111813160125
+      },
+      "maximum_flux_imbalance": 9.37860900052101e-14,
+      "maximum_wall_speed_l2": 0.0,
+      "sample_number": 18
+    },
+    {
+      "draw_id": 21,
+      "source": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_021/bdf-fine.npz",
+      "source_sha256": "207f024f0cb6d43ede07924809248c06e07dc45a52680e1887176358f79634c5",
+      "gate": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_021/reference-validation.json",
+      "gate_sha256": "0ce2af741d95f09d1d3534d184e403cf4242c38470dea1df9267502ba62e2873",
+      "frame_index": 8,
+      "refinement_max_relative_l2": {
+        "space": {
+          "phi": 0.007400097771113231,
+          "velocity": 0.0038989645813962393,
+          "pressure": 0.007262672617617778
+        },
+        "time": {
+          "phi": 0.011310595759801742,
+          "velocity": 0.0034351543263915663,
+          "pressure": 0.018349532398199114
+        }
+      },
+      "solver_seconds": {
+        "coarse": 445.4996511929785,
+        "time": 626.5165754419868,
+        "fine": 1215.7394537380314
+      },
+      "maximum_flux_imbalance": 9.384160115644136e-14,
+      "maximum_wall_speed_l2": 0.0,
+      "sample_number": 19
+    },
+    {
+      "draw_id": 22,
+      "source": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_022/bdf-fine.npz",
+      "source_sha256": "8a5c49cbd7193bffc2213842471a543610db42c80147ec3bcc3409212312579c",
+      "gate": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_022/reference-validation.json",
+      "gate_sha256": "3c060c1fbbf6ca09275bd7466f30d631bcff82a779f457c0f9e4f5f1abca9666",
+      "frame_index": 8,
+      "refinement_max_relative_l2": {
+        "space": {
+          "phi": 0.007400097771113231,
+          "velocity": 0.0037542729424749734,
+          "pressure": 0.006840733571832739
+        },
+        "time": {
+          "phi": 0.012857444985721707,
+          "velocity": 0.003990689801508897,
+          "pressure": 0.017678049013013713
+        }
+      },
+      "solver_seconds": {
+        "coarse": 415.80878371204017,
+        "time": 663.7705658139894,
+        "fine": 1257.3228981629945
+      },
+      "maximum_flux_imbalance": 9.37860900052101e-14,
+      "maximum_wall_speed_l2": 0.0,
+      "sample_number": 20
+    },
+    {
+      "draw_id": 23,
+      "source": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_023/bdf-fine.npz",
+      "source_sha256": "dc364372435facbac0e1bbaf14293d2b63c06da59e25fb16b2fee33f66436a68",
+      "gate": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_023/reference-validation.json",
+      "gate_sha256": "d16c2b1f5ff6022c544f90470463c60986e246d95ce7daf64532c5e47cbca95b",
+      "frame_index": 8,
+      "refinement_max_relative_l2": {
+        "space": {
+          "phi": 0.007400097771113231,
+          "velocity": 0.003748725091653478,
+          "pressure": 0.006904302607040838
+        },
+        "time": {
+          "phi": 0.01221173993843817,
+          "velocity": 0.003935665390391116,
+          "pressure": 0.01806345790313174
+        }
+      },
+      "solver_seconds": {
+        "coarse": 416.0466154430178,
+        "time": 630.5953246370191,
+        "fine": 1262.1046197870164
+      },
+      "maximum_flux_imbalance": 9.381384558082573e-14,
+      "maximum_wall_speed_l2": 0.0,
+      "sample_number": 21
+    },
+    {
+      "draw_id": 24,
+      "source": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_024/bdf-fine.npz",
+      "source_sha256": "1c68735010c22a99e21d2d63ff92841f09062aae985fd99aebc1e5554e44650e",
+      "gate": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_024/reference-validation.json",
+      "gate_sha256": "dace9e9e0e26ece6973e7186ab59cacc34fff4ace79b1146cf557f46504aa703",
+      "frame_index": 8,
+      "refinement_max_relative_l2": {
+        "space": {
+          "phi": 0.007400097771113231,
+          "velocity": 0.0038579510747772613,
+          "pressure": 0.006919237260657074
+        },
+        "time": {
+          "phi": 0.013277070955139018,
+          "velocity": 0.0039748535709146155,
+          "pressure": 0.01821741845954569
+        }
+      },
+      "solver_seconds": {
+        "coarse": 406.36497820704244,
+        "time": 632.386178752,
+        "fine": 1258.310995695996
+      },
+      "maximum_flux_imbalance": 9.384160115644136e-14,
+      "maximum_wall_speed_l2": 0.0,
+      "sample_number": 22
+    },
+    {
+      "draw_id": 25,
+      "source": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_025/bdf-fine.npz",
+      "source_sha256": "c59c3457968db78bbeb461296dae59bebf453fe500f9581929f03d1cbee88846",
+      "gate": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_025/reference-validation.json",
+      "gate_sha256": "8f5fd02cdfb0f46f825e5912d3e3d55b9e8fc285c73bc57649636c00e2efb107",
+      "frame_index": 8,
+      "refinement_max_relative_l2": {
+        "space": {
+          "phi": 0.007400097771113231,
+          "velocity": 0.0038694797210280536,
+          "pressure": 0.007686568171998385
+        },
+        "time": {
+          "phi": 0.010542933200371666,
+          "velocity": 0.0029851349646323926,
+          "pressure": 0.018515880404621998
+        }
+      },
+      "solver_seconds": {
+        "coarse": 428.4590621230309,
+        "time": 622.7010115369922,
+        "fine": 1216.564003958949
+      },
+      "maximum_flux_imbalance": 9.381384558082573e-14,
+      "maximum_wall_speed_l2": 0.0,
+      "sample_number": 23
+    },
+    {
+      "draw_id": 26,
+      "source": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_026/bdf-fine.npz",
+      "source_sha256": "db71b10c80df66fb6c92d06b505421383c3a36ae9a30df5419a9bf862b659f53",
+      "gate": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/case_026/reference-validation.json",
+      "gate_sha256": "162f7e6cb8da9a17528e657cd43bfc896eb9e97e8f6771a91278992586072df1",
+      "frame_index": 8,
+      "refinement_max_relative_l2": {
+        "space": {
+          "phi": 0.007400097771113231,
+          "velocity": 0.003826193496209681,
+          "pressure": 0.007463103875714909
+        },
+        "time": {
+          "phi": 0.011984941406215819,
+          "velocity": 0.003655287195242598,
+          "pressure": 0.01940177169483453
+        }
+      },
+      "solver_seconds": {
+        "coarse": 397.4643390669953,
+        "time": 657.4657331209746,
+        "fine": 1206.8629513760097
+      },
+      "maximum_flux_imbalance": 9.381384558082573e-14,
+      "maximum_wall_speed_l2": 0.0,
+      "sample_number": 24
+    }
+  ],
+  "cohort_gate": "/root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201/cohort-refinement.json",
+  "metric": "Equal-node phase-only relative L2 over all 13 times and all 3840 mapped points; ratios in CSV",
+  "ranking": "Ascending (full-trajectory relative L2, draw ID), 1-based ranks 1, 12 and 24",
+  "times_model_units": [
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    2.5,
+    3.0,
+    3.5,
+    4.0,
+    4.5,
+    5.0,
+    5.5,
+    6.0
+  ],
+  "display_times_model_units": [
+    0.0,
+    1.5,
+    3.0,
+    4.5,
+    6.0
+  ],
+  "display_times_normalized": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "cohort_mean_phase_relative_l2": 0.01701564033042838,
+  "cohort_mean_terminal_phase_relative_l2": 0.01979474729181977,
+  "figure_mm": [
+    170,
+    45
+  ],
+  "png_dimensions": [
+    2007,
+    531
+  ],
+  "command": "env OPENBLAS_NUM_THREADS=1 PYTHONPATH=.:src:/tmp/pino-pdf-audit .venv/bin/python -m scripts.render_channel_ranked24 render --archive /root/autodl-tmp/tf-logs/pino-physical-companions-20261201/channel-ranked24-trajectories.npz --reference-root /root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201 --output assets/pino-case-coverage",
+  "prediction_command": "env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 JAX_PLATFORMS=cpu PYTHONPATH=.:src nice -n 10 taskset -c 124,125 .venv/bin/python -m scripts.render_channel_ranked24 predict --archive /root/autodl-tmp/tf-logs/pino-physical-companions-20261201/channel-ranked24-trajectories.npz --replay-archive /root/autodl-tmp/tf-logs/pino-physical-companions-20261201/channel-midpass24-predictions.npz"
+}

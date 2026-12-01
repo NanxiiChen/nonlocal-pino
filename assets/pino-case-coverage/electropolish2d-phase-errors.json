@@ -1,0 +1,47 @@
+{
+  "source_figure": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/electropolish_figure.json",
+  "source_figure_sha256": "1fc9d348ffc6ce2e440aeb7addec0ee2e81c5a1ad305fd5cf153ecdab808c165",
+  "checkpoint": "/root/autodl-tmp/tf-logs/electropolish2d/pino-spatial-pools-20261111-01-electropolish2d-s42-rolling_pool/model_final.eqx",
+  "checkpoint_sha256": "da4b3d3ac53c5e7caf9b4f44d10f0055bb79a199cdc21d0ed9fc35a39840cd54",
+  "numerical_reference": "Independent local FD101",
+  "all_saved_phase_scores_checked": 64,
+  "displayed_snapshot_errors_checked": 15,
+  "metric_times": [
+    0.0,
+    0.05,
+    0.1,
+    0.15000000000000002,
+    0.2,
+    0.25,
+    0.30000000000000004,
+    0.35000000000000003,
+    0.4,
+    0.45,
+    0.5,
+    0.55,
+    0.6000000000000001,
+    0.65,
+    0.7000000000000001,
+    0.75,
+    0.8,
+    0.8500000000000001,
+    0.9,
+    0.9500000000000001,
+    1.0
+  ],
+  "displayed_times_seconds": [
+    0.0,
+    1.25,
+    2.5,
+    3.75,
+    5.0
+  ],
+  "selected_ids": [
+    30,
+    5,
+    56
+  ],
+  "main_pdf_sha256": "cf0e5b070f719e0772aeb954874fb6a99aa779e760f3ae95e93f28f48c3a005d",
+  "redraw_from_csv": "env OPENBLAS_NUM_THREADS=1 PYTHONPATH=/tmp/pino-pdf-audit .venv/bin/python -m scripts.render_melting_electropolish_errors --assets assets/pino-case-coverage",
+  "verify_with_archived_fields": "env OPENBLAS_NUM_THREADS=1 PYTHONPATH=/tmp/pino-pdf-audit .venv/bin/python -m scripts.render_melting_electropolish_errors --assets assets/pino-case-coverage --verify-fields"
+}
