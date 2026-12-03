@@ -12,9 +12,9 @@ $$
 
 The auxiliary fields depend on the PDE. Training evaluates physical residuals at sampled times and points, alongside any soft initial or boundary constraints. Positive-time solver trajectories enter evaluation only. A single trained operator handles multiple inputs from its condition family.
 
-<figure>
-  <a href="assets/architecture.svg"><img src="assets/architecture.png" width="1024" height="904" alt="Master figure: background geometry and operator preparation, rolling input pools, core-halo sampling, patch or two-stream point encoders, spatial cross-attention, three time-FiLM decoder layers, and nonlocal physics training."></a>
-  <figcaption>Architecture and training workflow. Patch encoding and two-stream point encoding are alternatives; both prepare spatial features before per-layer time FiLM. The lower panels summarize nonlocal residual evaluation and case-dependent training strategies. Field textures are schematic. <a href="assets/architecture.pdf">Editable PDF</a> · <a href="assets/architecture.svg">SVG</a>.</figcaption>
+<figure class="architecture-figure">
+  <a href="assets/architecture.svg"><img src="assets/architecture.png" width="2125" height="621" alt="Spatial layers update a coordinate state using patch tokens or the mean of boundary and bulk attention outputs. The final state and time determine the field. A time JVP and a nonlocal stencil supply its PDE derivatives."></a>
+  <figcaption>A regular grid uses one patch-attention update. On a point cloud, each layer reads the boundary and bulk with a shared query and averages their outputs. <a href="architecture.html#layer-counts-by-case">Layer counts by case</a> · <a href="assets/architecture.pdf">Paper figure (PDF)</a> · <a href="assets/architecture.svg">Zoomable SVG</a>.</figcaption>
 </figure>
 
 ## Method chapters

@@ -11,15 +11,11 @@ The [technical report site](https://nanxiichen.github.io/nonlocal-pino/) covers
 the architecture, nonlocal spatial calculus, training strategies and the five
 main PINO cases. See the [local build guide](website/README.md).
 
-![Nonlocal PINO architecture and physics training: rolling inputs, patch or point encoders, spatial attention, per-layer time FiLM and nonlocal residuals](assets/pino-architecture/pino_master_figure.png)
+![Nonlocal PINO with patch or point inputs, a spatial decoder using cross-attention, a time decoder and physics loss](assets/pino-architecture/pino_master_figure.png)
 
-[Editable master-figure PDF](assets/pino-architecture/pino_master_figure.pdf) ·
-[Vector SVG](website/architecture.svg) ·
-[Source and reproduction settings](artifacts/pino_master_figure.json).
-The two encoder paths are alternatives. Spatial attention precedes all three
-time-FiLM decoder layers. Sampling, residual transforms and loss weighting are
-case-dependent; causal weighting is an optional control. Field textures are
-schematic, not solver predictions.
+[Full-width paper figure (PDF)](assets/pino-architecture/pino_master_figure.pdf) ·
+[Zoomable SVG](website/architecture.svg) ·
+[Figure source and settings](artifacts/pino_master_figure.json).
 
 ## Diffusion around an insulating baffle
 

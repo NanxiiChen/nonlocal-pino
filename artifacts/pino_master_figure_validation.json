@@ -1,831 +1,440 @@
 {
-  "specification": {
-    "schema": "pino_master_figure_v1",
-    "figure_mm": [
-      170,
-      150
-    ],
-    "dpi": 300,
-    "typography": {
-      "figure_mm": [
-        55,
-        45.72
-      ],
-      "dpi": 300,
-      "font_file": "/root/.local/share/fonts/pino/Helvetica.ttf",
-      "font_source": "https://raw.githubusercontent.com/NanxiiChen/PI-CViT/main/helvetica/Helvetica.ttf",
-      "font_family": "Helvetica",
-      "font_size": 6,
-      "label_size": 7,
-      "title_size": 7,
-      "text_color": "#222222",
-      "colors": {
-        "nonlocal": "#E64B35",
-        "local_ad": "#4DBBD5"
-      },
-      "axes_linewidth": 0.5,
-      "body_linewidth": 0.6,
-      "body_alpha": 1.0,
-      "margins": {
-        "left": 0.24,
-        "right": 0.97,
-        "bottom": 0.2,
-        "top": 0.95
-      },
-      "pdf_fonttype": 42,
-      "pdf_use14corefonts": false,
-      "math_fontset": "dejavusans",
-      "pdf_directory": "/root/autodl-tmp/tf-logs/pino-derivative-eval64-20261111-01/title-free-violins-20261112",
-      "png_encoding": "RGB_lossless",
-      "label": "Rel. L\u00b2 Error",
-      "pdf_metadata_date": null,
-      "saturation": 0.75,
-      "quartile_linewidth": 0.6,
-      "outline_color": "#555555",
-      "quartile_color": "#333333",
-      "y_limits_mode": "matplotlib_auto",
-      "example_titles": false
+  "status": "passed",
+  "specification": "artifacts/pino_master_figure.json",
+  "outputs": {
+    "png": {
+      "path": "assets/pino-architecture/pino_master_figure.png",
+      "bytes": 241546,
+      "sha256": "b82d8692a6e505968e0777f0ec1d2d579664dd1b18ceb59856635dc0120993e2"
     },
-    "outputs": {
-      "pdf": "/root/autodl-tmp/tf-logs/pino-master-figure-20261112/pino_master_figure.pdf",
-      "png": "/root/autodl-tmp/tf-logs/pino-master-figure-20261112/pino_master_figure.png",
-      "svg": "/root/autodl-tmp/tf-logs/pino-master-figure-20261112/pino_master_figure.svg"
+    "pdf": {
+      "path": "assets/pino-architecture/pino_master_figure.pdf",
+      "bytes": 85126,
+      "sha256": "f1687ad9d54eba1c54ec59bea9bf2eda44842d52783cf20734ceae0b7d8d51d9"
     },
-    "receipt": "artifacts/pino_master_figure_validation.json",
-    "previous_architecture": "/root/autodl-tmp/tf-logs/pino-master-figure-20261112/previous-architecture.svg",
-    "reference_image": "/root/.codex/attachments/72f8c93e-a1f6-4107-b277-7015656b7d87/codex-clipboard-30926045-3bb0-4e51-ab1a-bf571a0895a4.png",
-    "source_files": [
-      "src/nonlocal_pinn/nn/conditional.py",
-      "src/nonlocal_pinn/nn/point_conditional.py",
-      "src/nonlocal_pinn/operators/__init__.py",
-      "examples/particle_corrosion2d/online.py",
-      "examples/channel_nsch2d/network.py",
-      "examples/particle_corrosion2d/network.py",
-      "examples/icemelting3d/operator_training.py",
-      "src/nonlocal_pinn/training/causal.py",
-      "website/content/training.md"
-    ],
-    "scope": "Schematic of architecture and available training mechanisms; no solved fields or numerical architecture changes",
-    "semantics": {
-      "regular": "Patch projection + position, self-attention, one spatial cross-attention",
-      "geometry": "Independent boundary/domain MLP lifts; weighted separate K/V reads with shared Q, equal stream mean, projected residual query update repeated per block",
-      "time": "Spatial preparation reused over times; independent FiLM scale/shift at each of3decoder hidden layers after spatial attention",
-      "rolling": "CPU geometry/mesh/quadrature/operator preparation and bounded input-pool replacement; no reference PDE solves",
-      "sampling": "Example-dependent core/halo; complete required halo; original full-domain paths remain available",
-      "calculus": "D weighted differences approximates negative Laplacian, time JVP; AD still supplies parameter gradients and channel streamfunction curl",
-      "strategies": "Residual preconditioning/normalization and fixed or gradient-norm weights are case-dependent; causal is optional research control, not current default; Adam or SOAP by case"
-    },
-    "palette": {
-      "blue": "#3C5488",
-      "cyan": "#4DBBD5",
-      "green": "#00A087",
-      "orange": "#E64B35",
-      "purple": "#8491B4",
-      "ink": "#222222",
-      "gray": "#777777"
-    },
-    "repository_outputs": {
-      "png": "assets/pino-architecture/pino_master_figure.png",
-      "pdf": "assets/pino-architecture/pino_master_figure.pdf",
-      "svg": "website/architecture.svg"
-    },
-    "renderer": "scripts/render_pino_master_figure.py",
-    "pdf_audit_packages": "/tmp/pino-pdf-audit"
-  },
-  "renderer": "scripts/render_pino_master_figure.py",
-  "font": {
-    "file": "/root/.local/share/fonts/pino/Helvetica.ttf",
-    "source": "https://raw.githubusercontent.com/NanxiiChen/PI-CViT/main/helvetica/Helvetica.ttf",
-    "family": "Helvetica",
-    "style": "Regular",
-    "version": "Version 10.0d4e1",
-    "bytes": 317968,
-    "fsType": 0
-  },
-  "text": [
-    {
-      "text": "(a) Parameterized inputs and rolling sampling",
-      "size_pt": 7.0,
-      "bounds_px": [
-        17.716535433070867,
-        564.4977021304953,
-        208.0,
-        10.374674479166742
-      ]
-    },
-    {
-      "text": "Initial field or geometry",
-      "size_pt": 5.8,
-      "bounds_px": [
-        50.08267716535434,
-        491.7649126989009,
-        77.0,
-        8.596158854166674
-      ]
-    },
-    {
-      "text": "Mesh / quadrature\nNonlocal operators",
-      "size_pt": 5.8,
-      "bounds_px": [
-        216.03149606299212,
-        522.8999041379593,
-        64.0,
-        17.19231770833335
-      ]
-    },
-    {
-      "text": "Background CPU workers",
-      "size_pt": 5.7,
-      "bounds_px": [
-        203.53149606299212,
-        491.83901751660926,
-        89.0,
-        8.447949218749955
-      ]
-    },
-    {
-      "text": "Rolling input pool",
-      "size_pt": 5.8,
-      "bounds_px": [
-        366.6692913385827,
-        525.2294796280348,
-        58.0,
-        8.59615885416656
-      ]
-    },
-    {
-      "text": "Replace / reuse",
-      "size_pt": 5.5,
-      "bounds_px": [
-        371.1377952755906,
-        480.1762035299787,
-        53.0,
-        8.151529947916629
-      ]
-    },
-    {
-      "text": "Core",
-      "size_pt": 5.5,
-      "bounds_px": [
-        618.1102362204724,
-        543.1683295142305,
-        17.0,
-        8.151529947916742
-      ]
-    },
-    {
-      "text": "Halo",
-      "size_pt": 5.5,
-      "bounds_px": [
-        618.1102362204724,
-        523.4832901441519,
-        16.0,
-        8.151529947916742
-      ]
-    },
-    {
-      "text": "Random core + full halo",
-      "size_pt": 5.6,
-      "bounds_px": [
-        530.3661417322835,
-        484.03910658628604,
-        81.0,
-        8.299739583333348
-      ]
-    },
-    {
-      "text": "Known inputs only; no reference trajectories",
-      "size_pt": 5.5,
-      "bounds_px": [
-        261.1456692913386,
-        459.31006179769525,
-        147.0,
-        8.151529947916629
-      ]
-    },
-    {
-      "text": "(b) Fixed domain: patch tokens",
-      "size_pt": 7.0,
-      "bounds_px": [
-        17.716535433070867,
-        430.63943441396,
-        143.0,
-        10.374674479166629
-      ]
-    },
-    {
-      "text": "2D / 3D",
-      "size_pt": 5.5,
-      "bounds_px": [
-        34.24409448818898,
-        350.254943687459,
-        26.0,
-        8.151529947916629
-      ]
-    },
-    {
-      "text": "Patch lift\n+ position",
-      "size_pt": 5.7,
-      "bounds_px": [
-        103.57874015748033,
-        381.31583030880904,
-        33.0,
-        16.895898437500023
-      ]
-    },
-    {
-      "text": "Self-\nattention",
-      "size_pt": 6.0,
-      "bounds_px": [
-        194.66141732283467,
-        380.87120140255905,
-        28.0,
-        17.78515625
-      ]
-    },
-    {
-      "text": "K, V",
-      "size_pt": 5.5,
-      "bounds_px": [
-        216.53543307086613,
-        345.5305342386401,
-        14.0,
-        8.151529947916629
-      ]
-    },
-    {
-      "text": "x $\\rightarrow$ Fourier",
-      "size_pt": 6.0,
-      "bounds_px": [
-        43.92913385826772,
-        304.6088290477362,
-        46.0,
-        8.892578125
-      ]
-    },
-    {
-      "text": "Q",
-      "size_pt": 5.5,
-      "bounds_px": [
-        122.98425196850394,
-        314.82187282131724,
-        6.0,
-        8.151529947916629
-      ]
-    },
-    {
-      "text": "Spatial cross-\nattention",
-      "size_pt": 6.0,
-      "bounds_px": [
-        173.3503937007874,
-        300.1625399852362,
-        47.0,
-        17.78515625
-      ]
-    },
-    {
-      "text": "(c) Parameterized geometry: point tokens",
-      "size_pt": 7.0,
-      "bounds_px": [
-        293.3070866141732,
-        430.63943441396,
-        190.0,
-        10.374674479166629
-      ]
-    },
-    {
-      "text": "Boundary: x, n, type",
-      "size_pt": 5.6,
-      "bounds_px": [
-        354.33070866141736,
-        413.1729648540026,
-        66.0,
-        8.299739583333348
-      ]
-    },
-    {
-      "text": "Domain: x, initial field",
-      "size_pt": 5.6,
-      "bounds_px": [
-        354.33070866141736,
-        354.1178467437664,
-        73.0,
-        8.299739583333348
-      ]
-    },
-    {
-      "text": "MLP",
-      "size_pt": 6.0,
-      "bounds_px": [
-        432.9448818897638,
-        389.25449833907476,
-        16.0,
-        8.892578125
-      ]
-    },
-    {
-      "text": "MLP",
-      "size_pt": 6.0,
-      "bounds_px": [
-        432.9448818897638,
-        330.19938022883855,
-        16.0,
-        8.892578125
-      ]
-    },
-    {
-      "text": "K, V; ds",
-      "size_pt": 5.5,
-      "bounds_px": [
-        479.26660925196853,
-        401.43604604966373,
-        25.71875,
-        8.151529947916629
-      ]
-    },
-    {
-      "text": "K, V; dA",
-      "size_pt": 5.5,
-      "bounds_px": [
-        478.76660925196853,
-        342.3809279394275,
-        26.71875,
-        8.151529947916629
-      ]
-    },
-    {
-      "text": "Weighted\ncross-attn",
-      "size_pt": 5.8,
-      "bounds_px": [
-        538.1181102362204,
-        385.1046285474081,
-        34.0,
-        17.19231770833335
-      ]
-    },
-    {
-      "text": "Weighted\ncross-attn",
-      "size_pt": 5.8,
-      "bounds_px": [
-        538.1181102362204,
-        326.0495104371719,
-        34.0,
-        17.19231770833335
-      ]
-    },
-    {
-      "text": "Shared Q",
-      "size_pt": 5.5,
-      "bounds_px": [
-        539.1181102362204,
-        360.09746337249834,
-        32.0,
-        8.151529947916629
-      ]
-    },
-    {
-      "text": "avg",
-      "size_pt": 5.0,
-      "bounds_px": [
-        623.9212598425197,
-        360.46798746103997,
-        12.0,
-        7.410481770833371
-      ]
-    },
-    {
-      "text": "Proj. + MLP",
-      "size_pt": 5.5,
-      "bounds_px": [
-        599.5787401574803,
-        293.16832951423066,
-        41.0,
-        8.151529947916629
-      ]
-    },
-    {
-      "text": "Position features + masks",
-      "size_pt": 5.5,
-      "bounds_px": [
-        358.26771653543307,
-        295.1368334512385,
-        88.0,
-        8.151529947916629
-      ]
-    },
-    {
-      "text": "\u00d7 L blocks",
-      "size_pt": 5.5,
-      "bounds_px": [
-        525.9477116141733,
-        283.32580982919126,
-        34.71875,
-        8.151529947916629
-      ]
-    },
-    {
-      "text": "Either encoder $\\rightarrow$ spatial features",
-      "size_pt": 5.6,
-      "bounds_px": [
-        350.4488188976378,
-        263.56666564140414,
-        118.0,
-        8.299739583333348
-      ]
-    },
-    {
-      "text": "",
-      "size_pt": 7.0,
-      "bounds_px": [
-        17.716535433070867,
-        238.9763779527559,
-        0.0,
-        0.0
-      ]
-    },
-    {
-      "text": "(d) Temporal decoder",
-      "size_pt": 7.0,
-      "bounds_px": [
-        133.85826771653544,
-        234.97014307537725,
-        97.75,
-        10.374674479166686
-      ]
-    },
-    {
-      "text": "t $\\rightarrow$ Fourier + MLP",
-      "size_pt": 6.0,
-      "bounds_px": [
-        436.9409448818898,
-        235.7111912524606,
-        71.0,
-        8.892578125
-      ]
-    },
-    {
-      "text": "Spatial cache\nreuse across t",
-      "size_pt": 5.6,
-      "bounds_px": [
-        38.99212598425197,
-        182.64514230643042,
-        48.0,
-        16.59947916666664
-      ]
-    },
-    {
-      "text": "Linear $\\rightarrow$ FiLM\n$\\rightarrow$ GELU",
-      "size_pt": 5.8,
-      "bounds_px": [
-        153.60236220472441,
-        182.34872303559706,
-        55.0,
-        17.19231770833335
-      ]
-    },
-    {
-      "text": "Linear $\\rightarrow$ FiLM\n$\\rightarrow$ GELU",
-      "size_pt": 5.8,
-      "bounds_px": [
-        259.90157480314963,
-        182.34872303559706,
-        55.0,
-        17.19231770833335
-      ]
-    },
-    {
-      "text": "Linear $\\rightarrow$ FiLM\n$\\rightarrow$ GELU",
-      "size_pt": 5.8,
-      "bounds_px": [
-        366.2007874015748,
-        182.34872303559706,
-        55.0,
-        17.19231770833335
-      ]
-    },
-    {
-      "text": "(1 + \u03b3) $\\odot$ z + \u03b2   \u00b7   separate \u03b3, \u03b2 at every layer",
-      "size_pt": 5.8,
-      "bounds_px": [
-        203.90157480314963,
-        153.1822355335466,
-        167.0,
-        8.596158854166674
-      ]
-    },
-    {
-      "text": "Head +\noutput map",
-      "size_pt": 5.8,
-      "bounds_px": [
-        489.3740157480315,
-        182.34872303559706,
-        37.0,
-        17.19231770833335
-      ]
-    },
-    {
-      "text": "u(x, t)",
-      "size_pt": 6.0,
-      "bounds_px": [
-        604.1732283464567,
-        221.93166369340548,
-        20.0,
-        8.892578125
-      ]
-    },
-    {
-      "text": "Predictions on core + halo",
-      "size_pt": 5.6,
-      "bounds_px": [
-        282.7716535433071,
-        133.6454057988845,
-        88.0,
-        8.299739583333348
-      ]
-    },
-    {
-      "text": "(e) Nonlocal physics",
-      "size_pt": 7.0,
-      "bounds_px": [
-        17.716535433070867,
-        107.80478874466864,
-        92.0,
-        10.374674479166657
-      ]
-    },
-    {
-      "text": "\u03b4",
-      "size_pt": 6.0,
-      "bounds_px": [
-        66.92913385826772,
-        82.16788416584643,
-        5.0,
-        8.892578125
-      ]
-    },
-    {
-      "text": "D u = \u03a3 w (u \u2212 u\u2032)",
-      "size_pt": 6.6,
-      "bounds_px": [
-        90.55118110236221,
-        81.72325525959643,
-        74.99999999999999,
-        9.781835937500006
-      ]
-    },
-    {
-      "text": "Spatial: D \u2248 \u2212\u0394",
-      "size_pt": 6.0,
-      "bounds_px": [
-        90.55118110236221,
-        62.48284479576773,
-        51.999999999999986,
-        8.892578125
-      ]
-    },
-    {
-      "text": "Time: JVP wrt t",
-      "size_pt": 6.0,
-      "bounds_px": [
-        90.55118110236221,
-        42.79780542568892,
-        52.546874999999986,
-        8.892578125
-      ]
-    },
-    {
-      "text": "Domain-restricted stencil; core residuals",
-      "size_pt": 5.5,
-      "bounds_px": [
-        66.82677165354332,
-        19.54628227013613,
-        138.0,
-        8.151529947916664
-      ]
-    },
-    {
-      "text": "(f) Physics-only loss",
-      "size_pt": 7.0,
-      "bounds_px": [
-        293.3070866141732,
-        107.80478874466864,
-        90.0,
-        10.374674479166657
-      ]
-    },
-    {
-      "text": "PDE residuals",
-      "size_pt": 6.0,
-      "bounds_px": [
-        345.5787401574803,
-        74.2938684178149,
-        49.0,
-        8.892578125
-      ]
-    },
-    {
-      "text": "Scale / precondition",
-      "size_pt": 5.8,
-      "bounds_px": [
-        337.0787401574803,
-        44.91451899811347,
-        66.0,
-        8.59615885416666
-      ]
-    },
-    {
-      "text": "Soft IC / BC or hard lifts",
-      "size_pt": 5.5,
-      "bounds_px": [
-        330.0787401574803,
-        23.48329014415189,
-        80.0,
-        8.151529947916664
-      ]
-    },
-    {
-      "text": "(g) Weighting and update",
-      "size_pt": 7.0,
-      "bounds_px": [
-        486.2204724409449,
-        107.80478874466864,
-        117.82812499999994,
-        10.374674479166657
-      ]
-    },
-    {
-      "text": "r  ic  bc",
-      "size_pt": 5.0,
-      "bounds_px": [
-        495.8740157480315,
-        39.601845728756494,
-        24.0,
-        7.410481770833329
-      ]
-    },
-    {
-      "text": "Adam /\nSOAP",
-      "size_pt": 6.0,
-      "bounds_px": [
-        596.2677165354331,
-        65.91057148129914,
-        24.0,
-        17.78515625
-      ]
-    },
-    {
-      "text": "Fixed / gradient-norm weights",
-      "size_pt": 5.3,
-      "bounds_px": [
-        523.3661417322835,
-        23.631499779568557,
-        95.0,
-        7.855110677083331
-      ]
-    },
-    {
-      "text": "Case-dependent: core/halo, residual transforms and balancing; causal weighting is optional.",
-      "size_pt": 5.5,
-      "bounds_px": [
-        181.6456692913386,
-        2.223447624466796,
-        306.0,
-        8.151529947916664
-      ]
+    "svg": {
+      "path": "website/architecture.svg",
+      "bytes": 143904,
+      "sha256": "cd1221087f00de3d50dfd438ceef2a5fde687a9dee08c4069fb1ad1291056fda"
     }
-  ],
+  },
+  "geometry": {
+    "page_mm": [
+      180.0,
+      52.6
+    ],
+    "vector_paths": 205,
+    "raster_layers": 2,
+    "vector_fill_colors": {
+      "#FFFFFF": 12,
+      "#EDF8EC": 19,
+      "#DAE8FC": 22,
+      "#E6E2F0": 1,
+      "#F8E4DF": 1,
+      "#AE5151": 3,
+      "#FFE6CC": 7,
+      "#384650": 23,
+      "#42733D": 8,
+      "#47739E": 27,
+      "#995A10": 1,
+      "#438B8F": 30
+    },
+    "palette_fill_paths": {
+      "blue_fill": 22,
+      "green_fill": 19,
+      "amber_fill": 7,
+      "purple_fill": 1,
+      "red_fill": 1
+    },
+    "first_row_pdf_bounds_mm": {
+      "regular_encoder": [
+        1.0,
+        1.3,
+        49.0,
+        22.85
+      ],
+      "parametric_encoder": [
+        1.0,
+        24.55,
+        49.0,
+        51.3
+      ],
+      "spatial_attention": [
+        51.5,
+        1.3,
+        110.5,
+        51.3
+      ],
+      "time_decoder": [
+        113.0,
+        1.3,
+        145.0,
+        51.3
+      ],
+      "physics_training": [
+        147.5,
+        1.3,
+        179.0,
+        51.3
+      ]
+    },
+    "encoder_clear_gap_mm": 1.481,
+    "spatial_feature_labels_mm": {
+      "h0": [
+        87.504,
+        6.817,
+        89.839,
+        9.46
+      ],
+      "h1": [
+        102.904,
+        16.067,
+        105.239,
+        18.71
+      ],
+      "hNc": [
+        102.904,
+        30.167,
+        106.603,
+        33.32
+      ],
+      "ellipsis": [
+        103.041,
+        23.23,
+        105.246,
+        25.068
+      ],
+      "Fourier + Linear": [
+        64.411,
+        6.901,
+        78.404,
+        8.877
+      ],
+      "or": [
+        68.237,
+        24.018,
+        69.964,
+        25.959
+      ],
+      "Update": [
+        86.426,
+        16.086,
+        92.971,
+        18.115
+      ],
+      "Q": [
+        90.195,
+        9.098,
+        91.704,
+        11.039
+      ]
+    },
+    "temporal_feature_labels_mm": {
+      "t": [
+        116.291,
+        46.333,
+        116.909,
+        48.555
+      ],
+      "Fourier features": [
+        123.041,
+        46.451,
+        136.973,
+        48.427
+      ]
+    },
+    "depth_label_insets_mm": {
+      "patch_self_attention": {
+        "right": 0.801,
+        "bottom": 0.56
+      },
+      "spatial_layer": {
+        "right": 0.801,
+        "bottom": 0.56
+      },
+      "time_mlp": {
+        "right": 0.795,
+        "bottom": 0.56
+      },
+      "film_decoder": {
+        "right": 0.8,
+        "bottom": 0.56
+      },
+      "boundary_lift": {
+        "right": 0.799,
+        "bottom": 0.596
+      },
+      "bulk_lift": {
+        "right": 0.799,
+        "bottom": 0.596
+      }
+    },
+    "attention_port_tips_mm": {
+      "spatial_layer": {
+        "top_amber": [
+          88.7,
+          13.01
+        ]
+      },
+      "patch-read-box": {
+        "left_wire": [
+          59.9,
+          17.1
+        ]
+      },
+      "point-read-box": {
+        "left_green": [
+          59.9,
+          32.8
+        ],
+        "left_blue": [
+          59.9,
+          42.0
+        ]
+      },
+      "point-mean-box": {
+        "left_green": [
+          85.35,
+          36.2
+        ],
+        "left_blue": [
+          85.35,
+          38.6
+        ]
+      }
+    },
+    "spatial_state_paths": {
+      "lift-h0": {
+        "source": "spatial-lift-box",
+        "target": "h0",
+        "endpoint_gaps_mm": [
+          0.2,
+          0.354
+        ]
+      },
+      "layer-query": {
+        "source": "h0",
+        "target": "spatial_layer",
+        "endpoint_gaps_mm": [
+          0.21,
+          0.14
+        ]
+      },
+      "boundary-mean": {
+        "source": "point-read-box",
+        "target": "point-mean-box",
+        "endpoint_gaps_mm": [
+          0.15,
+          0.15
+        ]
+      },
+      "bulk-mean": {
+        "source": "point-read-box",
+        "target": "point-mean-box",
+        "endpoint_gaps_mm": [
+          0.15,
+          0.15
+        ]
+      },
+      "patch-update": {
+        "source": "patch-read-box",
+        "target": "spatial-update-box",
+        "endpoint_gaps_mm": [
+          0.15,
+          0.18
+        ]
+      },
+      "mean-update": {
+        "source": "point-mean-box",
+        "target": "spatial-update-box",
+        "endpoint_gaps_mm": [
+          0.17,
+          0.17
+        ]
+      },
+      "layer-output": {
+        "source": "spatial-update-box",
+        "target": "h1",
+        "endpoint_gaps_mm": [
+          0.18,
+          0.224
+        ]
+      },
+      "state-continuation": {
+        "source": "h1",
+        "target": "ellipsis",
+        "endpoint_gaps_mm": [
+          0.09,
+          0.51
+        ]
+      },
+      "state-final": {
+        "source": "ellipsis",
+        "target": "hNc",
+        "endpoint_gaps_mm": [
+          0.512,
+          0.317
+        ]
+      },
+      "spatial-output": {
+        "source": "hNc",
+        "target": "time-input-linear",
+        "endpoint_gaps_mm": [
+          0.347,
+          0.2
+        ]
+      }
+    },
+    "spatial_operation_bounds_mm": {
+      "spatial-lift-box": [
+        62.2,
+        5.8,
+        80.6,
+        9.9
+      ],
+      "patch-read-box": [
+        60.1,
+        14.85,
+        78.1,
+        19.35
+      ],
+      "point-read-box": [
+        60.1,
+        31.0,
+        78.1,
+        43.8
+      ],
+      "point-mean-box": [
+        85.5,
+        35.05,
+        93.9,
+        39.75
+      ],
+      "spatial-update-box": [
+        84.4,
+        14.75,
+        95.0,
+        19.45
+      ],
+      "time-input-linear": [
+        115.05,
+        23.1,
+        122.05,
+        26.8
+      ],
+      "spatial_layer": [
+        57.85,
+        13.15,
+        97.6,
+        48.4
+      ]
+    },
+    "straight_svg_routes": 35,
+    "pdf_arrowheads": 35
+  },
+  "verified_stack_notation": {
+    "sheets": 3,
+    "subscripts": {
+      "patch_self_attention": "s",
+      "spatial_layer": "c",
+      "time_mlp": "m",
+      "film_decoder": "t",
+      "boundary_lift": "p",
+      "bulk_lift": "p"
+    }
+  },
   "pdf_fonts": [
-    [
-      18,
-      "ttf",
-      "Type0",
-      "GNBKGJ+Helvetica",
-      "F1",
-      "Identity-H",
-      0
-    ],
-    [
-      25,
-      "ttf",
-      "Type0",
-      "CIKZXO+Helvetica",
-      "F2",
-      "Identity-H",
-      0
-    ],
-    [
-      32,
-      "ttf",
-      "Type0",
-      "EJOCGP+DejaVuSans",
-      "F3",
-      "Identity-H",
-      0
-    ]
+    {
+      "name": "BANPNF+Helvetica",
+      "type": "Type0"
+    },
+    {
+      "name": "CIKZXO+Helvetica",
+      "type": "Type0"
+    }
   ],
   "font_range_pt": [
-    5.0,
+    5.4,
     7.0
   ],
-  "output_bytes": {
-    "pdf": 141390,
-    "png": 444488,
-    "svg": 276769
-  },
-  "raster_scope": "Only schematic input/output texture images; text, arrows, nodes and all other elements are vector",
-  "visual_review": "PNG and rasterized PDF inspected; arrows follow both streams and individual temporal layers; no clipping/overlapping text",
-  "numerical_changes": false,
-  "validation": {
-    "status": "passed",
-    "overlapping_text_boxes": 0,
-    "pdf_text_color": "#222222",
-    "pdf_sizes_pt": [
-      5.0,
-      7.0
-    ],
-    "pdf_embedded_fonts": [
-      [
-        18,
-        "ttf",
-        "Type0",
-        "GNBKGJ+Helvetica",
-        "F1",
-        "Identity-H",
-        0
-      ],
-      [
-        25,
-        "ttf",
-        "Type0",
-        "CIKZXO+Helvetica",
-        "F2",
-        "Identity-H",
-        0
-      ],
-      [
-        32,
-        "ttf",
-        "Type0",
-        "EJOCGP+DejaVuSans",
-        "F3",
-        "Identity-H",
-        0
-      ]
-    ],
-    "pdf_texture_images": 3,
-    "pdf_text_edit_probe": "/root/autodl-tmp/tf-logs/pino-master-figure-20261112/pdf_text_edit_probe.pdf",
-    "svg_text_elements": 70,
-    "site_pages": 9,
-    "local_site_links": 260,
-    "source_and_asset_copies": "byte-identical",
-    "scope": "No PDE/training change or re-evaluation"
-  },
-  "repository_copies": [
-    {
-      "source": "/root/autodl-tmp/tf-logs/pino-master-figure-20261112/pino_master_figure.png",
-      "destination": "assets/pino-architecture/pino_master_figure.png",
-      "byte_identical": true
-    },
-    {
-      "source": "/root/autodl-tmp/tf-logs/pino-master-figure-20261112/pino_master_figure.pdf",
-      "destination": "assets/pino-architecture/pino_master_figure.pdf",
-      "byte_identical": true
-    },
-    {
-      "source": "/root/autodl-tmp/tf-logs/pino-master-figure-20261112/pino_master_figure.svg",
-      "destination": "website/architecture.svg",
-      "byte_identical": true
-    }
+  "editable_labels": [
+    "Regular geometry encoder",
+    "Parametric geometry encoder",
+    "Spatial decoder",
+    "Time decoder",
+    "Physics training",
+    "u(x, t)",
+    "Time JVP",
+    "Nonlocal stencil",
+    "PDE residual",
+    "IC / BC",
+    "Physics loss",
+    "Input field",
+    "Patch tokens",
+    "Self-attn",
+    "× N",
+    "s",
+    "K, V",
+    "Boundary MLP",
+    "× N",
+    "p",
+    "K, V",
+    "Bulk MLP",
+    "× N",
+    "p",
+    "K, V",
+    "× N",
+    "c",
+    "x",
+    "Fourier + Linear",
+    "h",
+    "0",
+    "Q",
+    "Patch cross-attn",
+    "or",
+    "Point cross-attn",
+    "Mean",
+    "Update",
+    "h",
+    "1",
+    "···",
+    "h",
+    "N",
+    "c",
+    "× N",
+    "t",
+    "FiLM layer",
+    "Linear",
+    "×",
+    "+",
+    "GELU",
+    "t",
+    "Fourier features",
+    "Time MLP",
+    "× N",
+    "m",
+    "1 + γ",
+    "β",
+    "Linear head"
   ],
-  "browser_validation": {
-    "pages": [
-      {
-        "page": "index",
-        "viewport": 1440,
-        "loaded": true,
-        "overflow": false
-      },
-      {
-        "page": "architecture",
-        "viewport": 1440,
-        "loaded": true,
-        "overflow": false
-      },
-      {
-        "page": "index",
-        "viewport": 390,
-        "loaded": true,
-        "overflow": false
-      },
-      {
-        "page": "architecture",
-        "viewport": 390,
-        "loaded": true,
-        "overflow": false
-      }
+  "maximum_line_box_overlap_fraction": 0.0,
+  "edited_copy_probes": [
+    "Regular geometry encoder",
+    "× N"
+  ],
+  "png_preview": {
+    "pixels": [
+      2125,
+      621
     ],
-    "errors": [],
-    "svg_text": true
-  },
-  "svg_whitespace_cleanup": "Trailing whitespace removed; PNG/PDF byte-identical to visually reviewed versions"
+    "ink_margins_mm_left_top_right_bottom": [
+      0.847,
+      1.101,
+      0.762,
+      1.185
+    ],
+    "ink_width_fraction": 0.9910588235294118,
+    "mean_rgb_difference": 1.2135569531795947,
+    "p99_rgb_difference": 11.0
+  }
 }
