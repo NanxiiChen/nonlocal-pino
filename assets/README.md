@@ -201,30 +201,35 @@ original field metrics before deriving the new errors; no training, inference
 or solve is performed. Missing external data raises an error. Numerical values
 remain readable in the receipt; full field regeneration requires the arrays.
 
-## Architecture and training master figure
+## Nonlocal PINO architecture
 
-`pino-architecture/` contains the [PNG](pino-architecture/pino_master_figure.png)
-and [editable PDF](pino-architecture/pino_master_figure.pdf) of the shared
-architecture/training schematic. The [SVG source export](../website/architecture.svg)
-also supplies the technical report. The diagram includes alternative patch and
-two-stream point paths, spatial-only attention, three temporal FiLM layers,
-rolling geometry/operator inputs, core/halo sampling and case-dependent
-physics-training mechanisms. All texture thumbnails are prescribed illustrations.
+Coordinate features initialize the spatial state \(h_0\). On a regular grid,
+one layer reads the patch tokens and produces \(h_1\). On a point cloud, each
+layer uses a shared query to read the boundary and bulk tokens, then averages
+the two messages and updates the state. Its successive outputs from \(h_1\)
+to \(h_{N_c}\) run down the right side of the spatial panel. The time decoder takes
+the last state and supplies the field for the time JVP and nonlocal stencil.
 
-[Specification](../artifacts/pino_master_figure.json) records source files,
-semantics, fonts, dimensions and external exports. The
-[validation receipt](../artifacts/pino_master_figure_validation.json) records
-editable typography, labels and file sizes. Reproduce on CPU:
+The lower-right count on each stack gives its depth.
+The [layer counts by case](../website/content/architecture.md#layer-counts-by-case)
+identify the selected settings for all five models. Field illustrations are schematic.
+[Paper PDF](pino-architecture/pino_master_figure.pdf) ·
+[PNG preview](pino-architecture/pino_master_figure.png) ·
+[Website SVG](../website/architecture.svg).
+
+The [specification](../artifacts/pino_master_figure.json) records the geometry,
+palette and font. The [validation record](../artifacts/pino_master_figure_validation.json)
+covers the vector exports and editable labels. To redraw the figure from the
+repository root, run
 
 ```bash
-JAX_PLATFORMS=cpu .venv/bin/python -m scripts.render_pino_master_figure \
-  --spec artifacts/pino_master_figure.json
+.venv/bin/python -m scripts.render_pino_master_figure --spec artifacts/pino_master_figure.json
+PYTHONPATH=/tmp/pino-pdf-audit .venv/bin/python -m scripts.validate_pino_master_figure \
+  --spec artifacts/pino_master_figure.json --output artifacts/pino_master_figure_validation.json
 ```
 
-The renderer writes external previews; the selected PDF/PNG are copied here
-and the selected SVG to `website/architecture.svg`. Previous artwork remains
-at the specification's `previous_architecture` path. No weights or raw fields
-are needed to redraw this schematic.
+The renderer writes the three shared exports directly. Validation uses
+PyMuPDF, installed under the module path shown on the study host.
 
 ## Publication main figures
 

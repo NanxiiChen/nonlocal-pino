@@ -41,11 +41,10 @@ are self-contained. Repository source links require access to the repository.
   used by the report. Update the chapter's caption and image dimensions when
   changing samples, layout, model or reference. Numerical parameters and data
   preparation remain documented with the example sources.
-- Regenerate the architecture/training master figure with
-  `scripts/render_pino_master_figure.py` and
-  [its specification](../artifacts/pino_master_figure.json). The report displays
-  the selected PNG from `assets/pino-architecture/` and offers its editable PDF
-  and `architecture.svg`. These share the source used in the project README.
+- The overview and architecture chapter share the full-width architecture
+  schematic, with a scrollable view on narrow screens. Each links to the
+  paper PDF and the SVG. The project README displays the same PNG.
+  [Source, exports and reproduction](../assets/README.md#nonlocal-pino-architecture).
 - The ceramic chapter additionally displays the approved three-method final-error
   distribution from `assets/pino-studies/`, shared with the example README.
   [Its publication manifest](../artifacts/ceramic_fem_comparison_publication.json)
