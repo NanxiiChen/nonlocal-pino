@@ -10,26 +10,26 @@
     {
       "example": "icemelting3d",
       "specification": "artifacts/pino_ranked_main_preview.json",
-      "validation": "artifacts/pino_ranked_main_publication.json",
+      "validation": "artifacts/melting_ranked_landscape.json",
       "original_style_specification": "artifacts/melting_main_figure.json",
-      "source_figure": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_figure.json",
+      "source_figure": "/root/autodl-tmp/tf-logs/melting-ranked-landscape-20261204/melting_figure.json",
       "source": {
-        "pdf": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/icemelting3d_phase_best_middle_worst.pdf",
-        "png": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/icemelting3d_phase_best_middle_worst.png"
+        "pdf": "/root/autodl-tmp/tf-logs/melting-ranked-landscape-20261204/icemelting3d_phase_best_middle_worst.pdf",
+        "png": "/root/autodl-tmp/tf-logs/melting-ranked-landscape-20261204/icemelting3d_phase_best_middle_worst.png"
       },
       "pdf": "assets/pino-main/icemelting3d.pdf",
       "png": "assets/pino-main/icemelting3d.png",
       "bytes": {
-        "pdf": 1073999,
-        "png": 758264
+        "pdf": 554306,
+        "png": 396241
       },
       "png_pixels": [
         2007,
-        1960
+        944
       ],
       "figure_mm": [
         170,
-        166
+        80
       ],
       "cohort_count": 64,
       "samples": [

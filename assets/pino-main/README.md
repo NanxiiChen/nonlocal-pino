@@ -30,8 +30,9 @@ Ceramic use independent local FEM. The Channel development case is excluded.
 The cohorts are not equally large or newly blind test sets. Historical summary
 metrics and current-default comparisons retain their separate declared scopes.
 
-Melting pairs a 3D surface row with an XY slice row for each selected sample;
-the other four figures have three sample rows. All use five actual snapshots.
+All five galleries have three sample rows and five time columns. In the
+landscape Melting gallery each time pairs the 3D ice surface with its fixed
+XY slice. [Layout, checks and reproduction](../../artifacts/melting_ranked_landscape.json).
 Melting uses GPU inference verified against ten cached historical fields; the
 CPU diagnostic is not selected. Its best sample has no positive-phase surface
 at the final frame, explicitly labelled `Melted`. No surface smoothing is used.
@@ -51,7 +52,8 @@ records. For the four 2D cases, select `electropolish`, `ceramic`, `spinodal` or
 JAX_PLATFORMS=cpu .venv/bin/python -m scripts.render_ranked_main_figures \
   --case electropolish --root /root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01
 JAX_PLATFORMS=cpu .venv/bin/python -m scripts.render_ranked_main_figures \
-  --case melting --root /root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu
+  --case melting --root /root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu \
+  --output-dir /root/autodl-tmp/tf-logs/melting-ranked-landscape-20261204
 ```
 
 After reviewing a changed export, update the approved byte counts and provenance.
