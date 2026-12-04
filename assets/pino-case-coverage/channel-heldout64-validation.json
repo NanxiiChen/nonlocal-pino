@@ -1,0 +1,260 @@
+{
+  "status": "passed",
+  "sample_count": 64,
+  "original_sample_numbers": [
+    1,
+    24
+  ],
+  "new_sample_numbers": [
+    25,
+    64
+  ],
+  "checkpoint_sha256": "345e6beea2c794773886ba0588df0198769031125b9508a979fb18ef048ccdf4",
+  "frozen_plan_sha256": "0976bd44024c3e892c3bb3eeb5367de87432b999ad06e863802de135c9cb6ad8",
+  "prediction_sha256": "50b51bf1b2621085243d673d75a8ab06b841afa96c4059c5b1f561aee9bfcaff",
+  "prediction_archive": "/root/autodl-tmp/tf-logs/channel-heldout64-20261202/channel-ranked64-trajectories.npz",
+  "distinct_test_draws": 64,
+  "compared_training_refreshes": 798,
+  "distinct_protected_inputs": 818,
+  "overlaps_in_float32": 0,
+  "verified_refinement_triples": 64,
+  "verified_fem_trajectories": 192,
+  "saved_times": [
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    2.5,
+    3.0,
+    3.5,
+    4.0,
+    4.5,
+    5.0,
+    5.5,
+    6.0
+  ],
+  "phase_query_points_per_case": 3840,
+  "native_phase_values_checked": 3194880,
+  "refinement_maximum_over_cases": {
+    "own_space_phi": 0.006669882737064297,
+    "own_space_velocity": 0.003787215986480146,
+    "own_space_pressure": 0.0075324015692811806,
+    "own_time_phi": 0.013748261976652432,
+    "own_time_velocity": 0.004669395420416608,
+    "own_time_pressure": 0.01957742805133625,
+    "common_space_phi": 0.007400097771113234,
+    "common_space_velocity": 0.0040021796806818145,
+    "common_space_pressure": 0.00827112884192864,
+    "common_time_phi": 0.014126564175088514,
+    "common_time_velocity": 0.005333928712569149,
+    "common_time_pressure": 0.01865877773505819,
+    "flux_imbalance": 9.392486788328824e-14,
+    "wall_no_slip_l2": 0.0
+  },
+  "statistics": {
+    "original_24": {
+      "full_trajectory": {
+        "mean_pct": 1.7015640330428377,
+        "median_pct": 1.6518834529628392,
+        "min_pct": 0.9157510568169411,
+        "max_pct": 2.8304962835418506,
+        "min_sample": 5,
+        "max_sample": 4
+      },
+      "terminal": {
+        "mean_pct": 1.9794747291819772,
+        "median_pct": 1.9377810361022096,
+        "min_pct": 0.7063560451484475,
+        "max_pct": 4.449523549160725,
+        "min_sample": 10,
+        "max_sample": 4
+      },
+      "midpass": {
+        "mean_pct": 2.228053582117677,
+        "median_pct": 2.3673058598975207,
+        "min_pct": 1.1484117440918282,
+        "max_pct": 3.3957528707835563,
+        "min_sample": 13,
+        "max_sample": 11
+      }
+    },
+    "new_40": {
+      "full_trajectory": {
+        "mean_pct": 1.726731308169217,
+        "median_pct": 1.593720936169327,
+        "min_pct": 1.0557764285927251,
+        "max_pct": 2.784984311959767,
+        "min_sample": 26,
+        "max_sample": 33
+      },
+      "terminal": {
+        "mean_pct": 1.9896475192096723,
+        "median_pct": 1.8209389538365595,
+        "min_pct": 0.6337290785860541,
+        "max_pct": 3.810188881405948,
+        "min_sample": 53,
+        "max_sample": 55
+      },
+      "midpass": {
+        "mean_pct": 2.2234100221109894,
+        "median_pct": 2.132029624045839,
+        "min_pct": 0.9975747597751643,
+        "max_pct": 3.5108618418561304,
+        "min_sample": 26,
+        "max_sample": 55
+      }
+    },
+    "all_64": {
+      "full_trajectory": {
+        "mean_pct": 1.7172935799968247,
+        "median_pct": 1.6175020144257934,
+        "min_pct": 0.9157510568169411,
+        "max_pct": 2.8304962835418506,
+        "min_sample": 5,
+        "max_sample": 4
+      },
+      "terminal": {
+        "mean_pct": 1.9858327229492867,
+        "median_pct": 1.875399404352838,
+        "min_pct": 0.6337290785860541,
+        "max_pct": 4.449523549160725,
+        "min_sample": 53,
+        "max_sample": 4
+      },
+      "midpass": {
+        "mean_pct": 2.225151357113497,
+        "median_pct": 2.217225790688035,
+        "min_pct": 0.9975747597751643,
+        "max_pct": 3.5108618418561304,
+        "min_sample": 26,
+        "max_sample": 55
+      }
+    }
+  },
+  "accepted_ranks": [
+    {
+      "role": "Best",
+      "sample_number": 5
+    },
+    {
+      "role": "Middle",
+      "sample_number": 39
+    },
+    {
+      "role": "Worst",
+      "sample_number": 4
+    }
+  ],
+  "verified_FEM_contour_panels": 15,
+  "maximum_PDF_vertex_error_model_units": 1.1976999858496836e-06,
+  "ranked_pdf_sha256": "2e04d7cfce39512ed452957497ed673759b3a90216845212eaf355744d306873",
+  "ranked_csv_sha256": "44a5530f1cd4be83f870026aaf7c389e86078fd119956e065b456d4dfb92d8af",
+  "cohort_record": "/root/autodl-tmp/data/channel_nsch2d/heldout64-20261202/cohort-refinement.json",
+  "original_FEM_elapsed_seconds": 3478.7697886229726,
+  "extension_FEM_elapsed_seconds": 4470.454648699611,
+  "inference_receipt": {
+    "checkpoint": "/root/autodl-tmp/tf-logs/channel_nsch2d/20261103-pro6000-integral-random-walls-online-width192-b8-time18-nt36-cold20k-lr1e5-04/model_final.eqx",
+    "checkpoint_sha256": "345e6beea2c794773886ba0588df0198769031125b9508a979fb18ef048ccdf4",
+    "config": "/root/autodl-tmp/tf-logs/channel_nsch2d/20261103-pro6000-integral-random-walls-online-width192-b8-time18-nt36-cold20k-lr1e5-04/config.json",
+    "config_sha256": "8378a3db92f2e3701668d7a8e99bf56509f61fa43e794f4427081b49f2ebc1b5",
+    "plan": "/root/nonlocal-pinn/assets/pino-case-coverage/channel-test64.json",
+    "plan_sha256": "0976bd44024c3e892c3bb3eeb5367de87432b999ad06e863802de135c9cb6ad8",
+    "base_archive": "/root/autodl-tmp/tf-logs/pino-physical-companions-20261201/channel-ranked24-trajectories.npz",
+    "base_sha256": "7fa429c05a5b037516e97f971f07ae31ec5ddd3c8eaac6e0ac1611c3ff64efd6",
+    "original_t4_archive": "/root/autodl-tmp/tf-logs/pino-physical-companions-20261201/channel-midpass24-predictions.npz",
+    "original_t4_sha256": "adeff775c3dea027eb47e25e4ce324a8947480e0642c91229cf866fe41a551ff",
+    "reused_draw_ids": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26
+    ],
+    "predicted_draw_ids": [
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66
+    ],
+    "prefix_replay_draw_id": 3,
+    "prefix_replay_max_absolute": 0.0,
+    "times_model_units": [
+      0.0,
+      0.5,
+      1.0,
+      1.5,
+      2.0,
+      2.5,
+      3.0,
+      3.5,
+      4.0,
+      4.5,
+      5.0,
+      5.5,
+      6.0
+    ],
+    "input_dtype": "float32",
+    "backend": "cpu",
+    "jax": "0.10.1",
+    "equinox": "0.13.8",
+    "warm_inference_seconds": 19.736246179789305,
+    "total_prediction_seconds": 34.81970584951341,
+    "timing_scope": "From geometry/weights checks through 40 new CPU predictions, including compilation and one prefix replay"
+  }
+}

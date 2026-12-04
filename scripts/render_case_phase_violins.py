@@ -16,6 +16,7 @@ from docs.tasks.ceramic_fem_comparison_figures import style
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "assets/pino-case-coverage"
+CHANNEL_SCORES = DATA / "channel-ranked64.csv"
 
 
 def read_rows(path):
@@ -30,7 +31,7 @@ def phase_ratios(rows, id_column, value_column, expected_ids, divisor=100.0):
     return np.array([i for i, _ in records]), np.array([v for _, v in records]) / divisor
 
 
-def cohort_data():
+def cohort_data(channel64=CHANNEL_SCORES):
     data = {}
     for label, prefix, first in (("Ice melting", "icemelting3d", 2),
                                  ("Electropolish", "electropolish2d", 0)):
@@ -38,17 +39,17 @@ def cohort_data():
                                    "sample_id", "phase_relative_l2_pct", range(first, first + 64))
     data["Confined Spinodal"] = phase_ratios(read_rows(DATA / "spinodal-errors.csv"),
         "draw_id", "phase_space_time_relative_l2_pct", range(2000000, 2000064))
-    data["Two-phase channel"] = phase_ratios(read_rows(DATA / "channel-ranked24.csv"),
-        "draw_id", "phase_relative_l2", range(3, 27), divisor=1.0)
+    data["Two-phase channel"] = phase_ratios(read_rows(channel64),
+        "draw_id", "phase_relative_l2", range(3, 67), divisor=1.0)
     ceramic = read_rows(ROOT / "assets/ceramic-full64/case_errors.csv")
     data["Ceramic corrosion"] = phase_ratios([r for r in ceramic if r["method"] == "nonlocal_replay"],
         "test_id", "phi_relative_l2_pct", range(64))
     return data
 
 
-def render(output):
+def render(output, channel64=CHANNEL_SCORES):
     output.mkdir(parents=True, exist_ok=True)
-    cohorts = cohort_data()
+    cohorts = cohort_data(channel64)
     base = output / "phase-error-violins"
     observations = []
     statistics = []
@@ -112,4 +113,7 @@ def render(output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", required=True, type=Path)
-    render(parser.parse_args().output)
+    parser.add_argument("--channel64", type=Path, default=CHANNEL_SCORES,
+                        help="Validated 64-channel ranking CSV (defaults to the current gallery)")
+    args = parser.parse_args()
+    render(args.output, args.channel64)

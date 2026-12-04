@@ -37,6 +37,8 @@ on:
       - artifacts/ceramic_component_comparison_figures.json
       - artifacts/ceramic_fem_comparison_publication.json
       - artifacts/channel_fem_comparison_publication.json
+      - artifacts/channel_three_method64.json
+      - artifacts/channel_three_method64_validation.json
   workflow_dispatch:
 
 permissions:

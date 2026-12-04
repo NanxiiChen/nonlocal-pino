@@ -73,62 +73,55 @@ not by itself supply all physical BCs or exact mass/energy conservation.
 The frozen Nonlocal PINO was trained for 20,000 updates on rolling geometry inputs.
 `/root/autodl-tmp/tf-logs/channel_nsch2d/20261103-pro6000-integral-random-walls-online-width192-b8-time18-nt36-cold20k-lr1e5-04/model_final.eqx`.
 
-**Independent FEM evaluation on 24 unseen channels.** Both figures label the
-random geometries **Sample 01–24** in their original draw order. Draw IDs
-0–2 belong to the earlier controls, so the sample numbers 01–24 correspond to
-draw IDs 3–26 in the archived FEM data. The wall coefficients were fixed
-before evaluation and checked against 818 distinct training and previously
-reserved input vectors. Every new geometry has a
-local mixed FEM solution checked for spatial and temporal refinement. The
-mean full-trajectory phase relative L² error across the 24 geometries is
-**1.7016%**. Each geometry contributes one ratio of norms over 3,840 mapped
-physical points and all 13 saved times. At the terminal time \(t=6\),
-the mean spatial phase error is **1.9795%**. The FEM batch used 16
-concurrent CPU workers and completed in 58.0 minutes. Across both sets of
-evaluation points, the largest instantaneous phase change under spatial
-refinement was 0.7400%, and under time refinement it was 1.3559%.
+**Independent FEM evaluation on 64 unseen channels.** Sample numbers
+01–64 follow draw order and correspond to archived draw IDs 3–66. The wall
+coefficients were fixed before scoring and checked against 818 distinct
+training and previously reserved inputs. For each sample, the phase score
+is the relative L² error over 3,840 mapped physical points and 13 saved times.
+The table averages these per-sample scores. The other two columns use only
+the indicated time.
 
-![PINO phase evolution with FEM interfaces on the best, lower-middle and worst of 24 unseen channels](../../assets/pino-case-coverage/channel-ranked24.png)
+| Held-out channels | Full trajectory | Passage at \(t=4\) | Terminal at \(t=6\) |
+|---|---:|---:|---:|
+| Original 24 (Samples 01–24) | 1.7016% | 2.2281% | 1.9795% |
+| Additional 40 (Samples 25–64) | 1.7267% | 2.2234% | 1.9896% |
+| **All 64** | **1.7173%** | **2.2252%** | **1.9858%** |
 
-Rows show **Samples 05, 23 and 04**. They rank first, 12th and 24th by
-full-trajectory phase error, at **0.9158%, 1.6410% and 2.8305%**, respectively.
-Columns show model times \(0,1.5,3,4.5,6\). Colors show predicted phase on
-a shared scale of −1.2 to 1.2, dashed white curves are the FEM zero-phase
-interfaces, and the panel labels give the spatial error at each time.
-[Editable PDF](../../assets/pino-case-coverage/channel-ranked24.pdf) ·
-[Errors and ranks for all 24 geometries (CSV)](../../assets/pino-case-coverage/channel-ranked24.csv) ·
-[Weights, references and reproduction commands](../../assets/pino-case-coverage/channel-ranked24.json).
+Each geometry passed spatial and temporal FEM refinement. The largest
+instantaneous phase changes across the 64 cases and both query sets were
+0.7400% under mesh refinement and 1.4127% under time refinement.
+[Independent 64-case validation](../../assets/pino-case-coverage/channel-heldout64-validation.json).
 
-![All 24 predicted channel phase fields at t = 4 with their independent FEM zero-phase interfaces](../../assets/pino-case-coverage/channel-midpass24-fem-overlay.png)
+![PINO phase evolution and FEM interfaces on the best, lower-middle and worst of 64 held-out channels](../../assets/pino-case-coverage/channel-ranked64.png)
 
-**Mid-channel passage on all 24 geometries.** Each panel shows the frozen
-PINO phase and the independent FEM zero-phase interface on the same
-physical coordinates at \(t=4\). This time was fixed using the earlier three
-FEM trajectories, whose droplet centroids were closest on average to
-the channel midpoint \(x=2\). The mean instantaneous phase error on the new
-24 geometries is **2.2281%** (range **1.1484%–3.3957%**).
-[Editable PDF](../../assets/pino-case-coverage/channel-midpass24-fem-overlay.pdf) ·
-[Sample numbers, draw IDs and measurements (CSV)](../../assets/pino-case-coverage/channel-midpass24-fem-overlay.csv) ·
-[FEM contour coordinates and sources](../../assets/pino-case-coverage/channel-midpass24-fem-overlay.json) ·
-[Independent verification](../../assets/pino-case-coverage/channel-midpass24-fem-overlay-validation.json) ·
-[Phase-error distributions across the five cases](../../assets/pino-case-coverage/phase-error-violins.pdf).
+Rows show **Samples 05, 39 and 04**, ranked first, 32nd and 64th by
+full-trajectory error (**0.9158%, 1.6123%, 2.8305%**). Columns show model
+times \(0,1.5,3,4.5,6\). Colors give predicted phase on a shared scale of
+−1.2 to 1.2. Dashed white curves show the FEM zero-phase interfaces, and
+panel labels give the spatial error at each time.
+[Editable PDF](../../assets/pino-case-coverage/channel-ranked64.pdf) ·
+[Errors and ranks for all 64 geometries (CSV)](../../assets/pino-case-coverage/channel-ranked64.csv) ·
+[Weights, references and reproduction commands](../../assets/pino-case-coverage/channel-ranked64.json).
 
-Regenerate the overlay from its frozen prediction archive and the 24 completed
-reference directories using the project plotting environment.
+![PINO phase and FEM interfaces at t = 4 for Samples 01–24 of the 64-channel test set](../../assets/pino-case-coverage/channel-midpass24-fem-overlay.png)
 
-```bash
-env MPLBACKEND=Agg OPENBLAS_NUM_THREADS=1 PYTHONPATH=.:src:scripts:/tmp/pino-pdf-audit \
-  .venv/bin/python -m scripts.render_channel_midpass_fem_overlay \
-  --archive /root/autodl-tmp/tf-logs/pino-physical-companions-20261201/channel-midpass24-predictions.npz \
-  --reference-root /root/autodl-tmp/data/channel_nsch2d/midpass24-fem-20261201 \
-  --output assets/pino-case-coverage
-```
+**Mid-channel passage.** The companion shows the first 24 geometries in draw
+order. The time \(t=4\) was fixed using the earlier three FEM controls, when
+their average droplet-centroid distance to the midpoint \(x=2\) was smallest.
+The mean spatial phase error is **2.2281% for the 24 shown** and **2.2252%
+across all 64**. The channel violin uses all 64 full-trajectory scores.
+[24-panel PDF](../../assets/pino-case-coverage/channel-midpass24-fem-overlay.pdf) ·
+[Panel measurements](../../assets/pino-case-coverage/channel-midpass24-fem-overlay.csv) ·
+[Contour sources](../../assets/pino-case-coverage/channel-midpass24-fem-overlay.json) ·
+[Contour verification](../../assets/pino-case-coverage/channel-midpass24-fem-overlay-validation.json) ·
+[Five-case error distributions](../../assets/pino-case-coverage/phase-error-violins.pdf) ·
+[Reproduction commands](../../assets/pino-case-coverage/README.md#reproduction).
 
 #### Historical benchmark on the development geometry and reserved IDs 0–2
 
 The following table records the original 20,000-step benchmark. The same
 three reserved channels were reused for the 10k/20k training comparison and
-the three-method comparison. Flow and chemical-potential errors use the
+the original three-method comparison. Flow and chemical-potential errors use the
 12 positive times. [Original ranked fields](../../assets/pino-main/channel_nsch2d.pdf) ·
 [Original per-time phase errors (CSV)](../../assets/pino-case-coverage/channel_nsch2d_phase_errors.csv) ·
 [Frame selection from the original FEM centroids](../../assets/pino-case-coverage/channel-centroids.csv).
@@ -212,7 +205,10 @@ XLA_PYTHON_CLIENT_MEM_FRACTION=0.97 python -m examples.channel_nsch2d.train \
 
 ### Three-method accuracy and cost
 
-**Historical comparison on the three original reserved channels (IDs 0–2).**
+The frozen Nonlocal, Local AD and FEM PINOs at 20,000 updates share one
+initialization and the same rolling training geometries. Their final test
+compares all four fields against independent mixed FEM solves on the same
+**64 held-out channels** (Samples 01–64, draw IDs 3–66).
 
 ![Nonlocal, local AD and FEM PINO development convergence](../../assets/pino-studies/channel_nsch2d_three_method_convergence.png)
 
@@ -227,32 +223,36 @@ bias, cross-seed variability or test-cohort uncertainty. The reference is the
 independently solved **FEM numerical solution**, distinct from **FEM PINO**.
 [Editable PDF](../../assets/pino-studies/channel_nsch2d_three_method_convergence.pdf).
 
-![Final three-method field errors on three reserved geometries](../../assets/pino-studies/channel_nsch2d_three_method_distribution.png)
+![Paired distributions for all four fields and three PINOs on 64 held-out channels](../../assets/pino-studies/channel_nsch2d_three_method_distribution64.png)
 
-Final **20,000-step weights**, all **three reserved geometries**. Each panel
-retains an individual field; velocity uses a joint vector norm, and chemical
-potential is not averaged into a headline score. Violins use log10-error KDE,
-Scott bandwidth and three-bandwidth tails; inner dashed lines mark quartiles.
-With **N=3**, this is a descriptive small-cohort display, not reliable population
-density estimation. Smooth tails are not additional observations. Axes show
-raw error ratios with automatic log limits.
-[Editable PDF](../../assets/pino-studies/channel_nsch2d_three_method_distribution.pdf).
+Each violin contains 64 geometry-level errors for the final weights. Dashed
+lines mark the median and quartiles. Smoothed violin tails extend beyond the
+observed range. The log axis shows error ratios (0.01 = 1%).
+[Editable PDF](../../assets/pino-studies/channel_nsch2d_three_method_distribution64.pdf) ·
+[All 768 field errors (CSV)](../../assets/pino-studies/channel_nsch2d_three_method_distribution64.csv) ·
+[Evaluation record](../../artifacts/channel_three_method64.json) ·
+[Independent verification](../../artifacts/channel_three_method64_validation.json).
 
-| Mean relative L2 on reserved geometries | Nonlocal PINO | Local AD PINO | FEM PINO |
+All three networks predict their fields directly at the same 3,840 physical
+points. Each point has equal weight in the space-time relative L² norm. Phase
+uses all 13 saved times. Velocity (both components in one norm), pressure and
+chemical potential use the 12 positive times. Table entries are arithmetic
+means of the 64 geometry-level errors.
+
+| Mean relative L² across 64 channels | Nonlocal PINO | Local AD PINO | FEM PINO |
 |---|---:|---:|---:|
-| Phase | 1.6435% | 2.1540% | 4.6465% |
-| Velocity | 1.5172% | 2.0866% | 4.3892% |
-| Pressure | 5.2840% | 8.5370% | 7.1489% |
-| Chemical potential | 13.9541% | 16.0556% | 43.7908% |
+| Phase | 1.7173% | 2.1572% | 4.7792% |
+| Velocity | 1.5754% | 2.1531% | 4.5227% |
+| Pressure | 7.5439% | 12.6387% | 11.5487% |
+| Chemical potential | 16.3999% | 18.4433% | 45.8401% |
 
-For each geometry, compute a relative norm over equally weighted saved
-space-time nodes, then average over geometries. Phase includes all 13 times;
-velocity, pressure and chemical potential retain the 12-positive-time convention.
-Nonlocal has the lowest mean for each field in this comparison. Local AD improves
-phase, velocity and chemical-potential means over FEM PINO, but its pressure
-mean is higher; its worst reserved pressure error is 15.7110%. Nonlocal beats AD
-on phase in two of three geometries and velocity in all three. One initialization
-and three repeatedly inspected cases do not establish a universal ranking.
+Nonlocal PINO has the lowest mean error in all four fields for this training seed.
+It has the lowest phase error on **53 of 64** channels and the lowest velocity
+error on **all 64**. Local AD has the lowest phase error on the other 11.
+
+The FEM chemical potential changes by a mean of 12.54% under time refinement (range 11.54–13.10%) and 2.43% under mesh refinement (2.21–2.68%). The time sensitivity is comparable to some model errors in this field, which limits how finely the chemical-potential scores can distinguish the models.
+
+[Historical three-method distribution on IDs 0–2](../../assets/pino-studies/channel_nsch2d_three_method_distribution.pdf).
 
 | Same-card warm resource probe | Nonlocal PINO | Local AD PINO | FEM PINO |
 |---|---:|---:|---:|
@@ -285,12 +285,11 @@ roundoff. Thus the FEM comparison includes loss-norm, boundary and interpolation
 differences; it does not isolate a universal spatial-derivative advantage.
 The accepted nonlocal default remains unchanged.
 
-[Direct runs, checkpoints, references, scalar values and reproduction](../../artifacts/pino_three_method_figures.json)
-link to the complete external provenance and CPU renderer. The
-[metric and plotting guide](../../docs/PINO_COMPARISON_FIGURES.md) distinguishes
-monitoring and final cohorts. Earlier two-method assets and the
-[original FEM audit](../../artifacts/channel_fem_comparison_validation.json)
-remain retained; no historical result is overwritten.
+The [historical run and figure manifest](../../artifacts/pino_three_method_figures.json)
+records training histories, the original three-channel comparison and its CPU
+renderer. See the [metric and plotting guide](../../docs/PINO_COMPARISON_FIGURES.md)
+for the evaluation conventions and the [original FEM audit](../../artifacts/channel_fem_comparison_validation.json)
+for the earlier weak-residual control.
 
 ### Full local-AD control
 
