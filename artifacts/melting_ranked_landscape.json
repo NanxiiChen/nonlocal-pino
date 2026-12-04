@@ -1,0 +1,116 @@
+{
+  "case": "icemelting3d",
+  "layout_date": "2026-12-04",
+  "source_fields": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu",
+  "original_ranked_export": {
+    "pdf": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/icemelting3d_phase_best_middle_worst.pdf",
+    "png": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/icemelting3d_phase_best_middle_worst.png"
+  },
+  "source_figure": "/root/autodl-tmp/tf-logs/melting-ranked-landscape-20261204/melting_figure.json",
+  "source_figure_sha256": "88a21843532ff7f963bfcf51ddd569b27f750bbe21b0ead1d3b1d646121cad7e",
+  "selection_source": "artifacts/pino_ranked_main_preview.json",
+  "cohort_count": 64,
+  "selected": [
+    {
+      "rank": "Best",
+      "sample": 52,
+      "trajectory_phase_error": 0.000704959442908579,
+      "snapshot_volume_phase_errors": [
+        1.7339615856147296e-07,
+        0.0005170519438884383,
+        0.0007568547556807605,
+        0.0011623760749001752,
+        0.0005175651436935671
+      ]
+    },
+    {
+      "rank": "Middle",
+      "sample": 33,
+      "trajectory_phase_error": 0.0009685587537400216,
+      "snapshot_volume_phase_errors": [
+        2.9893984744986113e-07,
+        0.0003968589798417906,
+        0.0004781517450710608,
+        0.0009991374487073555,
+        0.0017856539736266917
+      ]
+    },
+    {
+      "rank": "Worst",
+      "sample": 56,
+      "trajectory_phase_error": 0.0013233630011806235,
+      "snapshot_volume_phase_errors": [
+        2.662855116353103e-07,
+        0.00043092817604027374,
+        0.0005114194900721627,
+        0.0013807135140990222,
+        0.002484738500804932
+      ]
+    }
+  ],
+  "times_normalized": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "slice_z": 0.5039370078740157,
+  "layout": "Three sample rows and five time groups. Each group pairs the predicted 3D interface with the fixed XY slice.",
+  "figure_mm": [
+    170,
+    80
+  ],
+  "previous_figure_mm": [
+    170,
+    166
+  ],
+  "png_pixels": [
+    2007,
+    944
+  ],
+  "embedded_fonts": [
+    "GTPRAQ+Helvetica",
+    "GRHHOD+DejaVuSans-Oblique"
+  ],
+  "reproduce": "PYTHONPATH=.:src JAX_PLATFORMS=cpu .venv/bin/python -m scripts.render_ranked_main_figures --case melting --root /root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu --output-dir /root/autodl-tmp/tf-logs/melting-ranked-landscape-20261204",
+  "outputs": {
+    "pdf": {
+      "path": "assets/pino-main/icemelting3d.pdf",
+      "bytes": 554306,
+      "sha256": "094e4b1872053d7db957464ff7f8390817e3bfaa81325b002beb5103ad693a22"
+    },
+    "png": {
+      "path": "assets/pino-main/icemelting3d.png",
+      "bytes": 396241,
+      "sha256": "0b282e42fe1ce645fe2c0ba36678faba283ccbcc035afc036bf1a3274af52f57"
+    }
+  },
+  "verification": {
+    "status": "passed",
+    "ranked_geometries": 64,
+    "metric_volume_points": 13824,
+    "panel_scores_recomputed": 15,
+    "xy_slice_colors_and_orientation_checked": 15,
+    "vector_native_zero_contours_checked": 14,
+    "nonempty_meshes_and_rasterized_surfaces": 14,
+    "melted": {
+      "shape": 52,
+      "normalized_time": 1
+    }
+  },
+  "web_display_css_px": [
+    {
+      "viewport": 1440,
+      "figure_width": 995.53125,
+      "figure_height": 469.296875,
+      "content_width": 995.53125
+    },
+    {
+      "viewport": 390,
+      "figure_width": 358,
+      "figure_height": 169.4375,
+      "content_width": 358
+    }
+  ]
+}

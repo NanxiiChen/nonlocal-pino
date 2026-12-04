@@ -80,14 +80,15 @@ historical reference check and its SOAP control are recorded below.
 
 ### Three-dimensional interfaces and phase slices
 
-![Best, middle and worst phase-error ellipsoids from 64 samples: 3D surfaces and XY slices](../../assets/pino-main/icemelting3d.png)
+![Ice retreat in the best, middle and worst ellipsoids, with a 3D surface and an XY slice at each of five times](../../assets/pino-main/icemelting3d.png)
 
 The original selected rolling10k model is evaluated on the established 64-shape
 test bank. Sample groups are **Best / Middle / Worst**, inputs **52 / 33 / 56**,
 ranked by equal-point, phase-only relative L2 over all five times and all original
 3D volume queries. Middle is the lower central actual sample, not a mean field.
-Each pair of rows shows true predicted \(\phi=0\) surfaces above a fixed
-XY phase slice at \(z^*=64/127\). Columns are \(t^*=0,0.25,0.5,0.75,1\), or0..5s.
+Each sample occupies one row. The five columns track melting from 0 to 5 s
+at normalized times \(t^*=0,0.25,0.5,0.75,1\). Within each time column, the predicted
+\(\phi=0\) ice surface is on the left and the XY slice at \(z^*=64/127\) is on the right.
 Dark dashed slice contours are the **native nonlocal** reference interfaces.
 All 3D frames use identical orthographic camera, lighting and physical scales.
 The ice-blue surface shading is separate from the shared RdBu slice color scale.
@@ -98,8 +99,9 @@ The first-frame dotted plane identifies the slice; no surface smoothing or
 prescribed shrink law is applied. Sample52has no positive-phase ice surface at
 the final frame, labelled `Melted`. GPU inference passes the historical-field
 replay check; CPU diagnostic predictions are excluded from this ranking.
-[Editable170mmPDF](../../assets/pino-main/icemelting3d.pdf) ·
-[Ranked samples, weights and reproduction](../../artifacts/pino_ranked_main_preview.json) ·
+[Editable 170 mm PDF](../../assets/pino-main/icemelting3d.pdf) ·
+[Landscape layout and reproduction](../../artifacts/melting_ranked_landscape.json) ·
+[Ranked samples and weights](../../artifacts/pino_ranked_main_preview.json) ·
 [Publication record](../../artifacts/pino_main_figures.json).
 
 ![Solid volume fraction histories and paired PINO minus direct differences for all 64 test ellipsoids](../../assets/pino-case-coverage/icemelting3d-solid-fraction.png)

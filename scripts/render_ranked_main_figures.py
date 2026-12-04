@@ -13,6 +13,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
 from matplotlib.collections import LineCollection
+from matplotlib.lines import Line2D
 from matplotlib.colors import ListedColormap
 from matplotlib.patches import Circle, Ellipse
 from matplotlib.text import Text
@@ -147,12 +148,14 @@ def load(case, spec, root):
     return records, selection, selected_fields, ts, metric_times
 
 
-def render(case, root):
-    return render_from_spec(case, root, read(REPO/'artifacts'/SPECS[case]))
+def render(case, root, output_dir=None):
+    return render_from_spec(case, root, read(REPO/'artifacts'/SPECS[case]), output_dir=output_dir)
 
 
-def render_from_spec(case, root, spec):
-    return render_ranked_fields(case, root, spec, *load(case, spec, root))
+def render_from_spec(case, root, spec, output_dir=None):
+    destination = root if output_dir is None else output_dir
+    destination.mkdir(parents=True, exist_ok=True)
+    return render_ranked_fields(case, destination, spec, *load(case, spec, root))
 
 
 def render_ranked_fields(case, root, spec, records, selection, fields, times, metric_times):
@@ -168,7 +171,17 @@ def render_ranked_fields(case, root, spec, records, selection, fields, times, me
         font_manager.fontManager.addfont(str(path))
     if Path(font_manager.findfont('Helvetica', fallback_to_default=False)).resolve() != Path(style['font_file']).resolve():
         raise ValueError('Helvetica substitution')
-    if case != 'melting':
+    if case == 'melting':
+        # One row per shape. Each time group shows its 3D interface and XY slice side by side.
+        for key in ('surface_bottoms_mm', 'slice_bottoms_mm', 'colorbar_x_mm',
+                    'colorbar_width_mm', 'colorbar_height_mm', 'colorbar_label_pad_pt'):
+            del style[key]
+        style.update(figure_mm=[170, 80], left_mm=7.0, panel_width_mm=15.8,
+                     column_gap_mm=2.9, group_width_mm=29.8, row_bottoms_mm=[54.6, 32.7, 10.8],
+                     row_label_x_mm=3.0, surface_center_mm=6.75, surface_height_mm=17.3,
+                     surface_zoom=1.60, slice_cue_bounds=[.23, .77], time_heading_y_mm=75.6, error_gap_mm=2.7,
+                     colorbar_rect_mm=[115, 3.95, 19, 1.6])
+    else:
         pitch = style['row_bottoms_mm'][0]-style['row_bottoms_mm'][1]
         style['figure_mm'][1] -= pitch
         style['time_heading_y_mm'] -= pitch
@@ -186,15 +199,21 @@ def render_ranked_fields(case, root, spec, records, selection, fields, times, me
           'axes.linewidth': style['axes_linewidth']}
     with matplotlib.rc_context(rc):
         fig = plt.figure(figsize=(width/25.4, height/25.4), facecolor='white')
+        group_width = style['group_width_mm'] if case == 'melting' else style['panel_width_mm']
         for row, (f, item) in enumerate(zip(fields, selection, strict=True)):
-            bottom = style['slice_bottoms_mm'][row] if case == 'melting' else style['row_bottoms_mm'][row]
+            bottom = style['row_bottoms_mm'][row]
             panel_height = style['panel_width_mm'] if case == 'melting' else style['panel_height_mm']
             for col in range(5):
-                left = style['left_mm']+col*(style['panel_width_mm']+style['column_gap_mm'])
+                group_left = style['left_mm'] + col * (group_width + style['column_gap_mm'])
+                center = group_left + group_width / 2
+                left = group_left
                 if case == 'melting':
-                    top = style['surface_bottoms_mm'][row]
-                    ax3 = fig.add_axes([left/width, top/height, style['panel_width_mm']/width,
-                        style['surface_height_mm']/height], projection='3d', computed_zorder=False)
+                    left += group_width - style['panel_width_mm']
+                    size = style['surface_height_mm']
+                    surface_x = group_left + style['surface_center_mm'] - size / 2
+                    surface_y = bottom + (panel_height - size) / 2
+                    ax3 = fig.add_axes([surface_x/width, surface_y/height, size/width, size/height],
+                                       projection='3d', computed_zorder=False)
                     ax3.set_proj_type('ortho'); ax3.view_init(style['surface_elevation'], style['surface_azimuth'])
                     ax3.set(xlim=(0, 1), ylim=(0, 1), zlim=(0, 1)); ax3.set_box_aspect((1, 1, 1), zoom=style['surface_zoom'])
                     ax3.set_axis_off(); mesh = read_arrays(f['meshes'][col])
@@ -206,7 +225,7 @@ def render_ranked_fields(case, root, spec, records, selection, fields, times, me
                     if len(mesh['faces']):
                         surface(ax3, mesh['vertices'], mesh['faces'], style)
                     else:
-                        ax3.text2D(.5, .45, 'Melted', transform=ax3.transAxes, ha='center', va='center', fontsize=6)
+                        ax3.text2D(.5, .5, 'Melted', transform=ax3.transAxes, ha='center', va='center', fontsize=6)
                 ax = fig.add_axes([left/width, bottom/height, style['panel_width_mm']/width, panel_height/height])
                 p = f['pd'][col] if case in ('spinodal', 'melting') else f['p'][col]
                 r = f['rd'][col] if case in ('spinodal', 'melting') else f['r'][col]
@@ -252,23 +271,30 @@ def render_ranked_fields(case, root, spec, records, selection, fields, times, me
                     else:
                         ax.set(xlim=(0, 1), ylim=(0, 1))
                 ax.set(aspect='equal', xticks=[], yticks=[])
-                label = scientific_error_label(fig, left+style['panel_width_mm']/2,
+                label = scientific_error_label(fig, center,
                     bottom-style['error_gap_mm'], item['panel_errors'][col], style)
-                if label['width_mm'] > style['panel_width_mm']:
+                if label['width_mm'] > group_width:
                     raise ValueError('Panel error label overflows')
                 if row == 0:
-                    normalized_time_heading(fig, left+style['panel_width_mm']/2, times[col], style)
-            middle = (bottom+style['surface_bottoms_mm'][row]+style['surface_height_mm'])/2 if case == 'melting' else bottom+panel_height/2
+                    normalized_time_heading(fig, center, times[col], style)
+            middle = bottom + panel_height / 2
             fig.text(style['row_label_x_mm']/width, middle/height, item['rank_label'], rotation=90, ha='center', va='center')
-            if case == 'melting':
-                for label, y in [('3D', style['surface_bottoms_mm'][row]+style['surface_height_mm']/2), ('XY', bottom+panel_height/2)]:
-                    fig.text(style['row_label_x_mm']/width, y/height, label, ha='right', va='center', fontsize=5)
-        low = min(style['slice_bottoms_mm']) if case == 'melting' else min(style['row_bottoms_mm'])
-        high = max(style['surface_bottoms_mm'])+style['surface_height_mm'] if case == 'melting' else max(style['row_bottoms_mm'])+style['panel_height_mm']
-        bh = min(style['colorbar_height_mm'], high-low-4)
-        bar = fig.colorbar(image, cax=fig.add_axes([style['colorbar_x_mm']/width,
-            ((low+high-bh)/2)/height, style['colorbar_width_mm']/width, bh/height]), ticks=style['colorbar_ticks'])
-        bar.ax.set_title('φ', fontsize=7, pad=style['colorbar_label_pad_pt'])
+        if case == 'melting':
+            fig.text(47/width, 4.4/height, '3D surface  /  XY slice', ha='center', va='center')
+            fig.add_artist(Line2D([70/width, 76/width], [4.4/height]*2, transform=fig.transFigure,
+                                  color=style['contour_color'], lw=style['contour_linewidth'],
+                                  linestyle=style['contour_linestyle']))
+            fig.text(77.5/width, 4.4/height, 'Reference interface', va='center')
+            cax = fig.add_axes(np.asarray(style['colorbar_rect_mm']) / [width, height, width, height])
+            bar = fig.colorbar(image, cax=cax, orientation='horizontal', ticks=style['colorbar_ticks'])
+            fig.text(112.5/width, 4.7/height, 'φ', ha='right', va='center', fontsize=7)
+        else:
+            low = min(style['row_bottoms_mm'])
+            high = max(style['row_bottoms_mm']) + style['panel_height_mm']
+            bh = min(style['colorbar_height_mm'], high-low-4)
+            bar = fig.colorbar(image, cax=fig.add_axes([style['colorbar_x_mm']/width,
+                ((low+high-bh)/2)/height, style['colorbar_width_mm']/width, bh/height]), ticks=style['colorbar_ticks'])
+            bar.ax.set_title('φ', fontsize=7, pad=style['colorbar_label_pad_pt'])
         bar.ax.tick_params(direction='in', width=style['axes_linewidth'], length=2, pad=2)
         bar.solids.set_rasterized(True)
         for obj in fig.findobj(Text):
@@ -301,5 +327,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, required=True)
     parser.add_argument('--case', choices=tuple(SPECS), required=True)
-    args = parser.parse_args(); args.root.mkdir(parents=True, exist_ok=True)
-    render(args.case, args.root)
+    parser.add_argument('--output-dir', type=Path, help='Write exports and the receipt here, keeping input archives separate')
+    args = parser.parse_args()
+    render(args.case, args.root, args.output_dir)
