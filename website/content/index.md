@@ -34,7 +34,7 @@ The spatial operator evaluates derivatives from neighboring predictions, avoidin
 | [01 · Ice melting](ice-melting.html) | Initial ellipsoid | Driven Allen–Cahn | 0.1002% / 0.1711% | Direct nonlocal, 8 held-out shapes |
 | [02 · Electropolish](electropolish.html) | Initial rough interface | KKS AC/CH | 1.547% / 1.326% | Local finite differences, 64 unseen interfaces |
 | [03 · Spinodal decomposition](spinodal.html#independent-fem-generalization) | Two hole positions and radii | Confined Cahn–Hilliard | **4.6871% / 4.7824%** | Independent local FEM on 64 unseen geometries, 44 of 64 below 5% |
-| [04 · Two-phase flow](two-phase-flow.html) | Upper and lower channel walls | Incompressible NS–CH | 1.7016% / 1.9795% | Independent local mixed FEM, 24 held-out channels, equal-point phase norms |
+| [04 · Two-phase flow](two-phase-flow.html) | Upper and lower channel walls | Incompressible NS–CH | 1.7173% / 1.9858% | Independent local mixed FEM, 64 held-out channels, equal-point phase norms |
 | [05 · Ceramic-particle corrosion](particle-corrosion.html) | Six inert particle shapes and poses | KKS AC/CH | 2.905% / 5.436% | Local P1 FEM, 4 development geometries; current default |
 
 Each row averages per-sample errors from the selected final checkpoint. Time weights, diagnostic grids and reference solvers vary by case. The corresponding chapters give the comparison protocol, field images and limitations.
@@ -48,12 +48,12 @@ Each chapter follows the **best, middle and worst** samples at five times, ranke
 | [Ice melting](ice-melting.html#field-evolution) | Melting surfaces through time and solid volume fraction histories for 64 ellipsoids |
 | [Electropolish](electropolish.html#field-evolution) | Changing interface roughness and mean recession for 64 profiles |
 | [Confined Spinodal](spinodal.html#independent-fem-generalization) | Phase separation and terminal patterns on 24 unseen geometries at time 3 |
-| [Two-phase flow](two-phase-flow.html#field-evolution) | Droplet evolution and 24 PINO phase fields with independent FEM interfaces at mid-channel passage (time 4) |
+| [Two-phase flow](two-phase-flow.html#field-evolution) | Droplet evolution ranked on 64 channels and mid-passage fields for Samples 01–24 at time 4 |
 | [Ceramic corrosion](particle-corrosion.html#field-evolution) | Front evolution around particles and 24 terminal PINO and FEM front overlays at 350 s |
 
 <figure>
-  <a href="assets/case-coverage/phase-error-violins.pdf"><img src="assets/case-coverage/phase-error-violins.png" width="1771" height="885" alt="Space-time phase error distributions for four cohorts of 64 geometries and 24 held-out channels."></a>
-  <figcaption>Each observation is one geometry evaluated over the complete trajectory with the field-gallery checkpoint. Solid lines mark medians and dashed lines mark quartiles. The channel violin uses all 24 new FEM-paired geometries. The vertical axis is logarithmic (0.01 = 1%); the smooth violin tails are fitted in log-error space. Melting uses the native nonlocal reference, Electropolish uses local finite differences and the other three use local FEM. <a href="assets/case-coverage/phase-error-violins.pdf">Editable PDF</a> · <a href="assets/case-coverage/phase-error-violins.csv">All 280 geometry errors</a>.</figcaption>
+  <a href="assets/case-coverage/phase-error-violins.pdf"><img src="assets/case-coverage/phase-error-violins.png" width="1771" height="885" alt="Full-trajectory phase error distributions on 64 held-out samples in each of the five cases."></a>
+  <figcaption>Each observation is one geometry evaluated over the complete trajectory with the field-gallery checkpoint. Solid lines mark medians and dashed lines mark quartiles. Each violin contains 64 samples. All 64 channel trajectories are paired with independent FEM solutions. The vertical axis is logarithmic (0.01 = 1%); the smooth violin tails are fitted in log-error space. Melting uses the native nonlocal reference, Electropolish uses local finite differences and the other three use local FEM. <a href="assets/case-coverage/phase-error-violins.pdf">Editable PDF</a> · <a href="assets/case-coverage/phase-error-violins.csv">All 320 geometry errors</a>.</figcaption>
 </figure>
 
 The [current ceramic SOTA default](particle-corrosion.html#current-sota-default) also completes a 64-case local-FEM evaluation: phase 3.6965%, concentration 4.4839%, and channel mean **4.0902%**. These use equally weighted full space-time node norms, distinct from the four-case quadrature-weighted row above. The actual default entrypoint was validated from a cold start for 20,000 steps; one paired initialization is reported.
@@ -86,13 +86,9 @@ geometries gave mean errors of 4.5620%, 4.1456%, 3.8523% and 3.7175% on
 ## Additional spatial-method comparison
 
 The [two-phase channel comparison](two-phase-flow.html#three-method-comparison)
-shows development convergence and final errors on three reserved geometries.
-At 20k, nonlocal/local AD/FEM PINO phase errors average 1.64%/2.15%/4.65% and
-velocity errors1.52%/2.09%/4.39% against independent numerical FEM.
-Current-card warm probe updates cost1.60/1.74/1.42s; AD samples2,048interior
-queries with independent boundary losses, while the other arms use15,633nodes.
-This finite comparison favors the nonlocal recipe's accuracy;
-its limitations and separate timing protocol are documented in the chapter.
+pairs all three frozen models with independent FEM trajectories on the same
+64 held-out channel geometries. At 20,000 updates, mean phase errors are **1.72% / 2.16% / 4.78%** (Nonlocal / Local AD / FEM PINO), and velocity errors are 1.58% / 2.15% / 4.52%.
+Training convergence was monitored on one development geometry. [Paired scores for all four fields](assets/channel_nsch2d_three_method_distribution64.csv).
 
 The [Electropolish three-method control](electropolish.html#three-method-comparison)
 uses 10k steps and the same 64 local-FD test inputs at all 41 evaluations.

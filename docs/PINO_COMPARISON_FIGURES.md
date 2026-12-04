@@ -33,7 +33,7 @@ computed independently at each time.
 | Electropolish / `electropolish` | 10k | 41 records, all 64 local-FD test inputs | The same 64 inputs; phase and concentration |
 | Melting / `melting` | 10k | 41 records, all 64 native-reference test ellipsoids | The same 64 ellipsoids; phase |
 | Spinodal / `spinodal` | 50k | 101 records, 8 reused local-FEM geometries | The same 8 geometries; phase and chemical potential |
-| Coupled two-phase flow / `channel` | 20k | 41 records, 1 local-FEM development geometry | 3 reserved local-FEM geometries; phase, velocity, pressure and chemical potential |
+| Coupled two-phase flow / `channel` | 20k | 41 records, 1 local-FEM development geometry | 64 held-out local-FEM geometries (draw IDs 3–66), each with phase, velocity, pressure and chemical potential |
 
 All declared training arms and their final field audits are complete, including
 the explicit Spinodal AD omission. Consult the [suite task](tasks/pino-three-method-suite.md) and
@@ -69,8 +69,10 @@ Preserve these qualifications in both README and website captions:
   for monitoring and are not a blind test set.
 - Channel phase uses all 13 saved times; velocity, pressure and chemical
   potential retain the established 12-positive-time convention. Velocity uses
-  a joint vector norm. Three reserved cases support a descriptive violin, not
-  a precise population density. The historical nonlocal long run used the same
+  a joint vector norm. The 64 final-test geometries are disjoint from the
+  rolling training inputs, development monitor and historical three reserved
+  geometries for all three methods. Each uses the same physical query points
+  and fine FEM trajectory across methods. The historical nonlocal long run used the same
   GPU model but a different physical GPU UUID; do not describe its historical
   wall time as a new same-device run.
 
@@ -198,7 +200,30 @@ not be run as a completed comparison before its report exists and passes.
 | `spinodal` | `/root/autodl-tmp/tf-logs/spinodal-nonlocal-fem-20261115-01/final.json` |
 | `channel` | `/root/autodl-tmp/tf-logs/channel-sampled-ad-20261114-03/comparison.json` |
 
-For example, after the channel AD final audit passes:
+For the current 64-channel final distribution, the CPU evaluator replays the
+three final checkpoints at the common query points. The renderer reads the
+resulting per-geometry field errors and exports a paired CSV and PDF/PNG.
+Both commands run from the repository root, with the original model/reference
+archives available at the paths in the evaluation record.
+
+```bash
+JAX_PLATFORMS=cpu PYTHONPATH=.:src OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  .venv/bin/python -m scripts.evaluate_channel_three_method64 \
+  --raw-dir /tmp/channel-three-method64-raw \
+  --output /tmp/channel-three-method64.json
+PYTHONPATH=.:src:/tmp/pino-pdf-audit OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  .venv/bin/python -m scripts.render_channel_three_method64 \
+  --report /tmp/channel-three-method64.json --output-dir /tmp/channel-three-method64-figures
+```
+
+With the [published per-geometry evaluation](../artifacts/channel_three_method64.json),
+the second command can regenerate the figure using
+`--report artifacts/channel_three_method64.json` independently of the model
+and FEM archives. The [verification record](../artifacts/channel_three_method64_validation.json)
+checks the field errors and the published files.
+
+The following command reproduces the historical one-geometry convergence plot
+and three-geometry distribution (reserved IDs 0–2):
 
 ```bash
 PYTHONPATH=/tmp/pino-pdf-audit OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \

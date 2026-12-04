@@ -1,4 +1,5 @@
 import { copyFile, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import MarkdownIt from 'markdown-it';
 import { publishTimeDerivativeAssets } from './time-derivative-assets.mjs';
@@ -136,11 +137,12 @@ const coverageFiles = [
   ['pino-case-coverage', ['ceramic-evolution', 'spinodal-evolution'], ['png', 'pdf']],
   ['pino-case-coverage', ['icemelting3d-solid-fraction', 'electropolish2d-interface-evolution',
     'spinodal-terminal24', 'channel-midpass', 'channel-midpass24-predictions',
-    'channel-ranked24', 'channel-midpass24-fem-overlay', 'phase-error-violins'], ['png', 'pdf', 'csv']],
+    'channel-ranked24', 'channel-ranked64', 'channel-midpass24-fem-overlay', 'phase-error-violins'], ['png', 'pdf', 'csv']],
   ['pino-case-coverage', ['channel-centroids'], ['csv']],
   ['pino-case-coverage', ['channel-test-extension', 'channel-midpass24-predictions', 'icemelting3d-solid-fraction',
     'electropolish2d-interface-evolution', 'channel-ranked24', 'channel-midpass24-fem-overlay',
-    'channel-midpass24-fem-overlay-validation'], ['json']],
+    'channel-midpass24-fem-overlay-validation', 'channel-test64', 'channel-ranked64',
+    'channel-heldout64-validation', 'phase-error-violins'], ['json']],
   ['pino-case-coverage', ['icemelting3d-phase-errors', 'electropolish2d-phase-errors',
     'spinodal-errors'], ['csv']],
   ['pino-case-coverage', ['channel_nsch2d_phase_errors'], ['pdf', 'csv']],
@@ -154,6 +156,47 @@ for (const [source, stems, extensions] of coverageFiles) {
       await copyFile(join(root, '..', 'assets', source, name), join(coverage, name));
     }
   }
+}
+
+// The held-out channel ranking and the five-case distribution use the same trajectories.
+const channelAudit = JSON.parse(await readFile(join(coverage, 'channel-heldout64-validation.json'), 'utf8'));
+if (channelAudit.status !== 'passed' || channelAudit.sample_count !== 64 ||
+    channelAudit.verified_refinement_triples !== 64 || channelAudit.overlaps_in_float32 !== 0) {
+  throw new Error('Expected 64 independent, refinement-checked channel references');
+}
+for (const [name, digest] of [
+  ['channel-ranked64.pdf', channelAudit.ranked_pdf_sha256],
+  ['channel-ranked64.csv', channelAudit.ranked_csv_sha256],
+  ['channel-test64.json', channelAudit.frozen_plan_sha256],
+]) {
+  const bytes = await readFile(join(coverage, name));
+  if (createHash('sha256').update(bytes).digest('hex') !== digest) {
+    throw new Error(`Channel figure source differs from its independent audit: ${name}`);
+  }
+}
+const channelScores = new Map();
+const rankedCsv = await readFile(join(coverage, 'channel-ranked64.csv'), 'utf8');
+for (const row of rankedCsv.trimEnd().split(/\r?\n/).slice(1)) {
+  const [, drawId, error] = row.split(',');
+  channelScores.set(drawId, Number(error));
+}
+const violinStats = JSON.parse(await readFile(join(coverage, 'phase-error-violins.json'), 'utf8')).statistics;
+const violinSamples = new Map(violinStats.map(({ case: label }) => [label, new Set()]));
+const violinCsv = await readFile(join(coverage, 'phase-error-violins.csv'), 'utf8');
+for (const row of violinCsv.trimEnd().split(/\r?\n/).slice(1)) {
+  const [label, sampleId, score] = row.split(',');
+  const samples = violinSamples.get(label);
+  const error = Number(score);
+  if (!samples || samples.has(sampleId) || !Number.isFinite(error) || error <= 0 ||
+      (label === 'Two-phase channel' && channelScores.get(sampleId) !== error)) {
+    throw new Error(`Invalid phase-error observation for ${label}, sample ${sampleId}`);
+  }
+  samples.add(sampleId);
+}
+if (channelScores.size !== 64 || violinStats.length !== 5 || violinSamples.size !== 5 ||
+    !violinSamples.has('Two-phase channel') ||
+    violinStats.some(({case: label, n}) => n !== 64 || violinSamples.get(label).size !== n)) {
+  throw new Error('Expected five complete 64-sample distributions');
 }
 
 const katexRoot = join(root, 'node_modules', 'katex');
@@ -298,6 +341,31 @@ for (const figure of channel.figures) {
 if (channelBytes !== channel.total_bytes || channelBytes >= channel.maximum_collection_bytes) {
   throw new Error('Channel comparison collection exceeds its approved budget');
 }
+
+const methodAuditName = 'channel_three_method64_validation.json';
+const methodAuditData = await readFile(join(root, '..', 'artifacts', methodAuditName));
+const methodAudit = JSON.parse(methodAuditData);
+if (methodAudit.status !== 'passed' || methodAudit.geometries !== 64 ||
+    methodAudit.checkpoints !== 3 || methodAudit.verified_field_errors !== 768) {
+  throw new Error('Expected verified final scores for three methods and four fields on 64 channels');
+}
+const channelFigure = 'channel_nsch2d_three_method_distribution64';
+const channelEvaluation = 'channel_three_method64.json';
+for (const [kind, source] of Object.entries({
+  evaluation: `artifacts/${channelEvaluation}`,
+  csv: `assets/pino-studies/${channelFigure}.csv`,
+  pdf: `assets/pino-studies/${channelFigure}.pdf`,
+  png: `assets/pino-studies/${channelFigure}.png`,
+})) {
+  const record = methodAudit.outputs[kind];
+  const data = await readFile(join(root, '..', source));
+  if (source !== record.path || data.length !== record.bytes ||
+      createHash('sha256').update(data).digest('hex') !== record.sha256) {
+    throw new Error(`64-channel three-method output differs from its audit: ${source}`);
+  }
+  await writeFile(join(assets, source.split('/').at(-1)), data);
+}
+await writeFile(join(assets, methodAuditName), methodAuditData);
 
 const threeMethod = JSON.parse(await readFile(join(root, '..', 'artifacts', 'pino_three_method_figures.json'), 'utf8'));
 const comparisonCases = {

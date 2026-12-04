@@ -2,6 +2,7 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from contextlib import redirect_stdout
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -13,8 +14,10 @@ import time
 from ml_collections import ConfigDict
 import numpy as np
 
-from examples.channel_nsch2d.geometry import with_nominal
+from examples.channel_nsch2d.geometry import validate_mesh_queries, with_nominal
+from examples.channel_nsch2d.response_queries import points as common_points
 from examples.channel_nsch2d.validate_reference import assess
+from scripts.render_channel_prediction_extension import query
 
 
 REPO = Path(__file__).resolve().parents[1]
@@ -66,7 +69,35 @@ def solve(case, folder, name, grid, dt, config):
     return "solved"
 
 
-def run(plan_path, root, workers):
+def validated_prefix(plan, reuse_root):
+    """Match the published prefix to its unmodified gate and fine solution."""
+    previous = read(reuse_root / "cohort-refinement.json")
+    base = read(previous["plan"])
+    cases = base["new_geometries"]
+    if (previous["failed"] or previous["passed"] != [case["draw_id"] for case in cases]
+            or plan["new_geometries"][:len(cases)] != cases
+            or any(plan[k] != base[k] for k in ("config", "checkpoint", "draw_seed", "draw_namespace"))):
+        raise ValueError("The previous FEM study must match the prefix and physics of this study")
+    publication = read(REPO / "assets/pino-case-coverage/channel-midpass24-fem-overlay.json")
+    if [s["draw_id"] for s in publication["sources"]] != previous["passed"]:
+        raise ValueError("The cached cases differ from the published FEM cohort")
+    folders = {}
+    for source in publication["sources"]:
+        i = source["draw_id"]
+        folder = reuse_root / f"case_{i:03d}"
+        for key, name in (("gate", "reference-validation.json"), ("source", "bdf-fine.npz")):
+            path = folder / name
+            if (Path(source[key]).resolve() != path or
+                    hashlib.sha256(path.read_bytes()).hexdigest() != source[f"{key}_sha256"]):
+                raise ValueError(f"Published FEM file mismatch at {path}")
+        gate = read(folder / "reference-validation.json")
+        if gate["status"] != "passed" or gate["common_queries"]["status"] != "passed":
+            raise ValueError(f"Missing passing local/common refinement for draw {i}")
+        folders[i] = folder
+    return folders
+
+
+def run(plan_path, root, workers, reuse_root=None):
     if workers < 1:
         raise ValueError("Expected a positive worker count")
     if not os.environ.get("CONDA_PREFIX") or Path(os.environ["CONDA_PREFIX"]).name != "fenicsenv":
@@ -76,16 +107,29 @@ def run(plan_path, root, workers):
     plan = read(plan_path)
     config = ConfigDict(read(plan["config"]))
     cases = plan["new_geometries"]
-    np.testing.assert_array_equal([c["draw_id"] for c in cases], np.arange(3, 27))
+    first = len(plan["original_test_ids"])
+    np.testing.assert_array_equal(plan["original_test_ids"], np.arange(first))
+    np.testing.assert_array_equal([c["draw_id"] for c in cases], np.arange(first, first + len(cases)))
+    if not cases or root == reuse_root:
+        raise ValueError("Expected a nonempty cohort and a separate new output directory")
+    start = time.monotonic()
+    archived = validated_prefix(plan, reuse_root) if reuse_root is not None else {}
+    cases = cases[len(archived):]
+    if not cases:
+        raise ValueError("The new plan contains no additional wall draws")
     root.mkdir(parents=True, exist_ok=True)
     stages = [("fine", config.reference.fine_grid, config.reference.refined_dt),
               ("time", config.reference.fine_grid, config.reference.dt),
               ("coarse", config.reference.coarse_grid, config.reference.refined_dt)]
     folders = {}
+    common = common_points(config, (96, 40))
     for case in cases:
         folder = root / f"case_{case['draw_id']:03d}"
         folder.mkdir(exist_ok=True)
         current = with_nominal(config, case["coefficients"])
+        queries = np.concatenate((query(case["coefficients"], current), common))
+        for grid in (config.reference.coarse_grid, config.reference.fine_grid):
+            validate_mesh_queries(queries, case["coefficients"], current, grid[0])
         current.reference.root = str(folder)
         cfg = json.loads(current.to_json())
         path = folder / "config.json"
@@ -93,7 +137,6 @@ def run(plan_path, root, workers):
             raise ValueError(f"Conflicting saved configuration for {folder}")
         write(path, cfg)
         folders[case["draw_id"]] = folder
-    start = time.monotonic()
     failed = []
     finished = []
     with ThreadPoolExecutor(max_workers=workers) as pool:
@@ -116,7 +159,7 @@ def run(plan_path, root, workers):
             print(f"{key}: {len(finished)} completed; {len(failed)} failed", flush=True)
     if failed:
         raise RuntimeError(f"FEM stage errors recorded in {root/'progress.json'}")
-    passed = []
+    passed = list(archived)
     for i, folder in folders.items():
         local = ConfigDict(read(folder / "config.json"))
         paths = [folder / f"bdf-{k}.npz" for k in ("coarse", "time", "fine")]
@@ -130,7 +173,10 @@ def run(plan_path, root, workers):
             raise ValueError(f"Common physical queries failed for {folder}")
         passed.append(i)
     summary = dict(passed=passed, failed=failed, workers=workers,
-                   plan=str(plan_path.resolve()), seconds=time.monotonic() - start)
+                   plan=str(plan_path.resolve()), seconds=time.monotonic() - start,
+                   reused_reference_root=str(reuse_root) if reuse_root is not None else None,
+                   reused_draw_ids=list(archived), additional_draw_ids=list(folders),
+                   case_roots={str(i): str(path) for i, path in {**archived, **folders}.items()})
     write(root / "cohort-refinement.json", summary)
     if failed:
         raise RuntimeError(f"Reference refinement failures in {root/'cohort-refinement.json'}")
@@ -141,5 +187,8 @@ if __name__ == "__main__":
     parser.add_argument("--plan", type=Path, required=True)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--workers", type=int, required=True)
+    parser.add_argument("--reuse-root", type=Path,
+                        help="Published 24-case FEM directory to reuse read-only as a matched prefix")
     args = parser.parse_args()
-    run(args.plan, args.root.resolve(), args.workers)
+    run(args.plan, args.root.resolve(), args.workers,
+        args.reuse_root.resolve() if args.reuse_root is not None else None)

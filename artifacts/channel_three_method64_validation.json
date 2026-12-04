@@ -1,0 +1,102 @@
+{
+  "status": "passed",
+  "geometries": 64,
+  "checkpoints": 3,
+  "verified_field_errors": 768,
+  "fem_trajectories": 192,
+  "physical_points_per_geometry": 3840,
+  "times": [
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    2.5,
+    3.0,
+    3.5,
+    4.0,
+    4.5,
+    5.0,
+    5.5,
+    6.0
+  ],
+  "units": "fraction",
+  "maximum_absolute_score_discrepancy": 4.996003610813204e-16,
+  "reference_refinement_metric": "Relative to the fine solution on the same equally weighted physical points and model scoring times. Arithmetic mean of geometry-wise ratios. Space changes the mesh at fixed refined dt; time changes dt on the fine mesh.",
+  "reference_refinement": {
+    "space": {
+      "phi": {
+        "mean": 0.0036783254115331804,
+        "min": 0.0029820846664651117,
+        "max": 0.004392455463238701,
+        "max_sample": 36
+      },
+      "velocity": {
+        "mean": 0.0016272006752629925,
+        "min": 0.0010271491460380003,
+        "max": 0.0021229085255545332,
+        "max_sample": 36
+      },
+      "pressure": {
+        "mean": 0.004105867557780405,
+        "min": 0.003400237940322316,
+        "max": 0.005242466056876847,
+        "max_sample": 46
+      },
+      "chemical": {
+        "mean": 0.02431080929563763,
+        "min": 0.022053021234802666,
+        "max": 0.02681676622599567,
+        "max_sample": 46
+      }
+    },
+    "time": {
+      "phi": {
+        "mean": 0.008563373994317048,
+        "min": 0.006586005389157388,
+        "max": 0.010025258625980912,
+        "max_sample": 63
+      },
+      "velocity": {
+        "mean": 0.0022759067643590824,
+        "min": 0.0017118662380403848,
+        "max": 0.002802597604186177,
+        "max_sample": 11
+      },
+      "pressure": {
+        "mean": 0.01453277827803883,
+        "min": 0.01344414086348945,
+        "max": 0.015597006325135986,
+        "max_sample": 4
+      },
+      "chemical": {
+        "mean": 0.1253556428973548,
+        "min": 0.1154340008933935,
+        "max": 0.13096326762528274,
+        "max_sample": 53
+      }
+    }
+  },
+  "outputs": {
+    "pdf": {
+      "path": "assets/pino-studies/channel_nsch2d_three_method_distribution64.pdf",
+      "sha256": "078f3f8207ead2593285555bf5bb06c0a1f55eac1ab9c2fae2fa9a9769cb4fbc",
+      "bytes": 66962
+    },
+    "png": {
+      "path": "assets/pino-studies/channel_nsch2d_three_method_distribution64.png",
+      "sha256": "c8b63853e99b561e34bd701108429890408d00420b088aa8d4c6ec45145016d8",
+      "bytes": 149136
+    },
+    "csv": {
+      "path": "assets/pino-studies/channel_nsch2d_three_method_distribution64.csv",
+      "sha256": "9a08dcc1d534dbc653ba4ce8631ab3e5500e6c257d5620e52fc4be3b696181fc",
+      "bytes": 18061
+    },
+    "evaluation": {
+      "path": "artifacts/channel_three_method64.json",
+      "sha256": "51170e7491599fa29aae729b165593a4b323590684728140e968fde744171116",
+      "bytes": 240361
+    }
+  }
+}

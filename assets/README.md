@@ -2,7 +2,7 @@
 
 The [five case figure pairs](pino-case-coverage/README.md) show phase evolution
 and compare physical trajectories, mid-channel passage or terminal interfaces across geometries. The [violin figure](pino-case-coverage/phase-error-violins.pdf)
-summarizes the full cohorts. The
+shows all 320 full-trajectory errors, 64 per case. For channel flow, the [main figure](pino-case-coverage/channel-ranked64.pdf) ranks all 64 and the [mid-channel field gallery](pino-case-coverage/channel-midpass24-fem-overlay.pdf) shows the first 24 in draw order. The
 six original PINO evolution figures are stored in `pino/`.
 
 | Figure | Example |
@@ -94,7 +94,15 @@ raw/LOWESS curves with whole-trajectory bootstrap intervals. README and website
 use identical files. [Direct inputs, metrics and rendering command](../artifacts/ceramic_component_comparison_figures.json)
 distinguish the two cohorts/weightings; full arrays and alternate renders stay external.
 
-Completed three-method comparisons additionally use
+The [64-channel final three-method distributions](pino-studies/channel_nsch2d_three_method_distribution64.pdf)
+pair each frozen 20k PINO with the same independent FEM trajectories.
+The [CSV](pino-studies/channel_nsch2d_three_method_distribution64.csv) contains
+one row per geometry and model, with four full-trajectory field metrics.
+[Evaluation](../artifacts/channel_three_method64.json) ·
+[Independent verification](../artifacts/channel_three_method64_validation.json).
+
+The original three-method comparisons, including the historical channel
+distribution on IDs 0–2, use
 `pino-studies/<example>_three_method_convergence` and `_distribution` PNG/PDF
 pairs. Channel, Electropolish and Melting total510,654/345,294/215,873bytes.
 The archived Spinodal `_nonlocal_fem_` figures add 262,400 bytes. They cover

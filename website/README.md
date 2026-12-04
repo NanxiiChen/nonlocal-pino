@@ -56,13 +56,17 @@ are self-contained. Repository source links require access to the repository.
   synchronized with the example README. Historical comparison figures retain
   their own checkpoint, cohort, norm and timing labels.
 
-The channel chapter shares two additional selected PNG/PDF pairs with the case
-README:41record development convergence with solid LOWESS trends and conditional
-pointwise95%bootstrap intervals, plus final log-error violin distributions.
-Captions distinguish trend intervals from test-cohort uncertainty and retain
-the N=3 limit of the final violins.
-The builder validates their [publication manifest](../artifacts/channel_fem_comparison_publication.json)
-and byte budgets before copying them. Image/manifest edits also trigger Pages.
+The channel chapter ranks the frozen model on 64 FEM-paired held-out geometries
+and shows mid-passage fields for the original 24. The overview and channel
+chapter share the five-case distribution with 64 observations per case.
+The [channel audit](../assets/pino-case-coverage/channel-heldout64-validation.json)
+identifies the verified FEM cohort and phase trajectory scores. The
+[64-channel three-method evaluation](../artifacts/channel_three_method64.json)
+scores all four predicted fields against those FEM references. Its
+[independent verification](../artifacts/channel_three_method64_validation.json)
+covers the per-geometry scores and published figure. The
+[historical checkpoint comparison](../artifacts/channel_fem_comparison_publication.json)
+uses the three original reserved channels (IDs 0–2).
 
 The ceramic chapter also shares the selected temporal-control convergence and
 distribution PDF/PNG pairs with its README. The temporal manifest validates
