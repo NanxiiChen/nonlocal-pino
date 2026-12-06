@@ -31,38 +31,38 @@ The spatial operator evaluates derivatives from neighboring predictions, avoidin
 
 | Case | Varying condition | Model | Phase relative \(L^2\), pooled / terminal | Reference and cohort |
 | --- | --- | --- | ---: | --- |
-| [01 · Ice melting](ice-melting.html) | Initial ellipsoid | Driven Allen–Cahn | 0.1002% / 0.1711% | Direct nonlocal, 8 held-out shapes |
+| [01 · Ice melting](ice-melting.html) | Initial ellipsoid | Driven Allen–Cahn | 0.0980% / 0.1588% | Direct nonlocal, 64 held-out ellipsoids |
 | [02 · Electropolish](electropolish.html) | Initial rough interface | KKS AC/CH | 1.547% / 1.326% | Local finite differences, 64 unseen interfaces |
 | [03 · Spinodal decomposition](spinodal.html#independent-fem-generalization) | Two hole positions and radii | Confined Cahn–Hilliard | **4.6871% / 4.7824%** | Independent local FEM on 64 unseen geometries, 44 of 64 below 5% |
 | [04 · Two-phase flow](two-phase-flow.html) | Upper and lower channel walls | Incompressible NS–CH | 1.7173% / 1.9858% | Independent local mixed FEM, 64 held-out channels, equal-point phase norms |
-| [05 · Ceramic-particle corrosion](particle-corrosion.html) | Six inert particle shapes and poses | KKS AC/CH | 2.905% / 5.436% | Local P1 FEM, 4 development geometries; current default |
+| [05 · Ceramic-particle corrosion](particle-corrosion.html) | Six inert particle shapes and poses | KKS AC/CH | 3.6965% / 6.5562% | Independent local P1 FEM, 64 held-out geometries, current default |
 
-Each row averages per-sample errors from the selected final checkpoint. Time weights, diagnostic grids and reference solvers vary by case. The corresponding chapters give the comparison protocol, field images and limitations.
+Each row averages the selected final checkpoint’s phase errors over 64 held-out inputs. Pooled errors cover the saved trajectory and terminal errors use its final frame. Evaluation points, time grids and reference solvers vary by case. [Melting and Ceramic per-case phase scores](https://github.com/NanxiiChen/nonlocal-pino/blob/main/artifacts/overview_phase_cohorts64.json).
 
 ## Field evolution across geometries
 
-Each chapter follows the **best, middle and worst** samples at five times, ranked by full space-time phase error. The companion figures compare physical changes across geometries or show a common stage of the dynamics.
+Each main figure follows **three of 64 test samples** at five times. The rows rank 1st, 32nd and 64th by full-trajectory phase error. The table gives the sample count and selection for each companion figure.
 
 | Case | Main figure and companion |
 | --- | --- |
 | [Ice melting](ice-melting.html#field-evolution) | Melting surfaces through time and solid volume fraction histories for 64 ellipsoids |
 | [Electropolish](electropolish.html#field-evolution) | Changing interface roughness and mean recession for 64 profiles |
-| [Confined Spinodal](spinodal.html#independent-fem-generalization) | Phase separation and terminal patterns on 24 unseen geometries at time 3 |
-| [Two-phase flow](two-phase-flow.html#field-evolution) | Droplet evolution ranked on 64 channels and mid-passage fields for Samples 01–24 at time 4 |
-| [Ceramic corrosion](particle-corrosion.html#field-evolution) | Front evolution around particles and 24 terminal PINO and FEM front overlays at 350 s |
+| [Confined Spinodal](spinodal.html#independent-fem-generalization) | Phase separation and terminal phase fields at time 3 for 24 of 64 geometries, evenly spaced in draw-ID order |
+| [Two-phase flow](two-phase-flow.html#field-evolution) | Droplet evolution and mid-passage fields at time 4 for the first 24 of 64 channels (Samples 01–24) |
+| [Ceramic corrosion](particle-corrosion.html#field-evolution) | Front evolution around particles and PINO/FEM front overlays at 350 s for 24 of 64 geometries (six per particle-spacing group) |
 
 <figure>
   <a href="assets/case-coverage/phase-error-violins.pdf"><img src="assets/case-coverage/phase-error-violins.png" width="1771" height="885" alt="Full-trajectory phase error distributions on 64 held-out samples in each of the five cases."></a>
   <figcaption>Each observation is one geometry evaluated over the complete trajectory with the field-gallery checkpoint. Solid lines mark medians and dashed lines mark quartiles. Each violin contains 64 samples. All 64 channel trajectories are paired with independent FEM solutions. The vertical axis is logarithmic (0.01 = 1%); the smooth violin tails are fitted in log-error space. Melting uses the native nonlocal reference, Electropolish uses local finite differences and the other three use local FEM. <a href="assets/case-coverage/phase-error-violins.pdf">Editable PDF</a> · <a href="assets/case-coverage/phase-error-violins.csv">All 320 geometry errors</a>.</figcaption>
 </figure>
 
-The [current ceramic SOTA default](particle-corrosion.html#current-sota-default) also completes a 64-case local-FEM evaluation: phase 3.6965%, concentration 4.4839%, and channel mean **4.0902%**. These use equally weighted full space-time node norms, distinct from the four-case quadrature-weighted row above. The actual default entrypoint was validated from a cold start for 20,000 steps; one paired initialization is reported.
+For Ceramic, the gallery and violin use the three-method comparison’s 20k Nonlocal PINO (mean phase error 3.8175%). The overview table uses the current 20k default (3.6965%) on the same 64 FEM geometries. [Ceramic checkpoints and evaluation](particle-corrosion.html#current-sota-default).
 
 The online Spinodal model trained for 5 h 58 min with 20,000 coarse-graph updates
 and 14,000 fine-graph updates. On 64 geometries held out from training and model
 selection, the mean space-time phase error against FEM was 4.6871% (95% bootstrap
 interval 4.1927–5.2217%). Twenty geometries exceeded 5%, with a worst case of
-11.9636%. [FEM fields and errors across all 64 geometries](spinodal.html#independent-fem-generalization).
+11.9636%. [FEM fields and errors across all 64 geometries](spinodal.html#independent-fem-generalization). The same frozen PINO averaged 4.5525% against direct integration of its calibrated graph. The direct graph solution averaged 1.8182% against FEM. [Matched 64-case comparison](spinodal.html#how-closely-does-the-frozen-pino-reproduce-its-graph-solver).
 
 ## Training with fixed and rolling inputs
 

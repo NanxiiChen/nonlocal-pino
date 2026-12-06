@@ -13,6 +13,8 @@ on:
       - artifacts/spinodal_online_publication.json
       - artifacts/spinodal_unseen64_fem_results.json
       - artifacts/spinodal_unseen64_fem_comparison.json
+      - artifacts/spinodal_calibrated_bdf64.json
+      - artifacts/spinodal_calibrated_bdf64.csv
       - artifacts/spinodal_online_cold_multilevel_results.json
       - assets/pino-architecture/**
       - artifacts/pino_main_figures.json

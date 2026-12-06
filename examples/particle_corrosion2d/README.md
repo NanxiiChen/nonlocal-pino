@@ -12,7 +12,7 @@ adjoints. On 64 held-out local-FEM cases its full space-time errors are
 **3.6965% phase, 4.4839% concentration and 4.0902% channel mean**. It is selected
 by `train.py` when `--config` is omitted. See the
 [default validation](#reproducible-parameter-gradients) for execution settings,
-timing, metric definition and single-initialization limits.
+timing, metric definition and single-initialization limits. The mean terminal phase error at 350 s is **6.5562%** on the same 64 cases. [Per-geometry pooled and terminal scores](../../artifacts/overview_phase_cohorts64.json).
 
 The historical development result uses the explicit
 [width256 preset](configs/train_physical_spaced_w256.py): a 50 × 30 μm region,

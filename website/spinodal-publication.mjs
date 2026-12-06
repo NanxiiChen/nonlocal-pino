@@ -23,6 +23,18 @@ export async function publishSpinodalAssets(root, assets) {
       publication.training.refresh_every !== 100) {
     throw new Error('Expected the frozen online Spinodal34k independent FEM64 publication');
   }
+  const bdfName = 'spinodal_calibrated_bdf64';
+  const bdfBytes = await readFile(join(root, '..', 'artifacts', `${bdfName}.json`));
+  const bdf = JSON.parse(bdfBytes);
+  const csv = await readFile(join(root, '..', 'artifacts', `${bdfName}.csv`));
+  if (bdf.model_sha256 !== publication.checkpoint_sha256 || bdf.geometry_count !== ids.length ||
+      JSON.stringify(bdf.cases.map(row => row.draw_id)) !== JSON.stringify(ids) ||
+      bdf.cases.some((row, i) => Math.abs(row.pino_to_fem.pooled - primary.rows[i].phase.pooled) > 2e-9) ||
+      createHash('sha256').update(csv).digest('hex') !== bdf.per_geometry_csv_sha256) {
+    throw new Error('Calibrated BDF comparison must use the published 64 frozen predictions');
+  }
+  await writeFile(join(assets, `${bdfName}.json`), bdfBytes);
+  await writeFile(join(assets, `${bdfName}.csv`), csv);
   const mean = values => values.reduce((sum, value) => sum + value, 0) / values.length;
   const quantile = (values, p) => {
     const sorted = [...values].sort((a, b) => a - b);

@@ -102,7 +102,7 @@ recipe comparison rather than an isolated rolling-sampling experiment.
 </figure>
 
 <figure>
-  <a href="assets/case-coverage/spinodal-terminal24.png"><img src="assets/case-coverage/spinodal-terminal24.png" width="2007" height="1417" alt="Terminal PINO phase fields in 24 labeled geometries with their two pore cutouts"></a>
+  <a href="assets/case-coverage/spinodal-terminal24.png"><img src="assets/case-coverage/spinodal-terminal24.png" width="2007" height="1417" alt="Terminal PINO phase fields for 24 of 64 test geometries, selected in draw-ID order"></a>
   <figcaption><strong>Companion figure.</strong> Predicted phase at physical time 3 in 24 of the 64 test geometries. The panels follow 24 evenly spaced positions in sorted draw-ID order, rounded to the nearest index and including both endpoints. The selection uses geometry IDs alone. All panels share the main figure's ±0.9 phase scale. The white cutouts mark the holes. <a href="assets/case-coverage/spinodal-terminal24.pdf">Editable PDF</a> · <a href="assets/case-coverage/spinodal-terminal24.csv">24 panel IDs and source fields (CSV)</a>.</figcaption>
 </figure>
 
@@ -139,6 +139,21 @@ effect of changing the spatial discretization before fitting a network.
 The earlier 50,000-update PINO comparison used the original graph and eight
 development geometries. Its [archived tables and figures](https://github.com/NanxiiChen/nonlocal-pino/blob/7f45d1e8fb617519bcbd642c8489b9daa631507b/examples/confined_ch2d/README.md#spatial-method-accuracy-and-cost)
 document that baseline.
+
+## How closely does the frozen PINO reproduce its graph solver?
+
+The historical **5.34%** was the mean over six reused geometries (draws 1025–1030).
+We evaluated the same rolling 34,000-step checkpoint on all **64 held-out geometries** from the FEM test. For each geometry we integrated its calibrated training graph with BDF, reconstructed the phase at the original triangle centroids using visible-neighbor quadratic fits, and compared with the frozen PINO at those same points. Each geometry contributes one phase relative L² over all five saved times. The second field in each row is the reference.
+
+| Mean phase error | Original 6 | Held-out 64 |
+|---|---:|---:|
+| PINO vs. calibrated graph BDF | 5.3384% | **4.5525%** |
+| Calibrated graph BDF vs. local FEM | 2.0678% | 1.8182% |
+| PINO vs. local FEM | 5.4429% | 4.6871% |
+
+For PINO vs. graph BDF the median was 3.9272%, the 95th percentile was 9.6261%, and the largest error was 12.2677% (draw 2000028). The PINO-to-graph error exceeded the graph-to-FEM error on 63 of 64 geometries. This points to room for a better network fit to the calibrated graph. The three relative norms have different reference fields and cannot be added to apportion error. Using a cubic reconstruction gave a mean PINO-to-graph error of 4.5527%.
+
+[Per-geometry scores (CSV)](assets/spinodal_calibrated_bdf64.csv) · [Summary, time-resolved scores and direct-solver checks (JSON)](assets/spinodal_calibrated_bdf64.json).
 
 ## Current FEM and PINO fields
 
