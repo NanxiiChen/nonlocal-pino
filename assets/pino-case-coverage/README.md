@@ -11,9 +11,9 @@ reference phase on the same evaluation points and times.
 |---|---|---|---|
 | [Ice melting](../pino-main/icemelting3d.pdf) | 52 / 33 / 56 | [64 solid volume fraction histories](icemelting3d-solid-fraction.pdf) · [data](icemelting3d-solid-fraction.csv) | Time-refined native nonlocal solver |
 | [Electropolish](../pino-main/electropolish2d.pdf) | 30 / 5 / 56 | [64 roughness and recession histories](electropolish2d-interface-evolution.pdf) · [data](electropolish2d-interface-evolution.csv) | Independent local finite differences (FD101) |
-| [Confined Spinodal](spinodal-evolution.pdf) | 2000060 / 2000031 / 2000055 | [24 terminal phase fields](spinodal-terminal24.pdf) · [IDs](spinodal-terminal24.csv) | Independent local FEM |
-| [Two-phase channel flow](channel-ranked64.pdf) | 05 / 39 / 04 | [Mid-channel PINO fields with FEM interfaces on Samples 01–24](channel-midpass24-fem-overlay.pdf) · [sample data](channel-midpass24-fem-overlay.csv) | Independent local mixed FEM on 64 held-out geometries |
-| [Ceramic-particle corrosion](ceramic-evolution.pdf) | 50 / 40 / 30 | [24 terminal fronts](../ceramic-full64/ceramic_fronts24.pdf) · [IDs](../ceramic-full64/front_selection.csv) | Independent local FEM |
+| [Confined Spinodal](spinodal-evolution.pdf) | 2000060 / 2000031 / 2000055 | [Terminal phase fields for 24 of 64 geometries, evenly spaced in draw-ID order](spinodal-terminal24.pdf) · [IDs](spinodal-terminal24.csv) | Independent local FEM |
+| [Two-phase channel flow](channel-ranked64.pdf) | 05 / 39 / 04 | [Mid-channel PINO fields with FEM interfaces for the first 24 of 64 channels](channel-midpass24-fem-overlay.pdf) · [sample data](channel-midpass24-fem-overlay.csv) | Independent local mixed FEM on 64 held-out geometries |
+| [Ceramic-particle corrosion](ceramic-evolution.pdf) | 50 / 40 / 30 | [Terminal fronts for 24 of 64 geometries, six per particle-spacing group](../ceramic-full64/ceramic_fronts24.pdf) · [IDs](../ceramic-full64/front_selection.csv) | Independent local FEM |
 
 ![Overall distribution of full-trajectory phase error](phase-error-violins.png)
 

@@ -88,7 +88,7 @@ independent FEM gives draws 2000060, 2000031 and 2000055 at ranks 1, 32 and
 64, with errors of 1.9932%, 4.0138% and 11.9636%.
 [Editable PDF](../../assets/pino-case-coverage/spinodal-evolution.pdf).
 
-![Terminal PINO phase in 24 labeled geometries, with the two holes visible in each domain](../../assets/pino-case-coverage/spinodal-terminal24.png)
+![Terminal PINO phase in 24 of the 64 test geometries, selected in draw-ID order](../../assets/pino-case-coverage/spinodal-terminal24.png)
 
 **Companion figure.** The panels show the predicted phase at physical time 3
 for 24 geometries from the same test. Sorting all 64 draw IDs and sampling
@@ -125,6 +125,34 @@ graph \((\delta=0.016, h=0.012)\). The comparison used the same initial field,
 physical parameters and evaluation queries on both graphs. It measures the
 effect of the spatial discretization before training a network.
 [Per-geometry results and refinement checks](../../docs/tasks/archive/spinodal-spatial-only-bdf.md#compact-direct-controls).
+
+### How closely does the frozen PINO reproduce its graph solver?
+
+The historical **5.34%** was the mean over six reused geometries (draws 1025–1030).
+We evaluated the same rolling 34,000-step checkpoint on all **64 held-out geometries** from the FEM test. For each geometry we integrated its calibrated training graph with BDF, reconstructed the phase at the original triangle centroids using visible-neighbor quadratic fits, and compared with the frozen PINO at those same points. Each geometry contributes one phase relative L² over all five saved times. The second field in each row is the reference.
+
+| Mean phase error | Original 6 | Held-out 64 |
+|---|---:|---:|
+| PINO vs. calibrated graph BDF | 5.3384% | **4.5525%** |
+| Calibrated graph BDF vs. local FEM | 2.0678% | 1.8182% |
+| PINO vs. local FEM | 5.4429% | 4.6871% |
+
+For PINO vs. graph BDF the median was 3.9272%, the 95th percentile was 9.6261%, and the largest error was 12.2677% (draw 2000028). The PINO-to-graph error exceeded the graph-to-FEM error on 63 of 64 geometries. This points to room for a better network fit to the calibrated graph. The three relative norms have different reference fields and cannot be added to apportion error. Using a cubic reconstruction gave a mean PINO-to-graph error of 4.5527%.
+
+[Per-geometry scores (CSV)](../../artifacts/spinodal_calibrated_bdf64.csv) · [Summary, time-resolved scores and direct-solver checks (JSON)](../../artifacts/spinodal_calibrated_bdf64.json).
+
+The [frozen-model replay](../../artifacts/spinodal_bdf64_prediction_audit.json) checked the stored phase values against a fresh forward pass on every geometry and reproduced the original six scores from their source fields. The 64 direct integrations and reconstructions took 65 s with eight CPU workers. Draw 2000000 changed by a relative 1.90e-10 when the maximum BDF step was halved and the relative tolerance tightened tenfold. To reproduce the diagnostic from the archived inputs, choose a fresh direct-output directory and use the same one for scoring:
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=.:src
+BDF_RUN=/tmp/spinodal-64-calibrated-bdf-replay
+.venv/bin/python -m scripts.solve_spinodal_calibrated_bdf64 \
+  --study reports/spinodal-unseen64-fem-20261129 \
+  --baseline-run reports/spinodal-spatial-only-bdf-20261123/compact-full/1024/run.json \
+  --output "$BDF_RUN" --workers 8
+.venv/bin/python -m scripts.score_spinodal_calibrated_bdf64 \
+  --bdf-dir "$BDF_RUN" --output "$BDF_RUN/scores"
+```
 
 ### Training monitors and reproduction
 

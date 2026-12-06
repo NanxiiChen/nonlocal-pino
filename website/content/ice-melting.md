@@ -65,7 +65,9 @@ The edge formula follows from the difference of two hyperbolic tangents divided 
 
 ## References and comparisons
 
-The selected cold 10,000-step rolling model gives **0.1002% pooled / 0.1711% terminal phase L2** and **0.2908% / 8.4058% solid-indicator L2** on eight reference inputs. The native reference integrates the full cubic graph; neural error is measured on a 24³ diagnostic grid at five times.
+Across the 64 test ellipsoids used to rank the main figure, the selected rolling 10k model averages **0.0980% pooled / 0.1588% terminal phase error** against the time-refined native nonlocal reference. [Per-shape scores and reproduction](https://github.com/NanxiiChen/nonlocal-pino/blob/main/artifacts/overview_phase_cohorts64.json).
+
+In the earlier eight-shape fixed/rolling comparison, the same checkpoint gives **0.1002% pooled / 0.1711% terminal phase L2** and **0.2908% / 8.4058% solid-indicator L2**. The native reference integrates the full cubic graph; neural error is measured on a 24³ diagnostic grid at five times.
 
 | Pool, cold 10,000 updates | Pooled phase L2 | Terminal phase L2 | Warm effective median |
 | --- | ---: | ---: | ---: |

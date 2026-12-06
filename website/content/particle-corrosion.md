@@ -8,6 +8,8 @@ The default `train.py` entrypoint selects the six-particle, width-256 nonlocal m
 | ---: | ---: | ---: |
 | 3.6965% | 4.4839% | **4.0902% ± 0.5483 pp** |
 
+At 350 s, the current default has a mean terminal phase error of **6.5562%** on the same 64 geometries. [Per-geometry pooled and terminal phase errors](https://github.com/NanxiiChen/nonlocal-pino/blob/main/artifacts/overview_phase_cohorts64.json).
+
 Each channel's norm spans all space-time evaluation nodes. Channels are averaged within each sample, then samples are averaged equally. The standard deviation describes variation across these 64 samples, not repeated training seeds. Training took **42.72 min** on RTX PRO 6000 Blackwell; warm update median/mean were **102.36/114.84 ms**, with **20.32 GiB** peak active allocation. Process time includes compilation, input preparation and monitoring; the separate final test evaluation is excluded.
 
 ### Execution and reproducibility
@@ -83,7 +85,7 @@ The objective uses absolute AC and CH residuals with unit prescales. Mouth phase
 </figure>
 
 <figure>
-  <a href="assets/case-coverage/ceramic_fronts24.pdf"><img src="assets/case-coverage/ceramic_fronts24.png" width="2007" height="1157" alt="Predicted and independent FEM corrosion fronts at 350 seconds for 24 geometries, arranged by particle-spacing stratum."></a>
+  <a href="assets/case-coverage/ceramic_fronts24.pdf"><img src="assets/case-coverage/ceramic_fronts24.png" width="2007" height="1157" alt="Predicted and FEM corrosion fronts at 350 s for 24 of 64 test geometries, six from each particle-spacing group."></a>
   <figcaption>Terminal fronts at 350 s for 24 of the same 64 geometries. The solid and dash-dot lines show the Nonlocal PINO and independent FEM. Before reading prediction errors, we split the geometries into four groups of 16 by minimum particle surface gap, then selected ascending ID ranks 1, 4, 7, 10, 13 and 16 in each group. <a href="assets/case-coverage/ceramic_fronts24.pdf">Editable PDF</a> · <a href="assets/case-coverage/front_selection.csv">Selection table</a> · <a href="assets/case-coverage/phase-error-violins.pdf">Five-cohort phase violins</a> · <a href="assets/case-coverage/case_errors.csv">All 64 test IDs (CSV)</a>.</figcaption>
 </figure>
 

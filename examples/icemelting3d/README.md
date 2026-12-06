@@ -58,7 +58,9 @@ Selected final checkpoint at **10,000 cold-start updates**, using the rolling
 spatial pool:
 `/root/autodl-tmp/tf-logs/icemelting3d/melting-pools-cold10k-20261111-01-rolling_pool/model_final.eqx`.
 
-| Mean over8 held-out initial shapes | Pooled five times | At5 s |
+On the full 64-ellipsoid gallery cohort, the mean relative phase error is **0.0980% over all five times** and **0.1588% at 5 s** against the time-refined native nonlocal solver. [All 64 scores and reproduction](../../artifacts/overview_phase_cohorts64.json).
+
+| Historical fixed/rolling comparison on 8 reference shapes | Pooled five times | At 5 s |
 |---|---:|---:|
 | Phase relative L2, 24^3 diagnostic nodes | **0.1002%** | **0.1711%** |
 | Solid-indicator relative L2, same nodes |0.2908%|8.4058%|
