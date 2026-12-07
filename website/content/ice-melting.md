@@ -61,7 +61,7 @@ The edge formula follows from the difference of two hyperbolic tangents divided 
   <figcaption>Each thin trajectory follows one of the 64 held-out ellipsoids across five saved times. Solid volume fraction is estimated by counting nodes with positive phase (ice), giving each of the 128³ cube nodes equal weight for PINO and the time-refined direct nonlocal solver. The left panel shows both histories and their pointwise medians. In the direct solutions, ice initially fills 6.68–16.55% of the cube and occupies 0–0.325% at 5 s. The right panel shows the paired PINO minus direct difference in percentage points for every geometry. At 5 s, 47 PINO fields and 38 direct solutions retain ice. The coarser 24³ diagnostic grid misses seven of those 38 direct-solver remnants. <a href="assets/case-coverage/icemelting3d-solid-fraction.pdf">Editable PDF</a> · <a href="assets/case-coverage/icemelting3d-solid-fraction.csv">All 320 observations and exact ice-node counts (CSV)</a>.</figcaption>
 </figure>
 
-<p><a href="assets/case-coverage/phase-error-violins.pdf">Phase-error distributions across cases (violin plot, PDF)</a> · <a href="assets/case-coverage/icemelting3d-phase-errors.csv">Phase errors for all 64 test samples by ID (CSV)</a>.</p>
+<p><a href="assets/channel-natural64/phase-error-violins.pdf">Phase-error distributions across cases (violin plot, PDF)</a> · <a href="assets/case-coverage/icemelting3d-phase-errors.csv">Phase errors for all 64 test samples by ID (CSV)</a>.</p>
 
 ## References and comparisons
 

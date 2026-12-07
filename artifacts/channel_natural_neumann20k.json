@@ -1,0 +1,1292 @@
+{
+  "study_root": "/root/autodl-tmp/tf-logs/channel-natural-neumann-20261207-01",
+  "seed": 42,
+  "iterations": 20000,
+  "scored_fields": [
+    "phi",
+    "velocity",
+    "pressure",
+    "chemical"
+  ],
+  "metric": "Fixed final step. Identical 64 test geometries, 3840 points and 13 times per geometry. Space-time relative L2 per geometry, then arithmetic mean; joint velocity, pressure and chemical potential exclude t=0. Separate FEM space/time gates on phase, velocity, pressure.",
+  "checkpoint_sha256": "91b9fbded69e3ed4676ab71d37571fb87e87ea899234673f571641da71d26420",
+  "heldout_statistics": {
+    "phi": {
+      "baseline_mean_pct": 1.717293583511574,
+      "candidate_mean_pct": 1.6716567239215925,
+      "mean_change_pp": -0.04563685958998151,
+      "baseline_median_pct": 1.6175020893762795,
+      "candidate_median_pct": 1.5623471476996957,
+      "improved_geometries": 35,
+      "paired_geometries": 64
+    },
+    "velocity": {
+      "baseline_mean_pct": 1.5753934275668977,
+      "candidate_mean_pct": 1.8285737342489305,
+      "mean_change_pp": 0.25318030668203284,
+      "baseline_median_pct": 1.5616867625052313,
+      "candidate_median_pct": 1.7993855565795882,
+      "improved_geometries": 0,
+      "paired_geometries": 64
+    },
+    "pressure": {
+      "baseline_mean_pct": 7.54387891077409,
+      "candidate_mean_pct": 10.096076299223231,
+      "mean_change_pp": 2.55219738844914,
+      "baseline_median_pct": 5.264430758728601,
+      "candidate_median_pct": 7.820345938406934,
+      "improved_geometries": 9,
+      "paired_geometries": 64
+    },
+    "chemical": {
+      "baseline_mean_pct": 16.399861030451614,
+      "candidate_mean_pct": 16.58491079002153,
+      "mean_change_pp": 0.18504975956991518,
+      "baseline_median_pct": 14.560830172217077,
+      "candidate_median_pct": 14.753024995513261,
+      "improved_geometries": 35,
+      "paired_geometries": 64
+    }
+  },
+  "phase_extremes": {
+    "least_candidate_error": {
+      "sample_number": 13,
+      "draw_id": 15,
+      "baseline_pct": 0.9784036688059763,
+      "candidate_pct": 0.9853280314114744,
+      "candidate_minus_baseline_pp": 0.006924362605498113
+    },
+    "greatest_candidate_error": {
+      "sample_number": 54,
+      "draw_id": 56,
+      "baseline_pct": 2.4695674363205713,
+      "candidate_pct": 2.6938378433217864,
+      "candidate_minus_baseline_pp": 0.22427040700121514
+    },
+    "smallest_paired_change": {
+      "sample_number": 11,
+      "draw_id": 13,
+      "baseline_pct": 2.3743281514728274,
+      "candidate_pct": 1.7340279742083624,
+      "candidate_minus_baseline_pp": -0.640300177264465
+    },
+    "largest_paired_change": {
+      "sample_number": 31,
+      "draw_id": 33,
+      "baseline_pct": 1.4681777171114456,
+      "candidate_pct": 2.037808286462334,
+      "candidate_minus_baseline_pp": 0.5696305693508883
+    }
+  },
+  "paired_bootstrap": {
+    "method": "Percentile interval for the mean candidate-minus-baseline difference in percentage points. Resample all 64 geometry pairs with replacement, both checkpoints fixed.",
+    "rng": "numpy.default_rng(42)",
+    "resamples": 20000,
+    "percentiles": [
+      2.5,
+      97.5
+    ],
+    "intervals": {
+      "phi": [
+        -0.10287313609005547,
+        0.01271547914017294
+      ],
+      "velocity": [
+        0.23929451837965554,
+        0.2664224121604815
+      ],
+      "pressure": [
+        1.9321833693416102,
+        3.2072007472294066
+      ],
+      "chemical": [
+        -0.06774569849611964,
+        0.4450005286169609
+      ]
+    }
+  },
+  "development": {
+    "geometry_count": 1,
+    "reference": "/root/autodl-tmp/data/channel_nsch2d/random-walls-20261102-02/development/bdf-fine.npz",
+    "sample_count": 41,
+    "matched_steps": [
+      {
+        "step": 0,
+        "field": "phi",
+        "baseline_pct": 47.94095359135447,
+        "candidate_pct": 47.94095358833716
+      },
+      {
+        "step": 0,
+        "field": "velocity",
+        "baseline_pct": 7.137368944640674,
+        "candidate_pct": 7.137368930619904
+      },
+      {
+        "step": 0,
+        "field": "pressure",
+        "baseline_pct": 99.60328478306575,
+        "candidate_pct": 99.6032847852486
+      },
+      {
+        "step": 0,
+        "field": "chemical",
+        "baseline_pct": 167.47896857065544,
+        "candidate_pct": 167.4789685880959
+      },
+      {
+        "step": 500,
+        "field": "phi",
+        "baseline_pct": 15.582371077735921,
+        "candidate_pct": 15.229759125776582
+      },
+      {
+        "step": 500,
+        "field": "velocity",
+        "baseline_pct": 6.656923149717432,
+        "candidate_pct": 6.550108662027013
+      },
+      {
+        "step": 500,
+        "field": "pressure",
+        "baseline_pct": 13.246830563281655,
+        "candidate_pct": 14.273125944547443
+      },
+      {
+        "step": 500,
+        "field": "chemical",
+        "baseline_pct": 112.23248179898432,
+        "candidate_pct": 95.36620113487226
+      },
+      {
+        "step": 1000,
+        "field": "phi",
+        "baseline_pct": 10.215623038998608,
+        "candidate_pct": 10.204552062544039
+      },
+      {
+        "step": 1000,
+        "field": "velocity",
+        "baseline_pct": 6.317289603019044,
+        "candidate_pct": 5.266836095237022
+      },
+      {
+        "step": 1000,
+        "field": "pressure",
+        "baseline_pct": 10.026476996952118,
+        "candidate_pct": 8.622904386002228
+      },
+      {
+        "step": 1000,
+        "field": "chemical",
+        "baseline_pct": 69.4148499302379,
+        "candidate_pct": 66.75489962530612
+      },
+      {
+        "step": 1500,
+        "field": "phi",
+        "baseline_pct": 8.481446969897442,
+        "candidate_pct": 8.637963950936674
+      },
+      {
+        "step": 1500,
+        "field": "velocity",
+        "baseline_pct": 5.187702251086825,
+        "candidate_pct": 5.089532158936202
+      },
+      {
+        "step": 1500,
+        "field": "pressure",
+        "baseline_pct": 8.131648938253894,
+        "candidate_pct": 6.733850956657123
+      },
+      {
+        "step": 1500,
+        "field": "chemical",
+        "baseline_pct": 58.690958064460666,
+        "candidate_pct": 50.84222624217733
+      },
+      {
+        "step": 2000,
+        "field": "phi",
+        "baseline_pct": 7.552679363455339,
+        "candidate_pct": 7.479915352291176
+      },
+      {
+        "step": 2000,
+        "field": "velocity",
+        "baseline_pct": 4.999293228991531,
+        "candidate_pct": 4.292409911775975
+      },
+      {
+        "step": 2000,
+        "field": "pressure",
+        "baseline_pct": 5.712607343944331,
+        "candidate_pct": 7.6709477568080775
+      },
+      {
+        "step": 2000,
+        "field": "chemical",
+        "baseline_pct": 46.3042696887221,
+        "candidate_pct": 43.03346627823492
+      },
+      {
+        "step": 2500,
+        "field": "phi",
+        "baseline_pct": 5.627524729018896,
+        "candidate_pct": 5.872486936222583
+      },
+      {
+        "step": 2500,
+        "field": "velocity",
+        "baseline_pct": 4.52177662036227,
+        "candidate_pct": 3.981794256498241
+      },
+      {
+        "step": 2500,
+        "field": "pressure",
+        "baseline_pct": 5.415074761090416,
+        "candidate_pct": 5.267363433592677
+      },
+      {
+        "step": 2500,
+        "field": "chemical",
+        "baseline_pct": 38.414129861522795,
+        "candidate_pct": 35.46451857490884
+      },
+      {
+        "step": 3000,
+        "field": "phi",
+        "baseline_pct": 4.747612225111878,
+        "candidate_pct": 4.746807694938631
+      },
+      {
+        "step": 3000,
+        "field": "velocity",
+        "baseline_pct": 4.258213936010553,
+        "candidate_pct": 4.0147604391950695
+      },
+      {
+        "step": 3000,
+        "field": "pressure",
+        "baseline_pct": 6.89341774269327,
+        "candidate_pct": 5.284515102818739
+      },
+      {
+        "step": 3000,
+        "field": "chemical",
+        "baseline_pct": 35.95170318416268,
+        "candidate_pct": 32.15612710207917
+      },
+      {
+        "step": 3500,
+        "field": "phi",
+        "baseline_pct": 3.91719408290344,
+        "candidate_pct": 4.357461833892589
+      },
+      {
+        "step": 3500,
+        "field": "velocity",
+        "baseline_pct": 3.809708801403057,
+        "candidate_pct": 3.3657834549674837
+      },
+      {
+        "step": 3500,
+        "field": "pressure",
+        "baseline_pct": 7.291890264936257,
+        "candidate_pct": 5.809202330386162
+      },
+      {
+        "step": 3500,
+        "field": "chemical",
+        "baseline_pct": 32.402168589735666,
+        "candidate_pct": 29.041973600038553
+      },
+      {
+        "step": 4000,
+        "field": "phi",
+        "baseline_pct": 3.8399593411130044,
+        "candidate_pct": 3.732849052925861
+      },
+      {
+        "step": 4000,
+        "field": "velocity",
+        "baseline_pct": 3.334907169570709,
+        "candidate_pct": 3.135213684915197
+      },
+      {
+        "step": 4000,
+        "field": "pressure",
+        "baseline_pct": 5.049926405734652,
+        "candidate_pct": 4.097793043835207
+      },
+      {
+        "step": 4000,
+        "field": "chemical",
+        "baseline_pct": 27.03111104431391,
+        "candidate_pct": 25.12749055518594
+      },
+      {
+        "step": 4500,
+        "field": "phi",
+        "baseline_pct": 4.606792283421863,
+        "candidate_pct": 4.409770310633438
+      },
+      {
+        "step": 4500,
+        "field": "velocity",
+        "baseline_pct": 3.2562229703788645,
+        "candidate_pct": 3.154800878825377
+      },
+      {
+        "step": 4500,
+        "field": "pressure",
+        "baseline_pct": 4.828512607853448,
+        "candidate_pct": 3.824954025190425
+      },
+      {
+        "step": 4500,
+        "field": "chemical",
+        "baseline_pct": 25.737964695581955,
+        "candidate_pct": 23.788120777036386
+      },
+      {
+        "step": 5000,
+        "field": "phi",
+        "baseline_pct": 3.3766901676333423,
+        "candidate_pct": 3.694864301617709
+      },
+      {
+        "step": 5000,
+        "field": "velocity",
+        "baseline_pct": 2.9321452308148106,
+        "candidate_pct": 2.9952988626341708
+      },
+      {
+        "step": 5000,
+        "field": "pressure",
+        "baseline_pct": 5.074202727447739,
+        "candidate_pct": 4.026428249102567
+      },
+      {
+        "step": 5000,
+        "field": "chemical",
+        "baseline_pct": 21.66136699253914,
+        "candidate_pct": 20.98549672222152
+      },
+      {
+        "step": 5500,
+        "field": "phi",
+        "baseline_pct": 2.8194673111910302,
+        "candidate_pct": 2.8031137323770157
+      },
+      {
+        "step": 5500,
+        "field": "velocity",
+        "baseline_pct": 2.796235056099174,
+        "candidate_pct": 2.807347014919434
+      },
+      {
+        "step": 5500,
+        "field": "pressure",
+        "baseline_pct": 6.03764522928033,
+        "candidate_pct": 4.984286496326299
+      },
+      {
+        "step": 5500,
+        "field": "chemical",
+        "baseline_pct": 21.732982510067117,
+        "candidate_pct": 20.540456655067736
+      },
+      {
+        "step": 6000,
+        "field": "phi",
+        "baseline_pct": 3.319498820321044,
+        "candidate_pct": 3.4871401304279512
+      },
+      {
+        "step": 6000,
+        "field": "velocity",
+        "baseline_pct": 2.6953714485328444,
+        "candidate_pct": 2.773670890465375
+      },
+      {
+        "step": 6000,
+        "field": "pressure",
+        "baseline_pct": 2.95492926871035,
+        "candidate_pct": 4.296735077715212
+      },
+      {
+        "step": 6000,
+        "field": "chemical",
+        "baseline_pct": 19.252609000065572,
+        "candidate_pct": 18.218481442215154
+      },
+      {
+        "step": 6500,
+        "field": "phi",
+        "baseline_pct": 2.7428497093145694,
+        "candidate_pct": 2.9741196463412978
+      },
+      {
+        "step": 6500,
+        "field": "velocity",
+        "baseline_pct": 2.6302069789495808,
+        "candidate_pct": 2.715962111638113
+      },
+      {
+        "step": 6500,
+        "field": "pressure",
+        "baseline_pct": 8.662273113174177,
+        "candidate_pct": 7.9600373431355775
+      },
+      {
+        "step": 6500,
+        "field": "chemical",
+        "baseline_pct": 20.497748210300312,
+        "candidate_pct": 19.80327251525703
+      },
+      {
+        "step": 7000,
+        "field": "phi",
+        "baseline_pct": 2.6882258463945576,
+        "candidate_pct": 2.978057989022407
+      },
+      {
+        "step": 7000,
+        "field": "velocity",
+        "baseline_pct": 2.4210046560364584,
+        "candidate_pct": 2.556603903777338
+      },
+      {
+        "step": 7000,
+        "field": "pressure",
+        "baseline_pct": 4.56320791207241,
+        "candidate_pct": 3.6959790756754685
+      },
+      {
+        "step": 7000,
+        "field": "chemical",
+        "baseline_pct": 17.377895670866703,
+        "candidate_pct": 17.077346600634872
+      },
+      {
+        "step": 7500,
+        "field": "phi",
+        "baseline_pct": 2.962167757985987,
+        "candidate_pct": 2.7499713706253823
+      },
+      {
+        "step": 7500,
+        "field": "velocity",
+        "baseline_pct": 2.3042969101325363,
+        "candidate_pct": 2.5300506444952755
+      },
+      {
+        "step": 7500,
+        "field": "pressure",
+        "baseline_pct": 4.4405574436852016,
+        "candidate_pct": 3.6347982414698015
+      },
+      {
+        "step": 7500,
+        "field": "chemical",
+        "baseline_pct": 16.677354525209516,
+        "candidate_pct": 16.359040449799515
+      },
+      {
+        "step": 8000,
+        "field": "phi",
+        "baseline_pct": 2.799858965896067,
+        "candidate_pct": 3.052591536154033
+      },
+      {
+        "step": 8000,
+        "field": "velocity",
+        "baseline_pct": 2.210466496403618,
+        "candidate_pct": 2.5108217223383766
+      },
+      {
+        "step": 8000,
+        "field": "pressure",
+        "baseline_pct": 3.0385932785193215,
+        "candidate_pct": 4.846057868468918
+      },
+      {
+        "step": 8000,
+        "field": "chemical",
+        "baseline_pct": 15.510754259689916,
+        "candidate_pct": 15.460217181653885
+      },
+      {
+        "step": 8500,
+        "field": "phi",
+        "baseline_pct": 2.6871212612918915,
+        "candidate_pct": 2.7178914886858134
+      },
+      {
+        "step": 8500,
+        "field": "velocity",
+        "baseline_pct": 2.085839342414258,
+        "candidate_pct": 2.43664173581883
+      },
+      {
+        "step": 8500,
+        "field": "pressure",
+        "baseline_pct": 3.2309730310094027,
+        "candidate_pct": 2.5901153711562235
+      },
+      {
+        "step": 8500,
+        "field": "chemical",
+        "baseline_pct": 14.656084073531012,
+        "candidate_pct": 15.060597309484589
+      },
+      {
+        "step": 9000,
+        "field": "phi",
+        "baseline_pct": 2.0041068904275936,
+        "candidate_pct": 2.288165129436129
+      },
+      {
+        "step": 9000,
+        "field": "velocity",
+        "baseline_pct": 1.982271162775856,
+        "candidate_pct": 2.322965059684866
+      },
+      {
+        "step": 9000,
+        "field": "pressure",
+        "baseline_pct": 4.857283965530972,
+        "candidate_pct": 3.1599760095062885
+      },
+      {
+        "step": 9000,
+        "field": "chemical",
+        "baseline_pct": 15.794785333802261,
+        "candidate_pct": 15.145117398662217
+      },
+      {
+        "step": 9500,
+        "field": "phi",
+        "baseline_pct": 2.6268096712719915,
+        "candidate_pct": 2.8912888862572217
+      },
+      {
+        "step": 9500,
+        "field": "velocity",
+        "baseline_pct": 1.9208108334018363,
+        "candidate_pct": 2.270334634570496
+      },
+      {
+        "step": 9500,
+        "field": "pressure",
+        "baseline_pct": 3.379843922335652,
+        "candidate_pct": 6.71925370097575
+      },
+      {
+        "step": 9500,
+        "field": "chemical",
+        "baseline_pct": 14.708356680918675,
+        "candidate_pct": 15.011223350393339
+      },
+      {
+        "step": 10000,
+        "field": "phi",
+        "baseline_pct": 2.6101568593444933,
+        "candidate_pct": 3.294764974231696
+      },
+      {
+        "step": 10000,
+        "field": "velocity",
+        "baseline_pct": 1.8230084813227614,
+        "candidate_pct": 2.266680547695384
+      },
+      {
+        "step": 10000,
+        "field": "pressure",
+        "baseline_pct": 6.240403539178507,
+        "candidate_pct": 4.181434478490136
+      },
+      {
+        "step": 10000,
+        "field": "chemical",
+        "baseline_pct": 14.977475912871297,
+        "candidate_pct": 14.912168757175332
+      },
+      {
+        "step": 10500,
+        "field": "phi",
+        "baseline_pct": 2.6938862057800055,
+        "candidate_pct": 3.7147149843094343
+      },
+      {
+        "step": 10500,
+        "field": "velocity",
+        "baseline_pct": 1.8516642203024207,
+        "candidate_pct": 2.169309084435007
+      },
+      {
+        "step": 10500,
+        "field": "pressure",
+        "baseline_pct": 3.097681709135432,
+        "candidate_pct": 3.5042873798638565
+      },
+      {
+        "step": 10500,
+        "field": "chemical",
+        "baseline_pct": 13.403684496567681,
+        "candidate_pct": 14.795200636490295
+      },
+      {
+        "step": 11000,
+        "field": "phi",
+        "baseline_pct": 2.081438721716223,
+        "candidate_pct": 2.4083272264296856
+      },
+      {
+        "step": 11000,
+        "field": "velocity",
+        "baseline_pct": 1.667165391517788,
+        "candidate_pct": 2.0886436700448083
+      },
+      {
+        "step": 11000,
+        "field": "pressure",
+        "baseline_pct": 4.12835593664214,
+        "candidate_pct": 2.5647013601403446
+      },
+      {
+        "step": 11000,
+        "field": "chemical",
+        "baseline_pct": 12.524792841722027,
+        "candidate_pct": 12.621953745502942
+      },
+      {
+        "step": 11500,
+        "field": "phi",
+        "baseline_pct": 2.244823222142457,
+        "candidate_pct": 2.692868652543474
+      },
+      {
+        "step": 11500,
+        "field": "velocity",
+        "baseline_pct": 1.6137963167281402,
+        "candidate_pct": 2.023451711326727
+      },
+      {
+        "step": 11500,
+        "field": "pressure",
+        "baseline_pct": 3.584068479079245,
+        "candidate_pct": 2.563301011756756
+      },
+      {
+        "step": 11500,
+        "field": "chemical",
+        "baseline_pct": 11.875548484806673,
+        "candidate_pct": 12.365221986748754
+      },
+      {
+        "step": 12000,
+        "field": "phi",
+        "baseline_pct": 1.5846443443431093,
+        "candidate_pct": 2.106013709022154
+      },
+      {
+        "step": 12000,
+        "field": "velocity",
+        "baseline_pct": 1.531115789774921,
+        "candidate_pct": 1.9800549057448737
+      },
+      {
+        "step": 12000,
+        "field": "pressure",
+        "baseline_pct": 1.942321103676754,
+        "candidate_pct": 3.6564130993405226
+      },
+      {
+        "step": 12000,
+        "field": "chemical",
+        "baseline_pct": 11.481861300065777,
+        "candidate_pct": 11.728979406987143
+      },
+      {
+        "step": 12500,
+        "field": "phi",
+        "baseline_pct": 1.7033237122152958,
+        "candidate_pct": 1.9518665092188716
+      },
+      {
+        "step": 12500,
+        "field": "velocity",
+        "baseline_pct": 1.5081066138429529,
+        "candidate_pct": 1.9924121776870636
+      },
+      {
+        "step": 12500,
+        "field": "pressure",
+        "baseline_pct": 2.6058384314804273,
+        "candidate_pct": 2.2456198973266397
+      },
+      {
+        "step": 12500,
+        "field": "chemical",
+        "baseline_pct": 11.277725496050083,
+        "candidate_pct": 11.685630150247253
+      },
+      {
+        "step": 13000,
+        "field": "phi",
+        "baseline_pct": 1.6840373909273745,
+        "candidate_pct": 2.075143155203139
+      },
+      {
+        "step": 13000,
+        "field": "velocity",
+        "baseline_pct": 1.5146246156552985,
+        "candidate_pct": 1.9334822624113088
+      },
+      {
+        "step": 13000,
+        "field": "pressure",
+        "baseline_pct": 4.266371757429333,
+        "candidate_pct": 2.5034616238037737
+      },
+      {
+        "step": 13000,
+        "field": "chemical",
+        "baseline_pct": 12.315179771932046,
+        "candidate_pct": 12.28779204432106
+      },
+      {
+        "step": 13500,
+        "field": "phi",
+        "baseline_pct": 1.8865211189343039,
+        "candidate_pct": 2.3305054472305473
+      },
+      {
+        "step": 13500,
+        "field": "velocity",
+        "baseline_pct": 1.4737580899455454,
+        "candidate_pct": 1.9210653615700517
+      },
+      {
+        "step": 13500,
+        "field": "pressure",
+        "baseline_pct": 4.534480636673126,
+        "candidate_pct": 2.884507191868079
+      },
+      {
+        "step": 13500,
+        "field": "chemical",
+        "baseline_pct": 12.113125517017064,
+        "candidate_pct": 12.053578832153091
+      },
+      {
+        "step": 14000,
+        "field": "phi",
+        "baseline_pct": 1.6989522730590303,
+        "candidate_pct": 2.0065097523657296
+      },
+      {
+        "step": 14000,
+        "field": "velocity",
+        "baseline_pct": 1.4875581566270477,
+        "candidate_pct": 1.893628284616121
+      },
+      {
+        "step": 14000,
+        "field": "pressure",
+        "baseline_pct": 4.429503219594995,
+        "candidate_pct": 3.0552568618115457
+      },
+      {
+        "step": 14000,
+        "field": "chemical",
+        "baseline_pct": 11.588221651969304,
+        "candidate_pct": 11.711207967227285
+      },
+      {
+        "step": 14500,
+        "field": "phi",
+        "baseline_pct": 2.160445822078701,
+        "candidate_pct": 2.485661961421549
+      },
+      {
+        "step": 14500,
+        "field": "velocity",
+        "baseline_pct": 1.456785104121635,
+        "candidate_pct": 1.8719300285882732
+      },
+      {
+        "step": 14500,
+        "field": "pressure",
+        "baseline_pct": 5.445314654946803,
+        "candidate_pct": 4.395599356448054
+      },
+      {
+        "step": 14500,
+        "field": "chemical",
+        "baseline_pct": 12.913474277745399,
+        "candidate_pct": 12.758610559681552
+      },
+      {
+        "step": 15000,
+        "field": "phi",
+        "baseline_pct": 2.0371156126838437,
+        "candidate_pct": 2.5515829408913437
+      },
+      {
+        "step": 15000,
+        "field": "velocity",
+        "baseline_pct": 1.4457694604013023,
+        "candidate_pct": 1.8370584870125537
+      },
+      {
+        "step": 15000,
+        "field": "pressure",
+        "baseline_pct": 3.6395342407755993,
+        "candidate_pct": 2.1712170718277535
+      },
+      {
+        "step": 15000,
+        "field": "chemical",
+        "baseline_pct": 11.710663340394078,
+        "candidate_pct": 11.884125001453768
+      },
+      {
+        "step": 15500,
+        "field": "phi",
+        "baseline_pct": 1.4116440854392842,
+        "candidate_pct": 2.050504910071608
+      },
+      {
+        "step": 15500,
+        "field": "velocity",
+        "baseline_pct": 1.4230463332879635,
+        "candidate_pct": 1.8221134886375039
+      },
+      {
+        "step": 15500,
+        "field": "pressure",
+        "baseline_pct": 6.581763527129487,
+        "candidate_pct": 4.923841901284252
+      },
+      {
+        "step": 15500,
+        "field": "chemical",
+        "baseline_pct": 13.29601230218294,
+        "candidate_pct": 12.473826581902742
+      },
+      {
+        "step": 16000,
+        "field": "phi",
+        "baseline_pct": 1.9820390894789714,
+        "candidate_pct": 2.375712520656888
+      },
+      {
+        "step": 16000,
+        "field": "velocity",
+        "baseline_pct": 1.4220787583486758,
+        "candidate_pct": 1.800533688886668
+      },
+      {
+        "step": 16000,
+        "field": "pressure",
+        "baseline_pct": 3.886137167369235,
+        "candidate_pct": 2.5659297036726554
+      },
+      {
+        "step": 16000,
+        "field": "chemical",
+        "baseline_pct": 11.633613080568086,
+        "candidate_pct": 11.725484295661346
+      },
+      {
+        "step": 16500,
+        "field": "phi",
+        "baseline_pct": 1.808288679847634,
+        "candidate_pct": 2.2395394471936894
+      },
+      {
+        "step": 16500,
+        "field": "velocity",
+        "baseline_pct": 1.3662262687785631,
+        "candidate_pct": 1.7369767747757792
+      },
+      {
+        "step": 16500,
+        "field": "pressure",
+        "baseline_pct": 2.1511606617845827,
+        "candidate_pct": 2.770737961569045
+      },
+      {
+        "step": 16500,
+        "field": "chemical",
+        "baseline_pct": 10.76849512830235,
+        "candidate_pct": 11.054657581223013
+      },
+      {
+        "step": 17000,
+        "field": "phi",
+        "baseline_pct": 1.797660508137569,
+        "candidate_pct": 2.137734814159098
+      },
+      {
+        "step": 17000,
+        "field": "velocity",
+        "baseline_pct": 1.3867352345117538,
+        "candidate_pct": 1.721732917760562
+      },
+      {
+        "step": 17000,
+        "field": "pressure",
+        "baseline_pct": 2.332996119894268,
+        "candidate_pct": 2.156837764897134
+      },
+      {
+        "step": 17000,
+        "field": "chemical",
+        "baseline_pct": 10.793507436355416,
+        "candidate_pct": 10.730843153042265
+      },
+      {
+        "step": 17500,
+        "field": "phi",
+        "baseline_pct": 1.5366309513529324,
+        "candidate_pct": 1.8922803288816605
+      },
+      {
+        "step": 17500,
+        "field": "velocity",
+        "baseline_pct": 1.3748769838278017,
+        "candidate_pct": 1.7299080357236933
+      },
+      {
+        "step": 17500,
+        "field": "pressure",
+        "baseline_pct": 2.5705817506644215,
+        "candidate_pct": 2.0362097216784827
+      },
+      {
+        "step": 17500,
+        "field": "chemical",
+        "baseline_pct": 10.517661119974857,
+        "candidate_pct": 10.576288046289731
+      },
+      {
+        "step": 18000,
+        "field": "phi",
+        "baseline_pct": 1.144663354153173,
+        "candidate_pct": 1.620778982973102
+      },
+      {
+        "step": 18000,
+        "field": "velocity",
+        "baseline_pct": 1.3286553981328644,
+        "candidate_pct": 1.6343037080387597
+      },
+      {
+        "step": 18000,
+        "field": "pressure",
+        "baseline_pct": 2.0387753583552644,
+        "candidate_pct": 2.6979145240421594
+      },
+      {
+        "step": 18000,
+        "field": "chemical",
+        "baseline_pct": 10.56443642871188,
+        "candidate_pct": 10.214654066728732
+      },
+      {
+        "step": 18500,
+        "field": "phi",
+        "baseline_pct": 1.6531138824348417,
+        "candidate_pct": 1.788592482445177
+      },
+      {
+        "step": 18500,
+        "field": "velocity",
+        "baseline_pct": 1.3665497031590415,
+        "candidate_pct": 1.6540520359319748
+      },
+      {
+        "step": 18500,
+        "field": "pressure",
+        "baseline_pct": 3.2780500981771112,
+        "candidate_pct": 2.09362993002621
+      },
+      {
+        "step": 18500,
+        "field": "chemical",
+        "baseline_pct": 11.044346818791166,
+        "candidate_pct": 10.640308698839135
+      },
+      {
+        "step": 19000,
+        "field": "phi",
+        "baseline_pct": 1.495313032006054,
+        "candidate_pct": 1.667228252212221
+      },
+      {
+        "step": 19000,
+        "field": "velocity",
+        "baseline_pct": 1.350037959084366,
+        "candidate_pct": 1.6545717725476754
+      },
+      {
+        "step": 19000,
+        "field": "pressure",
+        "baseline_pct": 4.3446365356702525,
+        "candidate_pct": 3.1351867553768074
+      },
+      {
+        "step": 19000,
+        "field": "chemical",
+        "baseline_pct": 11.668701681642721,
+        "candidate_pct": 11.168983654936229
+      },
+      {
+        "step": 19500,
+        "field": "phi",
+        "baseline_pct": 1.5561702570439762,
+        "candidate_pct": 1.8050332600069319
+      },
+      {
+        "step": 19500,
+        "field": "velocity",
+        "baseline_pct": 1.3588247314185855,
+        "candidate_pct": 1.6171832927503473
+      },
+      {
+        "step": 19500,
+        "field": "pressure",
+        "baseline_pct": 4.150904214471849,
+        "candidate_pct": 2.7436290802040078
+      },
+      {
+        "step": 19500,
+        "field": "chemical",
+        "baseline_pct": 11.450262963828314,
+        "candidate_pct": 10.844869237720573
+      },
+      {
+        "step": 20000,
+        "field": "phi",
+        "baseline_pct": 1.449620420593507,
+        "candidate_pct": 1.565165280459284
+      },
+      {
+        "step": 20000,
+        "field": "velocity",
+        "baseline_pct": 1.3312134683055552,
+        "candidate_pct": 1.5936083745209932
+      },
+      {
+        "step": 20000,
+        "field": "pressure",
+        "baseline_pct": 4.670282221002759,
+        "candidate_pct": 3.648550402183898
+      },
+      {
+        "step": 20000,
+        "field": "chemical",
+        "baseline_pct": 11.674443733517723,
+        "candidate_pct": 11.31858266728028
+      }
+    ]
+  },
+  "initial_and_online_pairing": {
+    "rolling_draws": 798,
+    "sampling": {
+      "baseline": "/root/autodl-tmp/tf-logs/channel_nsch2d/20261103-pro6000-integral-random-walls-online-width192-b8-time18-nt36-cold20k-lr1e5-04/sampling.npz",
+      "candidate": "/root/autodl-tmp/tf-logs/channel-natural-neumann-20261207-01/training/sampling.npz",
+      "baseline_sha256": "c8240caee5dab7e37a17fe353b2ca9ddd37975251eb71a4659770374efcfb6f0",
+      "candidate_sha256": "c8240caee5dab7e37a17fe353b2ca9ddd37975251eb71a4659770374efcfb6f0",
+      "arrays": {
+        "indices": {
+          "shape": [
+            20000,
+            8
+          ],
+          "dtype": "int32",
+          "entries": 160000,
+          "changed_values": 0
+        },
+        "draw_ids": {
+          "shape": [
+            20000,
+            8
+          ],
+          "dtype": "int64",
+          "entries": 160000,
+          "changed_values": 0
+        },
+        "amplitudes": {
+          "shape": [
+            20000,
+            8,
+            16
+          ],
+          "dtype": "float32",
+          "entries": 2560000,
+          "changed_values": 0
+        },
+        "times": {
+          "shape": [
+            20000,
+            36
+          ],
+          "dtype": "float32",
+          "entries": 720000,
+          "changed_values": 0,
+          "max_abs_seconds": 0.0,
+          "mean_abs_seconds": 0.0,
+          "max_ulp": 0,
+          "allowed_ulp": 4,
+          "updates_with_changed_times": 0
+        }
+      }
+    },
+    "initial_state": {
+      "model_initial.eqx": {
+        "baseline": "/root/autodl-tmp/tf-logs/channel_nsch2d/20261103-pro6000-integral-random-walls-online-width192-b8-time18-nt36-cold20k-lr1e5-04/model_initial.eqx",
+        "candidate": "/root/autodl-tmp/tf-logs/channel-natural-neumann-20261207-01/training/model_initial.eqx",
+        "baseline_sha256": "861382b82fbc5c0625a2d2e96c66f66cc4684edf12e4ed08f35d0eef32fb4e50",
+        "candidate_sha256": "861382b82fbc5c0625a2d2e96c66f66cc4684edf12e4ed08f35d0eef32fb4e50",
+        "byte_identical": true,
+        "leaves": 71,
+        "elements": 1232004,
+        "changed_values": 0,
+        "changed_leaves": 0,
+        "max_abs_difference": 0.0,
+        "absolute_l2": 0.0,
+        "baseline_l2": 64.74372758797284,
+        "relative_l2": 0.0
+      },
+      "optimizer_initial.eqx": {
+        "baseline": "/root/autodl-tmp/tf-logs/channel_nsch2d/20261103-pro6000-integral-random-walls-online-width192-b8-time18-nt36-cold20k-lr1e5-04/optimizer_initial.eqx",
+        "candidate": "/root/autodl-tmp/tf-logs/channel-natural-neumann-20261207-01/training/optimizer_initial.eqx",
+        "baseline_sha256": "8d72068b4da768f207c9728ffd22ae727f3c45d918aba4cc0feff18242e0cffd",
+        "candidate_sha256": "8d72068b4da768f207c9728ffd22ae727f3c45d918aba4cc0feff18242e0cffd",
+        "byte_identical": true,
+        "leaves": 246,
+        "elements": 5820352,
+        "changed_values": 0,
+        "changed_leaves": 0,
+        "max_abs_difference": 0.0,
+        "absolute_l2": 0.0,
+        "baseline_l2": 0.0,
+        "relative_l2": null
+      }
+    }
+  },
+  "heldout_overlap": 0,
+  "wall_trace": {
+    "explicit": {
+      "arm": "explicit",
+      "wall": "both",
+      "time": "equal_times",
+      "arc_length": 8.159470595455389,
+      "rms_dn_phi": 0.020621078324191945,
+      "rms_dn_mu": 0.39222790492671034,
+      "rms_diffusive_flux": 0.00019611395246335516
+    },
+    "natural": {
+      "arm": "natural",
+      "wall": "both",
+      "time": "equal_times",
+      "arc_length": 8.159470595455389,
+      "rms_dn_phi": 0.23085998678180553,
+      "rms_dn_mu": 3.727407476928776,
+      "rms_diffusive_flux": 0.001863703738464388
+    }
+  },
+  "discrete_budget": {
+    "free_diffusion_integral": [
+      0.08425043661626541,
+      -0.0005991742563342534,
+      -0.015612539997157756,
+      0.0008739267096094037,
+      0.010671161688190304
+    ],
+    "exchange_with_inlet_nodes": [
+      0.03230519480791161,
+      -0.0004527018084566832,
+      -0.006407116109334922,
+      -0.00010287737736488386,
+      0.0037507900405030006
+    ],
+    "exchange_with_inlet_collar": [
+      0.051945241808353464,
+      -0.00014647244787738267,
+      -0.009205423887822974,
+      0.0009768040869747383,
+      0.006920371647686255
+    ],
+    "maximum_free_pair_cancellation_error": 1.0477729794899915e-15,
+    "wall_rms_dphi_dn": [
+      0.024081258322641762,
+      0.038161975669032636,
+      0.08536504483391745,
+      0.2561066436824281,
+      0.1562265895263983
+    ],
+    "wall_rms_dmu_dn": [
+      0.39422199318269224,
+      0.6394571567093664,
+      1.021436271686822,
+      1.8356711175072482,
+      1.781705799606596
+    ],
+    "free_phase_balance_residual": [
+      0.0021021820132014666,
+      0.0005226241132079429,
+      7.452292369778784e-05,
+      0.0022223373267232613,
+      -0.0006114105439933539
+    ]
+  },
+  "raw_replay_max_abs_diff_in_fraction": 5.551115123125783e-17,
+  "hardware": [
+    {
+      "index": 0,
+      "model": "NVIDIA RTX 6000D",
+      "peak_active_gib": 74.43392777442932,
+      "peak_observed_board_mib": 84337,
+      "median_sampled_utilization_pct": 100.0
+    },
+    {
+      "index": 1,
+      "model": "NVIDIA RTX 6000D",
+      "peak_active_gib": 74.37416958808899,
+      "peak_observed_board_mib": 84313,
+      "median_sampled_utilization_pct": 100.0
+    }
+  ],
+  "phase_times_seconds": {
+    "training": 17144.612462123856,
+    "monitor-final": 2.4177313204854727,
+    "final64": 50.50896963477135,
+    "phase-balance": 117.0584402680397
+  },
+  "production_warm_mean_seconds": 0.8403886822235082,
+  "evidence_sha256_relative_to_study": {
+    "preflight.json": "cbd43aba3f4b7d7120d0485e865671ca4c6ce7cbe2a2fc05b0cd29b5c7aa056f",
+    "execution.jsonl": "8b3db97721f8e179b5a7cf90b9e23c09049381863d1caab8735dc48119907bf8",
+    "training/config.json": "13e95a96e558c7597370f5e73dd513c7557e261810b5bcb340c7163d29f84cc3",
+    "training/summary.json": "7fa974d620d1817629ab6f9dc9cf1fcbfb13acdee265afb3ddd6bdb473ecf943",
+    "training/model_final.eqx": "91b9fbded69e3ed4676ab71d37571fb87e87ea899234673f571641da71d26420",
+    "training/metrics.jsonl": "6137e4b4838cfa524709fa3afedabb7e50f3cfeea9e2b3f53c51fa7e76cb62d3",
+    "training/phase-balance.json": "c803f4dea67b0f1277fd00ddb01a48de6fac1a270fb16b7025c7201817f03452",
+    "training/sampling.npz": "c8240caee5dab7e37a17fe353b2ca9ddd37975251eb71a4659770374efcfb6f0",
+    "monitor/matched-development.csv": "49ac62e6501f604c29fd59c8b9f4abd7ec79339164542788a007c8398edc3099",
+    "monitor/matched-development.pdf": "1113b68a065094fc6a4d45073b2a80035a35dd7accadb7b980296c6913acd2a2",
+    "final64/heldout64.json": "ee8cb7f606b8d21bd2608aae1327053363cfac89d7493f83a6f8cc4beb108899",
+    "final64/paired-heldout64.csv": "1ac7823a07ed794f660b0b5eef58bff9e643a00c342d7bff2111bcddb58cbc3a",
+    "final64/predictions.npz": "0b79be8a8f6ce12154c17c2caf80a4cb633ee734de1b32fad490c203d91113b8",
+    "independent-final64.json": "0c05966e66b1748453b9a437180085158de8e9aec467170f760987daebfeeac2",
+    "wall-traces/paired.csv": "89aee93d8674d2f82b3ffbb1f0257be60696f9895a6448417a8fc29f61e3bdc1",
+    "straight-wall-manufactured.json": "328456c61f04ee283dcf8242d2dae972729988a29880c1a0c9aca5417d0fb896"
+  }
+}

@@ -13,6 +13,31 @@ from examples.channel_nsch2d.network import build_network,encode,fields,potentia
 from examples.channel_nsch2d.problem import quadrature
 
 
+def natural_diffusion_budget(raw, chemical):
+    """Integrate positive graph diffusion over free control volumes in FP64."""
+    free = raw['points'][:, 0] > 0
+    adjacent = raw['neighbors'][free]
+    volume = raw['volumes'][free]
+    weights = raw['scalar_laplacian'][free]
+    collar = raw['inlet_collar'][free]
+    inlet_edges = ~free[adjacent]
+    net_rate, inlet_nodes, inlet_collar = [], [], []
+    for mu in chemical:
+        differences = mu[adjacent] - mu[free, None]
+        exchanges = weights * differences
+        # The exterior inlet reservoir has prescribed chemical potential zero.
+        exterior = float(volume @ (-collar * mu[free]))
+        net_rate.append(float(volume @ exchanges.sum(axis=1)) + exterior)
+        inlet_nodes.append(float(volume @ (exchanges * inlet_edges).sum(axis=1)))
+        inlet_collar.append(exterior)
+    net_rate = np.asarray(net_rate)
+    inlet_rate = np.add(inlet_nodes, inlet_collar)
+    np.testing.assert_allclose(net_rate, inlet_rate, rtol=1e-9, atol=1e-9)
+    return dict(free_diffusion_integral=net_rate.tolist(),
+                exchange_with_inlet_nodes=inlet_nodes, exchange_with_inlet_collar=inlet_collar,
+                maximum_free_pair_cancellation_error=float(np.max(np.abs(net_rate - inlet_rate))))
+
+
 def diagnose(run,advection_grid):
     run=Path(run);c=ConfigDict(json.loads((run/'config.json').read_text()))
     configure_gpu_policy(c.train.gpu_policy)
@@ -56,23 +81,31 @@ def diagnose(run,advection_grid):
     chemical_flux=mu_n@weight
     weak_balance=storage+advective_flux-c.physical.mobility*chemical_flux
     advective_volume=(physical[...,2]*dx[...,0]+physical[...,3]*dy[...,0])@volume
-    lap=np.sum(raw['laplacian'][None]*(value[:,raw['neighbors'],1]-value[:,:,None,1]),axis=-1)
-    lap_volume=lap@volume
-    strong_balance=storage+advective_volume-c.physical.mobility*lap_volume
     advection_gap=advective_volume-advective_flux
-    gauss_gap=lap_volume-chemical_flux
-    np.testing.assert_allclose(strong_balance,weak_balance+advection_gap-c.physical.mobility*gauss_gap,atol=1e-12)
     report=dict(status='diagnostic_completed_not_an_accuracy_pass',times=times.tolist(),
         diagnostic_time_derivative='Continuous time JVP, including when the training loss used discrete time',
         physical_potential_primal_gap=gap,phase_storage_rate=storage.tolist(),
         boundary_advective_phase_flux=advective_flux.tolist(),boundary_mu_normal_integral=chemical_flux.tolist(),
-        weak_phase_balance_residual=weak_balance.tolist(),integrated_gmls_strong_residual=strong_balance.tolist(),
-        advection_quadrature_gap=advection_gap.tolist(),gmls_laplacian_gauss_gap=gauss_gap.tolist(),
-        mobility_scaled_laplacian_gauss_gap=(c.physical.mobility*gauss_gap).tolist(),
+        weak_phase_balance_residual=weak_balance.tolist(),advection_quadrature_gap=advection_gap.tolist(),
         scope='Same trained quadrature; includes every open boundary. No extra mass loss or reference label used in training.')
-    if c.nl.method=='integral_moment':
-        report['integrated_integral_strong_residual']=report.pop('integrated_gmls_strong_residual')
-        report['integral_laplacian_gauss_gap']=report.pop('gmls_laplacian_gauss_gap')
+    if 'phase_diffusion' in c:
+        report['natural_diffusion'] = natural_diffusion_budget(raw, value[...,1])
+        # Network derivatives give an independent, pointwise classical wall diagnostic.
+        wall = raw['boundary'][:,4] == 0
+        wall_weights = weight[wall] / weight[wall].sum()
+        phi_n = bx[...,0]*normal[None,:,0] + by[...,0]*normal[None,:,1]
+        report['natural_diffusion']['wall_rms_dphi_dn'] = np.sqrt(phi_n[:,wall]**2 @ wall_weights).tolist()
+        report['natural_diffusion']['wall_rms_dmu_dn'] = np.sqrt(mu_n[:,wall]**2 @ wall_weights).tolist()
+    else:
+        lap=np.sum(raw['laplacian'][None]*(value[:,raw['neighbors'],1]-value[:,:,None,1]),axis=-1)
+        lap_volume=lap@volume
+        strong_balance=storage+advective_volume-c.physical.mobility*lap_volume
+        gauss_gap=lap_volume-chemical_flux
+        np.testing.assert_allclose(strong_balance,weak_balance+advection_gap-c.physical.mobility*gauss_gap,atol=1e-12)
+        spatial='integral' if c.nl.method=='integral_moment' else 'gmls'
+        report[f'integrated_{spatial}_strong_residual']=strong_balance.tolist()
+        report[f'{spatial}_laplacian_gauss_gap']=gauss_gap.tolist()
+        report['mobility_scaled_laplacian_gauss_gap']=(c.physical.mobility*gauss_gap).tolist()
     if 'phase_transport' in c and c.phase_transport.kind=='sbp4_mapped_curl':
         from examples.channel_nsch2d.transport import conservative_advection
         @eqx.filter_jit
@@ -103,6 +136,12 @@ def diagnose(run,advection_grid):
             return gmls_phase_advection(z,d),gx[...,2]+gy[...,3]
         rate,div=[np.asarray(a,dtype=np.float64) for a in discrete_transport(model,data)]
         measure=np.asarray(data['transport_measure'],dtype=np.float64)
+        if 'phase_diffusion' in c:
+            free = raw['points'][:,0] > 0
+            budget = report['natural_diffusion']
+            budget['free_phase_balance_residual'] = (
+                (dt[...,0] + rate)[:,free] @ volume[free]
+                - c.physical.mobility * np.asarray(budget['free_diffusion_integral'])).tolist()
         integral=c.nl.method=='integral_moment'
         key='integral_phase_transport'if integral else 'gmls_phase_transport'
         spatial='Moment-corrected integral'if integral else 'GMLS'

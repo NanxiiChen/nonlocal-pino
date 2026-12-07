@@ -25,6 +25,10 @@ def geometry_data(amplitudes,c):
     data=dict(points=points,volumes=volumes,neighbors=indices,laplacian=lap,
         interior=interior.ravel(),amplitudes=a,boundary=b,boundary_weights=bw,
         domain=np.column_stack((points,initial_field(points,c,xp=np))),domain_weights=volumes)
+    if 'phase_diffusion' in c:
+        from examples.channel_nsch2d.regional_diffusion import regional_stencil
+        scalar,report['phase_diffusion']=regional_stencil(points,volumes,indices,a,c)
+        data.update(scalar)
     if 'boundary_sampling' in c:
         data.update(encoder_boundary=b,encoder_boundary_weights=bw)
         b,bw=boundary_loss_quadrature(a,c)
@@ -54,6 +58,8 @@ def geometry_data(amplitudes,c):
         data.update(build_transport(points,a,c))
         report['phase_transport']=dict(kind=c.phase_transport.kind,
             measure=float(data['transport_measure'].sum()),minimum_height=float(data['transport_jacobian'].min()))
+    if 'phase_diffusion' in c:
+        report['boundary']='Regional natural scalar flux; moment-corrected momentum and explicit outlet traction'
     return data,report
 
 

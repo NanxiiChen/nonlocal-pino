@@ -12,6 +12,13 @@ FEM PINO, with `comparison_kind=spinodal_nonlocal_fem` and `nonlocal_fem`
 filenames. An explicit omission in the final audit is required; a missing run
 alone never changes the method set. The other four cases retain three methods.
 
+The current two-phase channel comparison uses the natural scalar no-flux PINO
+with the original Local AD and FEM PINOs. The convergence curves track one
+development channel, and the final distributions use 64 held-out channels.
+[Convergence](../assets/channel-natural64/channel-natural-convergence.pdf) ·
+[Final distributions](../assets/channel-natural64/channel-natural-distribution64.pdf) ·
+[Figure data and checkpoints](../assets/channel-natural64/comparison-figures.json).
+
 Use [`PLOTTING_GUIDELINES.md`](PLOTTING_GUIDELINES.md) for the approved visual
 style. The common entry point is
 [`scripts/render_pino_three_method.py`](../scripts/render_pino_three_method.py).
@@ -72,9 +79,7 @@ Preserve these qualifications in both README and website captions:
   a joint vector norm. The 64 final-test geometries are disjoint from the
   rolling training inputs, development monitor and historical three reserved
   geometries for all three methods. Each uses the same physical query points
-  and fine FEM trajectory across methods. The historical nonlocal long run used the same
-  GPU model but a different physical GPU UUID; do not describe its historical
-  wall time as a new same-device run.
+  and fine FEM trajectory across methods.
 
 ## Cold training wall-clock cost
 
@@ -91,14 +96,15 @@ launched post-training evaluations/audits/plots are outside this interval.
 | Electropolish | 10,000 | 15.63 min | 18.27 min | 15.44 min |
 | Melting 3D | 10,000 | 6.89 min | 10.37 min | 7.35 min |
 | Ceramic corrosion | 20,000 | 26.81 min | 28.47 min | 21.01 min |
-| Two-phase flow | 20,000 | approximately 9.18 h* | 10.16 h | 8.03 h |
+| Two-phase flow | 20,000 | 4.76 h (2 × RTX 6000D) | 10.16 h (1 × RTX PRO 6000) | 8.03 h (1 × RTX PRO 6000) |
 | Spinodal | 50,000 | 2.2464 h | Omitted after resource probes | 1.9035 h |
 
-*The historical Nonlocal channel interval is reconstructed from external UTC
-records (33,044.11 s), with approximately ten-second exit polling plus monitor
-work and a timestamp immediately after process creation. It is approximate,
-not a strict sub-second pre-spawn timer, and uses a different physical GPU from
-the current AD/FEM controls. Ceramic's three controls share an older physical
+The natural scalar no-flux channel result uses two GPUs. The archived
+explicit-Neumann nonlocal run took approximately 9.18 h on a single RTX PRO 6000,
+with its external timestamps resolved to about ten seconds. The AD and FEM PINOs
+were timed on another physical RTX PRO 6000. [Natural run and hardware record](../artifacts/channel_natural_neumann20k.json).
+
+Ceramic's three controls share an older physical
 RTX PRO 6000; Electropolish/Melting and current channel AD/FEM use the current
 RTX PRO 6000. Same model name alone does not establish same-card timing.
 The other table values use recorded pre-launch/post-exit parent timers.
@@ -198,9 +204,24 @@ not be run as a completed comparison before its report exists and passes.
 | `electropolish` | `/root/autodl-tmp/tf-logs/electro-threeway-20261114-03/comparison.json` |
 | `melting` | `/root/autodl-tmp/tf-logs/melting-threeway-20261114-04/comparison.json` |
 | `spinodal` | `/root/autodl-tmp/tf-logs/spinodal-nonlocal-fem-20261115-01/final.json` |
-| `channel` | `/root/autodl-tmp/tf-logs/channel-sampled-ad-20261114-03/comparison.json` |
+| `channel` (historical explicit-Neumann comparison) | `/root/autodl-tmp/tf-logs/channel-sampled-ad-20261114-03/comparison.json` |
 
-For the current 64-channel final distribution, the CPU evaluator replays the
+To redraw the current natural scalar no-flux channel figures from the archived
+training logs and final evaluation on the study server, run
+
+```bash
+PYTHONPATH=.:src:/tmp/pino-pdf-audit OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+  .venv/bin/python -m scripts.render_channel_natural_comparisons \
+  --output /tmp/channel-natural-comparison-figures
+```
+
+The renderer writes the 41 development evaluations and the 64-channel final
+errors for all three methods, together with their figures and the five-case
+phase distribution. The CSV files contain relative error ratios.
+[Development observations](../assets/channel-natural64/channel-natural-convergence.csv) ·
+[Held-out errors](../assets/channel-natural64/channel-natural-distribution64.csv).
+
+For the historical explicit-Neumann 64-channel comparison, the CPU evaluator replays the
 three final checkpoints at the common query points. The renderer reads the
 resulting per-geometry field errors and exports a paired CSV and PDF/PNG.
 Both commands run from the repository root, with the original model/reference

@@ -12,28 +12,28 @@ reference phase on the same evaluation points and times.
 | [Ice melting](../pino-main/icemelting3d.pdf) | 52 / 33 / 56 | [64 solid volume fraction histories](icemelting3d-solid-fraction.pdf) · [data](icemelting3d-solid-fraction.csv) | Time-refined native nonlocal solver |
 | [Electropolish](../pino-main/electropolish2d.pdf) | 30 / 5 / 56 | [64 roughness and recession histories](electropolish2d-interface-evolution.pdf) · [data](electropolish2d-interface-evolution.csv) | Independent local finite differences (FD101) |
 | [Confined Spinodal](spinodal-evolution.pdf) | 2000060 / 2000031 / 2000055 | [Terminal phase fields for 24 of 64 geometries, evenly spaced in draw-ID order](spinodal-terminal24.pdf) · [IDs](spinodal-terminal24.csv) | Independent local FEM |
-| [Two-phase channel flow](channel-ranked64.pdf) | 05 / 39 / 04 | [Mid-channel PINO fields with FEM interfaces for the first 24 of 64 channels](channel-midpass24-fem-overlay.pdf) · [sample data](channel-midpass24-fem-overlay.csv) | Independent local mixed FEM on 64 held-out geometries |
+| [Two-phase channel flow](../channel-natural64/channel-natural-ranked64.pdf) | 13 / 62 / 54 | [Mid-channel PINO fields with FEM interfaces for the first 24 of 64 channels](../channel-natural64/channel-natural-midpass24.pdf) · [sample data](../channel-natural64/channel-natural-fields.json) | Independent local mixed FEM on 64 held-out geometries |
 | [Ceramic-particle corrosion](ceramic-evolution.pdf) | 50 / 40 / 30 | [Terminal fronts for 24 of 64 geometries, six per particle-spacing group](../ceramic-full64/ceramic_fronts24.pdf) · [IDs](../ceramic-full64/front_selection.csv) | Independent local FEM |
 
-![Overall distribution of full-trajectory phase error](phase-error-violins.png)
+![Overall distribution of full-trajectory phase error](../channel-natural64/phase-error-violins.png)
 
 Each violin summarizes 64 held-out geometries. Each density is estimated in
 log10(error) with Scott bandwidth and three-bandwidth tails. Solid lines
 give the sample medians and dashed lines give the quartiles. In the combined
-CSV, the channel rows use the original draw ID as `sample_id`. The full ranking and the
-24-panel companion CSVs pair each figure label (`sample_number`) with its `draw_id`.
-[Editable PDF](phase-error-violins.pdf) · [320 individual errors with case and sample ID](phase-error-violins.csv) ·
-[Quartiles and smoothing parameters](phase-error-violins.json).
+CSV, the channel rows use the original draw ID as `sample_id`. The channel ranking
+CSV pairs each figure label (`sample_number`) with its `draw_id`.
+[Editable PDF](../channel-natural64/phase-error-violins.pdf) · [320 individual errors with case and sample ID](../channel-natural64/phase-error-violins.csv) ·
+[Quartiles and smoothing parameters](../channel-natural64/phase-error-violins.json).
 
 ## Reading the pairs
 
 - **Ice melting and Electropolish.** Both show 0, 1.25, 2.5, 3.75 and 5 s. Melting ranks the full 3D volume on five evaluation times. Electropolish ranks all 21 evaluation times. Their test IDs span 2–65 and 0–63 respectively. [Melting checkpoint and checks](icemelting3d-phase-errors.json) · [Electropolish checkpoint and checks](electropolish2d-phase-errors.json).
 - **Physical trajectory comparisons.** Melting counts positive-phase nodes on the same 128³ full-volume grid in the PINO and native direct solution at all five evaluation times. Electropolish follows all 64 phase-0.5 interfaces on the 101-point lateral grid across 21 times. RMS height around the mean measures interface roughness, while mean recession measures material removal. [Melting settings](icemelting3d-solid-fraction.json) · [Electropolish settings](electropolish2d-interface-evolution.json).
 - **Spinodal.** All plots use the rolling 34k checkpoint evaluated on 64 geometries held out from training and checkpoint selection. The five times are 0, 0.75, 1.5, 2.25 and 3. The 24 panels use equally spaced ordinal positions across the sorted test IDs and show the terminal predicted centroid phase on the true triangles with the same ±0.9 scale. [FEM and checkpoint provenance](../../artifacts/spinodal_online_publication.json).
-- **Channel.** The main figure ranks all 64 full trajectories at 3,840 points and 13 times, with five frames shown at 0, 1.5, 3, 4.5 and 6. Samples 01–64 correspond to draw IDs 3–66. The passage gallery shows the first 24 in draw order, using the frozen PINO phase and the independent fine FEM zero-phase contour for each geometry. The common time \(t=4\) was selected using the earlier three FEM controls. The full 64-case mean error at that time is 2.2252%, and the 24 pictured cases average 2.2281%. [Checkpoint and ranks](channel-ranked64.json) · [All 64 full-trajectory and frame errors](channel-ranked64.csv) · [Overlay sources](channel-midpass24-fem-overlay.json) · [Contour verification](channel-midpass24-fem-overlay-validation.json) · [Original three centroid trajectories](channel-centroids.csv).
+- **Channel.** The natural scalar no-flux model is ranked on all 64 trajectories at 3,840 points and 13 times. Five frames are shown at 0, 1.5, 3, 4.5 and 6. Samples 01–64 correspond to draw IDs 3–66. The passage gallery shows the first 24 in draw order with the independent fine FEM zero-phase contours. The three original FEM controls determined the common display time \(t=4\). Mean phase error at this time is 2.1598% across all 64 channels and 2.1505% on the 24 shown. [Checkpoint, ranks and contour checks](../channel-natural64/channel-natural-fields.json) · [All trajectory and frame errors](../channel-natural64/channel-natural-ranked64.csv).
 - **Ceramic.** The main figure uses the Nonlocal PINO from the three-method 20k FEM comparison. It shows 0, 70, 175, 280 and 350 s. Ranking uses all 11 saved times. The companion overlays its final front with the FEM front for six samples in each of four particle-spacing groups. Selection uses geometry alone, before inspecting errors. [Checkpoint and rank receipt](ceramic-evolution.json) · [Full 64-case report](../ceramic-full64/README.md).
 
-The three-method comparison uses the same 64 channels to score the final Nonlocal, Local AD and FEM PINOs on phase, velocity, pressure and chemical potential. [Four-field distributions](../pino-studies/channel_nsch2d_three_method_distribution64.pdf) · [Paired scores by geometry (CSV)](../pino-studies/channel_nsch2d_three_method_distribution64.csv) · [Independent verification](../../artifacts/channel_three_method64_validation.json).
+The three-method convergence figure follows the natural scalar no-flux, Local AD and FEM PINOs on one development channel at 41 evaluations. The final distributions give the phase, velocity, pressure and chemical-potential errors against independent FEM on the same 64 held-out channels. [Convergence](../channel-natural64/channel-natural-convergence.pdf) · [Four-field distributions](../channel-natural64/channel-natural-distribution64.pdf) · [Paired scores by geometry](../channel-natural64/channel-natural-distribution64.csv).
 
 ## Channel reference cost
 
@@ -50,13 +50,18 @@ The first 24 geometries required 72 solves in **58.0 minutes**. The extension
 reused these references and added 120 solves for the remaining 40 geometries
 in **74.5 minutes**, both batches using 16 CPU workers. The largest phase
 differences across all 64 geometries, saved frames and both query sets were
-0.7400% for mesh refinement and 1.4127% for time refinement. The frozen PINO
+0.7400% for mesh refinement and 1.4127% for time refinement. The historical explicit-Neumann PINO
 averages 1.7016% full-trajectory error on the original 24 and 1.7267% on the
 additional 40. On all 64, the mean is 1.7173% and the median is 1.6175%.
 [Original 24-case scores](channel-ranked24.csv) · [Full 64-case scores](channel-ranked64.csv).
 
 ## Reproduction
 
+To regenerate the current natural scalar no-flux comparisons, use the
+[comparison guide](../../docs/PINO_COMPARISON_FIGURES.md#reproduction).
+The [field figure record](../channel-natural64/channel-natural-fields.json) gives the gallery command and its inputs.
+
+The following commands reproduce the historical explicit-Neumann channel figures.
 Run from the repository root. The violin plot can be redrawn from the five
 checked-in error tables on CPU. The main channel figure and the contour
 checks use the archived PINO and FEM fields on the study server. These

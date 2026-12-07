@@ -56,6 +56,9 @@ def validate_config(c):
         from examples.channel_nsch2d.fem_weak import validate
         validate(c)
     integral=c.nl.method=='integral_moment'
+    if 'phase_diffusion' in c:
+        from examples.channel_nsch2d.regional_diffusion import validate as validate_diffusion
+        validate_diffusion(c)
     if integral:
         from examples.channel_nsch2d.integral_operators import validate_integral
         validate_integral(c)

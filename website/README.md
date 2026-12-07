@@ -56,17 +56,9 @@ are self-contained. Repository source links require access to the repository.
   synchronized with the example README. Historical comparison figures retain
   their own checkpoint, cohort, norm and timing labels.
 
-The channel chapter ranks the frozen model on 64 FEM-paired held-out geometries
-and shows mid-passage fields for the original 24. The overview and channel
-chapter share the five-case distribution with 64 observations per case.
-The [channel audit](../assets/pino-case-coverage/channel-heldout64-validation.json)
-identifies the verified FEM cohort and phase trajectory scores. The
-[64-channel three-method evaluation](../artifacts/channel_three_method64.json)
-scores all four predicted fields against those FEM references. Its
-[independent verification](../artifacts/channel_three_method64_validation.json)
-covers the per-geometry scores and published figure. The
-[historical checkpoint comparison](../artifacts/channel_fem_comparison_publication.json)
-uses the three original reserved channels (IDs 0–2).
+The two-phase chapter features the natural scalar no-flux model on 64 held-out channels. It ranks phase trajectories, shows the first 24 channels at mid-passage and compares all four fields with the explicit-Neumann control, local AD PINO and FEM PINO. The [paired training record](../artifacts/channel_natural_neumann20k.json) and [original reference audit](../assets/pino-case-coverage/channel-heldout64-validation.json) identify the checkpoint and common FEM cohort. The archived [three-method evaluation](../artifacts/channel_three_method64.json) supplies the explicit-Neumann, AD and FEM PINO control scores.
+
+The website builder checks the field and comparison manifests in [channel-natural64](../assets/channel-natural64/), the 64 phase rankings, the paired field scores and the five-case distribution before copying the figures. The [field renderer](../scripts/render_channel_natural_fields.py) reads the archived predictions and FEM fields. The [comparison renderer](../scripts/render_channel_natural_comparisons.py) combines the matched development traces and held-out scores. Both run without retraining.
 
 The ceramic chapter also shares the selected temporal-control convergence and
 distribution PDF/PNG pairs with its README. The temporal manifest validates

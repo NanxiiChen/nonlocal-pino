@@ -14350,3 +14350,15 @@ figures. Keep the original draw identifiers in the measurement tables so each
 sample can be traced to its FEM files. The sequential labels give readers a
 stable lookup across figures without shuffling or drawing new geometries.
 Relation: channel-figure-sample-numbers.
+
+## 2026-12-07 — Test natural scalar diffusion in the open two-phase channel
+
+Keep the cold 20k rolling geometry/time stream and the existing momentum, inlet, advective transport and traction formulations. Replace the scalar Neumann penalties by a symmetric positive nonlocal exchange restricted to the fluid, use a prescribed inlet reservoir, and apply the scalar PDE to the free wall and outlet nodes. A globally closed graph would also close the prescribed inlet. Deleting penalties from the old moment-corrected strong derivatives would leave the wall unconstrained. Shard the geometry batch across two GPUs and combine its gradient before the single SOAP update. Match the previous development FEM evaluations at every 500 steps and compare final checkpoints on the frozen 64-case cohort. [Experiment](tasks/archive/channel-natural-neumann-dual.md).
+
+## 2026-12-07 — Retain the explicit Neumann channel model as the coupled-field reference
+
+Keep the new natural scalar closure available as an opt-in physics control. Its 64-case mean phase error is 1.6717% versus 1.7173% for the explicit baseline. All 64 velocity errors and 55 of the 64 pressure errors increased. The free-node diffusion budget closes to roundoff, and the independent continuous-field wall-flux RMS on the development geometry is 9.50 times the explicit value. These observations support retaining the published baseline for coupled accuracy. [Paired evaluation and boundary diagnostics](tasks/archive/channel-natural-neumann-dual.md).
+
+## 2026-12-07 — Feature natural scalar no-flux in the two-phase report
+
+Use the natural-closure checkpoint for the website's channel results, galleries and cross-case summaries. It shows how the same visible-pair treatment of insulating scalar boundaries works in a channel with an open outlet. Keep the explicit-Neumann checkpoint as the paired coupled-field accuracy control, and report the velocity, pressure and classical wall-flux tradeoffs alongside phase accuracy. The report selects the natural recipe by its named configuration. [Paired training study](tasks/archive/channel-natural-neumann-dual.md).

@@ -48,8 +48,11 @@ def cohort_data(channel64=CHANNEL_SCORES):
 
 
 def render(output, channel64=CHANNEL_SCORES):
+    render_cohorts(output, cohort_data(channel64))
+
+
+def render_cohorts(output, cohorts):
     output.mkdir(parents=True, exist_ok=True)
-    cohorts = cohort_data(channel64)
     base = output / "phase-error-violins"
     observations = []
     statistics = []

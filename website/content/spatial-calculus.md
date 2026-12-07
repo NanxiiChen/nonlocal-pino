@@ -1,4 +1,4 @@
-For the regional diffusion cases, the loss evaluates a precomputed finite-horizon operator on predicted nodal fields. The channel uses a separate moment-corrected family for first and second spatial derivatives.
+The loss evaluates a precomputed finite-horizon operator on predicted nodal fields. In the two-phase channel, a regional graph handles diffusion of the Cahn–Hilliard scalars. Moment-corrected stencils handle phase advection, momentum and outlet traction.
 
 ## Interior consistency
 
@@ -115,4 +115,4 @@ $$
 
 The closed-form correction is \(W B(B^\mathsf T W B)^{-1}(b-B^\mathsf T a_0)\). The code evaluates it by weighted QR and checks polynomial reproduction. Neighbor-minus-target differences cancel constants. The procedure builds derivative rows at interior and boundary targets for both gradient components and the **positive** Laplacian \(\Delta\).
 
-The corrected rows need not be symmetric pairs. The channel prescribes wall and outlet residuals explicitly. AD is still used for the curl of its streamfunction, time JVP and parameter backpropagation. See the [stencil implementation](https://github.com/NanxiiChen/nonlocal-pino/blob/main/examples/channel_nsch2d/integral_operators.py) and the [channel case](two-phase-flow.html).
+The corrected rows can have asymmetric coefficients. The channel therefore uses the symmetric regional operator for the two scalar Laplacians. Fluid pairs exchange equal and opposite amounts, including next to solid walls. At the outlet, diffusion has zero exterior exchange and advection carries phase out of the domain. A prescribed inlet collar supplies the scalar data. The velocity lift enforces no-slip, and an explicit residual enforces outlet traction. The channel study reports both the discrete diffusion budget and a separate measurement of the continuous field's wall-normal derivative. [Boundary comparison](two-phase-flow.html#scalar-boundary-comparison).

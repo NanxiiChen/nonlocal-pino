@@ -63,13 +63,22 @@ def train(c):
         forbidden=np.concatenate((forbidden,reserved_amplitudes(c)))
     convert=lambda d:{k:jnp.asarray(v,dtype=v.dtype if np.issubdtype(v.dtype,np.integer) else dtype)
                        for k,v in d.items()}
-    bank,operator_reports=build_bank(c);actual_bank=bank;bank=convert(bank)
+    actual_bank,operator_reports=build_bank(c)
     evaldata,_=geometry_data(reference['amplitudes'],c);evaldata=convert(evaldata)
     evalpoints=jnp.asarray(reference['points'],dtype=dtype)
     evaltimes=jnp.asarray(reference['time'],dtype=dtype)
     model_key,data_key=jax.random.split(jax.random.PRNGKey(c.train.seed))
     net=load_initialized_model(build_network(c,model_key),initialization);optimizer=make_optimizer(c)
     net,state,start_step=restore_state(net,optimizer,continuation);loss=make_loss_fn(c)
+    parallel=None
+    if 'parallel' in c.train:
+        from examples.channel_nsch2d.parallel import GeometryParallel
+        parallel=GeometryParallel(c,net,optimizer,loss)
+    if parallel is None:
+        bank=convert(actual_bank)
+    else:
+        bank={k:jax.device_put(v.astype(v.dtype if np.issubdtype(v.dtype,np.integer)
+            else dtype,copy=False),parallel.replicated) for k,v in actual_bank.items()}
     adaptive='balance' in c
     staggered='stagger' in c
     causal='causal' in c
@@ -199,13 +208,22 @@ def train(c):
         sampled_draw_ids=np.empty((updates,c.operator.condition_batch),dtype=np.int64)
         from examples.channel_nsch2d.geometry import parameter_count
         sampled_amplitudes=np.empty((updates,c.operator.condition_batch,parameter_count(c)),dtype=dtype)
-        replace=jax.jit(replace_slots,donate_argnums=(0,))
+        if parallel is None:
+            replace=jax.jit(replace_slots,donate_argnums=(0,))
+        else:
+            layout=parallel.replicated
+            replace=jax.jit(replace_slots,in_shardings=(layout,layout,layout),
+                            out_shardings=layout,donate_argnums=(0,))
     if discrete:sampled_intervals=np.empty((updates,c.sample.Nt),dtype=np.int32)
     timings=[];start=time.perf_counter();prediction=None
     stage_counts=dict(phase=0,flow=0,joint=0)
     def assess(completed):
         nonlocal prediction
-        prediction=np.asarray(evaluate(net),dtype=np.float64)
+        evaluation_model=net
+        if parallel is not None and completed>start_step:
+            evaluation_model=jax.tree.map(lambda x:x.addressable_shards[0].data
+                if eqx.is_array(x) else x,net)
+        prediction=np.asarray(evaluate(evaluation_model),dtype=np.float64)
         if not np.isfinite(prediction).all():raise FloatingPointError('Nonfinite physical prediction')
         target=reference['fields']
         relative=lambda a,b:float(np.linalg.norm(a-b)/np.linalg.norm(b))
@@ -218,7 +236,7 @@ def train(c):
             phi_range=[float(prediction[...,0].min()),float(prediction[...,0].max())],
             reference=str(gate['reference']),scope='One local-FEM geometry; not a generalization estimate')
         if 'phase_coordinate' in c:
-            jacobian=np.asarray(evaluate_jacobian(net))
+            jacobian=np.asarray(evaluate_jacobian(evaluation_model))
             if not np.isfinite(jacobian).all():raise FloatingPointError('Nonfinite phase output Jacobian')
             metrics['phase_map']=dict(amplitude=c.phase_coordinate.amplitude,
                 **jacobian_diagnostics(jacobian,c.phase_coordinate.amplitude),
@@ -228,6 +246,9 @@ def train(c):
         print(json.dumps(metrics,allow_nan=False),flush=True)
         return metrics
     metrics=assess(start_step)
+    if parallel is not None:
+        net=eqx.combine(jax.device_put(eqx.filter(net,eqx.is_array),parallel.replicated),parallel.static)
+        state=jax.device_put(state,parallel.replicated)
     if 'phase_coordinate' in c:
         np.savez_compressed(run/'prediction_initial.npz',fields=prediction)
     producer=(RollingGeometryPool(c,run,forbidden) if online else nullcontext(None))
@@ -238,7 +259,11 @@ def train(c):
                 replacement=pool.before_step(i)
                 if replacement is not None:
                     slots,values=replacement
-                    bank=replace(bank,jnp.asarray(slots),convert(values))
+                    if parallel is None:
+                        bank=replace(bank,jnp.asarray(slots),convert(values))
+                    else:
+                        bank=replace(bank,jax.device_put(slots,parallel.replicated),
+                            jax.device_put(values,parallel.replicated))
                     actual_amplitudes[slots]=values['amplitudes']
                     if compact:spatial.install(slots,values,pool.draw_ids[slots],i)
             ki=jax.random.fold_in(data_key,i);kg,kt=jax.random.split(ki)
@@ -264,6 +289,9 @@ def train(c):
                 raw,choices,cores,counts=spatial.take(sampled[offset],i)
                 pool_ids[offset],core_ids[offset],halo_counts[offset]=choices,cores,counts
                 batch=convert(raw)
+            elif parallel is not None:
+                batch=parallel.take(bank,jax.device_put(sampled[offset],parallel.partitioned))
+                times=jax.device_put(times,parallel.replicated)
             else:
                 batch=jax.tree.map(lambda a:a[ids],bank)
             if ad_sampled:
@@ -281,14 +309,20 @@ def train(c):
                 epsilon_used=epsilon
                 net,state,total,parts,causal_aux,finite=causal_step(net,state,batch,times,epsilon)
                 if not bool(finite):raise FloatingPointError(f'Nonfinite causal gradient or diagnostics at update{i+1}')
+            elif parallel is not None:
+                net,state,total,parts=parallel.step(net,state,batch,times)
             else:
                 net,state,total,parts,adaptive_weights,norms=step(net,state,batch,times,
                     adaptive_weights,jnp.asarray(refresh),jnp.asarray(active,dtype=dtype))
-            if resource_study:
+            if resource_study or parallel is not None:
                 jax.block_until_ready((net,state,total))
             else:
                 total.block_until_ready()
             timings.append(time.perf_counter()-begin)
+            if parallel is not None and (offset in (0,4,9) or (i+1)%c.log.eval_every==0):
+                record=dict(step=i+1,update_seconds=timings[-1],devices=parallel.memory())
+                with (run/'parallel_memory.jsonl').open('a') as output:
+                    output.write(json.dumps(record,allow_nan=False)+'\n')
             if resource_study and offset==24:
                 leaves=[a for a in jax.tree.leaves((net,state)) if eqx.is_inexact_array(a)]
                 if not all(np.isfinite(a).all() for a in leaves):
@@ -371,6 +405,11 @@ def train(c):
     memory=jax.devices()[0].memory_stats()
     if memory is not None:summary['device_memory_bytes']=memory
     summary['device']=dict(kind=jax.devices()[0].device_kind,platform=jax.default_backend(),jax_version=jax.__version__)
+    if parallel is not None:
+        summary['parallel']=dict(**c.train.parallel.to_dict(),device_memory=parallel.memory(),
+            local_geometry_batch=c.operator.condition_batch//len(parallel.devices),
+            global_geometry_batch=c.operator.condition_batch,global_time_samples=c.sample.Nt,
+            gradient_reduction='mean over geometries before clipping and one optimizer update')
     if adaptive:summary['balance']=dict(groups=group_names(c),final_weights=np.asarray(adaptive_weights).tolist())
     if adaptive and 'grouping' in c.balance:
         summary['balance'].update(settings=c.balance.to_dict(),
@@ -419,6 +458,17 @@ def train(c):
                 '; unchanged AD streamfunction physical velocity/constraints; SBP loss quadrature only')
         else:
             summary['method']+='; phase advection from mapped conservative SBP curl fluxes, SBP loss quadrature'
+    if 'phase_diffusion' in c:
+        summary['phase_diffusion']=dict(**c.phase_diffusion.to_dict(),
+            scalar_wall_penalties=0,scalar_outlet_penalties=0)
+        summary['chemical_scaling']=dict(output_amplitude=c.loss.chemical_scale,
+            residual_normalizer=c.loss.chemical_residual_scale)
+        summary['loss_parts']=list(part_names(c))
+        summary['method']=('Symmetric regional radial kernel for phase and chemical-potential '
+            'diffusion; natural zero exchange through walls and outlet; hard inlet scalars; '
+            'moment-corrected integral momentum and phase-advection derivatives; '
+            'streamfunction velocity, continuous time JVP and explicit outlet traction')
+        summary['note']='Closed-pair exchange identity applies to scalar diffusion; the channel has an open advective outlet.'
     if 'stress_formulation' in c:
         summary['stress_formulation']=c.stress_formulation.to_dict()
         summary['method']='Mixed Cauchy stress with spatial AD stress gradients; streamfunction AD velocity/Hessian; '+time_method+'; GMLS phi/mu Laplacians'

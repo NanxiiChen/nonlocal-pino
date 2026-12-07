@@ -106,7 +106,7 @@ recipe comparison rather than an isolated rolling-sampling experiment.
   <figcaption><strong>Companion figure.</strong> Predicted phase at physical time 3 in 24 of the 64 test geometries. The panels follow 24 evenly spaced positions in sorted draw-ID order, rounded to the nearest index and including both endpoints. The selection uses geometry IDs alone. All panels share the main figure's ±0.9 phase scale. The white cutouts mark the holes. <a href="assets/case-coverage/spinodal-terminal24.pdf">Editable PDF</a> · <a href="assets/case-coverage/spinodal-terminal24.csv">24 panel IDs and source fields (CSV)</a>.</figcaption>
 </figure>
 
-[Phase-error distributions across cases (PDF)](assets/case-coverage/phase-error-violins.pdf) ·
+[Phase-error distributions across cases (PDF)](assets/channel-natural64/phase-error-violins.pdf) ·
 [All 64 Spinodal IDs, ranks and FEM errors (CSV)](assets/case-coverage/spinodal-errors.csv).
 
 All 64 local references use the independent mixed-P2, BE-started BDF2 solver.

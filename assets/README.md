@@ -94,12 +94,9 @@ raw/LOWESS curves with whole-trajectory bootstrap intervals. README and website
 use identical files. [Direct inputs, metrics and rendering command](../artifacts/ceramic_component_comparison_figures.json)
 distinguish the two cohorts/weightings; full arrays and alternate renders stay external.
 
-The [64-channel final three-method distributions](pino-studies/channel_nsch2d_three_method_distribution64.pdf)
-pair each frozen 20k PINO with the same independent FEM trajectories.
-The [CSV](pino-studies/channel_nsch2d_three_method_distribution64.csv) contains
-one row per geometry and model, with four full-trajectory field metrics.
-[Evaluation](../artifacts/channel_three_method64.json) ·
-[Independent verification](../artifacts/channel_three_method64_validation.json).
+The featured channel figures compare the natural scalar no-flux Nonlocal PINO, Local AD PINO and FEM PINO. The convergence figure shows their errors on one development geometry every 500 updates. The final distributions show each model's errors against independent FEM on the same 64 held-out channels. [Convergence](channel-natural64/channel-natural-convergence.pdf) · [64-channel distributions](channel-natural64/channel-natural-distribution64.pdf) · [Per-geometry scores](channel-natural64/channel-natural-distribution64.csv) · [Figure sources](channel-natural64/comparison-figures.json).
+
+The earlier explicit-Neumann comparison has its own [64-channel distributions](pino-studies/channel_nsch2d_three_method_distribution64.pdf), [evaluation](../artifacts/channel_three_method64.json) and [independent verification](../artifacts/channel_three_method64_validation.json).
 
 The original three-method comparisons, including the historical channel
 distribution on IDs 0–2, use

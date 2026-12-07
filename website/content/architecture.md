@@ -68,8 +68,8 @@ neighbors those points require.
 
 Nonlocal stencils evaluate spatial derivatives of the predicted fields.
 Time derivatives use a JVP through the physical output map. For the channel,
-moment-corrected stencils evaluate spatial gradients and an AD curl recovers
-velocity from the predicted streamfunction. The physics loss is differentiated
+the regional graph evaluates scalar diffusion, moment-corrected stencils evaluate
+spatial gradients and an AD curl recovers velocity from the predicted streamfunction. The physics loss is differentiated
 with respect to the network parameters.
 
 Each case selects its residual scaling, loss weights and optimizer. The
