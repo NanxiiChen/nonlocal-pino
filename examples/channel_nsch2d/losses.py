@@ -17,6 +17,8 @@ def part_names(c):
         from examples.channel_nsch2d.fem_weak import PARTS as fem_parts
         return fem_parts
     names=tuple(p for p in PARTS if p!='continuity') if 'velocity' in c else PARTS
+    if 'phase_diffusion' in c:
+        names=tuple(p for p in names if p not in ('wall_phase','wall_mu','outlet_phase','outlet_mu'))
     if 'chemical_constraint'in c:names=tuple(p for p in names if p!='chemical')
     if 'stress_formulation' in c:names+=('stress_normal','stress_shear','boundary_stress_normal','boundary_stress_shear')
     return names
@@ -112,7 +114,14 @@ def _make_condition_loss(c,*,per_time):
             center = value
         if not local_ad:
             neighbor=value[:,data['neighbors'],:]-center[:,:,None,:]
-            lap=jnp.sum(data['laplacian'][None,:,:,None]*neighbor,axis=2)
+            if 'phase_diffusion' in c:
+                scalar=jnp.sum(data['scalar_laplacian'][None,:,:,None]*neighbor[...,:2],axis=2)
+                inflow=jnp.asarray([1.,0.],dtype=value.dtype)
+                scalar+=data['inlet_collar'][None,:,None]*(inflow-center[...,:2])
+                velocity=jnp.sum(data['laplacian'][None,:,:,None]*neighbor[...,2:4],axis=2)
+                lap=jnp.concatenate((scalar,velocity),axis=-1)
+            else:
+                lap=jnp.sum(data['laplacian'][None,:,:,None]*neighbor,axis=2)
         scales=jnp.array([l.phase_scale,chemical_scale,l.momentum_scale,l.momentum_scale,l.continuity_scale])
         phase_advection=ad_advection(value,dx,dy) if local_ad else None
         if 'phase_transport' in c:
@@ -158,7 +167,13 @@ def _make_condition_loss(c,*,per_time):
         count=1 if per_time else len(times)
         # Compact weights already encode the original quadrature normalization.
         normalization = count*len(weight) if sampled_ad else (count if compact else jnp.sum(weight)*count)
-        parts=jnp.sum(square*weight[None,:,None],axis=axes)/normalization
+        if 'phase_diffusion' in c:
+            scalar_weight=data['volumes']*(data['points'][:,0]>0)
+            scalar=jnp.sum(square[...,:2]*scalar_weight[None,:,None],axis=axes)/(count*jnp.sum(scalar_weight))
+            momentum=jnp.sum(square[...,2:]*weight[None,:,None],axis=axes)/normalization
+            parts=jnp.concatenate((scalar,momentum),axis=-1)
+        else:
+            parts=jnp.sum(square*weight[None,:,None],axis=axes)/normalization
         b=data['boundary'];point=b[:,:2];normal=b[:,2:4];kind=b[:,4]
         if 'derivatives' in c:
             bv=(boundary_value(net,encoded,point,times,data['amplitudes'])if projected else
@@ -168,18 +183,20 @@ def _make_condition_loss(c,*,per_time):
             bv,bx,by=spatial_field_jets(net,encoded,point,times,data['amplitudes'],c)
         else:
             bv,_,bx,by=field_jets(net,encoded,point,times,data['amplitudes'],c)
-        normal_derivative=bx*normal[None,:,0,None]+by*normal[None,:,1,None]
         if per_time:
             average=lambda quantity,mask:jnp.sum(quantity*mask[None,:]*data['boundary_weights'][None,:],axis=1)/jnp.sum(mask*data['boundary_weights'])
         else:
             average=lambda quantity,mask:jnp.sum(quantity*mask[None,:]*data['boundary_weights'][None,:])/(len(times)*jnp.sum(mask*data['boundary_weights']))
         wall=kind==0;outlet=kind==2
-        phase_wall=average((normal_derivative[...,0]/l.boundary_phi_scale)**2,wall)
-        mu_wall=average((normal_derivative[...,1]/l.boundary_mu_scale)**2,wall)
         # Hydrodynamic symmetric Newtonian stress, exterior reference pressure0.
         traction_x=-bv[...,4]+2*p.viscosity*bx[...,2]
         traction_y=p.viscosity*(by[...,2]+bx[...,3])
         traction=average((traction_x**2+traction_y**2)/l.traction_scale**2,outlet)
+        if 'phase_diffusion' in c:
+            return jnp.concatenate((parts,traction[...,None]),axis=-1)
+        normal_derivative=bx*normal[None,:,0,None]+by*normal[None,:,1,None]
+        phase_wall=average((normal_derivative[...,0]/l.boundary_phi_scale)**2,wall)
+        mu_wall=average((normal_derivative[...,1]/l.boundary_mu_scale)**2,wall)
         phase_out=average((normal_derivative[...,0]/l.boundary_phi_scale)**2,outlet)
         mu_out=average((normal_derivative[...,1]/l.boundary_mu_scale)**2,outlet)
         result=jnp.concatenate((parts,jnp.stack((phase_wall,mu_wall,traction,phase_out,mu_out),axis=-1)),axis=-1)

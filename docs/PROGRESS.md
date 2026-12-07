@@ -4,7 +4,9 @@
 
 **Active task:** None.
 
-The [completed physical-gallery study](tasks/archive/pino-physical-companions.md)
+The [two-phase website report](tasks/archive/channel-natural-website.md) and [README comparison figures](tasks/archive/channel-natural-comparison-links.md) feature the [natural scalar no-flux channel experiment](tasks/archive/channel-natural-neumann-dual.md), trained for 20,000 updates on two RTX 6000D GPUs in 4.76 hours. On 64 held-out FEM channels its mean phase error was 1.6717% (explicit control 1.7173%). Velocity error increased from 1.5754% to 1.8286% and pressure error from 7.5439% to 10.0961%. Use the named natural-flux training configuration to reproduce the featured result. [Results and provenance](../artifacts/channel_natural_neumann20k.json).
+
+The earlier [physical-gallery study](tasks/archive/pino-physical-companions.md)
 pairs all 24 held-out channel PINO fields with independently verified FEM
 interfaces at time 4. Mean relative phase error is 2.2281% at that frame and
 1.7016% over 13 frames. The 72 reference solves and checks took 58 minutes

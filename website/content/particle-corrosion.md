@@ -86,7 +86,7 @@ The objective uses absolute AC and CH residuals with unit prescales. Mouth phase
 
 <figure>
   <a href="assets/case-coverage/ceramic_fronts24.pdf"><img src="assets/case-coverage/ceramic_fronts24.png" width="2007" height="1157" alt="Predicted and FEM corrosion fronts at 350 s for 24 of 64 test geometries, six from each particle-spacing group."></a>
-  <figcaption>Terminal fronts at 350 s for 24 of the same 64 geometries. The solid and dash-dot lines show the Nonlocal PINO and independent FEM. Before reading prediction errors, we split the geometries into four groups of 16 by minimum particle surface gap, then selected ascending ID ranks 1, 4, 7, 10, 13 and 16 in each group. <a href="assets/case-coverage/ceramic_fronts24.pdf">Editable PDF</a> · <a href="assets/case-coverage/front_selection.csv">Selection table</a> · <a href="assets/case-coverage/phase-error-violins.pdf">Five-cohort phase violins</a> · <a href="assets/case-coverage/case_errors.csv">All 64 test IDs (CSV)</a>.</figcaption>
+  <figcaption>Terminal fronts at 350 s for 24 of the same 64 geometries. The solid and dash-dot lines show the Nonlocal PINO and independent FEM. Before reading prediction errors, we split the geometries into four groups of 16 by minimum particle surface gap, then selected ascending ID ranks 1, 4, 7, 10, 13 and 16 in each group. <a href="assets/case-coverage/ceramic_fronts24.pdf">Editable PDF</a> · <a href="assets/case-coverage/front_selection.csv">Selection table</a> · <a href="assets/channel-natural64/phase-error-violins.pdf">Five-cohort phase violins</a> · <a href="assets/case-coverage/case_errors.csv">All 64 test IDs (CSV)</a>.</figcaption>
 </figure>
 
 The [earlier field gallery](assets/particle_corrosion2d.pdf) retains the original field-model checkpoint.

@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import MarkdownIt from 'markdown-it';
 import { publishTimeDerivativeAssets } from './time-derivative-assets.mjs';
 import { publishSpinodalAssets } from './spinodal-publication.mjs';
+import { publishChannelNaturalAssets } from './channel-natural-publication.mjs';
 import { katex } from '@mdit/plugin-katex';
 
 const root = import.meta.dirname;
@@ -366,6 +367,7 @@ for (const [kind, source] of Object.entries({
   await writeFile(join(assets, source.split('/').at(-1)), data);
 }
 await writeFile(join(assets, methodAuditName), methodAuditData);
+await publishChannelNaturalAssets(root, assets);
 
 const threeMethod = JSON.parse(await readFile(join(root, '..', 'artifacts', 'pino_three_method_figures.json'), 'utf8'));
 const comparisonCases = {

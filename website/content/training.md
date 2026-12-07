@@ -20,11 +20,11 @@ Here \(P_\ell\) denotes a case-specific residual scaling or transform. Soft-data
 - **Core+halo.** Evaluate residuals on sampled core nodes and retain the full neighbors needed by those rows. Halo values support the stencil. Fixed padding preserves JIT shapes.
 - **Rolling spatial pools.** Electropolish starts from 32 complete core+halo sets and replaces them using one background CPU worker. Paired runs at two seeds improve phase and concentration errors at about 4–5% more warm step time on the measured RTX 4090. The selected Melting recipe also rolls 256-core sets and trains for 10,000 updates. Its endpoint pooled error is lower than the paired fixed control, while terminal error and late-window medians favor fixed in that run.
 - **Online inputs.** Fixed-domain cases draw fresh initial fields. Geometry cases roll a bounded pool of meshes, quadrature, known inputs and precomputed operators. Workers prepare these inputs independently of evolved reference fields.
-- **Time microbatches.** The selected channel averages the two 18-time gradient blocks at fixed parameters before its single optimizer update. It still trains one global-time operator.
+- **Channel batches.** Each update uses eight geometries and 36 times. The natural-flux run splits the geometries across two GPUs, evaluates all 36 times on each and combines the gradients for one optimizer update. The earlier single-GPU explicit-Neumann control used two blocks of 18 times.
 
 ## Balancing and preconditioning
 
-Electropolish and particle corrosion use **stopped inverse gradient-norm balancing**. A typical refresh forms weights proportional to the mean gradient norm divided by the term's clipped parameter-gradient norm, then smooths and caps them as configured. This keeps the weights outside the gradient of the weighted objective. Channel NS–CH uses fixed normalizers, with separate scales for a field output, its PDE row and its boundary residual.
+Electropolish and particle corrosion use **stopped inverse gradient-norm balancing**. A typical refresh forms weights proportional to the mean gradient norm divided by the term's clipped parameter-gradient norm, then smooths and caps them as configured. This keeps the weights outside the gradient of the weighted objective. Channel NS–CH uses fixed normalizers. Its regional scalar operator supplies wall closure directly, leaving four PDE terms and the outlet traction term in the loss.
 
 Melting optimizes a residual scaled by the Jacobian of \(\phi=\tanh u\). The stable edge formula avoids division by the numerically saturated value of \(1-\phi^2\). Spinodal instead applies a frozen stable-part resolvent to its eliminated phase equation. Their objectives emphasize different residual components and magnitudes, so compare physical residuals or field errors when comparing recipes.
 
@@ -79,19 +79,10 @@ launched post-training evaluations/audits/plots are outside this interval.
 | Electropolish | 10,000 | 15.63 min | 18.27 min | 15.44 min |
 | Melting 3D | 10,000 | 6.89 min | 10.37 min | 7.35 min |
 | Ceramic corrosion | 20,000 | 26.81 min | 28.47 min | 21.01 min |
-| Two-phase flow | 20,000 | approximately 9.18 h* | 10.16 h | 8.03 h |
+| Two-phase flow | 20,000 | 4.76 h (2 × RTX 6000D) | 10.16 h (1 × RTX PRO 6000) | 8.03 h (1 × RTX PRO 6000) |
 | Spinodal (historical graph) | 50,000 | 2.2464 h | Omitted after resource probes | 1.9035 h |
 
-*The historical Nonlocal channel interval is reconstructed from external UTC
-records (33,044.11 s), with approximately ten-second exit polling plus monitor
-work and a timestamp immediately after process creation. It is approximate,
-not a strict sub-second pre-spawn timer, and uses a different physical GPU from
-the current AD/FEM controls. Ceramic's three controls share an older physical
-RTX PRO 6000; Electropolish/Melting and current channel AD/FEM use the current
-RTX PRO 6000. Same model name alone does not establish same-card timing.
-The other table values use recorded pre-launch/post-exit parent timers.
-Both historical Spinodal controls used that same RTX PRO 6000. Different examples retain their
-declared monitoring cohorts; these totals include that evaluation workload.
+The channel's natural-flux run used two GPUs, so its elapsed time compares different hardware configurations. The previous explicit-Neumann control took approximately 9.18 h on one RTX PRO 6000, reconstructed from external timestamps with ten-second exit polling. The other table values use recorded pre-launch/post-exit parent timers. Ceramic's three controls share an earlier physical RTX PRO 6000. Electropolish, Melting, the channel AD and FEM PINOs, and the historical Spinodal controls used the same later RTX PRO 6000. Each total includes its declared monitoring workload. [Channel training and hardware record](assets/channel-natural64/channel_natural_neumann20k.json).
 
 The optimized time-JVP architecture comparisons measure complete cold wall time. Both ceramic architectures use adaptive causal weighting.
 

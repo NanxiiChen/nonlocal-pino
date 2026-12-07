@@ -50,7 +50,7 @@ velocity. The diagram shows prescribed setup inputs.
 
 ### Important strategies
 
-| Component | Selected operator recipe |
+| Component | Default training recipe (explicit scalar Neumann) |
 |---|---|
 | Condition / encoder | Boundary(x, y, nx, ny, type) and domain(x, y, phi0) point streams, with physical measures |
 | Network | Width192, 4 heads of48, 2 condition blocks, 3 temporal decoder layers, 64 spatial Fourier directions |
@@ -70,7 +70,11 @@ not by itself supply all physical BCs or exact mass/energy conservation.
 
 ### Representative results
 
-The frozen Nonlocal PINO was trained for 20,000 updates on rolling geometry inputs.
+The report features the natural scalar no-flux PINO. Its mean phase error against independent FEM is **1.6717%** over the full trajectory and **1.9463%** at the final time on 64 held-out channels. [Three-method convergence and held-out distributions](#three-method-accuracy-and-cost) · [Best, middle and worst phase trajectories](../../assets/channel-natural64/channel-natural-ranked64.pdf) · [Mid-passage fields on 24 channels](../../assets/channel-natural64/channel-natural-midpass24.pdf) · [Five-case phase distributions](../../assets/channel-natural64/phase-error-violins.pdf).
+
+#### Explicit-Neumann control on the same 64 channels
+
+The table and field plots below use the explicit-Neumann default, trained for 20,000 updates on rolling geometry inputs.
 `/root/autodl-tmp/tf-logs/channel_nsch2d/20261103-pro6000-integral-random-walls-online-width192-b8-time18-nt36-cold20k-lr1e5-04/model_final.eqx`.
 
 **Independent FEM evaluation on 64 unseen channels.** Sample numbers
@@ -114,7 +118,7 @@ across all 64**. The channel violin uses all 64 full-trajectory scores.
 [Panel measurements](../../assets/pino-case-coverage/channel-midpass24-fem-overlay.csv) ·
 [Contour sources](../../assets/pino-case-coverage/channel-midpass24-fem-overlay.json) ·
 [Contour verification](../../assets/pino-case-coverage/channel-midpass24-fem-overlay-validation.json) ·
-[Five-case error distributions](../../assets/pino-case-coverage/phase-error-violins.pdf) ·
+[Archived five-case distribution with the explicit-Neumann channel model](../../assets/pino-case-coverage/phase-error-violins.pdf) ·
 [Reproduction commands](../../assets/pino-case-coverage/README.md#reproduction).
 
 #### Historical benchmark on the development geometry and reserved IDs 0–2
@@ -205,33 +209,21 @@ XLA_PYTHON_CLIENT_MEM_FRACTION=0.97 python -m examples.channel_nsch2d.train \
 
 ### Three-method accuracy and cost
 
-The frozen Nonlocal, Local AD and FEM PINOs at 20,000 updates share one
-initialization and the same rolling training geometries. Their final test
-compares all four fields against independent mixed FEM solves on the same
-**64 held-out channels** (Samples 01–64, draw IDs 3–66).
+The Nonlocal series in both figures uses the [natural scalar no-flux configuration](configs/train_operator_natural_neumann_dual.py). Its graph enforces zero exterior diffusive exchange at walls and the outlet. The three PINOs share the initialization, rolling training geometries and 20,000-update budget. Their final test compares all four fields against an independent mixed FEM solve for each of the **64 held-out channels** (Samples 01–64, draw IDs 3–66).
 
-![Nonlocal, local AD and FEM PINO development convergence](../../assets/pino-studies/channel_nsch2d_three_method_convergence.png)
+![Natural-flux Nonlocal, local AD and FEM PINO errors through training on one development channel](../../assets/channel-natural64/channel-natural-convergence.png)
 
-All **41 actual evaluations**, every 500 updates including initialization, on
-one common **development geometry**. Thin solid traces show raw errors; thick
-solid traces show local-linear LOWESS in log10-error (span 0.22, nine nearest
-records, no robust reweighting). Shading is an **approximate pointwise 95%
-confidence interval for the fitted trend**, using 2,000 circular-block residual
-bootstrap replicates with blocks of four records. It assumes a smooth trend and
-approximately stationary short-memory log residuals; it does not cover smoothing
-bias, cross-seed variability or test-cohort uncertainty. The reference is the
-independently solved **FEM numerical solution**, distinct from **FEM PINO**.
-[Editable PDF](../../assets/pino-studies/channel_nsch2d_three_method_convergence.pdf).
+Each curve contains **41 evaluations on one development geometry**, from initialization to step 20,000 at intervals of 500 updates. Thin lines show raw errors against the independent FEM trajectory. Thick lines show local-linear LOWESS in log10-error (span 0.22, nine nearest records). Shading gives approximate pointwise 95% intervals for the fitted trend from 2,000 circular-block residual bootstrap replicates of length four. [Editable PDF](../../assets/channel-natural64/channel-natural-convergence.pdf) · [Per-checkpoint errors (CSV)](../../assets/channel-natural64/channel-natural-convergence.csv).
 
-![Paired distributions for all four fields and three PINOs on 64 held-out channels](../../assets/pino-studies/channel_nsch2d_three_method_distribution64.png)
+![Paired distributions of four field errors for natural-flux Nonlocal, local AD and FEM PINOs on 64 held-out channels](../../assets/channel-natural64/channel-natural-distribution64.png)
 
 Each violin contains 64 geometry-level errors for the final weights. Dashed
 lines mark the median and quartiles. Smoothed violin tails extend beyond the
 observed range. The log axis shows error ratios (0.01 = 1%).
-[Editable PDF](../../assets/pino-studies/channel_nsch2d_three_method_distribution64.pdf) ·
-[All 768 field errors (CSV)](../../assets/pino-studies/channel_nsch2d_three_method_distribution64.csv) ·
-[Evaluation record](../../artifacts/channel_three_method64.json) ·
-[Independent verification](../../artifacts/channel_three_method64_validation.json).
+[Editable PDF](../../assets/channel-natural64/channel-natural-distribution64.pdf) ·
+[All 768 field errors (CSV)](../../assets/channel-natural64/channel-natural-distribution64.csv) ·
+[Checkpoints and figure sources](../../assets/channel-natural64/comparison-figures.json) ·
+[Paired natural and explicit results](../../artifacts/channel_natural_neumann20k.json).
 
 All three networks predict their fields directly at the same 3,840 physical
 points. Each point has equal weight in the space-time relative L² norm. Phase
@@ -239,22 +231,24 @@ uses all 13 saved times. Velocity (both components in one norm), pressure and
 chemical potential use the 12 positive times. Table entries are arithmetic
 means of the 64 geometry-level errors.
 
-| Mean relative L² across 64 channels | Nonlocal PINO | Local AD PINO | FEM PINO |
+| Mean relative L² across 64 channels | Natural-flux Nonlocal PINO | Local AD PINO | FEM PINO |
 |---|---:|---:|---:|
-| Phase | 1.7173% | 2.1572% | 4.7792% |
-| Velocity | 1.5754% | 2.1531% | 4.5227% |
-| Pressure | 7.5439% | 12.6387% | 11.5487% |
-| Chemical potential | 16.3999% | 18.4433% | 45.8401% |
+| Phase | 1.6717% | 2.1572% | 4.7792% |
+| Velocity | 1.8286% | 2.1531% | 4.5227% |
+| Pressure | 10.0961% | 12.6387% | 11.5487% |
+| Chemical potential | 16.5849% | 18.4433% | 45.8401% |
 
-Nonlocal PINO has the lowest mean error in all four fields for this training seed.
-It has the lowest phase error on **53 of 64** channels and the lowest velocity
-error on **all 64**. Local AD has the lowest phase error on the other 11.
+The natural-flux PINO has the lowest mean error of the three methods in all four fields for this training seed. It gives the lowest phase error on **60 of 64** channels and the lowest velocity error on **all 64**. Local AD has the lowest phase error on the other four.
 
 The FEM chemical potential changes by a mean of 12.54% under time refinement (range 11.54–13.10%) and 2.43% under mesh refinement (2.21–2.68%). The time sensitivity is comparable to some model errors in this field, which limits how finely the chemical-potential scores can distinguish the models.
 
-[Historical three-method distribution on IDs 0–2](../../assets/pino-studies/channel_nsch2d_three_method_distribution.pdf).
+The natural-flux PINO took **4.76 h on two RTX 6000D GPUs**. Local AD and FEM PINO took **10.16 h** and **8.03 h**, each on one RTX PRO 6000. These elapsed times include the hardware difference. [Training records](../../assets/channel-natural64/comparison-figures.json).
 
-| Same-card warm resource probe | Nonlocal PINO | Local AD PINO | FEM PINO |
+#### Historical single-GPU resource comparison
+
+[Explicit-Neumann three-method scores on the same 64 channels](../../artifacts/channel_three_method64.json) · [Earlier three-method distribution on reserved IDs 0–2](../../assets/pino-studies/channel_nsch2d_three_method_distribution.pdf).
+
+| Same-card warm resource probe | Explicit-Neumann Nonlocal PINO | Local AD PINO | FEM PINO |
 |---|---:|---:|---:|
 | PDE queries per geometry | 15,633 | 2,048 sampled interior | 15,633 |
 | Time block / total times | 18 / 36 | 9 / 36 | 18 / 36 |
@@ -267,7 +261,7 @@ nonlocal and AD use the later paired probes. Parent timers from before process
 creation through exit give full cold20k times of 10.156 h for AD and 8.032 h for
 FEM, including imports, compilation, training evaluations, final writes and
 teardown. Warm inclusive medians are separately 1.7380 s and 1.4187 s.
-Historical Nonlocal has an approximate external interval of 9.179 h on another
+The explicit-Neumann run has an approximate external interval of 9.179 h on another
 physical GPU of the same model. Its UTC timer starts immediately after spawn
 and records exit through ten-second polling plus monitor work, so it is not a
 strict sub-second or same-device full-process comparison. The older 9.163 h
@@ -283,7 +277,7 @@ interpolated velocity is only approximately divergence-free (development
 quadrature RMS about 0.0043), although the neural AD-curl is divergence-free to
 roundoff. Thus the FEM comparison includes loss-norm, boundary and interpolation
 differences; it does not isolate a universal spatial-derivative advantage.
-The accepted nonlocal default remains unchanged.
+The no-argument training command selects the explicit-Neumann configuration.
 
 The [historical run and figure manifest](../../artifacts/pino_three_method_figures.json)
 records training histories, the original three-channel comparison and its CPU
@@ -296,7 +290,7 @@ for the earlier weak-residual control.
 `configs/train_operator_local_ad.py` selects an explicit, default-off comparison.
 It retains the same width192 network, physical output lifting, SOAP schedule,
 cold20k budget, B8/36 random times, rolling geometry draws, full15633 query nodes,
-physical loss quadrature and nine PDE/boundary terms as the nonlocal control.
+physical loss quadrature and nine PDE/boundary terms as the explicit-Neumann nonlocal control.
 All spatial PDE and boundary derivatives, including the Laplacians, use AD.
 Because velocity is an AD curl, its Laplacian differentiates the streamfunction
 three times. Time still uses JVP; conservative phase transport uses the exact
@@ -328,6 +322,60 @@ and is not the local-AD control reported here. See the
 the measured resource checks, final audit and run paths. The completed sampled
 AD result appears above; the cancelled full-query attempt is not an accuracy arm.
 
+### Experimental natural scalar flux on the random-wall channel
+
+Selecting `phase_diffusion.kind = symmetric_regional_neumann` in the integral
+time-JVP recipe applies the same regional Laplacian to both CH scalars. For a
+scalar \(f\) at physical node \(i\), with mapped trapezoidal area \(V_i\),
+
+$$
+L f_i=\sum_{j\,\mathrm{visible}} V_j K(r_{ij})(f_j-f_i)
+      + a_i(f_{\rm in}-f_i),\qquad
+K(r)=\frac{120}{\pi\delta^4}(1-r/\delta)_+^2 .
+$$
+
+The radial second moment in each coordinate is two. The coefficient
+\(a_i\) sums interactions with the straight exterior inlet collar of width
+\(\delta\), with prescribed values \(\phi_{\rm in}=1\) and \(\mu_{\rm in}=0\).
+The interior quadrature and exterior collar each carry half of the inlet
+node's area. A physical edge contributes equal and opposite exchanges to the
+two volume balances. The implementation checks chord visibility against the
+continuous spline walls. The graph has zero exterior conductance at the side
+walls and outlet. The phase and chemical residuals include every free wall
+and outlet control volume. Inlet nodes retain their prescribed values.
+The scalar graph's volume-integrated diffusive rate on free nodes therefore
+equals the exchange with the prescribed inlet nodes and collar. Phase
+advection continues through the outlet. The integral divergence used for
+advection has no exact discrete global flux identity.
+
+The five fitted residuals are phase transport, chemical potential, both
+momentum components and outlet traction. Velocity, the momentum stencils and
+the traction condition follow the published control. The discrete zero
+exterior exchange can be audited separately from a classical pointwise
+normal derivative evaluated on the fitted neural field.
+
+The natural-closure training finished 20,000 cold updates on two RTX 6000D
+GPUs in 4.76 hours. Both runs started with identical network and SOAP states
+and used identical rolling geometries and time samples. Each mean below gives
+equal weight to the 64 held-out channels evaluated against independent FEM.
+
+| Space-time field error | Published explicit Neumann | Natural scalar closure | Cases improved |
+|---|---:|---:|---:|
+| Phase | 1.7173% | 1.6717% | 35/64 |
+| Joint velocity | 1.5754% | 1.8286% | 0/64 |
+| Pressure | 7.5439% | 10.0961% | 9/64 |
+| Chemical potential | 16.3999% | 16.5849% | 35/64 |
+
+The natural closure retained similar phase accuracy. The explicit model
+achieved better velocity accuracy on every held-out channel and lower mean
+pressure error. On 512 independent points per sidewall of the development
+geometry at five times, the classical RMS diffusive flux
+\(M|\partial_n\mu|\) increased from 0.0001961 to 0.0018637 with the natural
+closure. Its discrete graph excludes cross-wall exchanges by construction.
+The existing default remains the coupled-field accuracy reference.
+[Matched-step results, numerical checks and reproduction](../../docs/tasks/archive/channel-natural-neumann-dual.md) ·
+[Machine-readable results](../../artifacts/channel_natural_neumann20k.json).
+
 ### Run and reproduce
 
 ```bash
@@ -335,7 +383,7 @@ source .venv/bin/activate
 XLA_PYTHON_CLIENT_MEM_FRACTION=0.97 python -m examples.channel_nsch2d.train
 ```
 
-The no-argument entry selects this operator via `configs/train_default.py`.
+The no-argument entry selects the explicit-Neumann control via `configs/train_default.py`. For the report's natural-flux model use the [two-GPU training and evaluation commands](../../docs/tasks/archive/channel-natural-neumann-dual.md#reproduction).
 The 20,000-update run on the 96 GB RTX PRO 6000 used 83.50 GiB of peak
 active memory. The trainer clock recorded 9.16 h. External process timestamps
 give approximately 9.18 h including startup and teardown.
@@ -1117,12 +1165,11 @@ geometry-blind cohort mean; report this separately when assessing conditioning.
 Velocity/pressure response uses positive times, consistent with their field
 metrics; initial pressure is not an imposed condition.
 
-The earlier regional integral operator is not currently used. This was a
-temporary coupling/BC implementation choice, not evidence against nonlocal
-fluid differentiation. Irregular geometry alone is not an obstacle: confined CH
-already uses regional pairs on curved domains. Its closed natural-flux closure
-does not by itself implement this channel's velocity no-slip/inlet and outlet
-stress, or the phase inlet reservoir. Those require an explicit adaptation.
+The earlier 20k control uses explicit scalar Neumann penalties. The
+[experimental regional scalar closure](#experimental-natural-scalar-flux-on-the-random-wall-channel)
+restricts diffusive exchanges to visible fluid pairs and couples the free
+scalar nodes to the prescribed inlet. Both runs use the same velocity lift
+and open-outlet traction condition.
 
 All spatial first/second derivatives can in principle be evaluated from
 neighborhood field values, while keeping time JVP and parameter AD. A CPU

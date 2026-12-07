@@ -112,7 +112,7 @@ roughness. The CSV retains every ID, time and measurement.
 [Field sources and units](../../assets/pino-case-coverage/electropolish2d-interface-evolution.json) ·
 [Rendering script](../../scripts/render_electropolish_interface_evolution.py).
 
-[Phase-error distributions across cases (violin plot, PDF)](../../assets/pino-case-coverage/phase-error-violins.pdf) · [Phase errors for all 64 test samples by ID (CSV)](../../assets/pino-case-coverage/electropolish2d-phase-errors.csv).
+[Phase-error distributions across cases (violin plot, PDF)](../../assets/channel-natural64/phase-error-violins.pdf) · [Phase errors for all 64 test samples by ID (CSV)](../../assets/pino-case-coverage/electropolish2d-phase-errors.csv).
 
 The separate [current nonlocal/local-AD comparison](#current-rolling-nonlocallocal-ad-research-control)
 below includes two cold initializations, convergence curves, three-input

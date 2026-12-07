@@ -64,7 +64,7 @@ interior sampling alone. The negative value is an unphysical model prediction.
 | [Ice melting 3D](examples/icemelting3d/README.md#pino-overview) | Initial ellipsoid axes, center and rotation | Driven Allen–Cahn, 5 s | 0.0980% pooled / 0.1588% terminal | Time-refined native nonlocal reference, 64 held-out ellipsoids |
 | [Electropolish 2D](examples/electropolish2d/README.md#pino-overview) | Initial rough metal/electrolyte interface | Coupled KKS AC/CH, 5 s | 1.547% pooled; 1.326% terminal | Independent local FD101, 64 unseen inputs |
 | [Spinodal 2D](examples/confined_ch2d/README.md#independent-fem-generalization) | Positions and radii of two impermeable holes | Confined Cahn–Hilliard, T=3 | **4.6871% pooled / 4.7824% terminal** | Independent local FEM, 64 new acceptance geometries; 44/64 below 5% |
-| [Two-phase flow 2D](examples/channel_nsch2d/README.md#pino-overview) | Independent smooth upper/lower channel profiles | Fully coupled incompressible NS–CH, T=6 | 1.7173% pooled / 1.9858% terminal | Independent local mixed FEM, 64 held-out geometries, equal-point phase norms |
+| [Two-phase flow 2D](examples/channel_nsch2d/README.md#three-method-accuracy-and-cost) | Independent smooth upper/lower channel profiles | Fully coupled incompressible NS–CH, T=6 | 1.6717% pooled / 1.9463% terminal | Natural scalar no-flux PINO against independent mixed FEM, 64 held-out channels |
 | [Ceramic-particle corrosion 2D](examples/particle_corrosion2d/README.md) | Positions, sizes and shapes of six inert particles around a fixed pit | Coupled KKS AC/CH, 350 s | **3.6965% pooled / 6.5562% terminal** | Independent local P1 FEM, 64 held-out geometries, current default |
 
 Each row averages the selected final checkpoint’s phase errors over 64 held-out inputs. Pooled errors cover the saved trajectory and terminal errors use its final frame. Reference solvers, physical points and time grids vary by case. The example READMEs describe the checkpoints, protocols and earlier development comparisons. [Melting and Ceramic per-sample scores](artifacts/overview_phase_cohorts64.json). Spinodal remains
@@ -76,7 +76,7 @@ in the existing `confined_ch2d` directory; the full NS–CH operator is
 | Melting |3D initial volume -> patch tokens -> query cross-attention | Adam 10,000, B16; hard IC; tanh latent residual; background rolling core+halo pool |
 | Electropolish | 2D initial image -> patch tokens -> spatial cross-attention -> time FiLM | Adam 10,000, width 96, B8, 16 shared times; original AC/CH + soft IC/BC, five balanced losses; background rolling core+halo pool |
 | Spinodal | Boundary and domain-function point streams -> normalized cross-attention | Cold SOAP, width 384, batch 16, 20k coarse then 14k fine updates, 1,024 rolling geometry slots, time JVP, prescribed initial phase and conserved mass |
-| Two-phase flow | Boundary and domain-function point streams -> normalized cross-attention | SOAP 20000, width 192, B8; lr 1e-3 to 1e-5; 36 random times in two18-time blocks; online rolling geometry pool; hard flow/initial data; integral spatial derivatives, time JVP and fixed residual normalization |
+| Two-phase flow | Boundary and domain-function point streams -> normalized cross-attention | 20,000 SOAP updates, width 192, learning rate 1e-3 to 1e-5. Eight rolling geometries split across two GPUs, 36 times per geometry. Regional scalar diffusion, hard flow and initial data, time JVP and fixed residual scaling. |
 | Ceramic-particle corrosion | Boundary and initial-field point streams with coordinate-only queries | Adam 20,000, width 256, B4, 32 random times; rolling geometry/core+halo; original five balanced losses; time JVP; fixed-linear parameter adjoints and autotuning off |
 
 Regular domains use patch tokens; irregular geometry uses physical point sets
@@ -118,9 +118,7 @@ results above or establish a universal accuracy/speed advantage.
 
 The [two-phase channel three-method comparison](examples/channel_nsch2d/README.md#three-method-accuracy-and-cost)
 evaluates the frozen models against independent FEM trajectories on the same
-64 held-out geometries. At 20,000 updates, mean phase errors are **1.72% / 2.16% / 4.78%** (Nonlocal / Local AD / FEM PINO), and velocity errors are 1.58% / 2.15% / 4.52%.
-The recorded convergence curves follow one development geometry. Same-device
-warm update times are 1.60 / 1.74 / 1.42 s. [Paired scores for all four fields](assets/pino-studies/channel_nsch2d_three_method_distribution64.csv).
+64 held-out geometries. At 20,000 updates, mean phase errors are **1.67% / 2.16% / 4.78%** for the natural-flux Nonlocal, Local AD and FEM PINOs. Mean velocity errors are 1.83% / 2.15% / 4.52% in the same order. The convergence curves follow one development geometry at 41 checkpoints. Each violin summarizes the final model on all 64 held-out channels. [Development convergence](assets/channel-natural64/channel-natural-convergence.pdf) · [Held-out distributions](assets/channel-natural64/channel-natural-distribution64.pdf) · [Paired scores for all four fields](assets/channel-natural64/channel-natural-distribution64.csv).
 
 The [Electropolish three-method comparison](examples/electropolish2d/README.md#three-method-accuracy-and-cost)
 uses final 10k weights with 41 complete evaluations of 64 common local-FD inputs.
@@ -178,15 +176,15 @@ test set or compare fields at a common stage of the dynamics. [Figure index, sam
 | 3D ice melting | [Melting surface and XY slice](assets/pino-main/icemelting3d.pdf) | [Solid volume fraction through time for 64 ellipsoids](assets/pino-case-coverage/icemelting3d-solid-fraction.pdf) |
 | Electropolish | [Dissolving interface](assets/pino-main/electropolish2d.pdf) | [Roughness and mean recession across 64 profiles](assets/pino-case-coverage/electropolish2d-interface-evolution.pdf) |
 | Confined Spinodal | [Phase separation on held-out FEM geometries](assets/pino-case-coverage/spinodal-evolution.pdf) | [Terminal phase fields for 24 of 64 geometries, evenly spaced in draw-ID order](assets/pino-case-coverage/spinodal-terminal24.pdf) |
-| Two-phase channel flow | [Best, middle and worst of 64 held-out channels](assets/pino-case-coverage/channel-ranked64.pdf) | [First 24 of 64 PINO phase fields with FEM interface contours at time 4](assets/pino-case-coverage/channel-midpass24-fem-overlay.pdf) |
+| Two-phase channel flow | [Best, middle and worst of 64 held-out channels](assets/channel-natural64/channel-natural-ranked64.pdf) | [First 24 of 64 PINO phase fields with FEM interface contours at time 4](assets/channel-natural64/channel-natural-midpass24.pdf) |
 | Ceramic-particle corrosion | [Corrosion around six particles](assets/pino-case-coverage/ceramic-evolution.pdf) | [Terminal PINO and FEM fronts for 24 of 64 geometries, six per particle-spacing group](assets/ceramic-full64/ceramic_fronts24.pdf) |
 
-![Space-time phase error distributions for all five Nonlocal PINO test cohorts](assets/pino-case-coverage/phase-error-violins.png)
+![Space-time phase error distributions for all five Nonlocal PINO test cohorts](assets/channel-natural64/phase-error-violins.png)
 
 Each violin summarizes 64 held-out geometries on a logarithmic axis. Solid
 lines mark medians and dashed lines mark quartiles.
-[Editable PDF](assets/pino-case-coverage/phase-error-violins.pdf) ·
-[All 320 geometry errors](assets/pino-case-coverage/phase-error-violins.csv).
+[Editable PDF](assets/channel-natural64/phase-error-violins.pdf) ·
+[All 320 geometry errors](assets/channel-natural64/phase-error-violins.csv).
 
 The [full Ceramic test-set report](assets/ceramic-full64/README.md) compares the three
 original 20k PINOs against independent FEM on all 64 geometries. The Ceramic main figure, violin and 24-front overlay use that study’s Nonlocal PINO (mean phase error 3.8175%). The overview table uses the current 20k default on the same geometries (3.6965%). The report includes
@@ -205,7 +203,7 @@ XLA_PYTHON_CLIENT_MEM_FRACTION=0.97 python -m examples.channel_nsch2d.train
 
 The Spinodal command above retains the historical production recipe; the current compact rolling study has [separate exact commands](docs/tasks/archive/spinodal-online-cold-jvp.md).
 
-The channel default used 83.50 GiB of peak active memory on a 96 GB GPU. Its
+The featured natural-flux channel run took 4.76 hours on two RTX 6000D GPUs. [Natural-flux configuration and launch command](docs/tasks/archive/channel-natural-neumann-dual.md#reproduction). The no-argument channel command above selects the explicit-Neumann control, which used 83.50 GiB of peak active memory on a 96 GB GPU. Its
 trainer recorded 9.16 h, and the complete process took approximately 9.18 h. Its README also records historical smaller-memory controls
 with different time-sampling/budget settings. The other three commands explicitly select PINO; their
 no-argument `train.py` entries retain single-IVP PINN defaults. All launchers

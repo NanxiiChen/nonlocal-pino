@@ -56,7 +56,7 @@ Mean absolute PDE residuals and three physical MSE terms (initial, top and botto
   <figcaption><strong>Companion figure.</strong> Each row follows one test interface at 21 times over 5 s, ordered from the smoothest initial FD101 profile at the bottom to the roughest at the top. Both heatmaps show RMS interface roughness across the 100 µm width. The median falls from 4.20 to 0.99 µm for PINO and from 4.17 to 1.02 µm for FD101. The right panel shows the drop in mean height from each profile's own initial height. At 5 s its median is 7.27 µm for PINO and 7.26 µm for FD101. Shading gives the 10th–90th percentiles across FD101 profiles. Each measurement integrates the profile joining the 101 interpolated φ = 0.5 crossings. <a href="assets/case-coverage/electropolish2d-interface-evolution.pdf">Editable PDF</a> · <a href="assets/case-coverage/electropolish2d-interface-evolution.csv">64 paired histories (CSV)</a> · <a href="assets/case-coverage/electropolish2d-interface-evolution.json">Field sources and units</a>.</figcaption>
 </figure>
 
-<p><a href="assets/case-coverage/phase-error-violins.pdf">Phase-error distributions across cases (violin plot, PDF)</a> · <a href="assets/case-coverage/electropolish2d-phase-errors.csv">Phase errors for all 64 test samples by ID (CSV)</a>.</p>
+<p><a href="assets/channel-natural64/phase-error-violins.pdf">Phase-error distributions across cases (violin plot, PDF)</a> · <a href="assets/case-coverage/electropolish2d-phase-errors.csv">Phase errors for all 64 test samples by ID (CSV)</a>.</p>
 
 ## References and comparisons
 

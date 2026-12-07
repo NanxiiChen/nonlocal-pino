@@ -51,7 +51,7 @@ and panel labels give the instantaneous spatial error. Ranking uses all
 Within each stratum we took ascending ID ranks 1, 4, 7, 10, 13 and 16.
 [Editable PDF](../../assets/ceramic-full64/ceramic_fronts24.pdf) ·
 [Selection for all 64 IDs](../../assets/ceramic-full64/front_selection.csv) ·
-[Five-cohort phase violins](../../assets/pino-case-coverage/phase-error-violins.pdf) ·
+[Five-cohort phase violins](../../assets/channel-natural64/phase-error-violins.pdf) ·
 [All 64 phase and concentration errors (CSV)](../../assets/ceramic-full64/case_errors.csv).
 
 The earlier field-model gallery is available in the [original figure collection](../../assets/pino-main/README.md).

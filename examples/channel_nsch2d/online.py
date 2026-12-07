@@ -84,6 +84,8 @@ def validate_payload(data,c):
         interior=(n,),amplitudes=(parameter_count(c),),boundary=(b,5),boundary_weights=(b,),
         domain=(n,3),domain_weights=(n,))
     shapes.update(boundary_payload_shapes(c))
+    if 'phase_diffusion' in c:
+        shapes.update(scalar_laplacian=(n,k),inlet_collar=(n,))
     if 'phase_transport' in c:
         from examples.channel_nsch2d.transport import transport_shapes
         shapes.update(transport_shapes(c))
@@ -98,6 +100,11 @@ def validate_payload(data,c):
             raise ValueError(f'Invalid online {name}: shape={value.shape},dtype={value.dtype},expected={shapes[name]}/{expected}')
     if np.any(data['neighbors']<0) or np.any(data['neighbors']>=n):
         raise ValueError('Online neighbor index outside physical nodes')
+    if 'phase_diffusion' in c:
+        w,collar=data['scalar_laplacian'],data['inlet_collar']
+        if (np.any(w<0) or np.any(np.max(w,axis=1)<=0) or np.any(collar<0)
+                or not np.any(collar[data['points'][:,0]>0]>0)):
+            raise ValueError('Invalid regional diffusion weights or missing inflow reservoir')
     if 'derivatives' in c and (np.any(data['boundary_neighbors']<0) or np.any(data['boundary_neighbors']>=n)):
         raise ValueError('Online boundary neighbor index outside physical nodes')
     positive=('volumes','boundary_weights','domain_weights')

@@ -1,2 +1,4 @@
 # Verbatim upstream audit evidence retains original whitespace and license bytes.
 docs/tasks/archive/soap-implementation-audit-evidence/sources/* -whitespace
+# Preserve the original audit CSV and its recorded SHA-256 on all checkouts.
+assets/channel-natural64/paired-heldout64.csv -text whitespace=cr-at-eol

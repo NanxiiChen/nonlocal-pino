@@ -8,6 +8,8 @@ on:
       - website/**
       - assets/pino-main/**
       - assets/pino-case-coverage/**
+      - assets/channel-natural64/**
+      - artifacts/channel_natural_neumann20k.json
       - assets/ceramic-full64/**
       - assets/pino-spinodal-online/**
       - artifacts/spinodal_online_publication.json

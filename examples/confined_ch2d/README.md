@@ -99,7 +99,7 @@ panels share the main figure's ±0.9 scale. White cutouts mark the holes.
 [24 panel IDs and source fields (CSV)](../../assets/pino-case-coverage/spinodal-terminal24.csv) ·
 [Figure source](../../scripts/render_spinodal_coverage.py).
 
-[Phase-error distributions across cases (PDF)](../../assets/pino-case-coverage/phase-error-violins.pdf) ·
+[Phase-error distributions across cases (PDF)](../../assets/channel-natural64/phase-error-violins.pdf) ·
 [All 64 Spinodal IDs, ranks and FEM errors (CSV)](../../assets/pino-case-coverage/spinodal-errors.csv).
 
 For terminal FEM, PINO and signed difference fields on the same three geometries,

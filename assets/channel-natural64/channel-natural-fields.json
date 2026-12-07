@@ -1,0 +1,250 @@
+{
+  "command": "OPENBLAS_NUM_THREADS=1 PYTHONPATH=.:src:/tmp/pino-pdf-audit .venv/bin/python -m scripts.render_channel_natural_fields",
+  "seed": 42,
+  "step": 20000,
+  "checkpoint": "/root/autodl-tmp/tf-logs/channel-natural-neumann-20261207-01/training/model_final.eqx",
+  "checkpoint_sha256": "91b9fbded69e3ed4676ab71d37571fb87e87ea899234673f571641da71d26420",
+  "config": "/root/autodl-tmp/tf-logs/channel-natural-neumann-20261207-01/training/config.json",
+  "config_sha256": "13e95a96e558c7597370f5e73dd513c7557e261810b5bcb340c7163d29f84cc3",
+  "predictions": "/root/autodl-tmp/tf-logs/channel-natural-neumann-20261207-01/final64/predictions.npz",
+  "predictions_sha256": "0b79be8a8f6ce12154c17c2caf80a4cb633ee734de1b32fad490c203d91113b8",
+  "reference_manifest": "artifacts/channel_three_method64.json",
+  "reference_manifest_sha256": "51170e7491599fa29aae729b165593a4b323590684728140e968fde744171116",
+  "reference": "Independently refined, fine BDF2 mixed FEM",
+  "plan": "assets/pino-case-coverage/channel-test64.json",
+  "gallery_selection": "assets/pino-case-coverage/channel-midpass24-fem-overlay.json",
+  "saved_times": [
+    0.0,
+    0.5,
+    1.0,
+    1.5,
+    2.0,
+    2.5,
+    3.0,
+    3.5,
+    4.0,
+    4.5,
+    5.0,
+    5.5,
+    6.0
+  ],
+  "query_shape": [
+    96,
+    40
+  ],
+  "phase_limits": [
+    -1.2,
+    1.2
+  ],
+  "cmap": "icefire_r",
+  "font": "/root/.local/share/fonts/pino/Helvetica.ttf",
+  "math_font": "/root/nonlocal-pinn/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSans-Oblique.ttf",
+  "numpy": "2.4.6",
+  "matplotlib": "3.11.0",
+  "outputs": {
+    "channel-natural-ranked64.pdf": "ef96fdc4f4f81321f973113438c2fb92ece5919f776dba29e1d36840fb58bd81",
+    "channel-natural-ranked64.png": "4aa2e8d49208953726593d55086dcdb82544aa62bd2215060f2d5977875e3ad4",
+    "channel-natural-midpass24.pdf": "78df4baf1fd4f55257ff79416d382da10046b9d27da1913bf53c38e31289a089",
+    "channel-natural-midpass24.png": "bc6b157368a4594b49955aed05e6b6a8f705507369344045ac78f6a66f9b769b",
+    "channel-natural-ranked64.csv": "5ae1c4b56a136a66d66725d965f53b91bde01ff15274031a98b33b5fcbfbe839"
+  },
+  "ranked": {
+    "stem": "channel-natural-ranked64",
+    "count": 64,
+    "mean_phase_relative_l2": 0.016716567239215926,
+    "selected": [
+      {
+        "rank": 1,
+        "role": "Best",
+        "sample_number": 13,
+        "draw_id": 15,
+        "phase_relative_l2": 0.009853280314114745,
+        "panel_relative_l2": [
+          0.0009779252228307076,
+          0.0053180838605632885,
+          0.010614156052335968,
+          0.012684529251583318,
+          0.011631048388952393
+        ]
+      },
+      {
+        "rank": 32,
+        "role": "Middle",
+        "sample_number": 62,
+        "draw_id": 64,
+        "phase_relative_l2": 0.015576804060531853,
+        "panel_relative_l2": [
+          0.0009779252228307076,
+          0.01147857500383844,
+          0.019002898045417698,
+          0.02418443187986506,
+          0.0072588189374634205
+        ]
+      },
+      {
+        "rank": 64,
+        "role": "Worst",
+        "sample_number": 54,
+        "draw_id": 56,
+        "phase_relative_l2": 0.026938378433217863,
+        "panel_relative_l2": [
+          0.0009779252228307074,
+          0.007162638851640313,
+          0.021564268276757427,
+          0.040049564863328335,
+          0.04070431655209874
+        ]
+      }
+    ],
+    "times": [
+      0.0,
+      1.5,
+      3.0,
+      4.5,
+      6.0
+    ],
+    "mean_terminal_phase_relative_l2": 0.019462513666997965,
+    "mean_t4_phase_relative_l2": 0.021598208292732565,
+    "max_fem_contour_vertex_distance": 1.2376344002015414e-06,
+    "ranking": "Ascending equal-node phase relative L2 over all 13 times, draw ID tie-break",
+    "field": "PINO phase, Gouraud shading on original points; dashed white FEM zero phase",
+    "normalized_times": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "figure_mm": [
+      170,
+      45
+    ],
+    "png_size": [
+      2007,
+      531
+    ]
+  },
+  "gallery": {
+    "stem": "channel-natural-midpass24",
+    "time": 4.0,
+    "normalized_time": 0.6666666666666666,
+    "sample_numbers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+    ],
+    "draw_ids": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26
+    ],
+    "field": "PINO phase at original points extended to walls; solid white FEM zero phase",
+    "fem_contours_per_sample": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "readback": {
+      "max_fem_contour_vertex_distance": 1.0215596468876762e-06,
+      "max_png_front_distance_pixels": 1.2198557544069102,
+      "max_pino_node_rgb_error_levels": 23.919588115247137
+    },
+    "t4_phase_relative_l2": [
+      0.0313534244385224,
+      0.02559891882323908,
+      0.02893786814639832,
+      0.02444441221153914,
+      0.015208162848693125,
+      0.01920837931469404,
+      0.01708699604718723,
+      0.02286536770089621,
+      0.028117011101390338,
+      0.01033858581982971,
+      0.024673487648978018,
+      0.017648259534855142,
+      0.01319642646591804,
+      0.01600829104952176,
+      0.024148023899958588,
+      0.02385719030359052,
+      0.022323124678813006,
+      0.020775844953211484,
+      0.013668772771968592,
+      0.025885659639601842,
+      0.025614546211761593,
+      0.026276717471651147,
+      0.02064110438582879,
+      0.018242341304876685
+    ],
+    "figure_mm": [
+      170,
+      105
+    ],
+    "png_size": [
+      2007,
+      1240
+    ]
+  }
+}
