@@ -14362,3 +14362,7 @@ Keep the new natural scalar closure available as an opt-in physics control. Its 
 ## 2026-12-07 — Feature natural scalar no-flux in the two-phase report
 
 Use the natural-closure checkpoint for the website's channel results, galleries and cross-case summaries. It shows how the same visible-pair treatment of insulating scalar boundaries works in a channel with an open outlet. Keep the explicit-Neumann checkpoint as the paired coupled-field accuracy control, and report the velocity, pressure and classical wall-flux tradeoffs alongside phase accuracy. The report selects the natural recipe by its named configuration. [Paired training study](tasks/archive/channel-natural-neumann-dual.md).
+
+## 2026-12-10 — Fix the ranked Spinodal gallery phase scale
+
+Use −1 and 1 as the color limits for the five-time main figure and its 24-geometry companion. Previously the renderer rounded the largest observed absolute prediction up to the next tenth, giving 0.9 for this cohort. Rank-only row labels keep the draw IDs in the caption. [Figure verification](tasks/archive/spinodal-figure-scale.md).

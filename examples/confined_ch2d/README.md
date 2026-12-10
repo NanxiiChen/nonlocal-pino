@@ -82,10 +82,10 @@ together. Online rolling remains the preferred common workflow across cases.
 ![Predicted phase at five physical times for the best, lower-middle and worst of 64 independent geometries](../../assets/pino-case-coverage/spinodal-evolution.png)
 
 **Main figure.** The rolling 34k PINO phase is shown at times 0, 0.75, 1.5,
-2.25 and 3 on a shared scale of ±0.9. Each triangle shows the prediction at
-its centroid. Ranking all 64 unseen geometries by pooled phase error against
-independent FEM gives draws 2000060, 2000031 and 2000055 at ranks 1, 32 and
-64, with errors of 1.9932%, 4.0138% and 11.9636%.
+2.25 and 3 on a fixed color scale from −1 to 1. Each triangle shows the prediction at
+its centroid. The Best, Middle and Worst rows correspond to draws 2000060,
+2000031 and 2000055. Their pooled phase errors against independent FEM are
+1.9932%, 4.0138% and 11.9636%, placing them 1st, 32nd and 64th among the unseen geometries.
 [Editable PDF](../../assets/pino-case-coverage/spinodal-evolution.pdf).
 
 ![Terminal PINO phase in 24 of the 64 test geometries, selected in draw-ID order](../../assets/pino-case-coverage/spinodal-terminal24.png)
@@ -94,7 +94,7 @@ independent FEM gives draws 2000060, 2000031 and 2000055 at ranks 1, 32 and
 for 24 geometries from the same test. Sorting all 64 draw IDs and sampling
 24 evenly spaced positions, rounded to the nearest index, includes both
 endpoints and selects the geometries independently of their errors. The
-panels share the main figure's ±0.9 scale. White cutouts mark the holes.
+panels share the main figure's fixed phase scale from −1 to 1. White cutouts mark the holes.
 [Editable PDF](../../assets/pino-case-coverage/spinodal-terminal24.pdf) ·
 [24 panel IDs and source fields (CSV)](../../assets/pino-case-coverage/spinodal-terminal24.csv) ·
 [Figure source](../../scripts/render_spinodal_coverage.py).

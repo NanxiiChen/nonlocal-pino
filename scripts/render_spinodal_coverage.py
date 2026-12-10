@@ -69,9 +69,9 @@ def field_gallery(predictions, selected, geometry, output, times, norm, cmap):
             if row == 0:
                 ax.set_title(f"t = {t:g}", pad=3)
             if col == 0:
-                ax.text(-0.08, 0.5, f"{rank}\n{case}", transform=ax.transAxes,
-                        ha="right", va="center")
-    fig.subplots_adjust(left=0.099, right=0.995, bottom=0.125, top=0.928,
+                ax.text(-0.08, 0.5, rank, transform=ax.transAxes,
+                        rotation=90, ha="center", va="center")
+    fig.subplots_adjust(left=0.04, right=0.995, bottom=0.125, top=0.928,
                         wspace=0.065, hspace=0.05)
     phase_scale(fig, (0.36, 0.086, 0.37, 0.020), norm, cmap, "Predicted phase")
     save(fig, output, "spinodal-evolution")
@@ -165,16 +165,13 @@ def render(publication, output, font):
             row = rows[position]
             writer.writerow([panel, row["index"], position + 1, terminal_time, study / row["file"]])
     geometry = read_json(study / "physics-config.json")["geometry"]
-    max_main = max(np.abs(field_data[case]["phi"]).max() for case in selected_ids)
-    max_terminal = max(np.abs(field_data[case]["phi"][-1]).max() for case in terminal_ids)
-    limit = np.ceil(max(max_main, max_terminal) * 10) / 10
-    norm = Normalize(-limit, limit)
+    norm = Normalize(vmin=-1.0, vmax=1.0)
     cmap = LinearSegmentedColormap.from_list("phase", ["#3C5488", "#F7F7F7", "#E64B35"])
     with mpl.rc_context(style(font.resolve(strict=True))):
         field_gallery(field_data, selected_ids, geometry, output, times, norm, cmap)
         terminal_gallery(field_data, terminal_ids, geometry, output, terminal_time, norm, cmap)
         error_figure(rows, selected, output)
-    print("Draw IDs:", selected_ids, "Times:", times, "Common phase half-range:", limit)
+    print("Draw IDs:", selected_ids, "Times:", times, "Phase scale:", (norm.vmin, norm.vmax))
 
 
 if __name__ == "__main__":
