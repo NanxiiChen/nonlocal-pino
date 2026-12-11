@@ -556,6 +556,15 @@ for (const item of coreFusion.cases) {
     await writeFile(join(assets, name), data);
   }
 }
+for (const kind of ['png', 'pdf']) {
+  const name = `film_joint_query_convergence.${kind}`;
+  const data = await readFile(join(root, '..', 'assets', 'pino-studies', name));
+  if (data.length === 0 || data.length >= 1024 ** 2) {
+    throw new Error(`Invalid combined temporal figure size: ${name}`);
+  }
+  bytes += data.length;
+  await writeFile(join(assets, name), data);
+}
 if (bytes >= 2 * 1024 ** 2) throw new Error('Optimized temporal figures exceed their size budget');
 if (fusionClocks.schema !== 'pino_time_fusion_clock_v1' || fusionClocks.status !== 'passed') {
   throw new Error('Qualified cold wall-clock evidence is required for temporal figures');

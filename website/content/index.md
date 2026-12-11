@@ -122,6 +122,11 @@ The [Electropolish temporal comparison](electropolish.html#time-feature-fusion-c
 
 The [Ceramic temporal comparison](particle-corrosion.html#time-film-versus-joint-query) uses optimized time JVP. FiLM and joint query give **4.083% / 3.978%** mean error and **47.60 / 170.14 min** of complete cold wall time. Both Ceramic runs use adaptive causal weighting.
 
+<figure id="film-vs-joint-convergence" class="wide-figure">
+  <a href="assets/film_joint_query_convergence.pdf"><img src="assets/film_joint_query_convergence.png" width="2007" height="649" alt="Relative L² error versus wall time for Temporal FiLM and Joint (x, t) in two panels, Electropolish and Ceramic Corrosion."></a>
+  <figcaption>Convergence with optimized time JVP. Error averages the space–time relative L² norms for phase and concentration over 64 test cases per panel. Thin lines give the observed means, thicker lines show log-LOWESS trends, and shading gives the pointwise 95% bootstrap intervals over test trajectories. The final marker uses the complete cold process time. <a href="assets/film_joint_query_convergence.pdf">Editable PDF</a>.</figcaption>
+</figure>
+
 The separate [Melting temporal control](ice-melting.html#time-feature-fusion-comparison) reports 10k FiLM and joint-query mean phase errors of 0.1767% and 0.1391% on the 64 local FD references. The complete cold wall times are 6.89 and 14.99 min.
 
 ## Time derivatives

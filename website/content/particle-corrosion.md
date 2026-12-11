@@ -165,7 +165,7 @@ Thin lines show the measured means and thick lines show log-LOWESS trends.
 Shading gives the pointwise 95% bootstrap interval over the 64 case
 trajectories for this training seed. Wall time includes startup, compilation,
 training, in-training evaluation, final saves and process exit.
-[Editable PDF](assets/particle_corrosion2d_optimized_time_fusion_convergence.pdf) · [Checkpoints, metrics and reproduction record](https://github.com/NanxiiChen/nonlocal-pino/blob/main/artifacts/pino_core_jvp_fusion_figures.json).
+[Editable PDF](assets/particle_corrosion2d_optimized_time_fusion_convergence.pdf) · [Combined convergence figure with Electropolish](index.html#film-vs-joint-convergence) · [Checkpoints, metrics and reproduction record](https://github.com/NanxiiChen/nonlocal-pino/blob/main/artifacts/pino_core_jvp_fusion_figures.json).
 
 ## Time-derivative accuracy
 
