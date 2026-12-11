@@ -58,8 +58,9 @@ main { width: 100%; max-width: 1000px; min-width: 0; }
 .report-body figure > a { display: block; }
 .report-body .architecture-figure img { border: 0; border-radius: 0; }
 @media screen {
-  .architecture-figure > a { overflow-x: auto; }
+  .architecture-figure > a, .wide-figure > a { overflow-x: auto; }
   .architecture-figure img { min-width: 48rem; }
+  .wide-figure img { min-width: 42rem; }
 }
 .report-body figcaption { margin-top: .45rem; font-size: .84rem; color: var(--muted); }
 .table-scroll { margin: 1rem 0; overflow-x: auto; border: 1px solid var(--line); border-radius: 5px; }

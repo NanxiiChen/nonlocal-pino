@@ -140,6 +140,14 @@ The earlier 50,000-update PINO comparison used the original graph and eight
 development geometries. Its [archived tables and figures](https://github.com/NanxiiChen/nonlocal-pino/blob/7f45d1e8fb617519bcbd642c8489b9daa631507b/examples/confined_ch2d/README.md#spatial-method-accuracy-and-cost)
 document that baseline.
 
+On the current 64 independent FEM tests, the Nonlocal checkpoint at 34,000
+updates and the FEM weak-form PINO checkpoint at 35,000 updates have mean
+phase errors of 4.6871% and 5.7118%, respectively. The checkpoints use
+different network widths and training schedules. The
+[five-case phase distribution](index.html#additional-spatial-method-comparison)
+shows the two distributions and leaves the AD position empty because its
+comparison budget was infeasible within the allocated runtime.
+
 ## How closely does the frozen PINO reproduce its graph solver?
 
 The historical **5.34%** was the mean over six reused geometries (draws 1025–1030).

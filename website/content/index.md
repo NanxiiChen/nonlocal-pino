@@ -85,6 +85,11 @@ geometries gave mean errors of 4.5620%, 4.1456%, 3.8523% and 3.7175% on
 
 ## Additional spatial-method comparison
 
+<figure class="wide-figure">
+  <a href="assets/spatial-method-phase-errors/pino_spatial_phase_error_distributions.pdf"><img src="assets/spatial-method-phase-errors/pino_spatial_phase_error_distributions.png" width="2007" height="507" alt="Five panels compare the phase-field error distributions of Nonlocal PINO, AD PINO and FEM weak-form PINO. The middle AD position in Spinodal is empty."></a>
+  <figcaption>Space–time relative L² error for the phase field <var>φ</var>. Each violin summarizes the 64 per-input errors against the same reference within its case. Each panel has its own logarithmic axis (0.01 = 1%), and dashed lines show the sample quartiles. Ice melting and Electropolish use local finite-difference references. Spinodal, Two-phase flow and Ceramic corrosion use independent FEM references. FEM weak-form PINO uses finite-element weak spatial operators and boundary terms in its training residual. The neural operator produces the predicted fields. Spinodal compares Nonlocal at 34k updates and FEM weak-form PINO at 35k. Its AD slot is empty because the training budget was infeasible within the allocated runtime. <a href="assets/spatial-method-phase-errors/pino_spatial_phase_error_distributions.pdf">Editable PDF</a> · <a href="assets/spatial-method-phase-errors/pino_spatial_phase_error_distributions.csv">Per-input phase errors (CSV)</a>.</figcaption>
+</figure>
+
 The [two-phase channel comparison](two-phase-flow.html#three-method-comparison)
 pairs all three frozen models with independent FEM trajectories on the same
 64 held-out channel geometries. At 20,000 updates, mean phase errors are **1.67% / 2.16% / 4.78%** (natural-flux Nonlocal / Local AD / FEM PINO), and velocity errors are 1.83% / 2.15% / 4.52%.
@@ -99,11 +104,10 @@ complete cold times are 15.63 / 18.27 / 15.44 minutes. The chapter separates the
 costs and retains the selected SOTA model independently of the comparison.
 
 The [Melting three-method comparison](ice-melting.html#three-method-comparison)
-uses final 10k weights and 64 native test ellipsoids at all 41 evaluations. Phase means
-are 0.2860% / 0.0850% / 0.1093%(Nonlocal / Local AD / FEM PINO), on 24³ queries and five times.
-The separate local CG2 case005 gives 0.1928% / 0.1208% / 0.0671%; it is not a 64-case local
-study. Cold times are 6.89 / 10.37 / 7.35 minutes. Both reference scopes, component
-figures and timing limitations are reported without changing the SOTA defaults.
+uses final 10k weights on 64 test ellipsoids. Against the local finite-difference
+reference, mean phase errors are 0.1767% / 0.1302% / 0.0911% for Nonlocal,
+AD and FEM weak-form PINO, respectively. Each error uses 24³ volume queries
+at five times. Cold training times are 6.89 / 10.37 / 7.35 minutes.
 
 See [complete cold training costs](training.html#cold-training-wall-clock-cost)
 for process-wide timing, including initialization, compilation, in-training
