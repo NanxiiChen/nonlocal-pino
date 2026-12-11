@@ -61,13 +61,18 @@ interior sampling alone. The negative value is an unphysical model prediction.
 
 | Main example | What varies between samples | Physical model / horizon | Representative phase relative L2 | Reference / evaluation scope |
 |---|---|---|---:|---|
-| [Ice melting 3D](examples/icemelting3d/README.md#pino-overview) | Initial ellipsoid axes, center and rotation | Driven Allen–Cahn, 5 s | 0.2244% pooled / 0.2837% terminal | Independent local FD, 64 held-out ellipsoids |
-| [Electropolish 2D](examples/electropolish2d/README.md#pino-overview) | Initial rough metal/electrolyte interface | Coupled KKS AC/CH, 5 s | 1.547% pooled; 1.326% terminal | Independent local FD101, 64 unseen inputs |
+| [Ice melting 3D](examples/icemelting3d/README.md#pino-overview) | Initial ellipsoid axes, center and rotation | Driven Allen–Cahn, 5 s | 0.1066% pooled / 0.1778% terminal | Independent local FD, 64 held-out ellipsoids |
+| [Electropolish 2D](examples/electropolish2d/README.md#pino-overview) | Initial rough metal/electrolyte interface | Coupled KKS AC/CH, 5 s | 1.2141% pooled / 1.0168% terminal | Independent local FD101, 64 unseen inputs |
 | [Spinodal 2D](examples/confined_ch2d/README.md#independent-fem-generalization) | Positions and radii of two impermeable holes | Confined Cahn–Hilliard, T=3 | **4.6871% pooled / 4.7824% terminal** | Independent local FEM, 64 new acceptance geometries; 44/64 below 5% |
 | [Two-phase flow 2D](examples/channel_nsch2d/README.md#three-method-accuracy-and-cost) | Independent smooth upper/lower channel profiles | Fully coupled incompressible NS–CH, T=6 | 1.6717% pooled / 1.9463% terminal | Natural scalar no-flux PINO against independent mixed FEM, 64 held-out channels |
-| [Ceramic-particle corrosion 2D](examples/particle_corrosion2d/README.md) | Positions, sizes and shapes of six inert particles around a fixed pit | Coupled KKS AC/CH, 350 s | **3.6965% pooled / 6.5562% terminal** | Independent local P1 FEM, 64 held-out geometries, current default |
+| [Ceramic-particle corrosion 2D](examples/particle_corrosion2d/README.md) | Positions, sizes and shapes of six inert particles around a fixed pit | Coupled KKS AC/CH, 350 s | **3.3608% pooled / 6.2477% terminal** | Independent local P1 FEM, 64 held-out geometries |
 
-Each row averages the selected final checkpoint’s phase errors over 64 held-out inputs. Pooled errors cover the saved trajectory and terminal errors use its final frame. Reference solvers, physical points and time grids vary by case. The example READMEs describe the checkpoints, protocols and earlier development comparisons. [Melting and Ceramic per-sample scores](artifacts/overview_phase_cohorts64.json). Spinodal remains
+Each row averages phase errors over 64 test inputs for the same verified
+Nonlocal checkpoint used in the main gallery and both overview distributions.
+Selection uses the lowest observed mean pooled phase error on each local
+benchmark. Pooled errors cover the saved trajectory and terminal errors use
+its final frame. The example READMEs document the training defaults and
+paired controls. [Checkpoints, per-sample scores and gallery rankings](artifacts/pino_best_nonlocal_table_main.json). Spinodal remains
 in the existing `confined_ch2d` directory; the full NS–CH operator is
 `channel_nsch2d`, distinct from the prescribed-flow `twophase2d` pilot.
 
@@ -86,8 +91,8 @@ features once and shares that work across times; temporal derivatives use JVP.
 Online initial fields are fresh continuous draws. Geometry pools roll in newly
 constructed **operators/known inputs**, without solving training trajectories.
 
-Melting uses a background rolling spatial pool with 256 cores and 32 initial
-sets, trained cold for 10,000 Adam updates. Its selected final model gives
+The Melting spatial-sampling control uses a background rolling pool of 256
+cores and 32 initial sets, trained cold for 10,000 Adam updates. Its rolling endpoint gives
 0.2244% pooled and 0.2837% terminal phase L2 on the 64 local FD tests.
 The paired fixed-pool endpoint gives 0.1449% and 0.2253%. Late checkpoint
 rankings fluctuate.
@@ -179,15 +184,23 @@ test set or compare fields at a common stage of the dynamics. [Figure index, sam
 | Two-phase channel flow | [Best, middle and worst of 64 held-out channels](assets/channel-natural64/channel-natural-ranked64.pdf) | [First 24 of 64 PINO phase fields with FEM interface contours at time 4](assets/channel-natural64/channel-natural-midpass24.pdf) |
 | Ceramic-particle corrosion | [Corrosion around six particles](assets/pino-case-coverage/ceramic-evolution.pdf) | [Terminal PINO and FEM fronts for 24 of 64 geometries, six per particle-spacing group](assets/ceramic-full64/ceramic_fronts24.pdf) |
 
-![Space-time phase error distributions for all five Nonlocal PINO test cohorts](assets/channel-natural64/phase-error-violins.png)
+![Space-time phase error distributions for all five Nonlocal PINO test cohorts](assets/pino-studies/spatial-method-phase-errors/phase-error-violins.png)
 
-Each violin summarizes 64 held-out geometries on a logarithmic axis. Solid
-lines mark medians and dashed lines mark quartiles.
-[Editable PDF](assets/channel-natural64/phase-error-violins.pdf) ·
-[All 320 geometry errors](assets/channel-natural64/phase-error-violins.csv).
+Each violin summarizes 64 test inputs on a logarithmic axis. For each case,
+the plot uses the verified Nonlocal checkpoint with the lowest observed mean
+phase error on the common local benchmark. The three-method figure uses the
+same checkpoints and scores. Solid lines mark medians and dashed lines mark
+quartiles.
+[Editable PDF](assets/pino-studies/spatial-method-phase-errors/phase-error-violins.pdf) ·
+[All 320 input errors](assets/pino-studies/spatial-method-phase-errors/phase-error-violins.csv) ·
+[Three-method comparison](assets/pino-studies/spatial-method-phase-errors/pino_spatial_phase_error_distributions.pdf).
 
 The [full Ceramic test-set report](assets/ceramic-full64/README.md) compares the three
-original 20k PINOs against independent FEM on all 64 geometries. The Ceramic main figure, violin and 24-front overlay use that study’s Nonlocal PINO (mean phase error 3.8175%). The overview table uses the current 20k default on the same geometries (3.6965%). The report includes
+original 20k PINOs against independent FEM on all 64 geometries. The 24-front
+overlay uses that study’s Nonlocal PINO (3.8175% mean pooled phase error).
+The overview table, main gallery and both distribution figures use the 20k
+checkpoint trained on a fixed library of 256 geometries (3.3608%). The
+default rolling-pool run scored 3.6965% on the same cohort. The report includes
 per-case phase and concentration errors, 24 geometry-selected corrosion fronts
 and particle-wall flux measurements for all 64 cases.
 

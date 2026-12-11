@@ -27,7 +27,15 @@ def digest(path):
 
 def collect(main):
     case = main["example"]
-    source = json.loads(Path(main["source_figure"]).read_text())
+    source_path = Path(main["historical_companion_source_figure"])
+    source = json.loads(source_path.read_text())
+    approval = json.loads((ROOT / "assets/pino-case-coverage" / f"{case}-phase-errors.json").read_text())
+    source_pdf = Path(source["outputs"]["pdf"])
+    source_hash = digest(source_path)
+    pdf_hash = digest(source_pdf)
+    if (source_hash != approval["source_figure_sha256"] or pdf_hash != approval["main_pdf_sha256"]
+            or source["checkpoint"] != approval["checkpoint"]):
+        raise ValueError(f"{case} historical companion source differs from the approved export")
     times = np.asarray(source["metric_times"])
     shown = np.linspace(0, 1, 5)
     frames = [int(np.flatnonzero(np.isclose(times, t, rtol=0, atol=1e-12)).item()) for t in shown]
@@ -79,23 +87,21 @@ def collect(main):
     ranked = sorted(rows, key=lambda r: (r["phase_relative_l2_pct"], r["sample_id"]))
     for rank, row in enumerate(ranked, 1):
         row.update(rank=rank, main_figure_role=ROLES.get(rank, ""))
-    if [ranked[i-1]["sample_id"] for i in ROLES] != main["samples"]:
-        raise ValueError(f"{case} main figure uses different IDs")
+    selected_ids = [ranked[i-1]["sample_id"] for i in ROLES]
+    if selected_ids != list(selected) or selected_ids != approval["selected_ids"]:
+        raise ValueError(f"{case} historical companion figure uses different IDs")
 
-    for suffix in ("pdf", "png"):
-        if digest(source["outputs"][suffix]) != digest(ROOT/main[suffix]):
-            raise ValueError(f"{case} repository {suffix} differs from its qualified export")
-    with fitz.open(ROOT/main["pdf"]) as pdf:
+    with fitz.open(source_pdf) as pdf:
         plot_text = pdf[0].get_text().splitlines()
     required_labels = set(ROLES.values()) | {f"t* = {t:.2f}" for t in shown}
     if not required_labels.issubset(plot_text):
         raise ValueError(f"{case} PDF missing a rank or display time")
-    proof = dict(source_figure=main["source_figure"], source_figure_sha256=digest(main["source_figure"]),
+    proof = dict(source_figure=str(source_path), source_figure_sha256=source_hash,
                  checkpoint=source["checkpoint"], checkpoint_sha256=digest(source["checkpoint"]),
                  numerical_reference=main["reference_kind"], all_saved_phase_scores_checked=64,
                  displayed_snapshot_errors_checked=15, metric_times=times.tolist(),
-                 displayed_times_seconds=(shown*5).tolist(), selected_ids=main["samples"],
-                 main_pdf_sha256=digest(ROOT/main["pdf"]))
+                 displayed_times_seconds=(shown*5).tolist(), selected_ids=selected_ids,
+                 main_pdf_sha256=pdf_hash)
     command = ("env OPENBLAS_NUM_THREADS=1 PYTHONPATH=/tmp/pino-pdf-audit "
                ".venv/bin/python -m scripts.render_melting_electropolish_errors "
                "--assets assets/pino-case-coverage")

@@ -59,8 +59,8 @@ Each of the **64 held-out channels** has an independent mixed FEM trajectory eva
 ## Held-out phase error distribution
 
 <figure>
-  <a href="assets/channel-natural64/phase-error-violins.pdf"><img src="assets/channel-natural64/phase-error-violins.png" width="1594" height="803" alt="Five distributions of 64 space-time phase errors each, including the natural-flux channel PINO against independent FEM."></a>
-  <figcaption>The median space-time phase error across the 64 channels is 1.5623%, with observed errors from 0.9853% to 2.6938%. The log axis gives relative error as a ratio (0.01 = 1%). Solid lines mark medians and dashed lines mark quartiles. <a href="assets/channel-natural64/phase-error-violins.pdf">Editable PDF</a> · <a href="assets/channel-natural64/phase-error-violins.csv">All 320 geometry errors</a>.</figcaption>
+  <a href="assets/spatial-method-phase-errors/phase-error-violins.pdf"><img src="assets/spatial-method-phase-errors/phase-error-violins.png" width="1594" height="803" alt="Five distributions of 64 space-time phase errors each, including the natural-flux channel PINO against independent FEM."></a>
+  <figcaption>The median space-time phase error across the 64 channels is 1.5623%, with observed errors from 0.9853% to 2.6938%. The log axis gives relative error as a ratio (0.01 = 1%). Solid lines mark medians and dashed lines mark quartiles. <a href="assets/spatial-method-phase-errors/phase-error-violins.pdf">Editable PDF</a> · <a href="assets/spatial-method-phase-errors/phase-error-violins.csv">All 320 geometry errors</a>.</figcaption>
 </figure>
 
 <span id="references-and-comparisons"></span>

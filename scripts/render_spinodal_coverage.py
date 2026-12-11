@@ -15,6 +15,7 @@ from matplotlib.colors import LinearSegmentedColormap, Normalize
 import numpy as np
 
 from scripts.render_channel_fem_comparison import style
+from scripts.render_electropolish_main_figure import scientific_error_label
 
 
 def read_json(path):
@@ -60,19 +61,28 @@ def phase_scale(fig, position, norm, cmap, label):
     bar.set_label(label, labelpad=0)
 
 
-def field_gallery(predictions, selected, geometry, output, times, norm, cmap):
-    fig, axes = plt.subplots(3, len(times), figsize=(170 / 25.4, 95 / 25.4))
+def field_gallery(predictions, selected, geometry, output, times, norm, cmap, font):
+    width_mm, height_mm = 170, 107
+    fig, axes = plt.subplots(3, len(times), figsize=(width_mm / 25.4, height_mm / 25.4))
+    fig.subplots_adjust(left=0.04, right=0.995, bottom=0.147, top=0.944,
+                        wspace=0.065, hspace=0.16)
+    error_style = dict(
+        figure_mm=(width_mm, height_mm), font_file=font, font_size=6,
+        math_italic_font_file=Path(mpl.get_data_path()) / "fonts/ttf/DejaVuSans-Oblique.ttf",
+        superscript_size=5, superscript_rise_pt=2.3, superscript_gap_pt=0.25,
+    )
     for row, (rank, case) in enumerate(zip(("Best", "Middle", "Worst"), selected, strict=True)):
-        for col, t in enumerate(times):
+        for col, (t, error) in enumerate(zip(times, case["phase"]["by_time"], strict=True)):
             ax = axes[row, col]
-            draw_phase(ax, predictions[case], col, geometry, norm, cmap)
+            draw_phase(ax, predictions[case["index"]], col, geometry, norm, cmap)
             if row == 0:
                 ax.set_title(f"t = {t:g}", pad=3)
             if col == 0:
                 ax.text(-0.08, 0.5, rank, transform=ax.transAxes,
                         rotation=90, ha="center", va="center")
-    fig.subplots_adjust(left=0.04, right=0.995, bottom=0.125, top=0.928,
-                        wspace=0.065, hspace=0.05)
+            box = ax.get_position()
+            scientific_error_label(fig, (box.x0 + box.x1) * width_mm / 2,
+                                   box.y0 * height_mm - 2.1, error, error_style)
     phase_scale(fig, (0.36, 0.086, 0.37, 0.020), norm, cmap, "Predicted phase")
     save(fig, output, "spinodal-evolution")
 
@@ -144,6 +154,8 @@ def render(publication, output, font):
         error = np.linalg.norm(data["phi"] - data["fem"]) / np.linalg.norm(data["fem"])
         np.testing.assert_allclose(error, row["phase"]["pooled"], rtol=1e-12, atol=0)
         if index in displayed:
+            by_time = np.linalg.norm(data["phi"] - data["fem"], axis=1) / np.linalg.norm(data["fem"], axis=1)
+            np.testing.assert_allclose(by_time, row["phase"]["by_time"], rtol=1e-12, atol=0)
             query = read_fields(study / "fem" / str(index) / "queries.npz")
             triangles = query["mesh_points"][query["mesh_cells"]]
             np.testing.assert_allclose(triangles.mean(axis=1), data["points"], atol=1e-12, rtol=0)
@@ -167,8 +179,9 @@ def render(publication, output, font):
     geometry = read_json(study / "physics-config.json")["geometry"]
     norm = Normalize(vmin=-1.0, vmax=1.0)
     cmap = LinearSegmentedColormap.from_list("phase", ["#3C5488", "#F7F7F7", "#E64B35"])
-    with mpl.rc_context(style(font.resolve(strict=True))):
-        field_gallery(field_data, selected_ids, geometry, output, times, norm, cmap)
+    font = font.resolve(strict=True)
+    with mpl.rc_context(style(font)):
+        field_gallery(field_data, selected, geometry, output, times, norm, cmap, font)
         terminal_gallery(field_data, terminal_ids, geometry, output, terminal_time, norm, cmap)
         error_figure(rows, selected, output)
     print("Draw IDs:", selected_ids, "Times:", times, "Phase scale:", (norm.vmin, norm.vmax))

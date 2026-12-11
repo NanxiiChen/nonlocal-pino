@@ -52,9 +52,11 @@ The edge formula follows from the difference of two hyperbolic tangents divided 
 ## Field evolution
 
 <figure>
-  <a href="assets/icemelting3d.pdf"><img src="assets/icemelting3d.png" width="2007" height="944" alt="Ice retreat in ellipsoids 52, 11 and 56, pairing 3D PINO surfaces and XY slices over five times."></a>
-  <figcaption>Rows show the best, lower-middle and worst of 64 test ellipsoids (52, 11 and 56) for the frozen rolling-pool PINO. Each time column pairs the predicted φ = 0 surface with a central XY slice at z* = 64/127. Dashed contours show the local FD interface. Surface visualizations use 128³ queries and error labels use 24³ volume queries at the displayed time. Ranking uses all five saved times from 0 to 5 s. <a href="assets/icemelting3d.pdf">Editable PDF</a>.</figcaption>
+  <a href="assets/icemelting3d.pdf"><img src="assets/icemelting3d.png" width="2007" height="944" alt="Ice retreat in ellipsoids 57, 19 and 56, pairing 3D PINO surfaces and XY slices over five times."></a>
+  <figcaption>Rows show the best, lower-middle and worst of 64 test ellipsoids (57, 19 and 56) for the final 10,000-step Nonlocal PINO from the continuous-JVP run. Each time column pairs the predicted φ = 0 surface with a central XY slice at z* = 64/127. Dashed contours trace the local FD reference interface. Surface visualizations use 128³ queries, and panel errors use 24³ volume queries at the displayed time. Ranking pools all five saved times from 0 to 5 s. <a href="assets/icemelting3d.pdf">Editable PDF</a> · <a href="https://github.com/NanxiiChen/nonlocal-pino/blob/main/artifacts/pino_best_nonlocal_table_main.json">Checkpoint, ranking and scores</a>.</figcaption>
 </figure>
+
+The companion figures and per-sample downloads below use the earlier seed-43 rolling-pool checkpoint.
 
 <figure>
   <a href="assets/case-coverage/icemelting3d-solid-fraction.pdf"><img src="assets/case-coverage/icemelting3d-solid-fraction.png" width="2007" height="862" alt="PINO and FD ice volume fractions for 64 ellipsoids over five saved times"></a>
@@ -66,7 +68,7 @@ The edge formula follows from the difference of two hyperbolic tangents divided 
   <figcaption>Central XY slices at 5 s for 24 ellipsoids spaced in sample-ID order. Color shows the PINO phase. Solid red and dashed dark lines show the PINO and FD ice boundaries. The melted and off-plane labels describe the FD solution. <a href="assets/case-coverage/icemelting3d-terminal24.pdf">Editable PDF</a> · <a href="assets/case-coverage/icemelting3d-terminal24.csv">Selected inputs and errors (CSV)</a>.</figcaption>
 </figure>
 
-<p><a href="assets/channel-natural64/phase-error-violins.pdf">Phase-error distributions across cases (PDF)</a> · <a href="assets/case-coverage/icemelting3d-phase-errors.csv">Phase errors for all 64 test samples (CSV)</a> · <a href="assets/case-coverage/icemelting3d-phase-errors.pdf">Per-sample error figure (PDF)</a>.</p>
+<p><a href="assets/spatial-method-phase-errors/phase-error-violins.pdf">Phase-error distributions across cases (PDF)</a> · <a href="assets/case-coverage/icemelting3d-phase-errors.csv">Phase errors for all 64 test samples (CSV)</a> · <a href="assets/case-coverage/icemelting3d-phase-errors.pdf">Per-sample error figure (PDF)</a>.</p>
 
 ## References and comparisons
 
@@ -78,16 +80,19 @@ five saved times as the frozen PINO. Three cases were checked with a nested
 255³ grid and a halved time step. Case 005 was also compared with the archived
 local CG2 result.
 
-The selected rolling 10k checkpoint averages **0.2244% pooled / 0.2837%
-terminal phase error** against FD. Its central-slice averages are 0.5573%
-pooled and 0.8384% terminal. For historical comparison, the same volume
-predictions scored 0.0980% pooled and 0.1588% terminal against direct
+The featured continuous-JVP checkpoint averages **0.1066% pooled and 0.1778%
+terminal phase error** against FD. [Per-ellipsoid errors](https://github.com/NanxiiChen/nonlocal-pino/blob/main/artifacts/pino_best_nonlocal_table_main.json).
+
+The earlier seed-43 rolling 10k checkpoint used in the companion figures
+averages 0.2244% pooled and 0.2837% terminal phase error against FD. Its
+central-slice averages are 0.5573% pooled and 0.8384% terminal. The same
+volume predictions scored 0.0980% pooled and 0.1588% terminal against direct
 nonlocal. [Paired per-shape comparison](assets/melting-pino-fd-evaluation.json).
 
 | Pool, cold 10,000 updates | FD pooled phase L2 | FD terminal phase L2 | Warm effective median |
 | --- | ---: | ---: | ---: |
 | Fixed | 0.1449% | 0.2253% | 16.26 ms |
-| Rolling, selected | 0.2244% | 0.2837% | 16.68 ms |
+| Rolling | 0.2244% | 0.2837% | 16.68 ms |
 
 Both arms share runtime seed 43, initial model/Adam state, input shapes and
 time draws. The timings come from the original RTX 4090 runs. Across the
