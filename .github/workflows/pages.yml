@@ -20,6 +20,7 @@ on:
       - artifacts/spinodal_online_cold_multilevel_results.json
       - assets/pino-architecture/**
       - artifacts/pino_main_figures.json
+      - artifacts/pino_best_nonlocal_table_main.json
       - assets/pino-setups/**
       - artifacts/pino_setup_figures.json
       - assets/pino-studies/**

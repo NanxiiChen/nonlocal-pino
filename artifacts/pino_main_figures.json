@@ -1,27 +1,28 @@
 {
   "schema": "pino_main_publication_v2",
-  "date": "2026-11-16",
+  "date": "2026-12-11",
   "maximum_file_bytes": 2097152,
   "maximum_collection_bytes": 9437184,
-  "scope": "Five accepted best/middle/worst phase galleries; original main weights; direct external PDF/PNG sources; raw fields remain external",
+  "scope": "Five approved best/middle/worst phase galleries in assets/pino-main, including the selected local-FD Ice Melting and Electropolish checkpoints and historical Spinodal, Channel, and Ceramic copies",
   "selection": "Ascending equal-point phase-only full-space-time L2: first, lower-central actual sample, last; sample ID breaks ties",
   "panel_metric": "Instantaneous equal-point phase relative L2; Melting uses full original 3D volume",
   "figures": [
     {
       "example": "icemelting3d",
-      "specification": "artifacts/melting_fd_gallery.json",
-      "validation": "artifacts/melting_fd_gallery.json",
+      "specification": "artifacts/pino_best_nonlocal_table_main.json",
+      "validation": "artifacts/pino_best_nonlocal_table_main.json",
       "original_style_specification": "artifacts/melting_main_figure.json",
-      "source_figure": "/root/nonlocal-pinn/reports/melting-reference-interface-label-20261211/melting_figure.json",
+      "source_figure": "/root/nonlocal-pinn/reports/pino-best-nonlocal-main-20261211/melting/melting_figure.json",
+      "historical_companion_source_figure": "/root/nonlocal-pinn/reports/melting-fd-gallery-20261211/melting_figure.json",
       "source": {
-        "pdf": "/root/nonlocal-pinn/reports/melting-reference-interface-label-20261211/icemelting3d_phase_best_middle_worst.pdf",
-        "png": "/root/nonlocal-pinn/reports/melting-reference-interface-label-20261211/icemelting3d_phase_best_middle_worst.png"
+        "pdf": "/root/nonlocal-pinn/reports/pino-best-nonlocal-main-20261211/melting/icemelting3d_phase_best_middle_worst.pdf",
+        "png": "/root/nonlocal-pinn/reports/pino-best-nonlocal-main-20261211/melting/icemelting3d_phase_best_middle_worst.png"
       },
       "pdf": "assets/pino-main/icemelting3d.pdf",
       "png": "assets/pino-main/icemelting3d.png",
       "bytes": {
-        "png": 378880,
-        "pdf": 522380
+        "png": 379053,
+        "pdf": 510132
       },
       "png_pixels": [
         2007,
@@ -33,32 +34,33 @@
       ],
       "cohort_count": 64,
       "samples": [
-        52,
-        11,
+        57,
+        19,
         56
       ],
       "phase_errors": [
-        0.0016481636361466575,
-        0.002280898657867,
-        0.0026791175175790286
+        0.0005611863989079606,
+        0.001083767897552061,
+        0.0015716154438279494
       ],
       "reference_kind": "Independent local finite differences (FD128)"
     },
     {
       "example": "electropolish2d",
-      "specification": "artifacts/pino_ranked_main_preview.json",
-      "validation": "artifacts/pino_ranked_main_publication.json",
+      "specification": "artifacts/pino_best_nonlocal_table_main.json",
+      "validation": "artifacts/pino_best_nonlocal_table_main.json",
       "original_style_specification": "artifacts/electropolish_main_figure.json",
-      "source_figure": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/electropolish_figure.json",
+      "source_figure": "/root/nonlocal-pinn/reports/pino-best-nonlocal-main-20261211/electropolish/electropolish_figure.json",
+      "historical_companion_source_figure": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/electropolish_figure.json",
       "source": {
-        "pdf": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/electropolish2d_phase_best_middle_worst.pdf",
-        "png": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/electropolish2d_phase_best_middle_worst.png"
+        "pdf": "/root/nonlocal-pinn/reports/pino-best-nonlocal-main-20261211/electropolish/electropolish2d_phase_best_middle_worst.pdf",
+        "png": "/root/nonlocal-pinn/reports/pino-best-nonlocal-main-20261211/electropolish/electropolish2d_phase_best_middle_worst.png"
       },
       "pdf": "assets/pino-main/electropolish2d.pdf",
       "png": "assets/pino-main/electropolish2d.png",
       "bytes": {
-        "pdf": 212311,
-        "png": 278971
+        "pdf": 200109,
+        "png": 279531
       },
       "png_pixels": [
         2007,
@@ -70,14 +72,14 @@
       ],
       "cohort_count": 64,
       "samples": [
-        30,
-        5,
+        39,
+        24,
         56
       ],
       "phase_errors": [
-        0.006069604474984114,
-        0.013912879975719324,
-        0.03832228508051645
+        0.004842094840421963,
+        0.011208191974195923,
+        0.031131570782381334
       ],
       "reference_kind": "Independent local FD101"
     },

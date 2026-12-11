@@ -134,12 +134,44 @@ for (const name of ['thin-baffle-visibility.png', 'thin-baffle-visibility.pdf',
 }
 
 const spatialPhaseErrors = 'spatial-method-phase-errors';
-await mkdir(join(assets, spatialPhaseErrors), { recursive: true });
-for (const extension of ['png', 'pdf', 'csv']) {
-  const name = `pino_spatial_phase_error_distributions.${extension}`;
-  await copyFile(join(root, '..', 'assets', 'pino-studies', spatialPhaseErrors, name),
-    join(assets, spatialPhaseErrors, name));
+const spatialPhaseTarget = join(assets, spatialPhaseErrors);
+const spatialComparison = 'pino_spatial_phase_error_distributions';
+const nonlocalOverview = 'phase-error-violins';
+await mkdir(spatialPhaseTarget, { recursive: true });
+for (const stem of [spatialComparison, nonlocalOverview]) {
+  for (const extension of ['png', 'pdf', 'csv']) {
+    const name = `${stem}.${extension}`;
+    await copyFile(join(root, '..', 'assets', 'pino-studies', spatialPhaseErrors, name),
+      join(spatialPhaseTarget, name));
+  }
 }
+const spatialCases = new Map([
+  ['icemelting3d', 'Ice melting'], ['electropolish2d', 'Electropolish'],
+  ['confined_ch2d', 'Confined Spinodal'], ['channel_nsch2d', 'Two-phase channel'],
+  ['particle_corrosion2d', 'Ceramic corrosion'],
+]);
+const spatialNonlocal = new Map();
+const benchmarkScores = new Map([...spatialCases.keys()].map(example => [example, []]));
+const comparisonCsv = await readFile(join(spatialPhaseTarget, `${spatialComparison}.csv`), 'utf8');
+for (const row of comparisonCsv.trimEnd().split(/\r?\n/).slice(1)) {
+  const [example, id, method, step, , error] = row.split(',');
+  if (method !== 'nonlocal') continue;
+  const key = `${spatialCases.get(example)}/${id}`;
+  if (!spatialCases.has(example) || spatialNonlocal.has(key) || !Number.isFinite(+error) || +error <= 0) {
+    throw new Error(`Invalid spatial Nonlocal phase error: ${row}`);
+  }
+  spatialNonlocal.set(key, error);
+  benchmarkScores.get(example).push({ id: Number(id), step: Number(step), error: Number(error) });
+}
+if (spatialNonlocal.size !== 320) throw new Error('Expected 320 Nonlocal spatial comparison scores');
+const selectedOverviewCsv = await readFile(join(spatialPhaseTarget, `${nonlocalOverview}.csv`), 'utf8');
+for (const row of selectedOverviewCsv.trimEnd().split(/\r?\n/).slice(1)) {
+  const [label, id, error] = row.split(',');
+  const key = `${label}/${id}`;
+  if (spatialNonlocal.get(key) !== error) throw new Error(`Nonlocal phase figures disagree for ${key}`);
+  spatialNonlocal.delete(key);
+}
+if (spatialNonlocal.size !== 0) throw new Error('The Nonlocal overview omits spatial comparison scores');
 
 const coverage = join(assets, 'case-coverage');
 await mkdir(coverage, { recursive: true });
@@ -383,6 +415,60 @@ for (const [kind, source] of Object.entries({
 }
 await writeFile(join(assets, methodAuditName), methodAuditData);
 await publishChannelNaturalAssets(root, assets);
+
+const tableName = 'table1-phase-benchmarks.csv';
+await copyFile(join(root, '..', 'assets', 'pino-studies', spatialPhaseErrors, tableName),
+  join(spatialPhaseTarget, tableName));
+const tableCsv = await readFile(join(spatialPhaseTarget, tableName), 'utf8');
+const tableRows = new Map(tableCsv.trimEnd().split(/\r?\n/).slice(1).map(line => {
+  const [id, , , pooled, terminal, , reference, n, step, checkpoint] = line.split(',');
+  return [id, { pooled: Number(pooled), terminal: Number(terminal), reference,
+    n: Number(n), step: Number(step), checkpoint }];
+}));
+const benchmark = JSON.parse(await readFile(join(root, '..', 'artifacts', 'pino_best_nonlocal_table_main.json'), 'utf8'));
+const chapterHtml = new Map(rendered);
+if (benchmark.schema !== 'pino_best_nonlocal_website_v1' || tableRows.size !== 5 ||
+    benchmark.rows.length !== 5 || new Set(benchmark.rows.map(row => row.example)).size !== 5) {
+  throw new Error('Expected one Table 1 and gallery record per benchmark');
+}
+for (const row of benchmark.rows) {
+  const scores = benchmarkScores.get(row.example);
+  const table = tableRows.get(row.case);
+  const recorded = new Map(row.scores.map(score => [score.id, score]));
+  const stamp = `${row.pooled_percent.toFixed(4)}% / ${row.terminal_percent.toFixed(4)}%`;
+  if (!scores || scores.length !== 64 || recorded.size !== 64 || row.scores.length !== 64 ||
+      !table || row.n !== 64 || table.n !== 64 ||
+      table.pooled !== row.pooled_percent || table.terminal !== row.terminal_percent ||
+      table.reference !== row.reference || table.checkpoint !== row.checkpoint_sha256 ||
+      table.step !== row.checkpoint_step || scores.some(score =>
+        score.step !== row.checkpoint_step || recorded.get(score.id)?.pooled !== score.error) ||
+      row.scores.some(score => !Number.isFinite(score.terminal) || score.terminal < 0) ||
+      Math.abs(100 * scores.reduce((sum, item) => sum + item.error, 0) / 64 - table.pooled) > 1e-12 ||
+      Math.abs(100 * row.scores.reduce((sum, item) => sum + item.terminal, 0) / 64 - table.terminal) > 1e-12 ||
+      !chapterHtml.get('index').includes(stamp)) {
+    throw new Error(`Table 1 does not match the shared Nonlocal scores for ${row.example}`);
+  }
+  scores.sort((a, b) => a.error - b.error || a.id - b.id);
+  if (row.gallery.ranking.length !== 3 || row.gallery.ranking.some((sample, i) => {
+    const index = [0, 31, 63][i];
+    const expected = scores[index];
+    return sample.rank !== index + 1 || sample.id !== expected.id ||
+      Math.abs(sample.pooled - expected.error) > 2e-8 + 3e-6 * expected.error ||
+      sample.instantaneous.length !== 5 || sample.instantaneous.some(error => !Number.isFinite(error) || error < 0);
+  })) {
+    throw new Error(`Featured gallery ranking disagrees with the Nonlocal scores for ${row.example}`);
+  }
+  const page = casePages.find(chapter => chapter.source === row.example);
+  for (const kind of ['png', 'pdf']) {
+    const gallery = row.gallery.exports[kind];
+    const built = await readFile(join(output, gallery.website));
+    const chapter = chapterHtml.get(page.slug);
+    if (createHash('sha256').update(built).digest('hex') !== gallery.sha256 ||
+        !chapter.includes(`"${gallery.website}"`)) {
+      throw new Error(`Incorrect featured ${kind.toUpperCase()} export on the ${page.slug} page`);
+    }
+  }
+}
 
 const threeMethod = JSON.parse(await readFile(join(root, '..', 'artifacts', 'pino_three_method_figures.json'), 'utf8'));
 const comparisonCases = {

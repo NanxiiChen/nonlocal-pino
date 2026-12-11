@@ -45,7 +45,8 @@ def measure(manifest):
     entry, = [row for row in read(manifest)["figures"] if row["example"] == "electropolish2d"]
     spec = read(entry["original_style_specification"])
     config = read(spec["config"])
-    archive = read(entry["source_figure"])
+    ranked_records = entry["historical_companion_source_figure"]
+    archive = read(ranked_records)
     report = read(spec["evaluation"])
     if (report["model"] != spec["checkpoint"] or archive["checkpoint"] != spec["checkpoint"]
             or report["status"] != "passed" or report["iterations"] != 10000):
@@ -90,7 +91,7 @@ def measure(manifest):
         pair = [profile_measures(field, x, y, spec["interface_level"]) for field in (prediction[i], phase)]
         data.append(pair)
     provenance = dict(
-        main_manifest=str(manifest), ranked_records=entry["source_figure"], config=spec["config"],
+        main_manifest=str(manifest), ranked_records=ranked_records, config=spec["config"],
         checkpoint=spec["checkpoint"], evaluation=spec["evaluation"], prediction=spec["prediction"],
         reference_paths_by_test_id=[r["reference"] for r in records],
         checkpoint_step=report["iterations"], time_indices=indices.tolist(), time_s=seconds.tolist(),

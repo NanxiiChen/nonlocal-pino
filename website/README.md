@@ -50,14 +50,15 @@ are self-contained. Repository source links require access to the repository.
   [Its publication manifest](../artifacts/ceramic_fem_comparison_publication.json)
   records exact model/configuration inputs and PNG/PDF sizes; the builder checks
   and copies only this pair. Figure and manifest changes trigger Pages deployment.
-- The overview's spatial-method comparison displays the compact five-case
-  phase-only distribution. The PNG, editable PDF and 896 per-input scores are
-  published from [spatial-method-phase-errors](../assets/pino-studies/spatial-method-phase-errors/).
+- Table 1, the featured main galleries and both cross-case phase distributions
+  share the selected Nonlocal checkpoints. The builder checks the table and
+  all 320 shared scores. The previews, editable PDFs and scores come from
+  [spatial-method-phase-errors](../assets/pino-studies/spatial-method-phase-errors/).
 - The current ceramic default and its final64 validation are recorded separately
   in [the execution receipt](../artifacts/ceramic_execution_validation.json).
-  Keep current SOTA numbers and launch instructions in the case/overview chapters
-  synchronized with the example README. Historical comparison figures retain
-  their own checkpoint, cohort, norm and timing labels.
+  The overview table reports the featured benchmark checkpoint. The case
+  chapter links training instructions and the execution default separately.
+  Historical comparisons retain their own checkpoint and evaluation labels.
 
 The two-phase chapter features the natural scalar no-flux model on 64 held-out channels. It ranks phase trajectories, shows the first 24 channels at mid-passage and compares all four fields with the explicit-Neumann control, local AD PINO and FEM PINO. The [paired training record](../artifacts/channel_natural_neumann20k.json) and [original reference audit](../assets/pino-case-coverage/channel-heldout64-validation.json) identify the checkpoint and common FEM cohort. The archived [three-method evaluation](../artifacts/channel_three_method64.json) supplies the explicit-Neumann, AD and FEM PINO control scores.
 

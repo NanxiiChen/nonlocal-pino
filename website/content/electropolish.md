@@ -47,20 +47,31 @@ Mean absolute PDE residuals and three physical MSE terms (initial, top and botto
 ## Field evolution
 
 <figure>
-  <a href="assets/electropolish2d.png"><img src="assets/electropolish2d.png" width="2007" height="775" alt="Best, middle and worst phase-error interfaces from the full 64-case test cohort across five times"></a>
-  <figcaption>The original rolling-pool 10,000-step model: Best / Middle / Worst are inputs 30 / 5 / 56 from all 64 test interfaces. Selection uses equal-point, phase-only relative L² over the full 21-time space-time grid; Middle is the lower central actual sample. Columns show t* = 0, 0.25, 0.5, 0.75 and 1 (0–5 s). Colors show predicted phase; dashed curves are local-FD101 φ = 0.5 interfaces. Panel labels give instantaneous spatial phase relative L². <a href="assets/electropolish2d.pdf">Editable PDF</a> · <a href="https://github.com/NanxiiChen/nonlocal-pino/blob/main/artifacts/pino_ranked_main_preview.json">Selection and reproduction</a>.</figcaption>
+  <a href="assets/electropolish2d.pdf"><img src="assets/electropolish2d.png" width="2007" height="775" alt="Predicted phase for interfaces 39, 24 and 56 over five times with local FD101 interface contours"></a>
+  <figcaption>Inputs 39, 24 and 56 rank first, 32nd and last among 64 test interfaces for the final 15,000-step Nonlocal PINO with decoder FiLM and full time JVP. Ranking uses equal-point phase relative L² across all 21 times. The five displayed times span 0–5 s. Colors give predicted phase, dashed curves trace the local FD101 φ = 0.5 interface, and panel labels give instantaneous spatial phase errors. <a href="assets/electropolish2d.pdf">Editable PDF</a> · <a href="https://github.com/NanxiiChen/nonlocal-pino/blob/main/artifacts/pino_best_nonlocal_table_main.json">Checkpoint, ranking and scores</a>.</figcaption>
 </figure>
+
+The companion roughness histories and the per-interface CSV below use the earlier seed-42 rolling-pool 10k checkpoint.
 
 <figure>
   <a href="assets/case-coverage/electropolish2d-interface-evolution.pdf"><img src="assets/case-coverage/electropolish2d-interface-evolution.png" width="2007" height="933" alt="PINO and local FD101 roughness histories for 64 interfaces, with mean surface recession across five seconds"></a>
   <figcaption><strong>Companion figure.</strong> Each row follows one test interface at 21 times over 5 s, ordered from the smoothest initial FD101 profile at the bottom to the roughest at the top. Both heatmaps show RMS interface roughness across the 100 µm width. The median falls from 4.20 to 0.99 µm for PINO and from 4.17 to 1.02 µm for FD101. The right panel shows the drop in mean height from each profile's own initial height. At 5 s its median is 7.27 µm for PINO and 7.26 µm for FD101. Shading gives the 10th–90th percentiles across FD101 profiles. Each measurement integrates the profile joining the 101 interpolated φ = 0.5 crossings. <a href="assets/case-coverage/electropolish2d-interface-evolution.pdf">Editable PDF</a> · <a href="assets/case-coverage/electropolish2d-interface-evolution.csv">64 paired histories (CSV)</a> · <a href="assets/case-coverage/electropolish2d-interface-evolution.json">Field sources and units</a>.</figcaption>
 </figure>
 
-<p><a href="assets/channel-natural64/phase-error-violins.pdf">Phase-error distributions across cases (violin plot, PDF)</a> · <a href="assets/case-coverage/electropolish2d-phase-errors.csv">Phase errors for all 64 test samples by ID (CSV)</a>.</p>
+<p><a href="assets/spatial-method-phase-errors/phase-error-violins.pdf">Phase-error distributions across cases (violin plot, PDF)</a> · <a href="assets/case-coverage/electropolish2d-phase-errors.csv">Phase errors for all 64 test samples by ID (CSV)</a>.</p>
 
 ## References and comparisons
 
-The selected 10,000-step operator scores **1.547% pooled and 1.326% terminal phase error**, and **1.860% pooled and 1.580% terminal concentration error**. Evaluation uses an independent centered local FD101 reference with mirrored side-wall closure, 64 unseen interfaces, \(101\times51\) nodes and 21 saved times. The same checkpoint gives 1.637% pooled phase error on the four finer FD401 cases. The representative result uses the better observed final run of two paired seeds.
+The featured 15,000-step Nonlocal PINO averages **1.2141% pooled and 1.0168%
+terminal phase error**. Evaluation uses an independent centered local FD101
+reference with mirrored side-wall closure, 64 unseen interfaces,
+\(101\times51\) nodes and 21 saved times.
+[Per-interface errors](https://github.com/NanxiiChen/nonlocal-pino/blob/main/artifacts/pino_best_nonlocal_table_main.json).
+
+The seed-42 rolling-pool 10k checkpoint scored 1.547% pooled and 1.326%
+terminal phase error, and 1.860% pooled and 1.580% terminal concentration
+error. It scored 1.637% pooled phase error on the four finer FD401 cases.
+It had the lower final error of the two rolling-pool seeds below.
 
 The current spatial study compares fixed and rolling pools with identical cold model and Adam state, initial profiles, times, IC/BC queries and safe padding. Both use width 96, 16 shared times and 10,000 updates.
 

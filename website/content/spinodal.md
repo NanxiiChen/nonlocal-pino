@@ -97,8 +97,8 @@ geometry sampling and graph schedule change together, so this is a combined
 recipe comparison rather than an isolated rolling-sampling experiment.
 
 <figure>
-  <a href="assets/case-coverage/spinodal-evolution.png"><img src="assets/case-coverage/spinodal-evolution.png" width="2007" height="1122" alt="Rolling PINO phase fields at five times for the best, lower-middle and worst independent test geometries"></a>
-  <figcaption><strong>Main figure.</strong> The rolling 34k PINO phase evolves from time 0 to 3 in increments of 0.75. Each triangle shows its centroid prediction on a fixed color scale from −1 to 1. The Best, Middle and Worst rows correspond to draws 2000060, 2000031 and 2000055. Their pooled phase errors against independent FEM are 1.9932%, 4.0138% and 11.9636%, placing them 1st, 32nd and 64th among the 64 unseen geometries. <a href="assets/case-coverage/spinodal-evolution.pdf">Editable PDF</a>.</figcaption>
+  <a href="assets/case-coverage/spinodal-evolution.png"><img src="assets/case-coverage/spinodal-evolution.png" width="2007" height="1263" alt="Rolling PINO phase fields and per-frame relative errors at five times for the best, lower-middle and worst independent test geometries"></a>
+  <figcaption><strong>Main figure.</strong> The rolling 34k PINO phase evolves from time 0 to 3 in increments of 0.75. Each triangle shows its centroid prediction on a fixed color scale from −1 to 1. Below each panel is the instantaneous phase relative L² error against independent FEM on the evaluated centroids. The Best, Middle and Worst rows correspond to draws 2000060, 2000031 and 2000055. Their pooled phase errors are 1.9932%, 4.0138% and 11.9636%, placing them 1st, 32nd and 64th among the 64 unseen geometries. <a href="assets/case-coverage/spinodal-evolution.pdf">Editable PDF</a> · <a href="https://github.com/NanxiiChen/nonlocal-pino/blob/main/artifacts/pino_best_nonlocal_table_main.json">Checkpoints and per-frame errors</a>.</figcaption>
 </figure>
 
 <figure>
@@ -106,7 +106,7 @@ recipe comparison rather than an isolated rolling-sampling experiment.
   <figcaption><strong>Companion figure.</strong> Predicted phase at physical time 3 in 24 of the 64 test geometries. The panels follow 24 evenly spaced positions in sorted draw-ID order, rounded to the nearest index and including both endpoints. The selection uses geometry IDs alone. All panels share the main figure's fixed phase scale from −1 to 1. The white cutouts mark the holes. <a href="assets/case-coverage/spinodal-terminal24.pdf">Editable PDF</a> · <a href="assets/case-coverage/spinodal-terminal24.csv">24 panel IDs and source fields (CSV)</a>.</figcaption>
 </figure>
 
-[Phase-error distributions across cases (PDF)](assets/channel-natural64/phase-error-violins.pdf) ·
+[Phase-error distributions across cases (PDF)](assets/spatial-method-phase-errors/phase-error-violins.pdf) ·
 [All 64 Spinodal IDs, ranks and FEM errors (CSV)](assets/case-coverage/spinodal-errors.csv).
 
 All 64 local references use the independent mixed-P2, BE-started BDF2 solver.

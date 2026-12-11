@@ -1,0 +1,6 @@
+case,benchmark,varying_condition,pooled_percent,terminal_percent,pde,reference,n,checkpoint_step,checkpoint_sha256
+I,3D ice melting,Initial ellipsoid,0.1066489571755016,0.1778236862980906,Driven AC,FD,64,10000,efd93df8b910f40dfca4609bf857d9ba050088422a9596c1d25020468ae43e2e
+II,2D electropolish,Initial rough surface,1.214122465292494,1.0167841902286041,KKS AC/CH,FD,64,15000,5e0908b70547c9b4a04e001073d010f15fa21e0e9bf344d02fed13a921f0369d
+III,2D spinodal,Two circular holes,4.68707616920016,4.78242385998996,CH,FEM,64,34000,8828f8ccf66d56c5351525533a0bf0507ee27ffbdefbfd4497c7c8e3bfa498ee
+IV,2D two-phase flow,Wavy channel walls,1.6716567239215927,1.946251366699796,NS--CH,FEM,64,20000,91b9fbded69e3ed4676ab71d37571fb87e87ea899234673f571641da71d26420
+V,2D ceramic corrosion,Six inclusions,3.3607653892848375,6.247659857650884,KKS AC/CH,FEM,64,20000,e80a222efdc8b20b6c006b5c328e143ff2e7613c1fe9d1c48f649d5e6f422899
