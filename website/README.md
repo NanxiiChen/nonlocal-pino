@@ -50,6 +50,9 @@ are self-contained. Repository source links require access to the repository.
   [Its publication manifest](../artifacts/ceramic_fem_comparison_publication.json)
   records exact model/configuration inputs and PNG/PDF sizes; the builder checks
   and copies only this pair. Figure and manifest changes trigger Pages deployment.
+- The overview's spatial-method comparison displays the compact five-case
+  phase-only distribution. The PNG, editable PDF and 896 per-input scores are
+  published from [spatial-method-phase-errors](../assets/pino-studies/spatial-method-phase-errors/).
 - The current ceramic default and its final64 validation are recorded separately
   in [the execution receipt](../artifacts/ceramic_execution_validation.json).
   Keep current SOTA numbers and launch instructions in the case/overview chapters

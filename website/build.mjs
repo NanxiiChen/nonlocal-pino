@@ -133,6 +133,14 @@ for (const name of ['thin-baffle-visibility.png', 'thin-baffle-visibility.pdf',
     join(assets, baffleVisibility, name));
 }
 
+const spatialPhaseErrors = 'spatial-method-phase-errors';
+await mkdir(join(assets, spatialPhaseErrors), { recursive: true });
+for (const extension of ['png', 'pdf', 'csv']) {
+  const name = `pino_spatial_phase_error_distributions.${extension}`;
+  await copyFile(join(root, '..', 'assets', 'pino-studies', spatialPhaseErrors, name),
+    join(assets, spatialPhaseErrors, name));
+}
+
 const coverage = join(assets, 'case-coverage');
 await mkdir(coverage, { recursive: true });
 const coverageFiles = [
