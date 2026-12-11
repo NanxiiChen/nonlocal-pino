@@ -14,7 +14,7 @@ import numpy as np
 from nonlocal_pinn.training.optimizers import make_optimizer
 from nonlocal_pinn.training.runtime import configure_gpu_policy
 from examples.icemelting3d.ellipsoids import signed_distance, validate_parameters
-from examples.icemelting3d.operator_data import build_network, load_dataset, make_sampler, physics
+from examples.icemelting3d.operator_data import build_network, load_dataset, make_sampler, physics, reference_kind
 from examples.icemelting3d.operator_training import build_graph, field_metrics, make_predictor, make_step, write_json
 from examples.icemelting3d.spatial_sampling import SpatialSampler, make_accumulator
 
@@ -214,7 +214,8 @@ def train_spatial(c):
         condition_batch=c.operator.condition_batch, setup_seconds=setup, trainer_seconds=elapsed,
         test=test, graph=graph, spatial=spatial.summary(), positive_time_training_labels=False,
         peak_active_GiB=max(r['allocator']['peak_bytes_in_use'] for r in allocations)/1024**3,
-        scope='Original held-out native-reference diagnostic3Dnodes; graph.json identifies the training discretization; not full-grid or continuum L2')
+        reference_kind=reference_kind(c),
+        scope='Held-out phase errors on the diagnostic volume nodes. See graph.json for the training discretization.')
     write_json(run/'summary.json', summary)
     print('COMPLETE', json.dumps(summary), flush=True)
     return summary

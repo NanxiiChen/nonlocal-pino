@@ -30,6 +30,8 @@ on:
       - artifacts/ceramic_gpu_repeat_results.json
       - artifacts/electropolish_time_derivative_results.json
       - artifacts/melting_time_derivative_results.json
+      - artifacts/melting_fd_ablation_figures.json
+      - artifacts/melting_pino_fd_evaluation.json
       - artifacts/pino_time_derivative_validation.json
       - artifacts/ceramic_time_derivative_accuracy.json
       - assets/pino-library-size/**

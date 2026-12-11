@@ -117,6 +117,9 @@ def draw(base, xlabel):
         if (int(rows[position]["rank"]) != rank
                 or rows[position]["main_figure_role"] != roles[position]):
             raise ValueError(f"Rank {rank} or selection disagrees at ID {ids[position]}")
+    use_ratio = xlabel == "Ellipsoid ID"
+    if use_ratio:
+        scores = scores / 100
     with mpl.rc_context(style()):
         fig, ax = plt.subplots(figsize=(170/25.4, 53/25.4))
         others = roles == ""
@@ -135,7 +138,7 @@ def draw(base, xlabel):
                         bbox=dict(facecolor="white", edgecolor="none", pad=.35))
         first = ids[0]
         ax.set_xticks([first, *range(((first//8)+1)*8, ids[-1]-1, 8), ids[-1]])
-        ax.set(xlabel=xlabel, ylabel="Phase relative L² error (%)")
+        ax.set(xlabel=xlabel, ylabel="Phase relative L² error" if use_ratio else "Phase relative L² error (%)")
         ax.spines[["right","top"]].set_visible(False)
         ax.margins(x=.025, y=.18)
         fig.subplots_adjust(left=.089, right=.981, bottom=.225, top=.95)
@@ -157,12 +160,15 @@ def draw(base, xlabel):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--assets", type=Path, required=True)
+    parser.add_argument("--case", choices=tuple(CASES))
     parser.add_argument("--verify-fields", action="store_true", help="Regenerate the plotted CSVs from the server's archived fields")
     args = parser.parse_args()
     args.assets.mkdir(parents=True, exist_ok=True)
     manifest = json.loads((ROOT/"artifacts/pino_main_figures.json").read_text())
     figures = {r["example"]: r for r in manifest["figures"]}
     for name, xlabel in CASES.items():
+        if args.case is not None and name != args.case:
+            continue
         base = args.assets/(name+"-phase-errors")
         if args.verify_fields:
             rows, proof = collect(figures[name])

@@ -58,7 +58,7 @@ def measures(x, y, prediction, reference, level):
     }
 
 
-def melting(spec, records):
+def melting_predictor(spec):
     import equinox as eqx
     import jax
     from ml_collections import ConfigDict
@@ -75,6 +75,20 @@ def melting(spec, records):
     frozen = importlib.util.module_from_spec(module)
     module.loader.exec_module(frozen)
     predict = frozen.make_predictor(config)
+    return lambda parameters, points, time: predict(model, parameters, points, time), {
+        "device": jax.devices()[0].device_kind,
+        "frozen_prediction_code": str(frozen_path),
+        "frozen_prediction_code_sha256": digest(frozen_path),
+    }
+
+
+def melting(spec, records):
+    cached = all("slice_prediction" in record for record in records)
+    if cached:
+        backend = {"device": "Qualified archived GPU slice replay",
+                   "slice_sources": [record["slice_prediction"] for record in records]}
+    else:
+        predict, backend = melting_predictor(spec)
     axis = np.arange(128) / 127
     xx, yy = np.meshgrid(axis, axis, indexing="ij")
     rows, fields = [], []
@@ -84,15 +98,22 @@ def melting(spec, records):
                 np.testing.assert_array_equal(old[key], ref[key])
             time = ref["time"][-1:]
             np.testing.assert_array_equal(time, [1.0])
-            replay = predict(model, ref["parameters"], old["points"], time)
-            delta = float(np.abs(replay - old["prediction"][-1:]).max())
-            if not np.isfinite(delta) or delta > spec["replay_tolerance"]:
-                raise ValueError(f"GPU replay outside published tolerance at ID {rec['index']}: {delta}")
             points = ref["slice_points"]
             np.testing.assert_allclose(points[:, 0], xx.ravel(), rtol=0, atol=1e-12)
             np.testing.assert_allclose(points[:, 1], yy.ravel(), rtol=0, atol=1e-12)
             np.testing.assert_allclose(points[:, 2], spec["slice_z"], rtol=0, atol=1e-12)
-            p = predict(model, ref["parameters"], points, time).reshape(128, 128).T
+            if cached:
+                with np.load(rec["slice_prediction"], allow_pickle=False) as saved:
+                    for key in ("points", "time", "parameters", "slice_points"):
+                        np.testing.assert_array_equal(saved[key], ref[key])
+                    delta = float(np.max(np.abs(saved["replay"] - old["prediction"])))
+                    p = saved["slice_prediction"][-1].reshape(128, 128).T
+            else:
+                replay = predict(ref["parameters"], old["points"], time)
+                delta = float(np.abs(replay - old["prediction"][-1:]).max())
+                p = predict(ref["parameters"], points, time).reshape(128, 128).T
+            if not np.isfinite(delta) or delta > spec["replay_tolerance"]:
+                raise ValueError(f"GPU replay outside published tolerance at ID {rec['index']}: {delta}")
             r = ref["slice_phi"][-1].reshape(128, 128).T
             meta = measures(axis, axis, p, r, 0)
             outside_crop = (xx < .30) | (xx > .70) | (yy < .30) | (yy > .70)
@@ -106,10 +127,8 @@ def melting(spec, records):
                              reference_positive_nodes_128cube=int(count), reference_state=status,
                              original_grid_replay_max_abs=delta, **meta))
             fields.append((axis, axis, p, r))
-    return fields, rows, dict(device=jax.devices()[0].device_kind, frozen_prediction_code=str(frozen_path),
-                              frozen_prediction_code_sha256=digest(frozen_path),
-                              original_grid_replay_tolerance=spec["replay_tolerance"],
-                              native_reference_grid="128 × 128 × 128", xy_limits=[.30, .70])
+    return fields, rows, dict(**backend, original_grid_replay_tolerance=spec["replay_tolerance"],
+                              reference_grid="128 × 128 × 128", xy_limits=[.30, .70])
 
 
 def electropolish(spec, records):
@@ -149,12 +168,12 @@ def electropolish(spec, records):
     return fields, rows, dict(xy_limits=[[0, 1], [0, .5]], reference_grid="101 × 51")
 
 
-def draw(case, fields, rows, base):
+def draw(case, fields, rows, base, *, reference_label=None):
     ice = case == "icemelting3d"
     nrows, ncols = (4, 6) if ice else (6, 4)
     level, cmap, limits = (0, "RdBu", (-1, 1)) if ice else (.5, "coolwarm", (0, 1))
     height_mm = 132 if ice else 159
-    ref_label = "Native reference" if ice else "Local FD101"
+    ref_label = reference_label or ("Native reference" if ice else "Local FD101")
     with mpl.rc_context(style()):
         fig, axes = plt.subplots(nrows, ncols, figsize=(170/25.4, height_mm/25.4))
         fig.subplots_adjust(left=.026, right=.975, bottom=.12 if ice else .10,
@@ -225,7 +244,8 @@ def main():
     spec, records, cohort = source_and_selection(args.case)
     load = melting if args.case == "icemelting3d" else electropolish
     fields, rows, method = load(spec, records)
-    figure = draw(args.case, fields, rows, base)
+    reference_label = "Local FD128" if "FD128" in cohort["numerical_reference"] else None
+    figure = draw(args.case, fields, rows, base, reference_label=reference_label)
     with base.with_suffix(".csv").open("w", newline="") as file:
         writer = csv.DictWriter(file, fieldnames=list(rows[0]), lineterminator="\n")
         writer.writeheader()

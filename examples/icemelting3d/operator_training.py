@@ -15,7 +15,9 @@ from nonlocal_pinn.operators import build_D
 from nonlocal_pinn.training.optimizers import make_optimizer
 from nonlocal_pinn.training.runtime import configure_gpu_policy
 from examples.icemelting3d.ellipsoids import image_points,signed_distance,validate_parameters
-from examples.icemelting3d.operator_data import build_network,load_dataset,make_sampler,physics,validate_config
+from examples.icemelting3d.operator_data import (
+    build_network, load_dataset, make_sampler, physics, reference_kind, validate_config,
+)
 from examples.icemelting3d.operator_losses import make_loss_fn
 
 
@@ -214,7 +216,8 @@ def train_operator(c):
         warm_update_mean_seconds=None if iterations<2 else float(np.mean(update_times[1:])),
         warm_sampling_mean_seconds=None if iterations<2 else float(np.mean(sample_times[1:])),
         allocator=stats,graph=graph_info,test=test,positive_time_training_labels=False,
-        scope='Online random ellipsoids; input volume encoder, coordinate-only queries; hard IC/no motion prior; native graph reference, not continuum validation')
+        reference_kind=reference_kind(c),
+        scope='Online random ellipsoids with coordinate-only queries. Reference errors use diagnostic volume nodes.')
     write_json(run/'summary.json',summary)
     write_json(run/'timing.json',dict(update_seconds=update_times,sampling_seconds=sample_times,evaluation=evaluation_history))
     writer.close();print('COMPLETE',json.dumps(summary),flush=True)

@@ -123,9 +123,11 @@ weighting. Each figure plots measured error against full cold wall time.
 [Ceramic figure](pino-studies/particle_corrosion2d_optimized_time_fusion_convergence.png) ·
 [Figure and timing data](../artifacts/pino_core_jvp_fusion_figures.json).
 
-The separate Melting 10k comparison uses 64 native nonlocal references.
-Its figures and the earlier Electropolish and Ceramic temporal comparisons
-are recorded in the [original temporal figure manifest](../artifacts/pino_time_fusion_figures.json).
+The current Melting comparisons score the final checkpoints against the 64
+local FD references. The spatial and temporal-feature studies show errors
+at the five saved physical times and pooled error distributions.
+[Figure and score data](../artifacts/melting_fd_ablation_figures.json) ·
+[Original direct-reference training histories](../artifacts/pino_time_fusion_figures.json).
 The [fixed and rolling input library figures](pino-library-size/README.md)
 show how the number of training profiles or geometries affects each case.
 

@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import MarkdownIt from 'markdown-it';
 import { publishTimeDerivativeAssets } from './time-derivative-assets.mjs';
+import { publishMeltingFdAssets } from './melting-fd-assets.mjs';
 import { publishSpinodalAssets } from './spinodal-publication.mjs';
 import { publishChannelNaturalAssets } from './channel-natural-publication.mjs';
 import { katex } from '@mdit/plugin-katex';
@@ -144,6 +145,8 @@ const coverageFiles = [
     'electropolish2d-interface-evolution', 'channel-ranked24', 'channel-midpass24-fem-overlay',
     'channel-midpass24-fem-overlay-validation', 'channel-test64', 'channel-ranked64',
     'channel-heldout64-validation', 'phase-error-violins'], ['json']],
+  ['pino-case-coverage', ['icemelting3d-phase-errors', 'icemelting3d-terminal24'], ['png', 'pdf', 'json']],
+  ['pino-case-coverage', ['icemelting3d-terminal24'], ['csv']],
   ['pino-case-coverage', ['icemelting3d-phase-errors', 'electropolish2d-phase-errors',
     'spinodal-errors'], ['csv']],
   ['pino-case-coverage', ['channel_nsch2d_phase_errors'], ['pdf', 'csv']],
@@ -219,6 +222,10 @@ let figureBytes = 0;
 for (const { source } of casePages) {
   const figure = manifest.figures.find(record => record.example === source);
   if (!figure) throw new Error(`Missing publication figure: ${source}`);
+  if (source === 'icemelting3d' &&
+      (figure.reference_kind !== 'Independent local finite differences (FD128)' || figure.cohort_count !== 64)) {
+    throw new Error('Expected the current Melting FD figure on 64 ellipsoids');
+  }
   if (!Number.isInteger(figure.cohort_count) || figure.cohort_count < 3 ||
       figure.samples.length !== 3 || new Set(figure.samples).size !== 3 ||
       figure.phase_errors.length !== 3 ||
@@ -412,7 +419,7 @@ for (const record of threeMethod.cases) {
         throw new Error(`Comparison figure differs from its record: ${name}`);
       }
       threeMethodBytes += data.length;
-      await writeFile(join(assets, name), data);
+      if (record.example !== 'icemelting3d') await writeFile(join(assets, name), data);
     }
   }
 }
@@ -510,7 +517,7 @@ for (const record of timeFusion.cases) {
         throw new Error(`Temporal figure differs from its record: ${name}`);
       }
       timeFusionBytes += data.length;
-      await writeFile(join(assets, name), data);
+      if (record.example !== 'icemelting3d') await writeFile(join(assets, name), data);
     }
   }
 }
@@ -613,6 +620,7 @@ for (const kind of ['png', 'pdf']) {
 }
 
 await publishTimeDerivativeAssets(root, assets);
+await publishMeltingFdAssets(root, assets);
 await publishSpinodalAssets(root, assets);
 
 await Promise.all(rendered.map(([slug, html]) => writeFile(join(output, `${slug}.html`), html)));

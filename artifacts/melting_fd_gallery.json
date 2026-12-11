@@ -1,0 +1,245 @@
+{
+  "reference": "Independent local finite differences (FD128)",
+  "reference_manifest": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_fd_test64_20261211_v1/manifest.json",
+  "case_count": 64,
+  "ranks": [
+    1,
+    32,
+    64
+  ],
+  "samples": [
+    52,
+    11,
+    56
+  ],
+  "pooled_phase_l2": [
+    0.0016481636361466575,
+    0.002280898657867,
+    0.0026791175175790286
+  ],
+  "selected_panel_errors": [
+    [
+      1.7339615852161948e-07,
+      0.0011758511494646484,
+      0.0021215913384078906,
+      0.0026037662876079075,
+      0.0008894210625295182
+    ],
+    [
+      2.476455858694118e-07,
+      0.0011470655233651143,
+      0.002310998335164981,
+      0.0035604449168689135,
+      0.0025022606743606945
+    ],
+    [
+      2.6628551188872323e-07,
+      0.0010997321241996629,
+      0.0022614579976551795,
+      0.003565658163987537,
+      0.0040096832440558285
+    ]
+  ],
+  "checkpoint": "/root/autodl-tmp/tf-logs/icemelting3d/melting-pools-cold10k-20261111-01-rolling_pool/model_final.eqx",
+  "config": "/root/autodl-tmp/tf-logs/icemelting3d/melting-pools-cold10k-20261111-01-rolling_pool/config.json",
+  "metric_times": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "source_figure": "/root/nonlocal-pinn/reports/melting-reference-interface-label-20261211/melting_figure.json",
+  "surface_audit": "/root/nonlocal-pinn/reports/melting-fd-gallery-20261211/fields/melting_meshes.json",
+  "replay_audit": "/root/nonlocal-pinn/reports/melting-fd-gallery-20261211/fields/melting_replay_audit.json",
+  "main_figure": {
+    "figure_mm": [
+      170,
+      80
+    ],
+    "original_file_dimensions_mm": [
+      170.00000237358938,
+      79.99999953375921
+    ],
+    "png_pixels": [
+      2007,
+      944
+    ],
+    "font": "/root/.local/share/fonts/pino/Helvetica.ttf",
+    "math_italic_font": "/root/nonlocal-pinn/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSans-Oblique.ttf",
+    "outputs": {
+      "pdf": "/root/nonlocal-pinn/reports/melting-reference-interface-label-20261211/icemelting3d_phase_best_middle_worst.pdf",
+      "png": "/root/nonlocal-pinn/reports/melting-reference-interface-label-20261211/icemelting3d_phase_best_middle_worst.png"
+    },
+    "reference_interface_label": "reference interface"
+  },
+  "companions": {
+    "phase_errors": "/root/nonlocal-pinn/reports/melting-fd-gallery-20261211/icemelting3d-phase-errors.json",
+    "solid_fraction": "/root/nonlocal-pinn/reports/melting-fd-gallery-20261211/icemelting3d-solid-fraction.json"
+  },
+  "figure_verification": {
+    "main": {
+      "pdf": "assets/pino-main/icemelting3d.pdf",
+      "png": "assets/pino-main/icemelting3d.png",
+      "dimensions_mm": [
+        170.0,
+        80.0
+      ],
+      "fonts": [
+        "GTPRAQ+Helvetica",
+        "GRHHOD+DejaVuSans-Oblique"
+      ],
+      "text_spans": 101,
+      "text_sizes_pt": [
+        5.0,
+        6.0,
+        7.0
+      ],
+      "images": 29,
+      "vector_paths": 3726,
+      "png_pixels": [
+        2007,
+        944
+      ],
+      "vector_fd_contours": 13,
+      "editable_text_roundtrip": "/root/nonlocal-pinn/reports/melting-reference-interface-label-20261211/editable_legend_roundtrip.pdf",
+      "legend_only_png_change_bounds_px": [
+        917,
+        880,
+        1125,
+        900
+      ]
+    },
+    "phase_errors": {
+      "pdf": "assets/pino-case-coverage/icemelting3d-phase-errors.pdf",
+      "png": "assets/pino-case-coverage/icemelting3d-phase-errors.png",
+      "dimensions_mm": [
+        170.0,
+        53.0
+      ],
+      "fonts": [
+        "BUQIXZ+Helvetica"
+      ],
+      "text_spans": 21,
+      "text_sizes_pt": [
+        6.0,
+        7.0
+      ],
+      "images": 0,
+      "vector_paths": 87,
+      "png_pixels": [
+        2007,
+        625
+      ]
+    },
+    "solid_fraction": {
+      "pdf": "assets/pino-case-coverage/icemelting3d-solid-fraction.pdf",
+      "png": "assets/pino-case-coverage/icemelting3d-solid-fraction.png",
+      "dimensions_mm": [
+        170.0,
+        73.0
+      ],
+      "fonts": [
+        "DNVARA+Helvetica"
+      ],
+      "text_spans": 27,
+      "text_sizes_pt": [
+        6.0,
+        7.0
+      ],
+      "images": 0,
+      "vector_paths": 242,
+      "png_pixels": [
+        2007,
+        862
+      ]
+    },
+    "terminal24": {
+      "pdf": "assets/pino-case-coverage/icemelting3d-terminal24.pdf",
+      "png": "assets/pino-case-coverage/icemelting3d-terminal24.png",
+      "dimensions_mm": [
+        170.0,
+        132.0
+      ],
+      "fonts": [
+        "COAUYM+Helvetica"
+      ],
+      "text_spans": 31,
+      "text_sizes_pt": [
+        6.0
+      ],
+      "images": 24,
+      "vector_paths": 406,
+      "png_pixels": [
+        2007,
+        1559
+      ],
+      "vector_fd_contours": 10,
+      "fd_reference_state_counts": {
+        "in plane": 10,
+        "off plane": 4,
+        "melted": 10
+      }
+    },
+    "pooled_coverage": {
+      "pdf": "assets/pino-case-coverage/phase-error-violins.pdf",
+      "png": "assets/pino-case-coverage/phase-error-violins.png",
+      "dimensions_mm": [
+        135.0,
+        68.0
+      ],
+      "fonts": [
+        "ERJGPY+Helvetica",
+        "DFDSSF+Helvetica"
+      ],
+      "text_spans": 10,
+      "text_sizes_pt": [
+        6.0,
+        7.0
+      ],
+      "images": 0,
+      "vector_paths": 47,
+      "png_pixels": [
+        1594,
+        803
+      ]
+    },
+    "pooled_natural_channel": {
+      "pdf": "assets/channel-natural64/phase-error-violins.pdf",
+      "png": "assets/channel-natural64/phase-error-violins.png",
+      "dimensions_mm": [
+        135.0,
+        68.0
+      ],
+      "fonts": [
+        "ERJGPY+Helvetica",
+        "DFDSSF+Helvetica"
+      ],
+      "text_spans": 10,
+      "text_sizes_pt": [
+        6.0,
+        7.0
+      ],
+      "images": 0,
+      "vector_paths": 47,
+      "png_pixels": [
+        1594,
+        803
+      ]
+    }
+  },
+  "figure_sources": {
+    "current_reassessment": "artifacts/melting_pino_fd_evaluation.json",
+    "historical_dense": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu",
+    "historical_pino_count_table": "/root/nonlocal-pinn/reports/melting-fd-gallery-20261211/original/pino_solid_fraction_with_direct.csv",
+    "geometry_reference": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_fd_test64_20261211_v1/manifest.json"
+  },
+  "reproduce": {
+    "main": "PYTHONPATH=.:src:/tmp/melting-render-20261029/lib/python3.12/site-packages JAX_PLATFORMS=cuda .venv/bin/python -m scripts.prepare_melting_fd_gallery --fd-bank /root/autodl-tmp/data/icemelting3d/operator_ellipsoids_fd_test64_20261211_v1 --reassessment artifacts/melting_pino_fd_evaluation.json --historical-fields /root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu --pino-counts reports/melting-fd-gallery-20261211/original/pino_solid_fraction_with_direct.csv --output reports/melting-fd-gallery-20261211",
+    "phase_errors": "PYTHONPATH=.:src:/tmp/pino-pdf-audit .venv/bin/python -m scripts.render_melting_electropolish_errors --case icemelting3d --verify-fields --assets assets/pino-case-coverage",
+    "solid_fraction": "PYTHONPATH=.:src:/tmp/pino-pdf-audit .venv/bin/python -m scripts.render_melting_solid_fraction --assets assets/pino-case-coverage",
+    "terminal24": "PYTHONPATH=.:src:/tmp/pino-pdf-audit .venv/bin/python -m scripts.render_melting_electropolish_terminal --case icemelting3d --assets assets/pino-case-coverage",
+    "coverage_violin": "PYTHONPATH=.:src:/tmp/pino-pdf-audit .venv/bin/python -m scripts.render_case_phase_violins --output assets/pino-case-coverage --channel64 assets/pino-case-coverage/channel-ranked64.csv",
+    "natural_channel_violin": "PYTHONPATH=.:src:/tmp/pino-pdf-audit .venv/bin/python -m scripts.render_case_phase_violins --output assets/channel-natural64 --channel64 assets/channel-natural64/channel-natural-ranked64.csv"
+  }
+}

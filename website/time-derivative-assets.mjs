@@ -4,7 +4,6 @@ import { join } from 'node:path';
 export async function publishTimeDerivativeAssets(root, assets) {
   const studies = [
     ['electropolish_time_derivative_results.json', 'electropolish2d', 15000, 2],
-    ['melting_time_derivative_results.json', 'icemelting3d', 10000, 1],
   ];
   const arms = ['jvp', 'bdf25', 'bdf50', 'bdf100', 'bdf150', 'bdf200'];
   for (const [manifest, example, steps, channels] of studies) {

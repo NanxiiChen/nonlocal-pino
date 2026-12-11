@@ -2,16 +2,27 @@
   "reference_metric": "Equal-point full space-time phase relative L2 for each test ID",
   "smoothing": "Gaussian KDE in log10(error), Scott bandwidth, three-bandwidth tails, equal maximum width",
   "quartiles": "Linear empirical quartiles in raw error.",
+  "figure_mm": [
+    135,
+    68
+  ],
+  "display_labels": {
+    "Ice melting": "Ice melting",
+    "Electropolish": "Electropolish",
+    "Confined Spinodal": "Spinodal",
+    "Two-phase channel": "Two-phase flow",
+    "Ceramic corrosion": "Ceramic corrosion"
+  },
   "statistics": [
     {
       "case": "Ice melting",
       "n": 64,
-      "median": 0.0009709975262314565,
-      "minimum": 0.000704959442908579,
-      "maximum": 0.0013233630011806235,
-      "q25": 0.0008672213759836382,
-      "q75": 0.0011050084579673988,
-      "bandwidth_log10": 0.031057011920114286
+      "median": 0.0022867667660267064,
+      "minimum": 0.0016481636361466575,
+      "maximum": 0.0026791175175790286,
+      "q25": 0.0020193602853476166,
+      "q75": 0.002463230132171347,
+      "bandwidth_log10": 0.02585946602148083
     },
     {
       "case": "Electropolish",

@@ -14366,3 +14366,70 @@ Use the natural-closure checkpoint for the website's channel results, galleries 
 ## 2026-12-10 — Fix the ranked Spinodal gallery phase scale
 
 Use −1 and 1 as the color limits for the five-time main figure and its 24-geometry companion. Previously the renderer rounded the largest observed absolute prediction up to the next tenth, giving 0.9 for this cohort. Rank-only row labels keep the draw IDs in the caption. [Figure verification](tasks/archive/spinodal-figure-scale.md).
+
+## 2026-12-11 — Check Melting against local Cartesian finite differences
+
+Use the saved 64-case native bank for the prescribed ellipsoids and five times.
+Solve the same local PDE as the archived CG2 control with centered
+second differences and mirrored Neumann ghost nodes in float64. A nested
+128-to-255-node refinement compares the same physical points without
+interpolation. Using the native graph weight as the candidate would replay
+the graph's smaller interior diffusion. Keep its weight and edge closure for
+separate controls, and check the archived case 005 FEM field on its saved
+points. Reuse the time-refined native trajectories rather than starting a
+second bank generation. [Task](tasks/archive/melting-fd-reference.md).
+
+## 2026-12-11 — Score the selected Melting PINO against both reference banks
+
+Use the current overview's final rolling-pool 10k checkpoint and all 64
+published inputs and times. Evaluate the same physical phase prediction
+against the FD and direct fields at their common points, and replay saved
+volume predictions to anchor the existing baseline. Use the original
+five-frame norm per geometry and the frame at 5 s. Subtracting the
+FD–direct reference norm from the old PINO norm would discard the spatial
+alignment of the two error fields. [Task](tasks/archive/melting-pino-fd-evaluation.md).
+
+## 2026-12-11 — Reassess matched Melting operator ablations on FD64
+
+Score the saved terminal models and the reported cold10k midpoint and
+late pool checkpoints on the paired 64 volume trajectories. Reuse original
+predictions for every covered input and fill earlier eight-case studies
+through frozen 1024-point inference. Keep their separate original-cohort
+scores to distinguish the reference change from extending the test set.
+The archived Soft-IC FEM trainer completed step 10000 before the owner
+stop record, so its final weights and complete prediction bank qualify.
+The Soft-IC joint-query arm lacks a formal checkpoint. The single-sphere
+and interface-thickness controls use a different geometry and sometimes a
+different interface width or time horizon. The ellipsoid FD bank cannot
+score those controls. [Task](tasks/archive/melting-ablation-fd-evaluation.md).
+
+## 2026-12-11 — Promote independent FD for the Melting ellipsoid evaluation
+
+Use the validated local 128³ FD bank at nondimensional step 0.0125 for
+the existing 64 test ellipsoids and solve the two existing monitor inputs
+with the same discretization. Preserve the held-out input ordering and the
+archived direct-reference banks and configurations. Rank the current
+gallery by FD phase error and use its saved fields for outlines and volume.
+Two earlier training histories store only scalar errors relative to the
+direct graph. Display measured physical-time FD errors from the checkpoint
+fields for these ablations and retain the old histories as historical
+figures. [Task](tasks/archive/melting-fd-promotion.md).
+
+## 2026-12-11 — Label the Melting contour as the reference interface
+
+Use the requested solver-agnostic legend on the ranked main figure and
+keep local FD provenance in the caption. Name the seed-42 time-ablation
+JVP checkpoint separately from the seed-43 selected rolling-pool model
+in the time-derivative caption. Both errors use the same local FD64
+reference and five-frame phase norm. [Task](tasks/archive/melting-reference-legend.md).
+
+The user subsequently chose to leave the time-derivative caption as written.
+The JVP checkpoint distinction is explained in the reply and task record.
+
+## 2026-12-11 — Compact the cross-case phase violins
+
+Use a 135 × 68 mm canvas with the established Helvetica text sizes.
+Remove redundant sample counts from the plot and shorten the displayed
+case names to Spinodal and Two-phase flow. Preserve the existing case
+keys and observations in both data exports for reproducibility and the
+cross-case validator. [Task](tasks/archive/case-phase-violin-layout.md).

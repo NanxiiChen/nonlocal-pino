@@ -1,5 +1,11 @@
 # Melting soft-initial-condition ablation
 
+The 2026-12-11 [FD reassessment](melting-ablation-fd-evaluation.md) verified
+that the FEM trainer finished 10,000 steps before the queue stopped. The
+final checkpoint, summary and all 64 predictions are present. The stop
+log below reflects the owner status at the time. The joint-query arm has
+no trained checkpoint.
+
 ## Goal
 Test whether the hard initial-field lift makes the 3D melting comparisons too
 easy. Replace the exact initial output constraint by an explicitly weighted

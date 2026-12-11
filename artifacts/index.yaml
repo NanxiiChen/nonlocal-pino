@@ -13,6 +13,8 @@
       "role": "research_example",
       "data_children": [
         "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_v1",
+        "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1",
+        "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_fd_test64_20261211_v1",
         "/root/autodl-tmp/data/icemelting3d/operator_local_fem_v1",
         "/root/autodl-tmp/data/icemelting3d/operator_render3d_v1"
       ],
@@ -522,6 +524,15 @@
           },
           "prior_seed2026_run": "/root/autodl-tmp/tf-logs/icemelting3d/20261025-independent-seed2026-default-strategy"
         }
+      },
+      "current_ellipsoid_pino_reference": {
+        "config": "examples/icemelting3d/configs/train_operator.py",
+        "kind": "local_fd",
+        "dataset": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_fd_test64_20261211_v1",
+        "monitor_cases": 2,
+        "test_cases": 64,
+        "qualification": "artifacts/melting_fd_reference_results.json",
+        "phase_evaluation": "artifacts/melting_pino_fd_evaluation.json"
       },
       "neural_operator_pilot": {
         "config": "examples/icemelting3d/configs/train_operator.py",

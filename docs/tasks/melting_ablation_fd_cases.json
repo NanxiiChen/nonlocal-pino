@@ -1,0 +1,339 @@
+[
+  {
+    "group": "time_derivative",
+    "label": "JVP",
+    "run": "melting-time-derivatives-20261118-01-jvp",
+    "step": 10000,
+    "seed": 42,
+    "weight": "model_final.eqx",
+    "published_terminal": true,
+    "aliases": []
+  },
+  {
+    "group": "time_derivative",
+    "label": "BDF25",
+    "run": "melting-time-25-20261118-01-bdf25",
+    "step": 10000,
+    "seed": 42,
+    "weight": "model_final.eqx",
+    "published_terminal": true,
+    "aliases": []
+  },
+  {
+    "group": "time_derivative",
+    "label": "BDF50",
+    "run": "melting-time-derivatives-20261118-01-bdf50",
+    "step": 10000,
+    "seed": 42,
+    "weight": "model_final.eqx",
+    "published_terminal": true,
+    "aliases": []
+  },
+  {
+    "group": "time_derivative",
+    "label": "BDF100",
+    "run": "melting-time-derivatives-20261118-01-bdf100",
+    "step": 10000,
+    "seed": 42,
+    "weight": "model_final.eqx",
+    "published_terminal": true,
+    "aliases": []
+  },
+  {
+    "group": "time_derivative",
+    "label": "BDF150",
+    "run": "melting-time-derivatives-20261118-01-bdf150",
+    "step": 10000,
+    "seed": 42,
+    "weight": "model_final.eqx",
+    "published_terminal": true,
+    "aliases": []
+  },
+  {
+    "group": "time_derivative",
+    "label": "BDF200",
+    "run": "melting-time-derivatives-20261118-01-bdf200",
+    "step": 10000,
+    "seed": 42,
+    "weight": "model_final.eqx",
+    "published_terminal": true,
+    "aliases": []
+  },
+  {
+    "group": "spatial_operator",
+    "label": "nonlocal",
+    "run": "melting-threeway-20261114-04-nonlocal",
+    "step": 10000,
+    "seed": 42,
+    "weight": "model_final.eqx",
+    "published_terminal": true,
+    "aliases": [
+      "time_features: FiLM",
+      "hard_ic: nonlocal"
+    ]
+  },
+  {
+    "group": "spatial_operator",
+    "label": "local_ad",
+    "run": "melting-threeway-20261114-04-local_ad",
+    "step": 10000,
+    "seed": 42,
+    "weight": "model_final.eqx",
+    "published_terminal": true,
+    "aliases": [
+      "hard_ic: local_ad"
+    ]
+  },
+  {
+    "group": "spatial_operator",
+    "label": "fem",
+    "run": "melting-threeway-20261114-04-fem",
+    "step": 10000,
+    "seed": 42,
+    "weight": "model_final.eqx",
+    "published_terminal": true,
+    "aliases": [
+      "hard_ic: fem"
+    ]
+  },
+  {
+    "group": "time_features",
+    "label": "Joint query",
+    "run": "pino-time-fusion-20261114-02-melting-joint_query",
+    "step": 10000,
+    "seed": 42,
+    "weight": "model_final.eqx",
+    "published_terminal": true,
+    "aliases": []
+  },
+  {
+    "group": "soft_ic",
+    "label": "nonlocal",
+    "run": "melting-soft-ic-20261115-01-nonlocal",
+    "step": 10000,
+    "seed": 42,
+    "weight": "model_final.eqx",
+    "published_terminal": true,
+    "aliases": []
+  },
+  {
+    "group": "soft_ic",
+    "label": "local_ad",
+    "run": "melting-soft-ic-20261115-01-local_ad",
+    "step": 10000,
+    "seed": 42,
+    "weight": "model_final.eqx",
+    "published_terminal": true,
+    "aliases": []
+  },
+  {
+    "group": "soft_ic",
+    "label": "fem",
+    "run": "melting-soft-ic-20261115-01-fem",
+    "step": 10000,
+    "seed": 42,
+    "weight": "model_final.eqx",
+    "published_terminal": true,
+    "aliases": []
+  },
+  {
+    "group": "optimizer_legacy",
+    "label": "Adam",
+    "run": "20261029-melting-operator-online-b16-01",
+    "step": 5000,
+    "seed": 42,
+    "weight": "model_final.eqx",
+    "published_terminal": true,
+    "aliases": []
+  },
+  {
+    "group": "optimizer_legacy",
+    "label": "SOAP",
+    "run": "20261029-melting-operator-online-b16-soap-01",
+    "step": 5000,
+    "seed": 42,
+    "weight": "model_final.eqx",
+    "published_terminal": true,
+    "aliases": []
+  },
+  {
+    "group": "spatial_operator_legacy",
+    "label": "nonlocal",
+    "run": "melting-fem-comparison-20261113-01-nonlocal",
+    "step": 10000,
+    "seed": 42,
+    "weight": "model_final.eqx",
+    "published_terminal": true,
+    "aliases": []
+  },
+  {
+    "group": "spatial_operator_legacy",
+    "label": "fem",
+    "run": "melting-fem-comparison-20261113-01-fem",
+    "step": 10000,
+    "seed": 42,
+    "weight": "model_final.eqx",
+    "published_terminal": true,
+    "aliases": []
+  },
+  {
+    "group": "spatial_sampling_5k_s42",
+    "label": "fixed_pool",
+    "run": "20261031-melting-spatial-01-fixed_pool",
+    "step": 5000,
+    "seed": 42,
+    "weight": "model_final.eqx",
+    "published_terminal": true,
+    "aliases": []
+  },
+  {
+    "group": "spatial_sampling_5k_s42",
+    "label": "rolling_pool",
+    "run": "20261031-melting-spatial-01-rolling_pool",
+    "step": 5000,
+    "seed": 42,
+    "weight": "model_final.eqx",
+    "published_terminal": true,
+    "aliases": []
+  },
+  {
+    "group": "spatial_sampling_5k_s43",
+    "label": "fixed_pool",
+    "run": "pino-spatial-pools-20261111-01-icemelting3d-s43-fixed_pool",
+    "step": 5000,
+    "seed": 43,
+    "weight": "model_final.eqx",
+    "published_terminal": true,
+    "aliases": []
+  },
+  {
+    "group": "spatial_sampling_5k_s43",
+    "label": "rolling_pool",
+    "run": "pino-spatial-pools-20261111-01-icemelting3d-s43-rolling_pool",
+    "step": 5000,
+    "seed": 43,
+    "weight": "model_final.eqx",
+    "published_terminal": true,
+    "aliases": []
+  },
+  {
+    "group": "spatial_sampling_10k_s43",
+    "label": "fixed_pool",
+    "run": "melting-pools-cold10k-20261111-01-fixed_pool",
+    "step": 10000,
+    "seed": 43,
+    "weight": "model_final.eqx",
+    "published_terminal": true,
+    "aliases": []
+  },
+  {
+    "group": "spatial_sampling_10k_s43",
+    "label": "rolling_pool",
+    "run": "melting-pools-cold10k-20261111-01-rolling_pool",
+    "step": 10000,
+    "seed": 43,
+    "weight": "model_final.eqx",
+    "published_terminal": true,
+    "aliases": []
+  },
+  {
+    "group": "spatial_sampling_10k_snapshots_s43",
+    "label": "fixed_pool",
+    "run": "melting-pools-cold10k-20261111-01-fixed_pool",
+    "step": 5000,
+    "seed": 43,
+    "weight": "model_005000.eqx",
+    "published_terminal": false,
+    "aliases": []
+  },
+  {
+    "group": "spatial_sampling_10k_snapshots_s43",
+    "label": "rolling_pool",
+    "run": "melting-pools-cold10k-20261111-01-rolling_pool",
+    "step": 5000,
+    "seed": 43,
+    "weight": "model_005000.eqx",
+    "published_terminal": false,
+    "aliases": []
+  },
+  {
+    "group": "spatial_sampling_10k_snapshots_s43",
+    "label": "fixed_pool",
+    "run": "melting-pools-cold10k-20261111-01-fixed_pool",
+    "step": 9000,
+    "seed": 43,
+    "weight": "model_009000.eqx",
+    "published_terminal": false,
+    "aliases": []
+  },
+  {
+    "group": "spatial_sampling_10k_snapshots_s43",
+    "label": "rolling_pool",
+    "run": "melting-pools-cold10k-20261111-01-rolling_pool",
+    "step": 9000,
+    "seed": 43,
+    "weight": "model_009000.eqx",
+    "published_terminal": false,
+    "aliases": []
+  },
+  {
+    "group": "spatial_sampling_10k_snapshots_s43",
+    "label": "fixed_pool",
+    "run": "melting-pools-cold10k-20261111-01-fixed_pool",
+    "step": 9250,
+    "seed": 43,
+    "weight": "model_009250.eqx",
+    "published_terminal": false,
+    "aliases": []
+  },
+  {
+    "group": "spatial_sampling_10k_snapshots_s43",
+    "label": "rolling_pool",
+    "run": "melting-pools-cold10k-20261111-01-rolling_pool",
+    "step": 9250,
+    "seed": 43,
+    "weight": "model_009250.eqx",
+    "published_terminal": false,
+    "aliases": []
+  },
+  {
+    "group": "spatial_sampling_10k_snapshots_s43",
+    "label": "fixed_pool",
+    "run": "melting-pools-cold10k-20261111-01-fixed_pool",
+    "step": 9500,
+    "seed": 43,
+    "weight": "model_009500.eqx",
+    "published_terminal": false,
+    "aliases": []
+  },
+  {
+    "group": "spatial_sampling_10k_snapshots_s43",
+    "label": "rolling_pool",
+    "run": "melting-pools-cold10k-20261111-01-rolling_pool",
+    "step": 9500,
+    "seed": 43,
+    "weight": "model_009500.eqx",
+    "published_terminal": false,
+    "aliases": []
+  },
+  {
+    "group": "spatial_sampling_10k_snapshots_s43",
+    "label": "fixed_pool",
+    "run": "melting-pools-cold10k-20261111-01-fixed_pool",
+    "step": 9750,
+    "seed": 43,
+    "weight": "model_009750.eqx",
+    "published_terminal": false,
+    "aliases": []
+  },
+  {
+    "group": "spatial_sampling_10k_snapshots_s43",
+    "label": "rolling_pool",
+    "run": "melting-pools-cold10k-20261111-01-rolling_pool",
+    "step": 9750,
+    "seed": 43,
+    "weight": "model_009750.eqx",
+    "published_terminal": false,
+    "aliases": []
+  }
+]

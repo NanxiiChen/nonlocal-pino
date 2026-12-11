@@ -21,8 +21,8 @@ The dimensional cube is \([-50,50]^3\), mapped to \([0,1]^3\), and the horizon
 is5 s, or \(t^*\in[0,1]\). Normalized semiaxes are independently uniform in
 [0.24, 0.36], center coordinates in[0.45, 0.55], with Haar-random rotations.
 The initial diffuse interface uses the **Euclidean signed distance** to each
-ellipsoid, positive inside. The native graph has no exchange outside the cube;
-the separate local-FEM check uses homogeneous natural Neumann boundaries.
+ellipsoid, positive inside. The training graph has no exchange outside the cube. The local FD
+reference applies homogeneous Neumann data with mirrored ghost points.
 The linear shrinking-sphere formula is only an approximate comparison profile,
 not the reference for these random ellipsoids.
 
@@ -58,15 +58,15 @@ Selected final checkpoint at **10,000 cold-start updates**, using the rolling
 spatial pool:
 `/root/autodl-tmp/tf-logs/icemelting3d/melting-pools-cold10k-20261111-01-rolling_pool/model_final.eqx`.
 
-On the full 64-ellipsoid gallery cohort, the mean relative phase error is **0.0980% over all five times** and **0.1588% at 5 s** against the time-refined native nonlocal solver. [All 64 scores and reproduction](../../artifacts/overview_phase_cohorts64.json).
+On the full 64-ellipsoid gallery cohort, the mean relative phase error is **0.2244% over all five times** and **0.2837% at 5 s** against the independent local FD solver. [All 64 scores and reproduction](../../artifacts/overview_phase_cohorts64.json).
 
 | Historical fixed/rolling comparison on 8 reference shapes | Pooled five times | At 5 s |
 |---|---:|---:|
 | Phase relative L2, 24^3 diagnostic nodes | **0.1002%** | **0.1711%** |
 | Solid-indicator relative L2, same nodes |0.2908%|8.4058%|
 
-References are time-refined direct **nonlocal** solutions on the128^3 graph;
-reported neural volume errors use24^3 queries, not full128^3 model inference.
+This historical comparison used time-refined direct nonlocal solutions on
+the 128³ graph. Its phase errors use 24³ diagnostic volume queries.
 The paired fixed-pool 10,000-step run gives 0.1203% pooled and 0.1132%
 terminal phase error. Both modes use identical cold model/Adam state,
 initial ellipsoids and time draws. At the five saved evaluations from
@@ -85,13 +85,13 @@ historical reference check and its SOAP control are recorded below.
 ![Ice retreat in the best, middle and worst ellipsoids, with a 3D surface and an XY slice at each of five times](../../assets/pino-main/icemelting3d.png)
 
 The original selected rolling10k model is evaluated on the established 64-shape
-test bank. Sample groups are **Best / Middle / Worst**, inputs **52 / 33 / 56**,
+test bank. Sample groups are **Best / Middle / Worst**, inputs **52 / 11 / 56**,
 ranked by equal-point, phase-only relative L2 over all five times and all original
 3D volume queries. Middle is the lower central actual sample, not a mean field.
 Each sample occupies one row. The five columns track melting from 0 to 5 s
 at normalized times \(t^*=0,0.25,0.5,0.75,1\). Within each time column, the predicted
 \(\phi=0\) ice surface is on the left and the XY slice at \(z^*=64/127\) is on the right.
-Dark dashed slice contours are the **native nonlocal** reference interfaces.
+Dark dashed slice contours show the **local FD** interface.
 All 3D frames use identical orthographic camera, lighting and physical scales.
 The ice-blue surface shading is separate from the shared RdBu slice color scale.
 
@@ -102,48 +102,79 @@ prescribed shrink law is applied. Sample52has no positive-phase ice surface at
 the final frame, labelled `Melted`. GPU inference passes the historical-field
 replay check; CPU diagnostic predictions are excluded from this ranking.
 [Editable 170 mm PDF](../../assets/pino-main/icemelting3d.pdf) ·
-[Landscape layout and reproduction](../../artifacts/melting_ranked_landscape.json) ·
-[Ranked samples and weights](../../artifacts/pino_ranked_main_preview.json) ·
+[Ranked FD scores and checkpoint](../../artifacts/overview_phase_cohorts64.json) ·
 [Publication record](../../artifacts/pino_main_figures.json).
 
-![Solid volume fraction histories and paired PINO minus direct differences for all 64 test ellipsoids](../../assets/pino-case-coverage/icemelting3d-solid-fraction.png)
+![Ice volume fractions and PINO minus FD discrepancies for all 64 test ellipsoids](../../assets/pino-case-coverage/icemelting3d-solid-fraction.png)
 
-Each thin trajectory follows one of the 64 held-out ellipsoids across five saved times. Solid volume fraction is estimated by counting nodes with positive phase (ice), giving each of the 128³ cube nodes equal weight for PINO and the time-refined direct nonlocal solver. The left panel shows both histories and their pointwise medians. In the direct solutions, ice initially fills 6.68–16.55% of the cube and occupies 0–0.325% at 5 s. The right panel shows the paired PINO minus direct difference in percentage points for every geometry. At 5 s, 47 PINO fields and 38 direct solutions retain ice. The coarser 24³ diagnostic grid misses seven of those 38 direct-solver remnants.
-[Editable PDF](../../assets/pino-case-coverage/icemelting3d-solid-fraction.pdf) · [All 320 observations and exact ice-node counts (CSV)](../../assets/pino-case-coverage/icemelting3d-solid-fraction.csv).
+Ice volume fraction counts nodes with positive phase on the same 128³ cube
+for PINO and FD. Thin lines show all 64 trajectories. The right panel gives
+PINO minus FD in percentage points. At 5 s, 47 PINO predictions and 36 FD
+solutions retain ice. FD ice fills 6.68–16.55% of the cube initially and
+0–0.310% at 5 s. The 24³ diagnostic grid misses 10 of the 36 FD remnants.
+[Editable PDF](../../assets/pino-case-coverage/icemelting3d-solid-fraction.pdf) ·
+[All 320 observations (CSV)](../../assets/pino-case-coverage/icemelting3d-solid-fraction.csv).
 
-[Phase-error distributions across cases (violin plot, PDF)](../../assets/channel-natural64/phase-error-violins.pdf) · [Phase errors for all 64 test samples by ID (CSV)](../../assets/pino-case-coverage/icemelting3d-phase-errors.csv).
+![Terminal PINO phase fields with local FD interface contours for 24 ellipsoids](../../assets/pino-case-coverage/icemelting3d-terminal24.png)
+
+The 24 terminal XY slices are spaced in sample-ID order. Color shows PINO
+phase and dashed lines show the FD interface. The melted and off-plane labels
+refer to the FD solution.
+[Editable PDF](../../assets/pino-case-coverage/icemelting3d-terminal24.pdf) ·
+[Sample IDs and errors (CSV)](../../assets/pino-case-coverage/icemelting3d-terminal24.csv).
+
+[FD phase errors by sample (PDF)](../../assets/pino-case-coverage/icemelting3d-phase-errors.pdf) ·
+[64 per-sample values (CSV)](../../assets/pino-case-coverage/icemelting3d-phase-errors.csv) ·
+[Cross-case phase-error distributions (PDF)](../../assets/channel-natural64/phase-error-violins.pdf).
 
 The [historical fixed5k 3D gallery](../../assets/pino/icemelting3d.png) remains
 available; it is not the model shown above.
 
-### Opt-in time-derivative control
+### Time-derivative comparison
+
+The archived study compares continuous-time JVP against five uniform BDF2
+training grids. The final checkpoint scores below use the local FD reference.
 
 The completed comparison uses final 10k weights and one paired seed 42. For each
 of the 64 test ellipsoids, compute the physical phase relative L2 over all
 13,824 volume queries at the five saved times 0/0.25/0.5/0.75/1, then average
-samples. These are native nonlocal-graph references; this table is not an
-independent local-FEM or continuum accuracy certificate. The derived ice
-indicator and latent coordinate are excluded from the main metric.
+samples. The independent local FD fields supply the phase reference.
 
 | Time derivative | Phase mean ± sample SD | Complete cold time (s) |
 |---|---:|---:|
-| JVP | 0.1418% ± 0.0277% | 780.9 |
-| BDF2, 25 intervals | 0.3891% ± 0.0691% | 818.5 |
-| BDF2, 50 intervals | 0.0905% ± 0.0176% | 795.0 |
-| BDF2, 100 intervals | 0.2358% ± 0.0506% | 800.2 |
-| BDF2, 150 intervals | 0.1888% ± 0.0191% | 854.3 |
-| BDF2, 200 intervals | 0.0766% ± 0.0195% | 768.4 |
+| JVP | 0.1066% ± 0.0247% | 780.9 |
+| BDF2, 25 intervals | 0.5270% ± 0.0938% | 818.5 |
+| BDF2, 50 intervals | 0.1970% ± 0.0257% | 795.0 |
+| BDF2, 100 intervals | 0.1455% ± 0.0317% | 800.2 |
+| BDF2, 150 intervals | 0.3235% ± 0.0410% | 854.3 |
+| BDF2, 200 intervals | 0.1489% ± 0.0272% | 768.4 |
 
-![Melting time-derivative accuracy and complete cold cost](../../assets/pino-time-derivatives/icemelting3d_time_derivatives.png)
+![Melting time-derivative accuracy and complete cold cost](../../assets/pino-time-derivatives/icemelting3d_time_derivatives_fd.png)
 
 The graph uses raw error ratios and one sample standard deviation across the
 64 test cases. The horizontal JVP control has no assigned FD grid.
-[Editable 170 mm PDF](../../assets/pino-time-derivatives/icemelting3d_time_derivatives.pdf).
+[Editable 170 mm PDF](../../assets/pino-time-derivatives/icemelting3d_time_derivatives_fd.pdf).
 
-The 200-interval run had the lowest phase error in this paired seed. All six
-cold process times include setup, compilation, training, evaluations and final
-writes on the same RTX 4080 SUPER. [Per-ellipsoid errors](../../artifacts/melting_time_derivative_results.json) ·
-[Time-derivative study](https://nanxiichen.github.io/nonlocal-pino/ice-melting.html#time-derivative-comparison).
+All runs use the same RTX 4080 SUPER/driver 595.71.05, ordinary FP32/highest,
+autotune 0 and disabled CUDA command capture. Full parent clocks measure process
+launch through exit, including imports/setup, compilation, all updates, 41
+monitoring rounds on the full test set plus the final test round, output writes
+and teardown. The separate resource probe, offline references and independent
+post-training audits are excluded and recorded separately. Final physical
+prediction reloads have zero field difference; hard initial fields and every
+consumed non-time input match the contemporary JVP control.
+
+In this paired trial, continuous JVP gives the lowest pooled FD error.
+BDF2-100 gives the lowest 5 s error. Increasing the BDF2 interval count
+produces mixed outcomes across this set of checkpoints.
+Complete cold costs are close. Warm updates are 28.9 ms for JVP versus
+32.6–33.7 ms for FD; differences in evaluation and output overhead also enter
+the total clocks. Active peaks are about 1.50 versus 1.70 GiB.
+
+[FD figure data](../../artifacts/melting_fd_ablation_figures.json) ·
+[Original timings and checkpoint provenance](../../artifacts/melting_time_derivative_results.json) ·
+[Published time-derivative study](https://nanxiichen.github.io/nonlocal-pino/ice-melting.html#time-derivative-comparison) ·
+[Figure reproduction](../../assets/pino-time-derivatives/README.md).
 
 ### Run and reproduce
 
@@ -152,9 +183,11 @@ source .venv/bin/activate
 python -m examples.icemelting3d.train --config=examples/icemelting3d/configs/train_operator.py
 ```
 
-The existing reference bank is
-`/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_v1`.
-Preparation commands and the complete equation/scaling definitions are below.
+This preset evaluates the two original monitor ellipsoids and 64 tests in
+`/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_fd_test64_20261211_v1`.
+The reference uses the local seven-point Laplacian with a homogeneous
+Neumann boundary and float64 RK4 at dimensionless step 0.0125.
+[FD validation and comparison](../../docs/tasks/archive/melting-fd-reference.md).
 No-argument `train.py` retains the separate single-sphere SOAP PINN default.
 [Operator validation](../../docs/tasks/archive/icemelting-random-operator.md),
 [local-FEM check](../../docs/tasks/archive/melting-operator-local-fem.md),
@@ -292,8 +325,8 @@ The opt-in [configs/train_operator.py](configs/train_operator.py) is the current
 recommended NO preset: online B16, Adam1e-3/10000updates, ordinary FP32/highest,
 hard IC, latent PDE loss and a background rolling core/halo pool. Its numerical
 configuration matches the selected cold10k checkpoint; runtime seed, run name
-and research checkpoint cadence are recorded separately. The current eight-input
-comparison uses native nonlocal references. The local-FEM check below evaluates
+and research checkpoint cadence are recorded separately. The current 64-input evaluation uses independent local FD. Historical
+eight-input experiments use the native nonlocal bank. The local-FEM check below evaluates
 the historical fixed-pool 5,000-step model. SOAP remains available explicitly.
 Generated figures/arrays are local artifacts, with a
 [restoration manifest](../../README.md#artifacts-and-recovery).
@@ -365,24 +398,34 @@ JAX active allocation excludes CUDA context/driver memory; pool size is reported
 separately. These are short memory probes with7warm updates, not long-run speed
 or accuracy benchmarks. First-update compile+call takes111/113s; setup~10..11s.
 
+The canonical FD bank can be rebuilt from the frozen native cohort manifest and
+matched validation record. The FD solver computes each physical trajectory
+independently. Use a fresh destination when preparing a second copy.
+
 ```bash
-# Prepare the independent held-out references first, on CPU in FP64.
-JAX_PLATFORMS=cpu JAX_ENABLE_X64=true python examples/icemelting3d/train.py \
-  --config=examples/icemelting3d/configs/train_operator.py \
-  --config.operator.action=prepare
-# Train with continuously sampled ellipsoids; reference fields are evaluation-only.
-XLA_PYTHON_CLIENT_PREALLOCATE=false python examples/icemelting3d/train.py \
-  --config=examples/icemelting3d/configs/train_operator.py
-# Repeat a bounded training-memory probe explicitly.
-XLA_PYTHON_CLIENT_PREALLOCATE=false python examples/icemelting3d/train.py \
-  --config=examples/icemelting3d/configs/train_operator.py \
-  --config.operator.action=memory --config.operator.condition_batch=16
+source .venv/bin/activate
+export JAX_PLATFORMS=cpu JAX_ENABLE_X64=1 OPENBLAS_NUM_THREADS=1
+melting_cohort=/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1
+melting_fd_bank=/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_fd_test64_20261211_v1
+
+python -m examples.icemelting3d.fd_reference --bank "$melting_cohort" \
+  --output reports/melting-fd-regenerated --nodes 128 --dt .0125 --cases $(seq 0 65)
+python -m examples.icemelting3d.fd_bank --native-bank "$melting_cohort" \
+  --fd-dirs reports/melting-fd-regenerated --output "$melting_fd_bank" \
+  --qualification artifacts/melting_fd_reference_results.json --time-tolerance 1e-5
 ```
 
-The explicit dataset path is
-`/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_v1`; new runs remain under
-the existing melting tf-logs root. Preparation refuses overwriting that folder;
-change the explicit path for a new reference identity. Saved configs identify
+In a GPU shell, train on continuously sampled ellipsoids with the saved FD bank
+used for evaluation.
+
+```bash
+source .venv/bin/activate
+XLA_PYTHON_CLIENT_PREALLOCATE=false JAX_PLATFORMS=cuda JAX_ENABLE_X64=0 \
+  python -m examples.icemelting3d.train \
+  --config=examples/icemelting3d/configs/train_operator.py
+```
+
+Saved configs identify
 the3Darchitecture/IC distribution; checkpoint loading uses
 `operator_data.build_network(saved_config,key)` and direct file paths.
 Training records actual ellipsoid parameters/time draws, source paths,
@@ -995,6 +1038,33 @@ its acceptance record is linked in the task. Native artifact:
 This is a single-input engineering validation, not uniform accuracy across
 all ellipsoids or evidence for a local-AD speed comparison.
 
+### Local finite-difference reference check
+
+The Cartesian FD control uses the local Allen–Cahn equation and prescribed
+ellipsoid above. A centered seven-point Laplacian with mirrored ghost values
+enforces homogeneous Neumann data, and float64 RK4 advances the physical phase.
+For the current direct nonlocal reference, the cubic horizon reaches only the
+six axial neighbors. Its interior stencil has the same neighbor sum with a
+weight of 11062.15, compared with 16129 for standard FD on the 128-node axis.
+The ratio 0.68585 applies to the discrete diffusion term on an identical
+input field. Both solvers use the same physical coefficients and reaction.
+
+The five-frame 128³ FD comparison covers all 64 held-out ellipsoids. The
+sample-mean pooled relative phase L2 is **0.1425%** on the native 24³
+diagnostic points (range 0.0983–0.1982%) and **0.3230%** on the central 128²
+slice. At 5 s, 36 FD cases and 38 direct cases have at least one positive
+phase node. The largest absolute difference in terminal ice volume fraction
+is 0.01435 percentage points on the common grid. The
+[experiment record](../../docs/tasks/archive/melting-fd-reference.md)
+gives the nested 255³ checks, archived case 005 FEM cross-check and reproduction
+commands. [Per-case results](../../artifacts/melting_fd_reference_results.json).
+
+The current rolling-pool 10k PINO has mean five-frame phase error of 0.0980%
+against direct nonlocal and 0.2244% against FD on these 64 cases. The 5 s
+means are 0.1588% and 0.2837%. The [paired PINO assessment](../../docs/tasks/archive/melting-pino-fd-evaluation.md)
+uses the published volume predictions and verifies a fresh checkpoint replay.
+[All 33 ablation checkpoints scored on both references](../../docs/tasks/archive/melting-ablation-fd-evaluation.md).
+
 ### Sampled FEM PINO versus nonlocal PINO
 
 A matched cold-start 10,000-update pilot uses the same conditional network,
@@ -1138,49 +1208,29 @@ retain their separate two-case monitoring. New wall times include the increased
 evaluation work.
 #### Three-method accuracy and cost
 
-The three cold 10k controls now pass identical initial model/Adam state,
-all actual condition/time/core draws, frozen-source checks and the complete
-10,000-step AD boundary replay. All 192 saved prediction/reference pairs are
-independently checked. Final seed 42 phase errors are:
+The three matched seed-42 cold 10k checkpoints use the same 64 held-out
+ellipsoids and five saved times. FD volume errors use 24³ diagnostic nodes.
 
-| Method | Native 64 phase mean | Native 64 sample SD | Separate local FEM case005 |
-|---|---:|---:|---:|---:|
-| Nonlocal | 0.2860% | 0.0572% | 0.1928% |
-| Local AD | 0.0850% | 0.0172% | 0.1208% |
-| FEM PINO | 0.1093% | 0.0225% | 0.0671% |
+| Method | FD pooled phase L2 | FD phase L2 at 5 s | Separate local FEM case 005, pooled |
+|---|---:|---:|---:|
+| Nonlocal | 0.1767% | 0.1154% | 0.1928% |
+| Local AD | 0.1302% | 0.2025% | 0.1208% |
+| FEM PINO | 0.0911% | 0.1411% | 0.0671% |
 
-![Melting three-method convergence](../../assets/pino-studies/icemelting3d_three_method_convergence.png)
+![Three-method mean phase error against local FD at the five physical times](../../assets/pino-studies/icemelting3d_three_method_fd_physical_time.png)
 
-[Editable PDF](../../assets/pino-studies/icemelting3d_three_method_convergence.pdf).
-All 41 actual evaluations at steps 0:250:10000 use the same 64 ellipsoids.
-Each sample contributes one equally weighted space-time phase norm on 24³
-queries and five saved times (0, 0.25, 0.5, 0.75, 1). Thin solid lines are raw
-sample means; thicker lines are log-LOWESS trends (span 0.22). Shading shows
-pointwise 95% empirical bootstrap intervals from 2,000 complete-trajectory
-resamples, paired across methods (seed 20261114). The display grid creates no
-additional observations. These intervals condition on this training realization
-and reused cohort; they do not measure cross-seed uncertainty or account for
-smoothing/model-selection bias.
+The final checkpoints supply the mean of 64 sample errors at each saved
+physical time. [Editable PDF](../../assets/pino-studies/icemelting3d_three_method_fd_physical_time.pdf).
 
-![Melting three-method distribution](../../assets/pino-studies/icemelting3d_three_method_distribution.png)
+![Three-method pooled phase-error distributions against local FD](../../assets/pino-studies/icemelting3d_three_method_fd_distribution.png)
 
-[Editable PDF](../../assets/pino-studies/icemelting3d_three_method_distribution.pdf).
-Final 10k weights, 64 phase errors against the native nonlocal numerical
-reference. The norm pools all five times before normalization; it is not a mean
-of instantaneous errors or an error on every 128³ reference node. The log-error
-Gaussian KDE uses Scott bandwidth, three-bandwidth tails and internal quartiles;
-tails are density estimates rather than extra samples. The vertical axis shows
-raw relative ratios, without percentage scaling.
+Each violin pools the five times into one norm per geometry. The log-error
+Gaussian density estimate uses Scott bandwidth and internal quartiles.
+[Editable PDF](../../assets/pino-studies/icemelting3d_three_method_fd_distribution.pdf).
 
-Local AD has the lowest mean error on the native 64 cohort in this run.
-FEM PINO has the lowest pooled error on the separate local CG2 case005. That
-single diagnostic cannot establish the ordering on a local-reference population.
-The previously accepted CG2 reference retains its unpassed strict-refinement
-flag; it is a practical accuracy check, not a new continuum-convergence claim.
-Native and local references differ by 0.1474% on case005. Do not combine this
-single local sample with the 64 native violin or interpret the latter as a
-64-case local-FEM comparison. One initialization and reused test inputs are
-reported; the selected SOTA/default and main evolution figure remain unchanged.
+FEM PINO gives the lowest pooled FD phase error. Nonlocal gives the
+lowest mean at 5 s. The [original direct-reference training histories](../../artifacts/pino_three_method_figures.json)
+and separate CG2 check document the original matched training study.
 
 | Method | Cold training process | Warm inclusive median | Active peak |
 |---|---:|---:|---:|
@@ -1225,46 +1275,25 @@ identical and this is not an equal-capacity study. Both use final 10k weights
 and all 64 test ellipsoids every 250 updates, including zero. Reference
 trajectories enter evaluation only.
 
-| Temporal conditioning | Native 64 phase mean | Separate local FEM case005 |
-|---|---:|---:|
-| Decoder FiLM | 0.2860% | 0.1928% |
-| Joint (x,t) query | 0.0935% | 0.1302% |
+| Temporal conditioning | FD pooled phase L2 | FD phase L2 at 5 s | Separate local FEM case 005, pooled |
+|---|---:|---:|---:|
+| Decoder FiLM | 0.1767% | 0.1154% | 0.1928% |
+| Joint (x,t) query | 0.1391% | 0.2152% | 0.1302% |
 
-![Melting temporal conditioning convergence](../../assets/pino-studies/icemelting3d_time_fusion_convergence.png)
+![Temporal conditioning FD phase error at the five physical times](../../assets/pino-studies/icemelting3d_time_fusion_fd_physical_time.png)
 
-[Editable PDF](../../assets/pino-studies/icemelting3d_time_fusion_convergence.pdf).
-The horizontal axis is elapsed wall time in seconds from cold process launch, including initialization, compilation and in-training evaluation. Intermediate times are reconstructed from the original launch-log creation, metric-file timestamps and recorded trainer counters; they are not direct parent timestamps and subsecond accuracy is not claimed. The existing final observation is placed at complete process exit, including final writes and teardown. No error is invented at time zero, and no step-rate extrapolation is used. LOWESS and its bootstrap interval are fitted on the elapsed-time coordinates.
-[Clock reconstruction evidence](../../artifacts/pino_time_fusion_wall_clock.json).
-All 41 actual evaluations on the same 64 native-reference ellipsoids. Each
-sample's relative norm pools all 24³ diagnostic volume queries and five saved
-times (0, 0.25, 0.5, 0.75, 1). Thin solid lines are raw means; thicker lines
-are log-LOWESS trends (span 0.22). Shading shows pointwise 95% empirical bootstrap
-intervals from 2,000 complete-case-trajectory resamples, paired across methods
-(seed 20261114). The fitted display grid adds no checkpoints. These intervals
-condition on a reused cohort and one training realization, without cross-seed
-coverage or correction for smoothing/model-selection bias.
+Each point uses the final checkpoint and all 64 ellipsoids at that physical
+time. [Editable PDF](../../assets/pino-studies/icemelting3d_time_fusion_fd_physical_time.pdf).
 
-![Melting temporal conditioning distribution](../../assets/pino-studies/icemelting3d_time_fusion_distribution.png)
+![Temporal conditioning pooled FD phase-error distribution](../../assets/pino-studies/icemelting3d_time_fusion_fd_distribution.png)
 
-[Editable PDF](../../assets/pino-studies/icemelting3d_time_fusion_distribution.pdf).
-Final 10k unsmoothed phase errors for all 64 native-reference inputs. The
-log-error Gaussian KDE uses Scott bandwidth, three-bandwidth tails and internal
-quartiles. Density tails do not represent extra samples. The axis shows raw
-relative ratios. These are errors on the saved diagnostic queries, not on every
-128³ reference node and not against a 64-case local-FEM cohort.
+The violin shows one pooled phase error per geometry. The log-space density
+uses Scott bandwidth and internal quartiles.
+[Editable PDF](../../assets/pino-studies/icemelting3d_time_fusion_fd_distribution.pdf).
 
-Joint queries improve the final native-cohort mean in this run, and also
-reduce error on the separate local CG2 case005. Late-step values fluctuate, and
-one initialization does not establish a stable cross-seed architecture ranking.
-The local reference retains the earlier unpassed strict-refinement flag and
-practical acceptance; one local case is not a reference population. Keep this
-diagnostic separate from the native violin. The selected SOTA/default and main
-field figure remain unchanged.
-
-Together with Electropolish, this comparison shows an accuracy/cost tradeoff:
-spatial-only attention plus decoder FiLM reduces measured training cost in both
-cases, while its final accuracy advantage is case dependent. Do not describe
-FiLM as universally more accurate or joint queries as uniformly ineffective.
+Joint query gives the lower pooled error and FiLM gives the lower 5 s error
+in this matched seed. The original training histories use the direct
+reference. [FD plotting data and sources](../../artifacts/melting_fd_ablation_figures.json).
 
 | Temporal conditioning | Cold training process | Warm inclusive median | Active peak | Stored entries |
 |---|---:|---:|---:|---:|---:|
@@ -1284,6 +1313,14 @@ more attention queries; parameter count alone does not determine memory or cost.
 retain the completed paired audit. Figures use editable Helvetica/NPG at 85×60 mm.
 The explicit joint-query entry is `configs/train_operator_joint_query.py`.
 See the [two-case task record](../../docs/tasks/archive/pino-time-fusion-comparison.md).
+
+### Archived soft initial-condition comparison
+
+The 64-case FD reassessment places the three completed 10k soft-IC
+checkpoints at 16.63%–17.38% pooled phase error, versus 0.09%–0.18% for
+the paired hard-IC counterparts. The original FEM trainer completed its
+10k endpoint before the research queue stopped.
+[Archived run and scoring details](../../docs/tasks/archive/melting-ablation-fd-evaluation.md).
 
 ## Three-dimensional interface figures
 

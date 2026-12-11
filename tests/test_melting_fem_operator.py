@@ -64,7 +64,7 @@ class MeltingFEMOperatorTests(unittest.TestCase):
 
     def test_explicit_control_does_not_change_native_reference_identity(self):
         from examples.icemelting3d.operator_data import identity,validate_config
-        from examples.icemelting3d.configs.train_operator import get_config as original
+        from examples.icemelting3d.configs.train_operator_compare_nonlocal import get_config as original
         c=get_config();validate_config(c)
         self.assertEqual(identity(c),identity(original()))
         c.operator.spatial_discretization='unknown'

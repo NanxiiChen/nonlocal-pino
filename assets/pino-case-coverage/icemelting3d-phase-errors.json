@@ -1,9 +1,9 @@
 {
-  "source_figure": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_figure.json",
-  "source_figure_sha256": "86f0c8a0685e3dc7d642ab08765398723383a6e8c08854bcf80a5288c667fc50",
+  "source_figure": "/root/nonlocal-pinn/reports/melting-fd-gallery-20261211/melting_figure.json",
+  "source_figure_sha256": "29e197f678d13a7f69ec6fb42d4c67df32f3be6ee076d3cbb749dfcb91ac606d",
   "checkpoint": "/root/autodl-tmp/tf-logs/icemelting3d/melting-pools-cold10k-20261111-01-rolling_pool/model_final.eqx",
   "checkpoint_sha256": "4d7a5bd1f3110a3fc84ae3cfa656c88e68c03df2c23cdb1e0e2f0e53b0473f6b",
-  "numerical_reference": "Time-refined native nonlocal solver",
+  "numerical_reference": "Independent local finite differences (FD128)",
   "all_saved_phase_scores_checked": 64,
   "displayed_snapshot_errors_checked": 15,
   "metric_times": [
@@ -22,10 +22,10 @@
   ],
   "selected_ids": [
     52,
-    33,
+    11,
     56
   ],
-  "main_pdf_sha256": "54939863f7468d712bfdf5bdd9894a6674fbe2525f2c99dcc9c20b0008e61017",
-  "redraw_from_csv": "env OPENBLAS_NUM_THREADS=1 PYTHONPATH=/tmp/pino-pdf-audit .venv/bin/python -m scripts.render_melting_electropolish_errors --assets assets/pino-case-coverage",
-  "verify_with_archived_fields": "env OPENBLAS_NUM_THREADS=1 PYTHONPATH=/tmp/pino-pdf-audit .venv/bin/python -m scripts.render_melting_electropolish_errors --assets assets/pino-case-coverage --verify-fields"
+  "main_pdf_sha256": "4ae3e8a1fcd8069f27be83ff850867c3a7a047efcc56cb765cb2fd39ab446c2e",
+  "redraw_from_csv": "env OPENBLAS_NUM_THREADS=1 PYTHONPATH=/tmp/pino-pdf-audit .venv/bin/python -m scripts.render_melting_electropolish_errors --assets assets/pino-case-coverage --case icemelting3d",
+  "verify_with_archived_fields": "env OPENBLAS_NUM_THREADS=1 PYTHONPATH=/tmp/pino-pdf-audit .venv/bin/python -m scripts.render_melting_electropolish_errors --assets assets/pino-case-coverage --verify-fields --case icemelting3d"
 }

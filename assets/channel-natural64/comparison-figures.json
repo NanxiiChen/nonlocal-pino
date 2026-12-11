@@ -203,15 +203,15 @@
   },
   "training_cost": {
     "nonlocal": {
-      "device": "2 \u00d7 RTX 6000D",
+      "device": "2 × RTX 6000D",
       "hours": 4.76239235058996
     },
     "local_ad": {
-      "device": "1 \u00d7 RTX PRO 6000",
+      "device": "1 × RTX PRO 6000",
       "hours": 10.155811078906472
     },
     "fem": {
-      "device": "1 \u00d7 RTX PRO 6000",
+      "device": "1 × RTX PRO 6000",
       "hours": 8.031674561460193
     }
   },
@@ -246,7 +246,7 @@
     "/root/autodl-tmp/tf-logs/channel-natural-neumann-20261207-01/training/metrics.jsonl": "6137e4b4838cfa524709fa3afedabb7e50f3cfeea9e2b3f53c51fa7e76cb62d3",
     "/root/autodl-tmp/tf-logs/channel_nsch2d/channel-sampled-ad-20261114-03-ad-cold20k/metrics.jsonl": "9aa0d24a8dab75154cab6c80854459f37287078f739c9bf56884d3d8803815f0",
     "/root/autodl-tmp/tf-logs/channel_nsch2d/channel-fem-full-20261114-01-fem-cold20k/metrics.jsonl": "a243c69646bfb0b813e52f863260b0cfeb9c78bff20141ba6cb01409e5a87b49",
-    "/root/nonlocal-pinn/assets/pino-case-coverage/phase-error-violins.csv": "59a443de10f440daf625595dece76e01acbf70393031b7dc6a81c359c85f8411"
+    "/root/nonlocal-pinn/assets/pino-case-coverage/phase-error-violins.csv": "d03937f36a204e7c36f1aca3c0293b8388db51cff2d782c854d75a1ee50e0d1b"
   },
   "font": "/root/.local/share/fonts/pino/Helvetica.ttf",
   "outputs": {
@@ -275,20 +275,20 @@
       "sha256": "87097f51f5b93265f85e0683d65c9816f07219f5a60da685105f91f51b150dd5"
     },
     "phase-error-violins.png": {
-      "bytes": 108661,
-      "sha256": "3cc53e958d176b36225653143afd157c6e9df441cf159c7ddc990fa613adcda4"
+      "bytes": 93649,
+      "sha256": "9a2019ff53619af8459aa2c92f2bd9f98efabfc2716a1f857af20ad43a4da7f9"
     },
     "phase-error-violins.pdf": {
-      "bytes": 61236,
-      "sha256": "eacc2066d303ac8e0fd0159ffc0d20ab28202466290ebff2efbebe589f981a4d"
+      "bytes": 59661,
+      "sha256": "6f1b295b4a39c8e960bb9d94ea0fb89cd417011b0dc08b9c0f9f135c5e92642a"
     },
     "phase-error-violins.csv": {
-      "bytes": 13043,
-      "sha256": "fb74597de94a2e55a7f6df310fc08f2b2b4f37215f17e174a1dc800e52893c57"
+      "bytes": 13018,
+      "sha256": "4a252306380fec4bccade21343cbe30f4fc3627387e13d8ed71d2b956c91f773"
     },
     "phase-error-violins.json": {
-      "bytes": 1734,
-      "sha256": "108e35364b2bb54a15707174b303bbd8c601a3210872944a0374e23677667f07"
+      "bytes": 1995,
+      "sha256": "a346f68c8ac259ee7c5d54c279fd15457974e25a26c4446bdef5611cef4f3cff"
     }
   }
 }
