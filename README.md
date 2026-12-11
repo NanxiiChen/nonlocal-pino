@@ -61,7 +61,7 @@ interior sampling alone. The negative value is an unphysical model prediction.
 
 | Main example | What varies between samples | Physical model / horizon | Representative phase relative L2 | Reference / evaluation scope |
 |---|---|---|---:|---|
-| [Ice melting 3D](examples/icemelting3d/README.md#pino-overview) | Initial ellipsoid axes, center and rotation | Driven Allen–Cahn, 5 s | 0.0980% pooled / 0.1588% terminal | Time-refined native nonlocal reference, 64 held-out ellipsoids |
+| [Ice melting 3D](examples/icemelting3d/README.md#pino-overview) | Initial ellipsoid axes, center and rotation | Driven Allen–Cahn, 5 s | 0.2244% pooled / 0.2837% terminal | Independent local FD, 64 held-out ellipsoids |
 | [Electropolish 2D](examples/electropolish2d/README.md#pino-overview) | Initial rough metal/electrolyte interface | Coupled KKS AC/CH, 5 s | 1.547% pooled; 1.326% terminal | Independent local FD101, 64 unseen inputs |
 | [Spinodal 2D](examples/confined_ch2d/README.md#independent-fem-generalization) | Positions and radii of two impermeable holes | Confined Cahn–Hilliard, T=3 | **4.6871% pooled / 4.7824% terminal** | Independent local FEM, 64 new acceptance geometries; 44/64 below 5% |
 | [Two-phase flow 2D](examples/channel_nsch2d/README.md#three-method-accuracy-and-cost) | Independent smooth upper/lower channel profiles | Fully coupled incompressible NS–CH, T=6 | 1.6717% pooled / 1.9463% terminal | Natural scalar no-flux PINO against independent mixed FEM, 64 held-out channels |
@@ -88,8 +88,9 @@ constructed **operators/known inputs**, without solving training trajectories.
 
 Melting uses a background rolling spatial pool with 256 cores and 32 initial
 sets, trained cold for 10,000 Adam updates. Its selected final model gives
-0.1002% pooled and 0.1711% terminal phase L2 on eight native-reference inputs.
-The paired fixed-pool run gives 0.120% and 0.113%; late checkpoints fluctuate.
+0.2244% pooled and 0.2837% terminal phase L2 on the 64 local FD tests.
+The paired fixed-pool endpoint gives 0.1449% and 0.2253%. Late checkpoint
+rankings fluctuate.
 The [case comparison](examples/icemelting3d/README.md#spatial-sampling-controls)
 records this endpoint dependence and the reused test cohort.
 
@@ -129,11 +130,10 @@ qualification and single-initialization limits are recorded alongside the figure
 
 
 The [Melting three-method comparison](examples/icemelting3d/README.md#three-method-accuracy-and-cost)
-uses final 10k weights and 64 native test ellipsoids at all 41 evaluations. Phase means
-are 0.2860% / 0.0850% / 0.1093%(Nonlocal / Local AD / FEM PINO), on 24³ queries and five times.
-The separate local CG2 case005 gives 0.1928% / 0.1208% / 0.0671%; it is not a 64-case local
-study. Cold times are 6.89 / 10.37 / 7.35 minutes. Both reference scopes, component
-figures and timing limitations are reported without changing the SOTA defaults.
+uses final 10k weights and 64 local FD references. Phase means are
+0.1767% / 0.1302% / 0.0911% (Nonlocal / Local AD / FEM PINO), on 24³
+queries and five times. Cold times from the original trainings are
+6.89 / 10.37 / 7.35 minutes.
 
 The Spinodal PINO trained from a cold start for 5 h 58 min on rolling geometries.
 On 64 new geometries held out from training and checkpoint selection, its mean
@@ -164,7 +164,7 @@ The [Electropolish temporal comparison](examples/electropolish2d/README.md#contr
 
 The [Ceramic temporal comparison](examples/particle_corrosion2d/README.md#controlled-time-feature-fusion-study) uses optimized time JVP. FiLM and joint query give **4.083% / 3.978%** mean error and **47.60 / 170.14 min** of complete cold wall time. Both Ceramic runs use adaptive causal weighting.
 
-The separate [Melting temporal control](examples/icemelting3d/README.md#controlled-time-feature-fusion-study) reports 10k FiLM and joint-query phase errors of 0.2860% and 0.0935% on the 64 native references, and 0.1928% and 0.1302% on the local CG2 case. The complete cold wall times are 6.89 and 14.99 min.
+The separate [Melting temporal control](examples/icemelting3d/README.md#controlled-time-feature-fusion-study) reports 10k FiLM and joint-query phase errors of 0.1767% and 0.1391% on 64 local FD references. The complete cold wall times are 6.89 and 14.99 min.
 
 ### Field evolution and test-set coverage
 
@@ -173,7 +173,7 @@ test set or compare fields at a common stage of the dynamics. [Figure index, sam
 
 | Case | Main figure | Multi-sample physical comparison |
 |---|---|--- |
-| 3D ice melting | [Melting surface and XY slice](assets/pino-main/icemelting3d.pdf) | [Solid volume fraction through time for 64 ellipsoids](assets/pino-case-coverage/icemelting3d-solid-fraction.pdf) |
+| 3D ice melting | [Melting surface and XY slice](assets/pino-main/icemelting3d.pdf) | [Solid volume through time](assets/pino-case-coverage/icemelting3d-solid-fraction.pdf) · [24 terminal fields](assets/pino-case-coverage/icemelting3d-terminal24.pdf) |
 | Electropolish | [Dissolving interface](assets/pino-main/electropolish2d.pdf) | [Roughness and mean recession across 64 profiles](assets/pino-case-coverage/electropolish2d-interface-evolution.pdf) |
 | Confined Spinodal | [Phase separation on held-out FEM geometries](assets/pino-case-coverage/spinodal-evolution.pdf) | [Terminal phase fields for 24 of 64 geometries, evenly spaced in draw-ID order](assets/pino-case-coverage/spinodal-terminal24.pdf) |
 | Two-phase channel flow | [Best, middle and worst of 64 held-out channels](assets/channel-natural64/channel-natural-ranked64.pdf) | [First 24 of 64 PINO phase fields with FEM interface contours at time 4](assets/channel-natural64/channel-natural-midpass24.pdf) |
@@ -358,8 +358,8 @@ updates gave 3.8433%.
 
 At 15k updates, continuous-time JVP gave a mean phase/concentration error of
 1.4514% across 64 Electropolish profiles with local finite-difference references.
-At 10k updates on 64 Melting ellipsoids with direct nonlocal references,
-JVP gave 0.1418% phase error and BDF2 with 200 intervals gave 0.0766%.
+At 10k updates on 64 Melting ellipsoids with local FD references,
+JVP gave 0.1066% phase error and BDF2 with 200 intervals gave 0.1489%.
 The reports give the results and costs for all six time-derivative settings
 and the separate Ceramic comparison against local FEM.
 [Electropolish](https://nanxiichen.github.io/nonlocal-pino/electropolish.html#time-derivative-comparison)

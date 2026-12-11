@@ -1,0 +1,3763 @@
+{
+  "checkpoint": "/root/autodl-tmp/tf-logs/icemelting3d/melting-pools-cold10k-20261111-01-rolling_pool/model_final.eqx",
+  "config": "/root/autodl-tmp/tf-logs/icemelting3d/melting-pools-cold10k-20261111-01-rolling_pool/config.json",
+  "checkpoint_step": 10000,
+  "runtime_seed": 43,
+  "published_report": "/root/autodl-tmp/tf-logs/melting-ranked-landscape-20261204/melting_figure.json",
+  "cohort_case_count": 64,
+  "reference_direct_bank": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1",
+  "fd_nodes_per_axis": 128,
+  "fd_dt_star": 0.0125,
+  "times_seconds": [
+    0.0,
+    1.25,
+    2.5,
+    3.75,
+    5.0
+  ],
+  "metric": "Equal-point phase relative L2 in percent. Pooled scores sum squares over all five frames before division. Terminal scores use t=5 s. Each geometry has equal weight.",
+  "supports": {
+    "volume": "24^3 native diagnostic nodes",
+    "slice": "128^2 native central XY plane"
+  },
+  "prediction_provenance": "Volume scores use archived FP32 predictions verified against a fresh checkpoint replay. Both slice scores use the same new FP32 inference.",
+  "backend": "gpu",
+  "device": "NVIDIA GeForce RTX 4090",
+  "jax_version": "0.10.1",
+  "maximum_abs_phase_replay_tolerance": 2e-05,
+  "max_volume_replay_abs_phase_difference": 1.430511474609375e-06,
+  "volume": {
+    "direct": {
+      "mean_by_time_percent": [
+        2.568219860212546e-05,
+        0.04375374098242463,
+        0.06173274435940947,
+        0.12050194942686909,
+        0.15881204191833379
+      ],
+      "pooled": {
+        "mean_percent": 0.09796425964157363,
+        "median_percent": 0.09709975262314521,
+        "min_percent": 0.07049594429085744,
+        "max_percent": 0.1323363001180617,
+        "p95_percent": 0.12728433997703345,
+        "max_case": 56
+      },
+      "terminal": {
+        "mean_percent": 0.1588120419183338,
+        "median_percent": 0.16362960067652838,
+        "min_percent": 0.05175651436935628,
+        "max_percent": 0.24847385008049122,
+        "p95_percent": 0.23665865087224133,
+        "max_case": 56
+      }
+    },
+    "fd": {
+      "mean_by_time_percent": [
+        2.5682198602590556e-05,
+        0.11332149428047396,
+        0.2254006875257607,
+        0.3139048664435779,
+        0.28371016034865604
+      ],
+      "pooled": {
+        "mean_percent": 0.22439337951980212,
+        "median_percent": 0.22867667660266952,
+        "min_percent": 0.16481636361466484,
+        "max_percent": 0.2679117517579015,
+        "p95_percent": 0.26016420829991527,
+        "max_case": 56
+      },
+      "terminal": {
+        "mean_percent": 0.2837101603486561,
+        "median_percent": 0.2929873863856456,
+        "min_percent": 0.08894210625295114,
+        "max_percent": 0.4024058396869446,
+        "p95_percent": 0.3976687498445245,
+        "max_case": 58
+      }
+    },
+    "fd_minus_direct": {
+      "pooled": {
+        "mean_percentage_points": 0.12642911987822847,
+        "median_percentage_points": 0.12204343463698825,
+        "min_percentage_points": 0.09158239311340899,
+        "max_percentage_points": 0.17290385903030675,
+        "max_increase_case": 12,
+        "max_decrease_case": 48,
+        "higher_count": 64,
+        "lower_count": 0
+      },
+      "terminal": {
+        "mean_percentage_points": 0.12489811843032225,
+        "median_percentage_points": 0.12151166338615516,
+        "min_percentage_points": 0.03718559188359486,
+        "max_percentage_points": 0.24164986369708888,
+        "max_increase_case": 12,
+        "max_decrease_case": 52,
+        "higher_count": 64,
+        "lower_count": 0
+      }
+    }
+  },
+  "slice": {
+    "direct": {
+      "mean_by_time_percent": [
+        3.696436826744324e-05,
+        0.06565663506976312,
+        0.11638427109953556,
+        0.27982854200218826,
+        0.4749586209772106
+      ],
+      "pooled": {
+        "mean_percent": 0.2659590991797795,
+        "median_percent": 0.2586161562207191,
+        "min_percent": 0.15920631981544053,
+        "max_percent": 0.470884554427754,
+        "p95_percent": 0.3725015852979777,
+        "max_case": 3
+      },
+      "terminal": {
+        "mean_percent": 0.47495862097721064,
+        "median_percent": 0.4876875243994508,
+        "min_percent": 0.054175939317792486,
+        "max_percent": 0.9550191850292334,
+        "p95_percent": 0.7205286250157283,
+        "max_case": 3
+      }
+    },
+    "fd": {
+      "mean_by_time_percent": [
+        3.6964368262811224e-05,
+        0.17729955032739278,
+        0.4213396548126541,
+        0.7272811460912156,
+        0.838387522668268
+      ],
+      "pooled": {
+        "mean_percent": 0.557338244791147,
+        "median_percent": 0.5633591010887508,
+        "min_percent": 0.3909413310479605,
+        "max_percent": 0.8507431089406686,
+        "p95_percent": 0.6740052187184291,
+        "max_case": 3
+      },
+      "terminal": {
+        "mean_percent": 0.838387522668268,
+        "median_percent": 0.9137386583352192,
+        "min_percent": 0.09366895965776774,
+        "max_percent": 1.550063770092717,
+        "p95_percent": 1.146119458851306,
+        "max_case": 3
+      }
+    },
+    "fd_minus_direct": {
+      "pooled": {
+        "mean_percentage_points": 0.2913791456113674,
+        "median_percentage_points": 0.28303630054010187,
+        "min_percentage_points": 0.21269200668377583,
+        "max_percentage_points": 0.3825870960092391,
+        "max_increase_case": 44,
+        "max_decrease_case": 10,
+        "higher_count": 64,
+        "lower_count": 0
+      },
+      "terminal": {
+        "mean_percentage_points": 0.36342890169105735,
+        "median_percentage_points": 0.36341368366880744,
+        "min_percentage_points": 0.03949302033997525,
+        "max_percentage_points": 0.6267065886084305,
+        "max_increase_case": 12,
+        "max_decrease_case": 23,
+        "higher_count": 64,
+        "lower_count": 0
+      }
+    }
+  },
+  "per_case": [
+    {
+      "case": 2,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-a/condition_002.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_002.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_002.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_002.npz",
+      "replay_max_abs_phase_difference": 1.1026859283447266e-06,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            1.9441205804252027e-05,
+            0.042514109568679855,
+            0.06885214995245761,
+            0.12278562797001787,
+            0.16236905112471792
+          ],
+          "pooled_percent": 0.09887261251456025,
+          "terminal_percent": 0.16236905112471792
+        },
+        "fd": {
+          "by_time_percent": [
+            1.944120580678621e-05,
+            0.11624927712576383,
+            0.23077124261394263,
+            0.303817595653292,
+            0.27328870856912574
+          ],
+          "pooled_percent": 0.21784802117664911,
+          "terminal_percent": 0.27328870856912574
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            2.6926203213212065e-05,
+            0.06582582704176539,
+            0.12206714786126872,
+            0.2392114640873099,
+            0.48525059473910365
+          ],
+          "pooled_percent": 0.2551837493752398,
+          "terminal_percent": 0.48525059473910365
+        },
+        "fd": {
+          "by_time_percent": [
+            2.692620321317442e-05,
+            0.18007658635441373,
+            0.4115378682899261,
+            0.636874685985159,
+            0.839667219145574
+          ],
+          "pooled_percent": 0.521407836448811,
+          "terminal_percent": 0.839667219145574
+        }
+      }
+    },
+    {
+      "case": 3,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-a/condition_003.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_003.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_003.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_003.npz",
+      "replay_max_abs_phase_difference": 9.5367431640625e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.441694208979704e-05,
+            0.0385807172529343,
+            0.055078613583714006,
+            0.13892221879913205,
+            0.20029701782130985
+          ],
+          "pooled_percent": 0.11434105237196195,
+          "terminal_percent": 0.20029701782130985
+        },
+        "fd": {
+          "by_time_percent": [
+            2.441694207711585e-05,
+            0.11311857191376092,
+            0.22807619565601323,
+            0.33559614441593644,
+            0.33587488398586707
+          ],
+          "pooled_percent": 0.24312057137918136,
+          "terminal_percent": 0.33587488398586707
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            3.8131644345496783e-05,
+            0.05066783205992893,
+            0.09651695616320344,
+            0.3578260048156589,
+            0.9550191850292334
+          ],
+          "pooled_percent": 0.470884554427754,
+          "terminal_percent": 0.9550191850292334
+        },
+        "fd": {
+          "by_time_percent": [
+            3.8131644330549274e-05,
+            0.17682022487210755,
+            0.45642196336292207,
+            0.9025504071254872,
+            1.550063770092717
+          ],
+          "pooled_percent": 0.8507431089406686,
+          "terminal_percent": 1.550063770092717
+        }
+      }
+    },
+    {
+      "case": 4,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-a/condition_004.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_004.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_004.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_004.npz",
+      "replay_max_abs_phase_difference": 9.499490261077881e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.6947575996662772e-05,
+            0.04399886298191535,
+            0.059753189044613166,
+            0.12694851422386705,
+            0.20353003822675014
+          ],
+          "pooled_percent": 0.11365438524768114,
+          "terminal_percent": 0.20353003822675014
+        },
+        "fd": {
+          "by_time_percent": [
+            2.6947575955030394e-05,
+            0.11332108929743763,
+            0.23004126093480476,
+            0.3318554319521152,
+            0.3252584520189427
+          ],
+          "pooled_percent": 0.2396474312950213,
+          "terminal_percent": 0.3252584520189427
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            3.4366233340657434e-05,
+            0.07159115446534173,
+            0.10802551207796943,
+            0.2525462292817484,
+            0.5620808926062189
+          ],
+          "pooled_percent": 0.2886225739420635,
+          "terminal_percent": 0.5620808926062189
+        },
+        "fd": {
+          "by_time_percent": [
+            3.4366233284664456e-05,
+            0.16705321009877164,
+            0.3846148169079427,
+            0.6531148773937255,
+            0.897141183174249
+          ],
+          "pooled_percent": 0.5412504594093531,
+          "terminal_percent": 0.897141183174249
+        }
+      }
+    },
+    {
+      "case": 5,
+      "reference_fd": "reports/melting-fd-reference-20261211/base/condition_005.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_005.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_005.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_005.npz",
+      "replay_max_abs_phase_difference": 9.5367431640625e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            5.067934815483441e-05,
+            0.04053493167379563,
+            0.054919424812896814,
+            0.10337068231307321,
+            0.17070627280674952
+          ],
+          "pooled_percent": 0.09540848130399106,
+          "terminal_percent": 0.17070627280674952
+        },
+        "fd": {
+          "by_time_percent": [
+            5.067934826079617e-05,
+            0.11001773049875352,
+            0.22709757863699423,
+            0.31566311671970093,
+            0.34644396774850306
+          ],
+          "pooled_percent": 0.24035378318727607,
+          "terminal_percent": 0.34644396774850306
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            5.47204858907086e-05,
+            0.057178418027909815,
+            0.10254170720983921,
+            0.2527760836505218,
+            0.5634549383207738
+          ],
+          "pooled_percent": 0.2877228242838765,
+          "terminal_percent": 0.5634549383207738
+        },
+        "fd": {
+          "by_time_percent": [
+            5.472048602490625e-05,
+            0.16570793860831554,
+            0.4173388974360776,
+            0.7364661992492411,
+            1.1280984994748844
+          ],
+          "pooled_percent": 0.6479908442804909,
+          "terminal_percent": 1.1280984994748844
+        }
+      }
+    },
+    {
+      "case": 6,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-a/condition_006.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_006.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_006.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_006.npz",
+      "replay_max_abs_phase_difference": 9.238719940185547e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            1.9835440627119815e-05,
+            0.04751931845127512,
+            0.07043381072311031,
+            0.1073810536341293,
+            0.1689458293799545
+          ],
+          "pooled_percent": 0.09813872039905387,
+          "terminal_percent": 0.1689458293799545
+        },
+        "fd": {
+          "by_time_percent": [
+            1.983544062703348e-05,
+            0.11595161161237813,
+            0.22174217912203303,
+            0.28385442921480236,
+            0.2835038993165267
+          ],
+          "pooled_percent": 0.21304853731513992,
+          "terminal_percent": 0.2835038993165267
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            3.226681043326826e-05,
+            0.07358910813662999,
+            0.1455379925079672,
+            0.30380658935847654,
+            0.6470013564438267
+          ],
+          "pooled_percent": 0.3353596139413259,
+          "terminal_percent": 0.6470013564438267
+        },
+        "fd": {
+          "by_time_percent": [
+            3.2266810433165136e-05,
+            0.1899052991351155,
+            0.44745516228285276,
+            0.7633173684424507,
+            1.1017888653414207
+          ],
+          "pooled_percent": 0.6500723389914934,
+          "terminal_percent": 1.1017888653414207
+        }
+      }
+    },
+    {
+      "case": 7,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-a/condition_007.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_007.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_007.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_007.npz",
+      "replay_max_abs_phase_difference": 9.5367431640625e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.9563964978134493e-05,
+            0.044313568881298955,
+            0.0504972639651132,
+            0.08968893393369677,
+            0.16310764768647815
+          ],
+          "pooled_percent": 0.08966774134968204,
+          "terminal_percent": 0.16310764768647815
+        },
+        "fd": {
+          "by_time_percent": [
+            2.956396493266666e-05,
+            0.10640288027367942,
+            0.22390904544590312,
+            0.3388413996803436,
+            0.3931720370768369
+          ],
+          "pooled_percent": 0.26024150114309635,
+          "terminal_percent": 0.3931720370768369
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            3.671646713445259e-05,
+            0.05459930285160252,
+            0.06105363165903045,
+            0.17650757103139206,
+            0.43050827306726047
+          ],
+          "pooled_percent": 0.21627120692405286,
+          "terminal_percent": 0.43050827306726047
+        },
+        "fd": {
+          "by_time_percent": [
+            3.67164670542216e-05,
+            0.15318419541334047,
+            0.3750954982877,
+            0.6736842194652131,
+            1.015955216016684
+          ],
+          "pooled_percent": 0.5860406307990288,
+          "terminal_percent": 1.015955216016684
+        }
+      }
+    },
+    {
+      "case": 8,
+      "reference_fd": "reports/melting-fd-reference-20261211/base/condition_008.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_008.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_008.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_008.npz",
+      "replay_max_abs_phase_difference": 7.152557373046875e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            1.8677638601719595e-05,
+            0.04790631468143857,
+            0.08021792226208334,
+            0.1385230800798907,
+            0.11236098081836847
+          ],
+          "pooled_percent": 0.09064492173474098,
+          "terminal_percent": 0.11236098081836847
+        },
+        "fd": {
+          "by_time_percent": [
+            1.867763860017062e-05,
+            0.11784583438969841,
+            0.22308490214318416,
+            0.28770178933179824,
+            0.16716428981844894
+          ],
+          "pooled_percent": 0.18777034986523675,
+          "terminal_percent": 0.16716428981844894
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            2.6605068029438047e-05,
+            0.07225934146498525,
+            0.17381932265899566,
+            0.41917890853583917,
+            0.21167215915277618
+          ],
+          "pooled_percent": 0.22925149879868806,
+          "terminal_percent": 0.21167215915277618
+        },
+        "fd": {
+          "by_time_percent": [
+            2.660506802816883e-05,
+            0.20343047053961721,
+            0.4880695348034164,
+            0.8595274193482948,
+            0.3311613658737065
+          ],
+          "pooled_percent": 0.48001592954266564,
+          "terminal_percent": 0.3311613658737065
+        }
+      }
+    },
+    {
+      "case": 9,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-a/condition_009.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_009.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_009.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_009.npz",
+      "replay_max_abs_phase_difference": 1.2218952178955078e-06,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            3.151187752952514e-05,
+            0.04258570391284996,
+            0.05633896267582228,
+            0.09555552813982915,
+            0.1876004987048822
+          ],
+          "pooled_percent": 0.100578738416438,
+          "terminal_percent": 0.1876004987048822
+        },
+        "fd": {
+          "by_time_percent": [
+            3.1511877561818756e-05,
+            0.11124666942399894,
+            0.22577491116876286,
+            0.32088685256911775,
+            0.38811366736557934
+          ],
+          "pooled_percent": 0.2545204177566834,
+          "terminal_percent": 0.38811366736557934
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            3.5666132161505285e-05,
+            0.06170188160259249,
+            0.10250221244310272,
+            0.19545175080437124,
+            0.41319109046747615
+          ],
+          "pooled_percent": 0.21599674910172073,
+          "terminal_percent": 0.41319109046747615
+        },
+        "fd": {
+          "by_time_percent": [
+            3.566613219025156e-05,
+            0.15733695653002427,
+            0.38611230223969606,
+            0.6427971947961807,
+            0.9239912915403051
+          ],
+          "pooled_percent": 0.5471710163778295,
+          "terminal_percent": 0.9239912915403051
+        }
+      }
+    },
+    {
+      "case": 10,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-a/condition_010.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_010.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_010.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_010.npz",
+      "replay_max_abs_phase_difference": 1.0728836059570312e-06,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.14663478495485e-05,
+            0.045932824295910425,
+            0.07608065569765848,
+            0.15185419192246646,
+            0.14048069909907498
+          ],
+          "pooled_percent": 0.10148688362128452,
+          "terminal_percent": 0.14048069909907498
+        },
+        "fd": {
+          "by_time_percent": [
+            2.1466347850438647e-05,
+            0.11832692527650375,
+            0.22953054845526624,
+            0.31294709432637374,
+            0.20338234326569538
+          ],
+          "pooled_percent": 0.20426562439272775,
+          "terminal_percent": 0.20338234326569538
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            2.6940845856819916e-05,
+            0.07075569329349585,
+            0.13755605025627438,
+            0.2643145619567156,
+            0.3575111320843637
+          ],
+          "pooled_percent": 0.21424738891324033,
+          "terminal_percent": 0.3575111320843637
+        },
+        "fd": {
+          "by_time_percent": [
+            2.694084585729972e-05,
+            0.187030570122481,
+            0.410879356979286,
+            0.6141211898329374,
+            0.5533969565170279
+          ],
+          "pooled_percent": 0.42693939559701616,
+          "terminal_percent": 0.5533969565170279
+        }
+      }
+    },
+    {
+      "case": 11,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-a/condition_011.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_011.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_011.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_011.npz",
+      "replay_max_abs_phase_difference": 9.08970832824707e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.4764558632190662e-05,
+            0.04055371001349001,
+            0.06160158741686056,
+            0.16987470523467607,
+            0.17208978586854795
+          ],
+          "pooled_percent": 0.11422338969906949,
+          "terminal_percent": 0.17208978586854795
+        },
+        "fd": {
+          "by_time_percent": [
+            2.476455858694114e-05,
+            0.11470655233651124,
+            0.23109983351649693,
+            0.3560444916868885,
+            0.2502260674360672
+          ],
+          "pooled_percent": 0.22808986578669882,
+          "terminal_percent": 0.2502260674360672
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            3.756097864555524e-05,
+            0.057265033916931066,
+            0.11017094106536407,
+            0.3266011087356505,
+            0.45173707486139014
+          ],
+          "pooled_percent": 0.2610520308199025,
+          "terminal_percent": 0.45173707486139014
+        },
+        "fd": {
+          "by_time_percent": [
+            3.756097855266377e-05,
+            0.17624901694195572,
+            0.4134405615256462,
+            0.7226061048120059,
+            0.6774148144483831
+          ],
+          "pooled_percent": 0.4944537260272745,
+          "terminal_percent": 0.6774148144483831
+        }
+      }
+    },
+    {
+      "case": 12,
+      "reference_fd": "reports/melting-fd-reference-20261211/base/condition_012.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_012.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_012.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_012.npz",
+      "replay_max_abs_phase_difference": 9.5367431640625e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            3.421113837690943e-05,
+            0.047782069423831626,
+            0.05891381792825048,
+            0.0837401249532405,
+            0.15299460681034602
+          ],
+          "pooled_percent": 0.08617247111995369,
+          "terminal_percent": 0.15299460681034602
+        },
+        "fd": {
+          "by_time_percent": [
+            3.4211138402436696e-05,
+            0.10482838894583756,
+            0.22361334721095863,
+            0.332839018060486,
+            0.3946444705074349
+          ],
+          "pooled_percent": 0.25907633015026044,
+          "terminal_percent": 0.3946444705074349
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            3.8404280555673664e-05,
+            0.07736970530753452,
+            0.11703547032044703,
+            0.17586845598493617,
+            0.4071582903036862
+          ],
+          "pooled_percent": 0.2125761268815709,
+          "terminal_percent": 0.4071582903036862
+        },
+        "fd": {
+          "by_time_percent": [
+            3.8404280576949986e-05,
+            0.1478347393976478,
+            0.3676382341934443,
+            0.663880129283299,
+            1.0338648789121168
+          ],
+          "pooled_percent": 0.589146149826445,
+          "terminal_percent": 1.0338648789121168
+        }
+      }
+    },
+    {
+      "case": 13,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-a/condition_013.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_013.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_013.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_013.npz",
+      "replay_max_abs_phase_difference": 1.0728836059570312e-06,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            6.47886816944038e-05,
+            0.03860671131790938,
+            0.048362616552744576,
+            0.13091484530208353,
+            0.2438826603630406
+          ],
+          "pooled_percent": 0.12850441483710365,
+          "terminal_percent": 0.2438826603630406
+        },
+        "fd": {
+          "by_time_percent": [
+            6.478868169650601e-05,
+            0.11115259399351661,
+            0.232919419768668,
+            0.3498738680801577,
+            0.4021623521077211
+          ],
+          "pooled_percent": 0.2676703530476315,
+          "terminal_percent": 0.4021623521077211
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            0.0001065595155353702,
+            0.049484089813092116,
+            0.08327505069684493,
+            0.3533557478358015,
+            0.5869718206632335
+          ],
+          "pooled_percent": 0.31772325615335667,
+          "terminal_percent": 0.5869718206632335
+        },
+        "fd": {
+          "by_time_percent": [
+            0.0001065595155346101,
+            0.16931007738622308,
+            0.4434291351541427,
+            0.8978480277995311,
+            0.9652124217884497
+          ],
+          "pooled_percent": 0.6391745183172072,
+          "terminal_percent": 0.9652124217884497
+        }
+      }
+    },
+    {
+      "case": 14,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-a/condition_014.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_014.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_014.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_014.npz",
+      "replay_max_abs_phase_difference": 9.313225746154785e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.303486233713529e-05,
+            0.039682967263286975,
+            0.06411303950309884,
+            0.13705177382510234,
+            0.19635393648391444
+          ],
+          "pooled_percent": 0.11343246840211849,
+          "terminal_percent": 0.19635393648391444
+        },
+        "fd": {
+          "by_time_percent": [
+            2.3034862327814224e-05,
+            0.1146119420219984,
+            0.2338443220011514,
+            0.3243570747027555,
+            0.2925172568330331
+          ],
+          "pooled_percent": 0.22926348741864022,
+          "terminal_percent": 0.2925172568330331
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            3.46442719115533e-05,
+            0.05450486820407034,
+            0.10969684237821088,
+            0.29690496862007804,
+            0.5759490522429719
+          ],
+          "pooled_percent": 0.302197851414609,
+          "terminal_percent": 0.5759490522429719
+        },
+        "fd": {
+          "by_time_percent": [
+            3.464427186067712e-05,
+            0.17802687136905085,
+            0.43248148684091203,
+            0.7431364763878544,
+            0.9094142702201418
+          ],
+          "pooled_percent": 0.5762601734714791,
+          "terminal_percent": 0.9094142702201418
+        }
+      }
+    },
+    {
+      "case": 15,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-a/condition_015.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_015.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_015.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_015.npz",
+      "replay_max_abs_phase_difference": 9.387731552124023e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.3603589960945172e-05,
+            0.038714491009834685,
+            0.04552930671536507,
+            0.09804956706752427,
+            0.18632002853576293
+          ],
+          "pooled_percent": 0.09919001025886386,
+          "terminal_percent": 0.18632002853576293
+        },
+        "fd": {
+          "by_time_percent": [
+            2.360358995995875e-05,
+            0.1076215246050341,
+            0.2299587938830951,
+            0.332549761840794,
+            0.3918993788061411
+          ],
+          "pooled_percent": 0.2592347591295982,
+          "terminal_percent": 0.3918993788061411
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            3.378444307970061e-05,
+            0.05418437543681156,
+            0.07243110222904041,
+            0.20711097481268798,
+            0.5489474791797992
+          ],
+          "pooled_percent": 0.2719226082874912,
+          "terminal_percent": 0.5489474791797992
+        },
+        "fd": {
+          "by_time_percent": [
+            3.378444308082184e-05,
+            0.15235731387005388,
+            0.3915301466715562,
+            0.7108156374977282,
+            1.1492996281530274
+          ],
+          "pooled_percent": 0.6460709403044939,
+          "terminal_percent": 1.1492996281530274
+        }
+      }
+    },
+    {
+      "case": 16,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-a/condition_016.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_016.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_016.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_016.npz",
+      "replay_max_abs_phase_difference": 8.940696716308594e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            1.8475159573124864e-05,
+            0.0519921503889898,
+            0.07147495114809362,
+            0.10759370333504534,
+            0.07536761890376462
+          ],
+          "pooled_percent": 0.07121136025647416,
+          "terminal_percent": 0.07536761890376462
+        },
+        "fd": {
+          "by_time_percent": [
+            1.847515955907213e-05,
+            0.11534178156191736,
+            0.20893576891884347,
+            0.2566651204564703,
+            0.130537866267769
+          ],
+          "pooled_percent": 0.16811754898667886,
+          "terminal_percent": 0.130537866267769
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            3.32573211349868e-05,
+            0.09186063060531788,
+            0.15833915371982704,
+            0.35517814350563465,
+            0.7303151792995048
+          ],
+          "pooled_percent": 0.38041580619864285,
+          "terminal_percent": 0.7303151792995048
+        },
+        "fd": {
+          "by_time_percent": [
+            3.3257321084743093e-05,
+            0.20324339604882594,
+            0.450361378899192,
+            0.8070889230945183,
+            1.0935517267336228
+          ],
+          "pooled_percent": 0.6587016258575343,
+          "terminal_percent": 1.0935517267336228
+        }
+      }
+    },
+    {
+      "case": 17,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-a/condition_017.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_017.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_017.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_017.npz",
+      "replay_max_abs_phase_difference": 9.462237358093262e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.229815884027832e-05,
+            0.04408971075720829,
+            0.0628357077929717,
+            0.12652181677702015,
+            0.23016624777139452
+          ],
+          "pooled_percent": 0.12390972931022134,
+          "terminal_percent": 0.23016624777139452
+        },
+        "fd": {
+          "by_time_percent": [
+            2.2298158842340847e-05,
+            0.11444575509433423,
+            0.229670380433764,
+            0.3340513009227969,
+            0.38777114845796073
+          ],
+          "pooled_percent": 0.2587156523567259,
+          "terminal_percent": 0.38777114845796073
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            3.381610451884303e-05,
+            0.06556057222563381,
+            0.11979023604871877,
+            0.2390904023121763,
+            0.5831198692482993
+          ],
+          "pooled_percent": 0.2958538703017202,
+          "terminal_percent": 0.5831198692482993
+        },
+        "fd": {
+          "by_time_percent": [
+            3.381610452209467e-05,
+            0.17044917900080164,
+            0.4089751297585712,
+            0.6721758821757513,
+            0.9816334825874483
+          ],
+          "pooled_percent": 0.579804539950806,
+          "terminal_percent": 0.9816334825874483
+        }
+      }
+    },
+    {
+      "case": 18,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-a/condition_018.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_018.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_018.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_018.npz",
+      "replay_max_abs_phase_difference": 1.3709068298339844e-06,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.479510675372423e-05,
+            0.041806922586766944,
+            0.053347318015393094,
+            0.09197268683813513,
+            0.15367967290835768
+          ],
+          "pooled_percent": 0.08676303412833708,
+          "terminal_percent": 0.15367967290835768
+        },
+        "fd": {
+          "by_time_percent": [
+            2.4795106749588426e-05,
+            0.10726400055281143,
+            0.22826080556841516,
+            0.3348291873752265,
+            0.38248325290631113
+          ],
+          "pooled_percent": 0.2567359525287313,
+          "terminal_percent": 0.38248325290631113
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            3.3611456143593594e-05,
+            0.06210445989523755,
+            0.09054320963040802,
+            0.1921573067196852,
+            0.42464703544474763
+          ],
+          "pooled_percent": 0.21900824629058693,
+          "terminal_percent": 0.42464703544474763
+        },
+        "fd": {
+          "by_time_percent": [
+            3.361145614329987e-05,
+            0.1472607902287609,
+            0.3789756702564001,
+            0.6798518303519142,
+            1.033680619391273
+          ],
+          "pooled_percent": 0.5941746499957407,
+          "terminal_percent": 1.033680619391273
+        }
+      }
+    },
+    {
+      "case": 19,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-a/condition_019.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_019.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_019.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_019.npz",
+      "replay_max_abs_phase_difference": 9.5367431640625e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            1.9254410192401834e-05,
+            0.04167290448101256,
+            0.06422318150985634,
+            0.14833734225668538,
+            0.14271577189334028
+          ],
+          "pooled_percent": 0.09916634926357647,
+          "terminal_percent": 0.14271577189334028
+        },
+        "fd": {
+          "by_time_percent": [
+            1.9254410194392185e-05,
+            0.11495017027838018,
+            0.23099434781795888,
+            0.33967535365911866,
+            0.2237522661994502
+          ],
+          "pooled_percent": 0.2170657812074368,
+          "terminal_percent": 0.2237522661994502
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            2.3737065487165746e-05,
+            0.05845763179949899,
+            0.10697960829636176,
+            0.3028233696390734,
+            0.454765332729783
+          ],
+          "pooled_percent": 0.25597415339071605,
+          "terminal_percent": 0.454765332729783
+        },
+        "fd": {
+          "by_time_percent": [
+            2.3737065478462208e-05,
+            0.17536557636878747,
+            0.4099744222432168,
+            0.7034206043475412,
+            0.6888441532312822
+          ],
+          "pooled_percent": 0.4914475627148851,
+          "terminal_percent": 0.6888441532312822
+        }
+      }
+    },
+    {
+      "case": 20,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-a/condition_020.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_020.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_020.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_020.npz",
+      "replay_max_abs_phase_difference": 9.5367431640625e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.3654878739605692e-05,
+            0.04896753661113619,
+            0.07042829188451917,
+            0.10139308428892295,
+            0.15375886479913994
+          ],
+          "pooled_percent": 0.0916422249777914,
+          "terminal_percent": 0.15375886479913994
+        },
+        "fd": {
+          "by_time_percent": [
+            2.3654878719627817e-05,
+            0.11586487765528615,
+            0.2224898781322101,
+            0.2706672491985998,
+            0.26935200700757306
+          ],
+          "pooled_percent": 0.20579444259879415,
+          "terminal_percent": 0.26935200700757306
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            4.087804042105419e-05,
+            0.07737122179528085,
+            0.145734718288947,
+            0.28949959216291465,
+            0.31291504382721486
+          ],
+          "pooled_percent": 0.20799149515448828,
+          "terminal_percent": 0.31291504382721486
+        },
+        "fd": {
+          "by_time_percent": [
+            4.0878040377499925e-05,
+            0.19323515172702477,
+            0.4459857345343907,
+            0.7461862264328357,
+            0.6179956054752788
+          ],
+          "pooled_percent": 0.49175308206113827,
+          "terminal_percent": 0.6179956054752788
+        }
+      }
+    },
+    {
+      "case": 21,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-a/condition_021.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_021.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_021.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_021.npz",
+      "replay_max_abs_phase_difference": 9.499490261077881e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            6.801170139248382e-05,
+            0.044761582006908184,
+            0.06779999968933885,
+            0.14532454013719653,
+            0.18855915003980653
+          ],
+          "pooled_percent": 0.11356341311620814,
+          "terminal_percent": 0.18855915003980653
+        },
+        "fd": {
+          "by_time_percent": [
+            6.8011701448111e-05,
+            0.11600527889806272,
+            0.22605860887415138,
+            0.3189166010485096,
+            0.283008990143028
+          ],
+          "pooled_percent": 0.22368849157567866,
+          "terminal_percent": 0.283008990143028
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            9.66179198296862e-05,
+            0.06725165148453274,
+            0.163113366857527,
+            0.5466721368776547,
+            0.4563483141237342
+          ],
+          "pooled_percent": 0.3340573998738287,
+          "terminal_percent": 0.4563483141237342
+        },
+        "fd": {
+          "by_time_percent": [
+            9.661791990703171e-05,
+            0.19875573019400664,
+            0.5188030972734071,
+            1.1257941348841356,
+            0.7936595762738011
+          ],
+          "pooled_percent": 0.6742860937880435,
+          "terminal_percent": 0.7936595762738011
+        }
+      }
+    },
+    {
+      "case": 22,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-a/condition_022.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_022.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_022.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_022.npz",
+      "replay_max_abs_phase_difference": 9.5367431640625e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.3631531485342195e-05,
+            0.04379694487264662,
+            0.05250776094949828,
+            0.16052904750054242,
+            0.22486540413705547
+          ],
+          "pooled_percent": 0.12883398985283467,
+          "terminal_percent": 0.22486540413705547
+        },
+        "fd": {
+          "by_time_percent": [
+            2.3631531461214438e-05,
+            0.11219641909498759,
+            0.2231591582309602,
+            0.36460420067286986,
+            0.3499224468014826
+          ],
+          "pooled_percent": 0.25460723976845323,
+          "terminal_percent": 0.3499224468014826
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            3.8202374914478184e-05,
+            0.07401294736917692,
+            0.10341055857569684,
+            0.2729981585695639,
+            0.505468434811747
+          ],
+          "pooled_percent": 0.2698172019774277,
+          "terminal_percent": 0.505468434811747
+        },
+        "fd": {
+          "by_time_percent": [
+            3.8202374862865966e-05,
+            0.17665027026567062,
+            0.3941033914144793,
+            0.6947611007332275,
+            0.7925777939753665
+          ],
+          "pooled_percent": 0.5192990128380103,
+          "terminal_percent": 0.7925777939753665
+        }
+      }
+    },
+    {
+      "case": 23,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-a/condition_023.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_023.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_023.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_023.npz",
+      "replay_max_abs_phase_difference": 9.5367431640625e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            1.8336602293348427e-05,
+            0.05207701415047379,
+            0.07550213408410576,
+            0.11019572054197486,
+            0.07566040132258091
+          ],
+          "pooled_percent": 0.0729075486641636,
+          "terminal_percent": 0.07566040132258091
+        },
+        "fd": {
+          "by_time_percent": [
+            1.833660231170324e-05,
+            0.11678664551682566,
+            0.2119645307482368,
+            0.256715249327338,
+            0.12445492657174509
+          ],
+          "pooled_percent": 0.16814911747898098,
+          "terminal_percent": 0.12445492657174509
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            2.446835203459527e-05,
+            0.08973396815643339,
+            0.16903634863453498,
+            0.2913930431354968,
+            0.054175939317792486
+          ],
+          "pooled_percent": 0.15920631981544053,
+          "terminal_percent": 0.054175939317792486
+        },
+        "fd": {
+          "by_time_percent": [
+            2.446835204886838e-05,
+            0.20994441925878082,
+            0.4695797407598241,
+            0.6916933903726452,
+            0.09366895965776774
+          ],
+          "pooled_percent": 0.3909413310479605,
+          "terminal_percent": 0.09366895965776774
+        }
+      }
+    },
+    {
+      "case": 24,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-a/condition_024.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_024.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_024.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_024.npz",
+      "replay_max_abs_phase_difference": 9.462237358093262e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.5591210229663186e-05,
+            0.04165745584288671,
+            0.05441219754507376,
+            0.09494364696197953,
+            0.15581217669583547
+          ],
+          "pooled_percent": 0.08821443163327887,
+          "terminal_percent": 0.15581217669583547
+        },
+        "fd": {
+          "by_time_percent": [
+            2.5591210200386847e-05,
+            0.10886054492511003,
+            0.22596586196294244,
+            0.32258653541269555,
+            0.35443604554659464
+          ],
+          "pooled_percent": 0.24443567189522172,
+          "terminal_percent": 0.35443604554659464
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            4.436713745634007e-05,
+            0.05861652449017942,
+            0.09556594845369025,
+            0.21976501793022613,
+            0.4934579495163738
+          ],
+          "pooled_percent": 0.252411785208792,
+          "terminal_percent": 0.4934579495163738
+        },
+        "fd": {
+          "by_time_percent": [
+            4.4367137410109526e-05,
+            0.15777001576690702,
+            0.3996766553222493,
+            0.7072943089236812,
+            1.0940329579187773
+          ],
+          "pooled_percent": 0.6259012388096714,
+          "terminal_percent": 1.0940329579187773
+        }
+      }
+    },
+    {
+      "case": 25,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-b/condition_025.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_025.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_025.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_025.npz",
+      "replay_max_abs_phase_difference": 9.462237358093262e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.7592477161908892e-05,
+            0.04751604732717558,
+            0.06895390963536531,
+            0.10563158900138468,
+            0.12033143503271113
+          ],
+          "pooled_percent": 0.08145649633536528,
+          "terminal_percent": 0.12033143503271113
+        },
+        "fd": {
+          "by_time_percent": [
+            2.759247721515687e-05,
+            0.11525273535383633,
+            0.2213389890056437,
+            0.28230794007436627,
+            0.22970739118009809
+          ],
+          "pooled_percent": 0.19871960096971558,
+          "terminal_percent": 0.22970739118009809
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            4.279224767795414e-05,
+            0.07908693597700395,
+            0.13476548431034627,
+            0.24429546491459764,
+            0.5422059806790536
+          ],
+          "pooled_percent": 0.2810052879040201,
+          "terminal_percent": 0.5422059806790536
+        },
+        "fd": {
+          "by_time_percent": [
+            4.279224773846816e-05,
+            0.1857907678913858,
+            0.4172958328194404,
+            0.6655010278210525,
+            0.9656112692738205
+          ],
+          "pooled_percent": 0.5733517994557097,
+          "terminal_percent": 0.9656112692738205
+        }
+      }
+    },
+    {
+      "case": 26,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-b/condition_026.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_026.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_026.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_026.npz",
+      "replay_max_abs_phase_difference": 1.341104507446289e-06,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.3966846593257053e-05,
+            0.03991053594583693,
+            0.04374430464988363,
+            0.09086396769130803,
+            0.1641515536665786
+          ],
+          "pooled_percent": 0.08917165011320335,
+          "terminal_percent": 0.1641515536665786
+        },
+        "fd": {
+          "by_time_percent": [
+            2.3966846581796162e-05,
+            0.1060946894978757,
+            0.22799599003138185,
+            0.33382284959366326,
+            0.38637569319890325
+          ],
+          "pooled_percent": 0.25747016680388446,
+          "terminal_percent": 0.38637569319890325
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            3.4120843631248395e-05,
+            0.05558085690098069,
+            0.06230816739934853,
+            0.188164102163172,
+            0.4608145315614754
+          ],
+          "pooled_percent": 0.23106260075440038,
+          "terminal_percent": 0.4608145315614754
+        },
+        "fd": {
+          "by_time_percent": [
+            3.4120843600176685e-05,
+            0.14443308333881386,
+            0.3766382827139265,
+            0.6911165505031072,
+            1.0678861315864379
+          ],
+          "pooled_percent": 0.6089854553849537,
+          "terminal_percent": 1.0678861315864379
+        }
+      }
+    },
+    {
+      "case": 27,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-b/condition_027.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_027.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_027.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_027.npz",
+      "replay_max_abs_phase_difference": 9.5367431640625e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.0857162121860516e-05,
+            0.043075096605414365,
+            0.06201624765562519,
+            0.10954727446653835,
+            0.14248252615642498
+          ],
+          "pooled_percent": 0.0880162971288133,
+          "terminal_percent": 0.14248252615642498
+        },
+        "fd": {
+          "by_time_percent": [
+            2.085716212684654e-05,
+            0.11297204937145634,
+            0.22809810319366916,
+            0.2995250808754153,
+            0.2766498934827198
+          ],
+          "pooled_percent": 0.2166848836469603,
+          "terminal_percent": 0.2766498934827198
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            3.0347749201633078e-05,
+            0.06678824385195942,
+            0.12221262686673093,
+            0.276034170427433,
+            0.45559343137261155
+          ],
+          "pooled_percent": 0.25177632564787616,
+          "terminal_percent": 0.45559343137261155
+        },
+        "fd": {
+          "by_time_percent": [
+            3.034774922403868e-05,
+            0.1795477516825272,
+            0.4317506942517851,
+            0.7372699452837347,
+            0.8097469008616168
+          ],
+          "pooled_percent": 0.541989806450878,
+          "terminal_percent": 0.8097469008616168
+        }
+      }
+    },
+    {
+      "case": 28,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-b/condition_028.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_028.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_028.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_028.npz",
+      "replay_max_abs_phase_difference": 9.08970832824707e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            1.808848019656698e-05,
+            0.04434076068212643,
+            0.07274830928213125,
+            0.13370258708183452,
+            0.09095369540115271
+          ],
+          "pooled_percent": 0.08233198289460723,
+          "terminal_percent": 0.09095369540115271
+        },
+        "fd": {
+          "by_time_percent": [
+            1.8088480195882857e-05,
+            0.11592047510369588,
+            0.22920292957809657,
+            0.2987064293435664,
+            0.1583380835285721
+          ],
+          "pooled_percent": 0.19102396759137705,
+          "terminal_percent": 0.1583380835285721
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            2.8991624513423316e-05,
+            0.06279582960357302,
+            0.14162998894509568,
+            0.37335724675558274,
+            0.39705557001871994
+          ],
+          "pooled_percent": 0.2583157454674717,
+          "terminal_percent": 0.39705557001871994
+        },
+        "fd": {
+          "by_time_percent": [
+            2.8991624514854816e-05,
+            0.19207061898330616,
+            0.465820306985827,
+            0.8337866561532847,
+            0.6068985136935761
+          ],
+          "pooled_percent": 0.5206497472015325,
+          "terminal_percent": 0.6068985136935761
+        }
+      }
+    },
+    {
+      "case": 29,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-b/condition_029.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_029.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_029.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_029.npz",
+      "replay_max_abs_phase_difference": 9.57399606704712e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.1437407838880714e-05,
+            0.037914696730441476,
+            0.05434534134001119,
+            0.11227003967115887,
+            0.19774635948697555
+          ],
+          "pooled_percent": 0.10714043170998863,
+          "terminal_percent": 0.19774635948697555
+        },
+        "fd": {
+          "by_time_percent": [
+            2.1437407837699716e-05,
+            0.11320938099338303,
+            0.22809504122875998,
+            0.31946314954799704,
+            0.3515443109249191
+          ],
+          "pooled_percent": 0.24328114627515213,
+          "terminal_percent": 0.3515443109249191
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            2.8764444178214908e-05,
+            0.05284297091582784,
+            0.09509903905147897,
+            0.24966427547035266,
+            0.5615614299657699
+          ],
+          "pooled_percent": 0.28593578367871414,
+          "terminal_percent": 0.5615614299657699
+        },
+        "fd": {
+          "by_time_percent": [
+            2.8764444176385696e-05,
+            0.17084257634048133,
+            0.4148146579032167,
+            0.7008964873451073,
+            0.9903328945129743
+          ],
+          "pooled_percent": 0.5900379701701036,
+          "terminal_percent": 0.9903328945129743
+        }
+      }
+    },
+    {
+      "case": 30,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-b/condition_030.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_030.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_030.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_030.npz",
+      "replay_max_abs_phase_difference": 9.387731552124023e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            5.401553734866732e-05,
+            0.04179760018443961,
+            0.05479259120170374,
+            0.09728358442415065,
+            0.1561678884891831
+          ],
+          "pooled_percent": 0.08887385475289016,
+          "terminal_percent": 0.1561678884891831
+        },
+        "fd": {
+          "by_time_percent": [
+            5.4015537418776693e-05,
+            0.10931058154203058,
+            0.22574204209032614,
+            0.3144420814846819,
+            0.34630521424337213
+          ],
+          "pooled_percent": 0.2397196509188341,
+          "terminal_percent": 0.34630521424337213
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            9.818387355068301e-05,
+            0.06348771149751166,
+            0.1051485706598691,
+            0.21915498800952338,
+            0.48136030600855767
+          ],
+          "pooled_percent": 0.24830088258899685,
+          "terminal_percent": 0.48136030600855767
+        },
+        "fd": {
+          "by_time_percent": [
+            9.8183873680411e-05,
+            0.16274342112383677,
+            0.40075923007528663,
+            0.6893740881584459,
+            1.04764005148816
+          ],
+          "pooled_percent": 0.6050304586578755,
+          "terminal_percent": 1.04764005148816
+        }
+      }
+    },
+    {
+      "case": 31,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-b/condition_031.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_031.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_031.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_031.npz",
+      "replay_max_abs_phase_difference": 1.4230608940124512e-06,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.0350079651555042e-05,
+            0.04441223108840293,
+            0.06500660023073679,
+            0.12984284102034496,
+            0.23780436906650848
+          ],
+          "pooled_percent": 0.12764102673875763,
+          "terminal_percent": 0.23780436906650848
+        },
+        "fd": {
+          "by_time_percent": [
+            2.035007965097519e-05,
+            0.11479165488469506,
+            0.2277498065169392,
+            0.325215535785275,
+            0.3590992820466262
+          ],
+          "pooled_percent": 0.24714725032614965,
+          "terminal_percent": 0.3590992820466262
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            2.3494815666420388e-05,
+            0.06479275521589933,
+            0.11687875940888398,
+            0.2587047863086847,
+            0.5787701789842842
+          ],
+          "pooled_percent": 0.2969417360943171,
+          "terminal_percent": 0.5787701789842842
+        },
+        "fd": {
+          "by_time_percent": [
+            2.3494815666857562e-05,
+            0.1750998791091803,
+            0.40839716856104336,
+            0.6776528093438268,
+            0.913967504016623
+          ],
+          "pooled_percent": 0.5571006027678713,
+          "terminal_percent": 0.913967504016623
+        }
+      }
+    },
+    {
+      "case": 32,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-b/condition_032.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_032.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_032.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_032.npz",
+      "replay_max_abs_phase_difference": 9.462237358093262e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.5743246532683422e-05,
+            0.04838048354900371,
+            0.06638091274243486,
+            0.10673299667904933,
+            0.1143643367977355
+          ],
+          "pooled_percent": 0.079674860181443,
+          "terminal_percent": 0.1143643367977355
+        },
+        "fd": {
+          "by_time_percent": [
+            2.5743246517275123e-05,
+            0.11607872543411124,
+            0.22129541774495187,
+            0.29329334876634017,
+            0.2268649645916269
+          ],
+          "pooled_percent": 0.20142528089398304,
+          "terminal_percent": 0.2268649645916269
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            3.174790167827051e-05,
+            0.07815049479440365,
+            0.13068963482718451,
+            0.227713596812851,
+            0.511614854476966
+          ],
+          "pooled_percent": 0.26534837163122965,
+          "terminal_percent": 0.511614854476966
+        },
+        "fd": {
+          "by_time_percent": [
+            3.174790165964061e-05,
+            0.18416837829860977,
+            0.40877323850096614,
+            0.6420017378004833,
+            0.9135098126538153
+          ],
+          "pooled_percent": 0.5482211810408746,
+          "terminal_percent": 0.9135098126538153
+        }
+      }
+    },
+    {
+      "case": 33,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-b/condition_033.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_033.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_033.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_033.npz",
+      "replay_max_abs_phase_difference": 1.1324882507324219e-06,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.9893984744986075e-05,
+            0.03968589798417907,
+            0.04781517450710586,
+            0.09991374487073508,
+            0.17856539736266758
+          ],
+          "pooled_percent": 0.09685587537400178,
+          "terminal_percent": 0.17856539736266758
+        },
+        "fd": {
+          "by_time_percent": [
+            2.9893984703486438e-05,
+            0.10977272833414727,
+            0.22778043614831972,
+            0.3315586639475247,
+            0.3823182508184488
+          ],
+          "pooled_percent": 0.2557204562271623,
+          "terminal_percent": 0.3823182508184488
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            4.1160463383294605e-05,
+            0.06023357965387738,
+            0.09066011069815787,
+            0.21469016753698908,
+            0.5112804801205721
+          ],
+          "pooled_percent": 0.25891656697396653,
+          "terminal_percent": 0.5112804801205721
+        },
+        "fd": {
+          "by_time_percent": [
+            4.116046331330028e-05,
+            0.1599399469807401,
+            0.39765618159443045,
+            0.6972765866367392,
+            1.060340489371979
+          ],
+          "pooled_percent": 0.611570288517857,
+          "terminal_percent": 1.060340489371979
+        }
+      }
+    },
+    {
+      "case": 34,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-b/condition_034.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_034.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_034.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_034.npz",
+      "replay_max_abs_phase_difference": 1.3709068298339844e-06,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.4375156149752867e-05,
+            0.0378289347564157,
+            0.04817879937280185,
+            0.1057405597217665,
+            0.17031860871528307
+          ],
+          "pooled_percent": 0.09485956433506221,
+          "terminal_percent": 0.17031860871528307
+        },
+        "fd": {
+          "by_time_percent": [
+            2.4375156189501006e-05,
+            0.11010277762696687,
+            0.22818557460750236,
+            0.3239965730722023,
+            0.35723230719067406
+          ],
+          "pooled_percent": 0.24604826751412817,
+          "terminal_percent": 0.35723230719067406
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            3.428859894060037e-05,
+            0.04813247363465721,
+            0.06992249005127718,
+            0.2234104416210703,
+            0.4989483014305965
+          ],
+          "pooled_percent": 0.2532568253889008,
+          "terminal_percent": 0.4989483014305965
+        },
+        "fd": {
+          "by_time_percent": [
+            3.428859901438217e-05,
+            0.16225888954777495,
+            0.39877212905154835,
+            0.6961281162506618,
+            1.0317223728170084
+          ],
+          "pooled_percent": 0.6006728647925715,
+          "terminal_percent": 1.0317223728170084
+        }
+      }
+    },
+    {
+      "case": 35,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-b/condition_035.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_035.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_035.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_035.npz",
+      "replay_max_abs_phase_difference": 1.2516975402832031e-06,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.6650905285553993e-05,
+            0.03930898748393814,
+            0.05483531750086151,
+            0.10614348047708673,
+            0.15447278494152297
+          ],
+          "pooled_percent": 0.0900505537142609,
+          "terminal_percent": 0.15447278494152297
+        },
+        "fd": {
+          "by_time_percent": [
+            2.6650905286288e-05,
+            0.1129762694691712,
+            0.2274059852853474,
+            0.3142295560392355,
+            0.32006119911294056
+          ],
+          "pooled_percent": 0.2325936395043797,
+          "terminal_percent": 0.32006119911294056
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            4.5186765134356444e-05,
+            0.05230041863262395,
+            0.09396941237539183,
+            0.24137198757870856,
+            0.49012445405979793
+          ],
+          "pooled_percent": 0.25480885073438325,
+          "terminal_percent": 0.49012445405979793
+        },
+        "fd": {
+          "by_time_percent": [
+            4.518676513545964e-05,
+            0.16943215964471162,
+            0.41340952734917147,
+            0.703364818809281,
+            0.9776278097163785
+          ],
+          "pooled_percent": 0.5856428544876228,
+          "terminal_percent": 0.9776278097163785
+        }
+      }
+    },
+    {
+      "case": 36,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-b/condition_036.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_036.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_036.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_036.npz",
+      "replay_max_abs_phase_difference": 9.5367431640625e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.1650793847038836e-05,
+            0.04364865427511082,
+            0.06661173650827269,
+            0.12821883602277037,
+            0.06353378494452933
+          ],
+          "pooled_percent": 0.07375169259302482,
+          "terminal_percent": 0.06353378494452933
+        },
+        "fd": {
+          "by_time_percent": [
+            2.1650793836895505e-05,
+            0.11482115031467277,
+            0.22561106648481496,
+            0.30018635612010786,
+            0.12015054598175143
+          ],
+          "pooled_percent": 0.1847432180287355,
+          "terminal_percent": 0.12015054598175143
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            3.105559136182071e-05,
+            0.06332744069478201,
+            0.12399606009900134,
+            0.336086090339488,
+            0.3429292892809294
+          ],
+          "pooled_percent": 0.22785895667175954,
+          "terminal_percent": 0.3429292892809294
+        },
+        "fd": {
+          "by_time_percent": [
+            3.1055591353234074e-05,
+            0.18607810154124263,
+            0.4381340082786237,
+            0.7625654583578256,
+            0.5261802650615606
+          ],
+          "pooled_percent": 0.47228555805308653,
+          "terminal_percent": 0.5261802650615606
+        }
+      }
+    },
+    {
+      "case": 37,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-b/condition_037.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_037.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_037.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_037.npz",
+      "replay_max_abs_phase_difference": 1.2814998626708984e-06,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.0279625117441054e-05,
+            0.046484363230679976,
+            0.06608510133754039,
+            0.1239724012771018,
+            0.121969425254501
+          ],
+          "pooled_percent": 0.08646012177815486,
+          "terminal_percent": 0.121969425254501
+        },
+        "fd": {
+          "by_time_percent": [
+            2.027962512449554e-05,
+            0.1157288253822535,
+            0.22011638997141889,
+            0.28774551352579975,
+            0.1936365233709123
+          ],
+          "pooled_percent": 0.19211492602886582,
+          "terminal_percent": 0.1936365233709123
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            2.6107097826711327e-05,
+            0.07521570636984415,
+            0.14164616349164974,
+            0.3122527716211269,
+            0.3347766354211112
+          ],
+          "pooled_percent": 0.2209951940484347,
+          "terminal_percent": 0.3347766354211112
+        },
+        "fd": {
+          "by_time_percent": [
+            2.610709783611733e-05,
+            0.1923901607457169,
+            0.4350863772198024,
+            0.724924185441749,
+            0.5108868134371151
+          ],
+          "pooled_percent": 0.4562329194289016,
+          "terminal_percent": 0.5108868134371151
+        }
+      }
+    },
+    {
+      "case": 38,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-b/condition_038.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_038.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_038.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_038.npz",
+      "replay_max_abs_phase_difference": 1.2814998626708984e-06,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.523151583325918e-05,
+            0.04329693872044686,
+            0.0681391240012333,
+            0.12774151903988978,
+            0.16801596702814273
+          ],
+          "pooled_percent": 0.10198497928135766,
+          "terminal_percent": 0.16801596702814273
+        },
+        "fd": {
+          "by_time_percent": [
+            2.5231515797218087e-05,
+            0.11660065701596228,
+            0.22783555963495442,
+            0.30591109664163546,
+            0.267275472227855
+          ],
+          "pooled_percent": 0.21630583515779167,
+          "terminal_percent": 0.267275472227855
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            3.713190440861282e-05,
+            0.06429415434915467,
+            0.12499331480811192,
+            0.24963539935629803,
+            0.4444532366151479
+          ],
+          "pooled_percent": 0.24128365302003113,
+          "terminal_percent": 0.4444532366151479
+        },
+        "fd": {
+          "by_time_percent": [
+            3.713190435100157e-05,
+            0.1815679522597059,
+            0.4085671186777622,
+            0.6221800523036302,
+            0.7267143845178546
+          ],
+          "pooled_percent": 0.47985522992682034,
+          "terminal_percent": 0.7267143845178546
+        }
+      }
+    },
+    {
+      "case": 39,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-b/condition_039.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_039.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_039.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_039.npz",
+      "replay_max_abs_phase_difference": 9.57399606704712e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.474319645997071e-05,
+            0.036422461368158764,
+            0.04245165128058952,
+            0.10942320878056468,
+            0.21002793860404192
+          ],
+          "pooled_percent": 0.11026855728996551,
+          "terminal_percent": 0.21002793860404192
+        },
+        "fd": {
+          "by_time_percent": [
+            2.4743196457574225e-05,
+            0.11004806086121975,
+            0.22963432538413972,
+            0.3374062005652805,
+            0.39820244619812856
+          ],
+          "pooled_percent": 0.26252636933064255,
+          "terminal_percent": 0.39820244619812856
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            3.8104419719500474e-05,
+            0.05092931440101743,
+            0.06821789788825462,
+            0.26694637128679943,
+            0.7759022392031318
+          ],
+          "pooled_percent": 0.37846170810807167,
+          "terminal_percent": 0.7759022392031318
+        },
+        "fd": {
+          "by_time_percent": [
+            3.8104419711287047e-05,
+            0.1603127797139119,
+            0.4132270072715963,
+            0.7996991724738169,
+            1.3903354000945385
+          ],
+          "pooled_percent": 0.7608344368011886,
+          "terminal_percent": 1.3903354000945385
+        }
+      }
+    },
+    {
+      "case": 40,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-b/condition_040.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_040.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_040.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_040.npz",
+      "replay_max_abs_phase_difference": 9.5367431640625e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.1680999652735097e-05,
+            0.04037518752614189,
+            0.055948013333480186,
+            0.12333578365698837,
+            0.19031150353371426
+          ],
+          "pooled_percent": 0.10718226031156328,
+          "terminal_percent": 0.19031150353371426
+        },
+        "fd": {
+          "by_time_percent": [
+            2.1680999640163316e-05,
+            0.11185162899633408,
+            0.231160591747913,
+            0.3206335360521593,
+            0.31488135672381456
+          ],
+          "pooled_percent": 0.2335139638750847,
+          "terminal_percent": 0.31488135672381456
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            3.211417632139071e-05,
+            0.04943277422392997,
+            0.09856965219756081,
+            0.3425538500318388,
+            0.5051025470278189
+          ],
+          "pooled_percent": 0.2842125951837976,
+          "terminal_percent": 0.5051025470278189
+        },
+        "fd": {
+          "by_time_percent": [
+            3.211417627779249e-05,
+            0.17676130749734714,
+            0.44977838594744135,
+            0.8513749731892182,
+            0.8182098397277611
+          ],
+          "pooled_percent": 0.5809921135896334,
+          "terminal_percent": 0.8182098397277611
+        }
+      }
+    },
+    {
+      "case": 41,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-b/condition_041.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_041.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_041.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_041.npz",
+      "replay_max_abs_phase_difference": 1.430511474609375e-06,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.450886949982807e-05,
+            0.04403954141529652,
+            0.06656578925714877,
+            0.12144310396544614,
+            0.11819482685913002
+          ],
+          "pooled_percent": 0.08447806390303887,
+          "terminal_percent": 0.11819482685913002
+        },
+        "fd": {
+          "by_time_percent": [
+            2.4508869499078667e-05,
+            0.11575157016244612,
+            0.22636332417041075,
+            0.30164822175931544,
+            0.200011184000921
+          ],
+          "pooled_percent": 0.19916033353862528,
+          "terminal_percent": 0.200011184000921
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            3.625566178663598e-05,
+            0.07103058812729074,
+            0.12058519225773336,
+            0.2361649451466865,
+            0.417515911879479
+          ],
+          "pooled_percent": 0.22811678663218452,
+          "terminal_percent": 0.417515911879479
+        },
+        "fd": {
+          "by_time_percent": [
+            3.625566178615023e-05,
+            0.1809950047884958,
+            0.4018791166896814,
+            0.6207896007921233,
+            0.6957970402809188
+          ],
+          "pooled_percent": 0.4687756358653027,
+          "terminal_percent": 0.6957970402809188
+        }
+      }
+    },
+    {
+      "case": 42,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-b/condition_042.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_042.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_042.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_042.npz",
+      "replay_max_abs_phase_difference": 7.450580596923828e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.1790195112471806e-05,
+            0.05368166023959123,
+            0.07527931749728431,
+            0.11164005527353667,
+            0.09016639008676877
+          ],
+          "pooled_percent": 0.07680018079139386,
+          "terminal_percent": 0.09016639008676877
+        },
+        "fd": {
+          "by_time_percent": [
+            2.1790195113368367e-05,
+            0.11754055897857524,
+            0.20861584123704974,
+            0.25946596870439614,
+            0.14014750872322068
+          ],
+          "pooled_percent": 0.17077046042642333,
+          "terminal_percent": 0.14014750872322068
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            3.7936431344663124e-05,
+            0.09295578652203797,
+            0.17012697879142516,
+            0.33405725603889763,
+            0.1069790969290648
+          ],
+          "pooled_percent": 0.18118431961103887,
+          "terminal_percent": 0.1069790969290648
+        },
+        "fd": {
+          "by_time_percent": [
+            3.7936431346615975e-05,
+            0.20739389521920526,
+            0.4497645706491918,
+            0.7160903520898643,
+            0.16771169346434542
+          ],
+          "pooled_percent": 0.4002694553986054,
+          "terminal_percent": 0.16771169346434542
+        }
+      }
+    },
+    {
+      "case": 43,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-b/condition_043.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_043.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_043.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_043.npz",
+      "replay_max_abs_phase_difference": 9.462237358093262e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.378998177646436e-05,
+            0.04595527353061748,
+            0.05958784835577526,
+            0.12973859491280793,
+            0.18916144724559952
+          ],
+          "pooled_percent": 0.10913817518207786,
+          "terminal_percent": 0.18916144724559952
+        },
+        "fd": {
+          "by_time_percent": [
+            2.378998178319453e-05,
+            0.11314857590000314,
+            0.22119026227838778,
+            0.3243215850670334,
+            0.2953179614278596
+          ],
+          "pooled_percent": 0.2274217235270353,
+          "terminal_percent": 0.2953179614278596
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            3.595128553416794e-05,
+            0.07703019870581423,
+            0.11320034076200856,
+            0.33479226346629737,
+            0.28228651813953404
+          ],
+          "pooled_percent": 0.20897180745086869,
+          "terminal_percent": 0.28228651813953404
+        },
+        "fd": {
+          "by_time_percent": [
+            3.5951285548385733e-05,
+            0.1857543678681997,
+            0.4383753613840735,
+            0.8540707763077575,
+            0.4739619882598612
+          ],
+          "pooled_percent": 0.4921316331192074,
+          "terminal_percent": 0.4739619882598612
+        }
+      }
+    },
+    {
+      "case": 44,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-b/condition_044.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_044.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_044.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_044.npz",
+      "replay_max_abs_phase_difference": 1.1920928955078125e-06,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.5577521000958236e-05,
+            0.042634166029298905,
+            0.05573926190689606,
+            0.11572662436261225,
+            0.20791605256451823
+          ],
+          "pooled_percent": 0.11241690833021661,
+          "terminal_percent": 0.20791605256451823
+        },
+        "fd": {
+          "by_time_percent": [
+            2.5577520998451767e-05,
+            0.10972869325713269,
+            0.22808021095193093,
+            0.3414208300636486,
+            0.3823043381638232
+          ],
+          "pooled_percent": 0.2584659231604886,
+          "terminal_percent": 0.3823043381638232
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            4.279245012263151e-05,
+            0.05987260788057424,
+            0.09307297483870763,
+            0.28095804434039573,
+            0.8308876700020467
+          ],
+          "pooled_percent": 0.4060762363114149,
+          "terminal_percent": 0.8308876700020467
+        },
+        "fd": {
+          "by_time_percent": [
+            4.2792450117014245e-05,
+            0.16488426833595954,
+            0.4276956468071572,
+            0.8325353427205088,
+            1.4375755151921568
+          ],
+          "pooled_percent": 0.788663332320654,
+          "terminal_percent": 1.4375755151921568
+        }
+      }
+    },
+    {
+      "case": 45,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-c/condition_045.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_045.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_045.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_045.npz",
+      "replay_max_abs_phase_difference": 9.55536961555481e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.08811969467698e-05,
+            0.045051025254683685,
+            0.06329190591722068,
+            0.10785373736422316,
+            0.1561110265522654
+          ],
+          "pooled_percent": 0.09259685083791232,
+          "terminal_percent": 0.1561110265522654
+        },
+        "fd": {
+          "by_time_percent": [
+            2.088119695106552e-05,
+            0.11473450124269247,
+            0.22425714402044286,
+            0.29999614573018274,
+            0.29099250121078246
+          ],
+          "pooled_percent": 0.22003347914107493,
+          "terminal_percent": 0.29099250121078246
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            2.5438802631939057e-05,
+            0.07119163709283294,
+            0.1278607765020553,
+            0.2175426158010989,
+            0.469606205346568
+          ],
+          "pooled_percent": 0.2458492953562272,
+          "terminal_percent": 0.469606205346568
+        },
+        "fd": {
+          "by_time_percent": [
+            2.5438802634405973e-05,
+            0.1800928821950998,
+            0.40648095257720734,
+            0.6227656615974052,
+            0.8669784546026568
+          ],
+          "pooled_percent": 0.5267110599160478,
+          "terminal_percent": 0.8669784546026568
+        }
+      }
+    },
+    {
+      "case": 46,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-c/condition_046.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_046.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_046.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_046.npz",
+      "replay_max_abs_phase_difference": 9.55536961555481e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            1.8601691884587614e-05,
+            0.04358790905389147,
+            0.053954512657719444,
+            0.1442388058081738,
+            0.19867414831878633
+          ],
+          "pooled_percent": 0.11540553470579556,
+          "terminal_percent": 0.19867414831878633
+        },
+        "fd": {
+          "by_time_percent": [
+            1.8601691884499322e-05,
+            0.1099639823707247,
+            0.2212596458924466,
+            0.3407409917318894,
+            0.30701219865272267
+          ],
+          "pooled_percent": 0.23513580080628801,
+          "terminal_percent": 0.30701219865272267
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            2.9136690404605465e-05,
+            0.06648970123462788,
+            0.1172591875065621,
+            0.33662387397023963,
+            0.4538390680707296
+          ],
+          "pooled_percent": 0.2661244128172881,
+          "terminal_percent": 0.4538390680707296
+        },
+        "fd": {
+          "by_time_percent": [
+            2.9136690402060913e-05,
+            0.18004716298805953,
+            0.44229291572364826,
+            0.8250193989558973,
+            0.7136169922859508
+          ],
+          "pooled_percent": 0.5417423643052118,
+          "terminal_percent": 0.7136169922859508
+        }
+      }
+    },
+    {
+      "case": 47,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-c/condition_047.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_047.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_047.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_047.npz",
+      "replay_max_abs_phase_difference": 9.238719940185547e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.773833903139411e-05,
+            0.04423880542357248,
+            0.05680036995974801,
+            0.11669969627578157,
+            0.219679909520715
+          ],
+          "pooled_percent": 0.11723468151236349,
+          "terminal_percent": 0.219679909520715
+        },
+        "fd": {
+          "by_time_percent": [
+            2.7738339001551922e-05,
+            0.11038565742696332,
+            0.2250019817280627,
+            0.3260772792651553,
+            0.38023755977298446
+          ],
+          "pooled_percent": 0.2530490578383833,
+          "terminal_percent": 0.38023755977298446
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            3.997880420902467e-05,
+            0.0713629787553122,
+            0.1070717081424762,
+            0.19838638466509353,
+            0.5493749059906602
+          ],
+          "pooled_percent": 0.274058667089529,
+          "terminal_percent": 0.5493749059906602
+        },
+        "fd": {
+          "by_time_percent": [
+            3.997880414176082e-05,
+            0.17194629332587835,
+            0.38585702469757993,
+            0.619985432196443,
+            0.9439567784042353
+          ],
+          "pooled_percent": 0.5501780475889432,
+          "terminal_percent": 0.9439567784042353
+        }
+      }
+    },
+    {
+      "case": 48,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-c/condition_048.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_048.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_048.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_048.npz",
+      "replay_max_abs_phase_difference": 9.5367431640625e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            1.7899092194302217e-05,
+            0.05252702088652452,
+            0.07896552235374871,
+            0.11696901928174308,
+            0.1197675648727124
+          ],
+          "pooled_percent": 0.08659944800844244,
+          "terminal_percent": 0.1197675648727124
+        },
+        "fd": {
+          "by_time_percent": [
+            1.7899092193949858e-05,
+            0.11914037211861951,
+            0.21384718112372136,
+            0.2601235857721088,
+            0.17168820447970268
+          ],
+          "pooled_percent": 0.17818184112185143,
+          "terminal_percent": 0.17168820447970268
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            2.6175516565133343e-05,
+            0.08958622015165366,
+            0.1538113482407876,
+            0.27512021537304854,
+            0.3229038315503595
+          ],
+          "pooled_percent": 0.20910024263588212,
+          "terminal_percent": 0.3229038315503595
+        },
+        "fd": {
+          "by_time_percent": [
+            2.617551656344081e-05,
+            0.2010485384765044,
+            0.4250494402614443,
+            0.6446161059877634,
+            0.49010009224637824
+          ],
+          "pooled_percent": 0.4240379996845588,
+          "terminal_percent": 0.49010009224637824
+        }
+      }
+    },
+    {
+      "case": 49,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-c/condition_049.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_049.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_049.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_049.npz",
+      "replay_max_abs_phase_difference": 9.5367431640625e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.2152772570714407e-05,
+            0.04343885425188649,
+            0.06890003062292262,
+            0.13444125516455704,
+            0.12733913168337352
+          ],
+          "pooled_percent": 0.0912155689914459,
+          "terminal_percent": 0.12733913168337352
+        },
+        "fd": {
+          "by_time_percent": [
+            2.2152772571327527e-05,
+            0.11543954926282135,
+            0.22662664827024165,
+            0.3110463382566934,
+            0.2002677402315075
+          ],
+          "pooled_percent": 0.20210627774835316,
+          "terminal_percent": 0.2002677402315075
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            2.9223057035536993e-05,
+            0.06562339776683816,
+            0.12931996819185293,
+            0.26527096778894577,
+            0.4133752098035302
+          ],
+          "pooled_percent": 0.23354994533594195,
+          "terminal_percent": 0.4133752098035302
+        },
+        "fd": {
+          "by_time_percent": [
+            2.922305703761386e-05,
+            0.18373870551641,
+            0.4145249289621129,
+            0.6352394741170979,
+            0.6508165153928458
+          ],
+          "pooled_percent": 0.46137901066841325,
+          "terminal_percent": 0.6508165153928458
+        }
+      }
+    },
+    {
+      "case": 50,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-c/condition_050.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_050.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_050.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_050.npz",
+      "replay_max_abs_phase_difference": 1.2516975402832031e-06,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            1.9829275766808053e-05,
+            0.0416922063815852,
+            0.06482017500458721,
+            0.12037833416903036,
+            0.1037663448337306
+          ],
+          "pooled_percent": 0.07962896779609713,
+          "terminal_percent": 0.1037663448337306
+        },
+        "fd": {
+          "by_time_percent": [
+            1.9829275766814433e-05,
+            0.11527846418933274,
+            0.22762125008416895,
+            0.29971880383682403,
+            0.20042430255160526
+          ],
+          "pooled_percent": 0.19886590366564807,
+          "terminal_percent": 0.20042430255160526
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            3.218090498031963e-05,
+            0.056831782224160604,
+            0.11573549510693087,
+            0.302649703079871,
+            0.6239786020599849
+          ],
+          "pooled_percent": 0.32287585687769454,
+          "terminal_percent": 0.6239786020599849
+        },
+        "fd": {
+          "by_time_percent": [
+            3.218090497998287e-05,
+            0.18154867429776997,
+            0.4381933552530396,
+            0.7534416084406931,
+            1.0129389262987765
+          ],
+          "pooled_percent": 0.6146868994385448,
+          "terminal_percent": 1.0129389262987765
+        }
+      }
+    },
+    {
+      "case": 51,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-c/condition_051.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_051.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_051.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_051.npz",
+      "replay_max_abs_phase_difference": 9.5367431640625e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            3.998214002330461e-05,
+            0.041319403608728274,
+            0.062097798121806894,
+            0.1699270629771047,
+            0.1615300805434742
+          ],
+          "pooled_percent": 0.11119771131706119,
+          "terminal_percent": 0.1615300805434742
+        },
+        "fd": {
+          "by_time_percent": [
+            3.99821400131772e-05,
+            0.1131943578302859,
+            0.23159207411436403,
+            0.3594417181427074,
+            0.2410182276484673
+          ],
+          "pooled_percent": 0.2271635799083197,
+          "terminal_percent": 0.2410182276484673
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            4.517842001150073e-05,
+            0.05879312624857707,
+            0.11242773771083155,
+            0.3499962688662251,
+            0.5155075286465454
+          ],
+          "pooled_percent": 0.29125709183439724,
+          "terminal_percent": 0.5155075286465454
+        },
+        "fd": {
+          "by_time_percent": [
+            4.517842000942609e-05,
+            0.17127365745063133,
+            0.41732748142164244,
+            0.7646953665396847,
+            0.7791265799517769
+          ],
+          "pooled_percent": 0.5380498484441224,
+          "terminal_percent": 0.7791265799517769
+        }
+      }
+    },
+    {
+      "case": 52,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-c/condition_052.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_052.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_052.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_052.npz",
+      "replay_max_abs_phase_difference": 9.611248970031738e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            1.7339615856147266e-05,
+            0.05170519438884351,
+            0.07568547556807555,
+            0.11623760749001649,
+            0.05175651436935628
+          ],
+          "pooled_percent": 0.07049594429085744,
+          "terminal_percent": 0.05175651436935628
+        },
+        "fd": {
+          "by_time_percent": [
+            1.7339615852161918e-05,
+            0.11758511494646438,
+            0.21215913384078788,
+            0.26037662876078865,
+            0.08894210625295114
+          ],
+          "pooled_percent": 0.16481636361466484,
+          "terminal_percent": 0.08894210625295114
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            2.2737790415466493e-05,
+            0.08961915510131377,
+            0.1617919692582131,
+            0.3147168736482766,
+            0.25881495008917466
+          ],
+          "pooled_percent": 0.20301305715911036,
+          "terminal_percent": 0.25881495008917466
+        },
+        "fd": {
+          "by_time_percent": [
+            2.2737790424152094e-05,
+            0.20460848625755879,
+            0.44175304093411005,
+            0.7020339922314277,
+            0.393946186197538
+          ],
+          "pooled_percent": 0.42548255531805007,
+          "terminal_percent": 0.393946186197538
+        }
+      }
+    },
+    {
+      "case": 53,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-c/condition_053.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_053.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_053.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_053.npz",
+      "replay_max_abs_phase_difference": 9.611248970031738e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            1.9545790677885497e-05,
+            0.04583389961040553,
+            0.07143122688152018,
+            0.1232625169958807,
+            0.1817517135599282
+          ],
+          "pooled_percent": 0.1062059093064381,
+          "terminal_percent": 0.1817517135599282
+        },
+        "fd": {
+          "by_time_percent": [
+            1.9545790697932076e-05,
+            0.1172001551202896,
+            0.22328606964386832,
+            0.28979730508030555,
+            0.2755466322004928
+          ],
+          "pooled_percent": 0.21291269498752732,
+          "terminal_percent": 0.2755466322004928
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            2.4598988516409828e-05,
+            0.06679394650114054,
+            0.14917084214971288,
+            0.3361603874910531,
+            0.23253667132660405
+          ],
+          "pooled_percent": 0.19981456567044575,
+          "terminal_percent": 0.23253667132660405
+        },
+        "fd": {
+          "by_time_percent": [
+            2.459898853118854e-05,
+            0.19342936919914794,
+            0.45834081992945075,
+            0.7652653249705456,
+            0.3842471108119366
+          ],
+          "pooled_percent": 0.44792238674929397,
+          "terminal_percent": 0.3842471108119366
+        }
+      }
+    },
+    {
+      "case": 54,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-c/condition_054.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_054.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_054.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_054.npz",
+      "replay_max_abs_phase_difference": 1.2516975402832031e-06,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.9199070583437915e-05,
+            0.04155283991707323,
+            0.05735293303662695,
+            0.11040525930145718,
+            0.09595210321124055
+          ],
+          "pooled_percent": 0.07337237930083737,
+          "terminal_percent": 0.09595210321124055
+        },
+        "fd": {
+          "by_time_percent": [
+            2.91990705594519e-05,
+            0.11312809984553657,
+            0.22937838258670304,
+            0.31907058561820206,
+            0.22117310154240202
+          ],
+          "pooled_percent": 0.20962728680605142,
+          "terminal_percent": 0.22117310154240202
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            4.1609535187420654e-05,
+            0.05854603564059808,
+            0.10338145927318526,
+            0.2764090657351822,
+            0.6650714840743306
+          ],
+          "pooled_percent": 0.3350483467892023,
+          "terminal_percent": 0.6650714840743306
+        },
+        "fd": {
+          "by_time_percent": [
+            4.160953514273836e-05,
+            0.16930663299407478,
+            0.4093371577633475,
+            0.7183426696020578,
+            1.0791664573753084
+          ],
+          "pooled_percent": 0.6260205266866865,
+          "terminal_percent": 1.0791664573753084
+        }
+      }
+    },
+    {
+      "case": 55,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-c/condition_055.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_055.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_055.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_055.npz",
+      "replay_max_abs_phase_difference": 9.611248970031738e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.5476308047818978e-05,
+            0.04160531928743682,
+            0.05862434609598773,
+            0.11336013060681213,
+            0.17456296377514574
+          ],
+          "pooled_percent": 0.0996405069955908,
+          "terminal_percent": 0.17456296377514574
+        },
+        "fd": {
+          "by_time_percent": [
+            2.5476308050914233e-05,
+            0.11105562154944643,
+            0.2281856967584353,
+            0.32645656623052977,
+            0.3437410007319947
+          ],
+          "pooled_percent": 0.24286009905941103,
+          "terminal_percent": 0.3437410007319947
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            4.78660130111365e-05,
+            0.05928111858487234,
+            0.11127461709106558,
+            0.3284631595212423,
+            0.6491052716654692
+          ],
+          "pooled_percent": 0.33872755604078014,
+          "terminal_percent": 0.6491052716654692
+        },
+        "fd": {
+          "by_time_percent": [
+            4.786601302526708e-05,
+            0.16630033067756184,
+            0.43584462070699115,
+            0.8454510282020107,
+            1.1114104550883595
+          ],
+          "pooled_percent": 0.6724135933239476,
+          "terminal_percent": 1.1114104550883595
+        }
+      }
+    },
+    {
+      "case": 56,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-c/condition_056.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_056.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_056.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_056.npz",
+      "replay_max_abs_phase_difference": 9.5367431640625e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.662855116353093e-05,
+            0.04309281760402735,
+            0.05114194900721606,
+            0.13807135140990115,
+            0.24847385008049122
+          ],
+          "pooled_percent": 0.1323363001180617,
+          "terminal_percent": 0.24847385008049122
+        },
+        "fd": {
+          "by_time_percent": [
+            2.6628551188872227e-05,
+            0.10997321241996603,
+            0.22614579976551683,
+            0.35656581639875123,
+            0.4009683244055796
+          ],
+          "pooled_percent": 0.2679117517579015,
+          "terminal_percent": 0.4009683244055796
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            3.454771859159653e-05,
+            0.054444754236780135,
+            0.088248495501146,
+            0.2559741895265268,
+            0.6311718934565215
+          ],
+          "pooled_percent": 0.3163470648582707,
+          "terminal_percent": 0.6311718934565215
+        },
+        "fd": {
+          "by_time_percent": [
+            3.454771860678854e-05,
+            0.1665413390455839,
+            0.3990548926661522,
+            0.6935896664923299,
+            1.0256581857706575
+          ],
+          "pooled_percent": 0.5992598402701357,
+          "terminal_percent": 1.0256581857706575
+        }
+      }
+    },
+    {
+      "case": 57,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-c/condition_057.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_057.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_057.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_057.npz",
+      "replay_max_abs_phase_difference": 9.5367431640625e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            1.742571298163951e-05,
+            0.05134793635185456,
+            0.07970044034200047,
+            0.1202275464050206,
+            0.057418145062862275
+          ],
+          "pooled_percent": 0.07351249173281418,
+          "terminal_percent": 0.057418145062862275
+        },
+        "fd": {
+          "by_time_percent": [
+            1.7425712978888023e-05,
+            0.1177289429205534,
+            0.21633938256515084,
+            0.2611801015385213,
+            0.09620356942159826
+          ],
+          "pooled_percent": 0.1669895892853245,
+          "terminal_percent": 0.09620356942159826
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            2.6681724133436625e-05,
+            0.08700587695469246,
+            0.17023951076522764,
+            0.35769878266723565,
+            0.13496504642445104
+          ],
+          "pooled_percent": 0.19335620372669626,
+          "terminal_percent": 0.13496504642445104
+        },
+        "fd": {
+          "by_time_percent": [
+            2.668172412374216e-05,
+            0.20676600176767748,
+            0.46178544956838985,
+            0.7572872802907026,
+            0.21631857276733518
+          ],
+          "pooled_percent": 0.4226777963083156,
+          "terminal_percent": 0.21631857276733518
+        }
+      }
+    },
+    {
+      "case": 58,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-c/condition_058.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_058.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_058.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_058.npz",
+      "replay_max_abs_phase_difference": 1.0728836059570312e-06,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.6137764416820486e-05,
+            0.041856178885551654,
+            0.05701874292973014,
+            0.10881753218885631,
+            0.2442275282032917
+          ],
+          "pooled_percent": 0.12526311499392984,
+          "terminal_percent": 0.2442275282032917
+        },
+        "fd": {
+          "by_time_percent": [
+            2.6137764421925553e-05,
+            0.11277569779753895,
+            0.23073947402440023,
+            0.32015159943753874,
+            0.4024058396869446
+          ],
+          "pooled_percent": 0.2597262155218893,
+          "terminal_percent": 0.4024058396869446
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            3.418375028372134e-05,
+            0.05977935292367007,
+            0.1020109956226881,
+            0.21189833469337366,
+            0.5470858693938266
+          ],
+          "pooled_percent": 0.2740658100798616,
+          "terminal_percent": 0.5470858693938266
+        },
+        "fd": {
+          "by_time_percent": [
+            3.4183750294323843e-05,
+            0.16464360596952643,
+            0.39151699913259175,
+            0.6409108429713862,
+            0.993358919696852
+          ],
+          "pooled_percent": 0.5730665842742317,
+          "terminal_percent": 0.993358919696852
+        }
+      }
+    },
+    {
+      "case": 59,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-c/condition_059.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_059.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_059.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_059.npz",
+      "replay_max_abs_phase_difference": 9.238719940185547e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.4677534564363682e-05,
+            0.049527757343500976,
+            0.07357004870693251,
+            0.12420769945841544,
+            0.1423120368453654
+          ],
+          "pooled_percent": 0.09405796610346948,
+          "terminal_percent": 0.1423120368453654
+        },
+        "fd": {
+          "by_time_percent": [
+            2.4677534576512523e-05,
+            0.11735832564172502,
+            0.22054941227559635,
+            0.278011428602393,
+            0.20620392354281022
+          ],
+          "pooled_percent": 0.1921089938215833,
+          "terminal_percent": 0.20620392354281022
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            3.45363080330819e-05,
+            0.08073369699191084,
+            0.14522411717076594,
+            0.2788052645269802,
+            0.40784350368664113
+          ],
+          "pooled_percent": 0.23762334305241764,
+          "terminal_percent": 0.40784350368664113
+        },
+        "fd": {
+          "by_time_percent": [
+            3.45363080611315e-05,
+            0.19273865294830422,
+            0.42065180520721057,
+            0.6637321364314926,
+            0.6290569298812323
+          ],
+          "pooled_percent": 0.4651703135893527,
+          "terminal_percent": 0.6290569298812323
+        }
+      }
+    },
+    {
+      "case": 60,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-c/condition_060.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_060.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_060.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_060.npz",
+      "replay_max_abs_phase_difference": 8.940696716308594e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            1.858494003090932e-05,
+            0.051534760787570806,
+            0.07533443256085051,
+            0.1142066258639514,
+            0.08173978059385321
+          ],
+          "pooled_percent": 0.0753422804849146,
+          "terminal_percent": 0.08173978059385321
+        },
+        "fd": {
+          "by_time_percent": [
+            1.8584940031781108e-05,
+            0.11671208227426841,
+            0.21268963857960266,
+            0.26424287662041185,
+            0.13615015500756036
+          ],
+          "pooled_percent": 0.1724733921030997,
+          "terminal_percent": 0.13615015500756036
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            2.5103518054169143e-05,
+            0.08926982902744163,
+            0.16830430155628448,
+            0.3170750279214204,
+            0.13270358035024013
+          ],
+          "pooled_percent": 0.17766076890222235,
+          "terminal_percent": 0.13270358035024013
+        },
+        "fd": {
+          "by_time_percent": [
+            2.5103518053629322e-05,
+            0.20669281147677457,
+            0.45569300248529937,
+            0.7229511954265606,
+            0.22821979939762213
+          ],
+          "pooled_percent": 0.4100334357591032,
+          "terminal_percent": 0.22821979939762213
+        }
+      }
+    },
+    {
+      "case": 61,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-c/condition_061.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_061.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_061.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_061.npz",
+      "replay_max_abs_phase_difference": 1.426786184310913e-06,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.0329568950824206e-05,
+            0.04083304469436978,
+            0.05948807576588379,
+            0.19336294321952244,
+            0.15920200857730019
+          ],
+          "pooled_percent": 0.11779600367414908,
+          "terminal_percent": 0.15920200857730019
+        },
+        "fd": {
+          "by_time_percent": [
+            2.0329568950682084e-05,
+            0.1121353109389156,
+            0.2318617130224637,
+            0.3836839012217807,
+            0.23692591109386757
+          ],
+          "pooled_percent": 0.23420894228910702,
+          "terminal_percent": 0.23692591109386757
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            2.5994006170562222e-05,
+            0.05638465458539627,
+            0.09110100383134964,
+            0.3305636857105591,
+            0.49455198827141855
+          ],
+          "pooled_percent": 0.27683077463773337,
+          "terminal_percent": 0.49455198827141855
+        },
+        "fd": {
+          "by_time_percent": [
+            2.5994006168712133e-05,
+            0.17033489010507144,
+            0.403540388035602,
+            0.7413077336234448,
+            0.7412259382333226
+          ],
+          "pooled_percent": 0.5172946705484037,
+          "terminal_percent": 0.7412259382333226
+        }
+      }
+    },
+    {
+      "case": 62,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-c/condition_062.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_062.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_062.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_062.npz",
+      "replay_max_abs_phase_difference": 9.238719940185547e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.4929775016214672e-05,
+            0.03891705052434032,
+            0.058000499110262616,
+            0.14689644959315318,
+            0.17384485149170895
+          ],
+          "pooled_percent": 0.10764674351877049,
+          "terminal_percent": 0.17384485149170895
+        },
+        "fd": {
+          "by_time_percent": [
+            2.492977503390815e-05,
+            0.11337384846974453,
+            0.23203401495195353,
+            0.3511890116056938,
+            0.3071314465537508
+          ],
+          "pooled_percent": 0.2406357830512843,
+          "terminal_percent": 0.3071314465537508
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            3.192005485861903e-05,
+            0.048387499508747114,
+            0.09287477788743738,
+            0.2603259478621692,
+            0.5782401762624914
+          ],
+          "pooled_percent": 0.29461839731693856,
+          "terminal_percent": 0.5782401762624914
+        },
+        "fd": {
+          "by_time_percent": [
+            3.192005484614372e-05,
+            0.16872313577701675,
+            0.41048179612701835,
+            0.6895877716353034,
+            0.9418309961659883
+          ],
+          "pooled_percent": 0.5696175994096302,
+          "terminal_percent": 0.9418309961659883
+        }
+      }
+    },
+    {
+      "case": 63,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-c/condition_063.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_063.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_063.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_063.npz",
+      "replay_max_abs_phase_difference": 9.462237358093262e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.5363888180206473e-05,
+            0.03862701222882502,
+            0.053064992479700916,
+            0.10563442587296687,
+            0.17097792763411943
+          ],
+          "pooled_percent": 0.09566452208189546,
+          "terminal_percent": 0.17097792763411943
+        },
+        "fd": {
+          "by_time_percent": [
+            2.5363888171401623e-05,
+            0.11096811933238042,
+            0.22922905965473866,
+            0.3218731130584733,
+            0.34575761781749687
+          ],
+          "pooled_percent": 0.24234721505049053,
+          "terminal_percent": 0.34575761781749687
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            4.0352900825263805e-05,
+            0.05227440422355989,
+            0.08994341711886156,
+            0.26693217449418727,
+            0.4636529935936528
+          ],
+          "pooled_percent": 0.24930800498824895,
+          "terminal_percent": 0.4636529935936528
+        },
+        "fd": {
+          "by_time_percent": [
+            4.0352900773849495e-05,
+            0.16485679265619735,
+            0.42399132002574275,
+            0.7807449287708328,
+            1.0074514283576772
+          ],
+          "pooled_percent": 0.6169698648980712,
+          "terminal_percent": 1.0074514283576772
+        }
+      }
+    },
+    {
+      "case": 64,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-c/condition_064.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_064.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_064.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_064.npz",
+      "replay_max_abs_phase_difference": 9.5367431640625e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            2.3308872675684474e-05,
+            0.037367957911895726,
+            0.047987551109837864,
+            0.1065915791337185,
+            0.17864248331218932
+          ],
+          "pooled_percent": 0.09807415619900135,
+          "terminal_percent": 0.17864248331218932
+        },
+        "fd": {
+          "by_time_percent": [
+            2.33088726539707e-05,
+            0.11033795928044368,
+            0.2283155558041578,
+            0.32288582860051696,
+            0.3514077316754855
+          ],
+          "pooled_percent": 0.2440239480693945,
+          "terminal_percent": 0.3514077316754855
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            3.232685262923343e-05,
+            0.04820958695836085,
+            0.07178970198568932,
+            0.22140816436956126,
+            0.5137678305690471
+          ],
+          "pooled_percent": 0.2591321197283082,
+          "terminal_percent": 0.5137678305690471
+        },
+        "fd": {
+          "by_time_percent": [
+            3.2326852593753134e-05,
+            0.16260162143959464,
+            0.3974514330820749,
+            0.6843675641425816,
+            1.0200264128968284
+          ],
+          "pooled_percent": 0.5934084184899844,
+          "terminal_percent": 1.0200264128968284
+        }
+      }
+    },
+    {
+      "case": 65,
+      "reference_fd": "reports/melting-fd-reference-20261211/cohort-c/condition_065.npz",
+      "prediction_fields": "reports/melting-pino-fd-evaluation-20261211/prediction_065.npz",
+      "archived_prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_065.npz",
+      "reference_direct": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_test64_20261114_v1/condition_065.npz",
+      "replay_max_abs_phase_difference": 9.238719940185547e-07,
+      "volume": {
+        "direct": {
+          "by_time_percent": [
+            1.841289491367399e-05,
+            0.04382438737941262,
+            0.06521535572030568,
+            0.10994995630602931,
+            0.16795991629259227
+          ],
+          "pooled_percent": 0.09734362987228866,
+          "terminal_percent": 0.16795991629259227
+        },
+        "fd": {
+          "by_time_percent": [
+            1.8412894908933358e-05,
+            0.11528740519906187,
+            0.22406393440514188,
+            0.2964424435416913,
+            0.29345751593825814
+          ],
+          "pooled_percent": 0.2196800784337251,
+          "terminal_percent": 0.29345751593825814
+        }
+      },
+      "slice": {
+        "direct": {
+          "by_time_percent": [
+            2.7170714511801605e-05,
+            0.06718880835560612,
+            0.12731597199566097,
+            0.2659597908373536,
+            0.5974260312512566
+          ],
+          "pooled_percent": 0.30644227723027895,
+          "terminal_percent": 0.5974260312512566
+        },
+        "fd": {
+          "by_time_percent": [
+            2.7170714497134298e-05,
+            0.1804683259788567,
+            0.42749405527998374,
+            0.7070530906945542,
+            1.0285777729740688
+          ],
+          "pooled_percent": 0.6071853021330561,
+          "terminal_percent": 1.0285777729740688
+        }
+      }
+    }
+  ]
+}

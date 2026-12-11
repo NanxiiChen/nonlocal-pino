@@ -19,6 +19,11 @@ development channel, and the final distributions use 64 held-out channels.
 [Final distributions](../assets/channel-natural64/channel-natural-distribution64.pdf) ·
 [Figure data and checkpoints](../assets/channel-natural64/comparison-figures.json).
 
+The current Melting comparisons use independent local FD on the same 64
+ellipsoids. Physical-time curves use the final checkpoints at five saved
+times. The historical convergence curves below use native direct-reference
+logs. [Current Melting data and figures](../artifacts/melting_fd_ablation_figures.json).
+
 Use [`PLOTTING_GUIDELINES.md`](PLOTTING_GUIDELINES.md) for the approved visual
 style. The common entry point is
 [`scripts/render_pino_three_method.py`](../scripts/render_pino_three_method.py).

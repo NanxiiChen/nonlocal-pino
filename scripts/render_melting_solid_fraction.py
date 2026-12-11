@@ -1,4 +1,4 @@
-"""Recover full 128³ solid-volume histories from the frozen PINO and native solver, or draw from CSV."""
+"""Recover full 128³ solid-volume histories from the frozen PINO and reference, or draw from CSV."""
 import argparse
 import csv
 import importlib.util
@@ -62,6 +62,9 @@ def collect(base):
     if ids != list(range(2, 66)) or ids != manifest["test_indices"] or manifest["identity"]["grid"] != [N]*3:
         raise ValueError("Unexpected case IDs or reference grid")
     known_dense = {row["index"] for row in archive["selected"]}
+    fd = "FD128" in proof["numerical_reference"]
+    reference_prefix = "fd" if fd else "direct"
+    field_root = Path(archive["field_archive"]) if fd else source_path.parent
     axis = np.linspace(0, 1, N, dtype=np.float32)
     points = np.stack(np.meshgrid(axis, axis, axis, indexing="ij"), axis=-1).reshape(-1, 3)
     idx = np.rint(np.linspace(0, N-1, 24)).astype(int)
@@ -79,7 +82,7 @@ def collect(base):
             np.testing.assert_array_equal(TIMES, ref["time"])
             np.testing.assert_array_equal(TIMES, saved["time"])
             if i in known_dense:
-                cached_path = source_path.parent / f"melting_dense_{i:03d}.npz"
+                cached_path = field_root / f"melting_dense_{i:03d}.npz"
                 with np.load(cached_path) as cached:
                     np.testing.assert_array_equal(cached["axis"], axis)
                     np.testing.assert_array_equal(cached["time"], TIMES)
@@ -101,13 +104,14 @@ def collect(base):
             if (direct.shape != (5,) or not np.isfinite(direct).all() or (np.rint(direct) != direct).any()
                     or (direct < 0).any() or (direct > N**3).any()
                     or (sampled_direct > direct).any()):
-                raise ValueError(f"Invalid native 128³ reference occupancy at ID {i}")
+                raise ValueError(f"Invalid 128³ reference occupancy at ID {i}")
             for k, t in enumerate(SECONDS):
                 rows.append(dict(sample_id=i, time_s=t, nodes=N**3, pino_positive_nodes=int(count[k]),
-                                 direct_positive_nodes=int(direct[k]), pino_solid_fraction=count[k]/N**3,
-                                 direct_solid_fraction=direct[k]/N**3, diagnostic_nodes=24**3,
+                                 pino_solid_fraction=count[k]/N**3, diagnostic_nodes=24**3,
                                  pino_diagnostic_positive_nodes=int(sampled_pino[k]),
-                                 direct_diagnostic_positive_nodes=int(sampled_direct[k])))
+                                 **{reference_prefix+"_positive_nodes": int(direct[k]),
+                                    reference_prefix+"_solid_fraction": direct[k]/N**3,
+                                    reference_prefix+"_diagnostic_positive_nodes": int(sampled_direct[k])}))
             inputs.append(entry)
         print(f"ID {i:02d} verified at five times ({time.monotonic()-start:.1f} s)", flush=True)
 
@@ -116,8 +120,9 @@ def collect(base):
         writer.writeheader()
         writer.writerows(rows)
     result = dict(definition="Equal-node volume fraction count(phi > 0) / 128³ on both full native cubes.",
-                  reference="Time-refined direct nonlocal native128 graph, saved positive_fraction",
-                  reference_code="examples/icemelting3d/operator_reference.py", manifest=str(manifest_path),
+                  reference=proof["numerical_reference"],
+                  reference_code=f"examples/icemelting3d/{'fd_reference' if fd else 'operator_reference'}.py",
+                  manifest=str(manifest_path),
                   source_figure=str(source_path), checkpoint=spec["checkpoint"], checkpoint_sha256=proof["checkpoint_sha256"],
                   config=spec["config"], seed=spec["runtime_seed"], step=spec["checkpoint_step"],
                   archived_full_field_ids=sorted(known_dense), new_forward_only_ids=sorted(set(ids)-known_dense),
@@ -148,7 +153,9 @@ def draw(base):
     np.testing.assert_array_equal(times, np.tile(SECONDS, (64, 1)))
     fractions = {}
     coarse = {}
-    for prefix in ("pino", "direct"):
+    reference_prefix = "fd" if "fd_solid_fraction" in rows[0] else "direct"
+    reference_name = "FD" if reference_prefix == "fd" else "Direct"
+    for prefix in ("pino", reference_prefix):
         values = np.array([float(row[prefix+"_solid_fraction"]) for row in rows]).reshape(64, 5)
         cubes = np.array([int(row["nodes"]) for row in rows]).reshape(64, 5)
         dense_count = np.array([int(row[prefix+"_positive_nodes"]) for row in rows]).reshape(64, 5)
@@ -162,25 +169,25 @@ def draw(base):
         coarse[prefix] = 100 * coarse_count / 24**3
 
     pino = fractions["pino"]
-    direct = fractions["direct"]
-    diff = pino - direct
+    reference = fractions[reference_prefix]
+    diff = pino - reference
     with mpl.rc_context(style()):
         fig, (volume, difference) = plt.subplots(1, 2, figsize=(170/25.4, 73/25.4),
                                                gridspec_kw={"width_ratios": [1.09, 1]})
         red, black, blue = "#E64B35", "#333333", "#3C5488"
-        for predicted, native, delta in zip(pino, direct, diff, strict=True):
+        for predicted, native, delta in zip(pino, reference, diff, strict=True):
             volume.plot(SECONDS, predicted, color=red, alpha=.20, lw=.4)
             volume.plot(SECONDS, native, color=black, alpha=.23, lw=.34, dashes=(2, 1.8))
             difference.plot(SECONDS, delta, color=blue, alpha=.20, lw=.45)
         volume.plot(SECONDS, np.median(pino, axis=0), color=red, marker="o", ms=3,
                     mfc="white", mew=.65, lw=1.15, label="PINO median")
-        volume.plot(SECONDS, np.median(direct, axis=0), color=black, dashes=(3, 2),
-                    marker="+", ms=2.8, mew=.6, lw=.8, label="Direct median")
+        volume.plot(SECONDS, np.median(reference, axis=0), color=black, dashes=(3, 2),
+                    marker="+", ms=2.8, mew=.6, lw=.8, label=f"{reference_name} median")
         difference.axhline(0, color="#555555", ls=":", lw=.65, zorder=0)
         difference.plot(SECONDS, np.median(diff, axis=0), color=blue, marker="o",
                         ms=2.6, lw=1.05, label="Paired median")
         volume.set(title="(a)  Solid volume", ylabel="Solid volume fraction (%)")
-        difference.set(title="(b)  Paired difference", ylabel="PINO − direct (percentage points)")
+        difference.set(title="(b)  Paired difference", ylabel=f"PINO − {reference_name} (percentage points)")
         for panel in (volume, difference):
             panel.set(xlabel="Physical time (s)", xticks=SECONDS, xticklabels=["0", "1.25", "2.5", "3.75", "5"])
             panel.spines[["top", "right"]].set_visible(False)
@@ -196,7 +203,7 @@ def draw(base):
     with fitz.open(base.with_suffix(".pdf")) as doc:
         page = doc[0]
         if (page.get_image_info() or not all(page.search_for(s) for s in ("Solid volume", "Paired difference",
-                "Physical time (s)", "Direct median", "Paired median")) or len(page.get_drawings()) < 3*64):
+                "Physical time (s)", f"{reference_name} median", "Paired median")) or len(page.get_drawings()) < 3*64):
             raise ValueError("Missing editable curve families, labels or vector objects")
         for block in page.get_text("dict", flags=fitz.TEXTFLAGS_TEXT)["blocks"]:
             for line in block["lines"]:
@@ -215,11 +222,11 @@ def draw(base):
         "maximum_absolute_difference_pp_all_320": float(np.max(abs(diff))),
         "mean_absolute_difference_pp_at_5s": float(np.mean(abs(diff[:, -1]))),
         "terminal_positive_cases": {k: int(np.sum(a[:, -1] > 0)) for k, a in fractions.items()},
-        "terminal_full_grid_pino_only_positive_ids": ids[(pino[:, -1] > 0) & (direct[:, -1] == 0), 0].tolist(),
-        "terminal_full_grid_direct_only_positive_ids": ids[(direct[:, -1] > 0) & (pino[:, -1] == 0), 0].tolist(),
-        "comparative_max_reference_coarsening_discrepancy_pp": float(np.max(abs(direct-coarse["direct"]))),
-        "reference_terminal_positive_cases_missed_by_24cube": int(np.sum((direct[:, -1]>0) & (coarse["direct"][:, -1]==0))),
-        "all_direct_trajectories_nonincreasing": bool((np.diff(direct, axis=1) <= 0).all()),
+        "terminal_full_grid_pino_only_positive_ids": ids[(pino[:, -1] > 0) & (reference[:, -1] == 0), 0].tolist(),
+        f"terminal_full_grid_{reference_prefix}_only_positive_ids": ids[(reference[:, -1] > 0) & (pino[:, -1] == 0), 0].tolist(),
+        "comparative_max_reference_coarsening_discrepancy_pp": float(np.max(abs(reference-coarse[reference_prefix]))),
+        "reference_terminal_positive_cases_missed_by_24cube": int(np.sum((reference[:, -1]>0) & (coarse[reference_prefix][:, -1]==0))),
+        f"all_{reference_prefix}_trajectories_nonincreasing": bool((np.diff(reference, axis=1) <= 0).all()),
         "all_pino_trajectories_nonincreasing": bool((np.diff(pino, axis=1) <= 0).all()),
     }
     receipt["figure"] = dict(dimensions_mm=[170, 73], png_dpi=300, font=str(FONT), percent_scale=100,

@@ -54,11 +54,14 @@ def main(output):
     main_figures = read(ROOT / 'artifacts/pino_main_figures.json')['figures']
     ice_path = next(f['source_figure'] for f in main_figures if f['example'] == 'icemelting3d')
     ice = read(ice_path)
-    if ice['case'] != 'melting' or ice['count'] != 64:
-        raise ValueError('Expected original rolling 10k melting main-figure cohort')
+    if (ice['case'] != 'melting' or ice['count'] != 64
+            or ice['reference_kind'] != 'Independent local finite differences (FD128)'):
+        raise ValueError('Expected the full rolling 10k Melting cohort evaluated against local FD')
     times = np.arange(5) / 4
     rows = [score(r['index'], r['prediction'], r['reference'], 'phi', times, r['error']) for r in ice['records']]
     melting = summarize(rows, ice['checkpoint'], ice_path)
+    melting['reference'] = ice['reference_kind']
+    melting['reference_bank'] = str(Path(ice['records'][0]['reference']).parent)
 
     default = read(ROOT / 'artifacts/ceramic_execution_validation.json')['cold_validation']
     ceramic_path = Path(default['evaluation'])

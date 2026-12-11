@@ -62,11 +62,10 @@ The website builder checks the field and comparison manifests in [channel-natura
 
 The ceramic chapter also shares the selected temporal-control convergence and
 distribution PDF/PNG pairs with its README. The temporal manifest validates
-20k/500-step records for Ceramic and10k/250-step records for Electropolish/Melting,
-with64common monitoring/test cases for every pair. Ceramic uses direct parent
-clock observations; the earlier cases retain their recorded clock reconstruction.
-The same2MiB temporal collection budget applies. Full physical galleries remain
-external and are linked through the completion provenance.
+20k/500-step records for Ceramic and the recorded Electropolish checkpoints.
+The current Melting figures show phase errors against local FD at the five
+saved physical times, the pooled distributions and measured cold training
+times. [Melting figure sources](../artifacts/melting_fd_ablation_figures.json).
 
 KaTeX renders standard LaTeX expressions at build time to HTML and MathML.
 

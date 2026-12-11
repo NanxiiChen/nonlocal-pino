@@ -1,9 +1,10 @@
-"""Paired cold10k spatial control; production physics and rolling sampling."""
-from examples.icemelting3d.configs.train_operator import get_config as baseline
+"""Paired cold10k spatial control against the archived direct nonlocal bank."""
+from examples.icemelting3d.configs.train_operator_rolling_pool import get_config as baseline
 
 
 def get_config():
     c = baseline()
+    c.train.iterations = 10000
     c.operator.spatial_discretization = 'nonlocal'
     c.operator.monitor_split = 'test'
     c.operator.test_conditions = 64

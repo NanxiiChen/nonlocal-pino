@@ -9,19 +9,19 @@
   "figures": [
     {
       "example": "icemelting3d",
-      "specification": "artifacts/pino_ranked_main_preview.json",
-      "validation": "artifacts/melting_ranked_landscape.json",
+      "specification": "artifacts/melting_fd_gallery.json",
+      "validation": "artifacts/melting_fd_gallery.json",
       "original_style_specification": "artifacts/melting_main_figure.json",
-      "source_figure": "/root/autodl-tmp/tf-logs/melting-ranked-landscape-20261204/melting_figure.json",
+      "source_figure": "/root/nonlocal-pinn/reports/melting-reference-interface-label-20261211/melting_figure.json",
       "source": {
-        "pdf": "/root/autodl-tmp/tf-logs/melting-ranked-landscape-20261204/icemelting3d_phase_best_middle_worst.pdf",
-        "png": "/root/autodl-tmp/tf-logs/melting-ranked-landscape-20261204/icemelting3d_phase_best_middle_worst.png"
+        "pdf": "/root/nonlocal-pinn/reports/melting-reference-interface-label-20261211/icemelting3d_phase_best_middle_worst.pdf",
+        "png": "/root/nonlocal-pinn/reports/melting-reference-interface-label-20261211/icemelting3d_phase_best_middle_worst.png"
       },
       "pdf": "assets/pino-main/icemelting3d.pdf",
       "png": "assets/pino-main/icemelting3d.png",
       "bytes": {
-        "pdf": 554306,
-        "png": 396241
+        "png": 378880,
+        "pdf": 522380
       },
       "png_pixels": [
         2007,
@@ -34,15 +34,15 @@
       "cohort_count": 64,
       "samples": [
         52,
-        33,
+        11,
         56
       ],
       "phase_errors": [
-        0.000704959442908579,
-        0.0009685587537400216,
-        0.0013233630011806235
+        0.0016481636361466575,
+        0.002280898657867,
+        0.0026791175175790286
       ],
-      "reference_kind": "Time-refined native nonlocal solver"
+      "reference_kind": "Independent local finite differences (FD128)"
     },
     {
       "example": "electropolish2d",

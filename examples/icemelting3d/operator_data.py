@@ -9,6 +9,20 @@ import numpy as np
 
 from nonlocal_pinn.nn.conditional import ConditionalFieldOperator
 from examples.icemelting3d.ellipsoids import image_points, sample_parameters, signed_distance, validate_parameters
+from examples.icemelting3d.fd_bank import (
+    FD_REFERENCE_KIND, diagnostic_points, validate_fd_qualification, validate_fd_sample,
+)
+
+
+NATIVE_REFERENCE_KIND = 'direct_nonlocal'
+
+
+def reference_kind(c):
+    # Old saved configs predate the selector and always use the direct graph bank.
+    kind = c.operator.reference_kind if 'reference_kind' in c.operator else NATIVE_REFERENCE_KIND
+    if kind not in (NATIVE_REFERENCE_KIND, FD_REFERENCE_KIND):
+        raise ValueError(f'Unsupported Melting reference kind: {kind}')
+    return kind
 
 
 def validate_config(c):
@@ -43,6 +57,8 @@ def validate_config(c):
         raise ValueError('Positive physical/reference settings and explicit hard-IC formulation required')
     if o.action not in ('prepare','train','memory') or min(o.condition_batch,o.monitor_conditions,o.test_conditions,o.probe_steps) < 1:
         raise ValueError('Explicit action prepare/train/memory and positive condition/probe counts required')
+    if reference_kind(c) == FD_REFERENCE_KIND and o.action == 'prepare':
+        raise ValueError('Use examples.icemelting3d.fd_reference and fd_bank to prepare the local FD bank')
     if o.snapshots < 2 or o.evaluation_axis_points < 2 or o.evaluation_axis_points > s.Nx or o.evaluation_chunk < 1:
         raise ValueError('Invalid reference snapshot/evaluation sampling dimensions')
     interval = 1/(o.snapshots-1)
@@ -111,11 +127,30 @@ def load_dataset(c):
     manifest = json.loads((folder/'manifest.json').read_text())
     if manifest['identity'] != identity(c):
         raise ValueError('Held-out ellipsoid reference/config physical-grid-IC mismatch')
+    kind = reference_kind(c)
+    stored_kind = manifest['reference_kind'] if 'reference_kind' in manifest else NATIVE_REFERENCE_KIND
+    if kind != stored_kind:
+        raise ValueError(f'Melting configuration expects {kind} but the bank contains {stored_kind}')
+    if kind == FD_REFERENCE_KIND:
+        validate_fd_qualification(manifest, c.operator.reference_dt, c.operator.reference_tolerance)
+        count = c.operator.monitor_conditions + c.operator.test_conditions
+        if (manifest['monitor_indices'] != list(range(c.operator.monitor_conditions))
+                or manifest['test_indices'] != list(range(c.operator.monitor_conditions, count))
+                or len(manifest['parameters']) != count):
+            raise ValueError('FD monitor/test ellipsoid split does not match the configuration')
+        times = np.linspace(0.0, 1.0, c.operator.snapshots)
+        points, slice_points = diagnostic_points(c.sample.Nx, c.operator.evaluation_axis_points)
+
     refs = []
     for index,parameters in enumerate(manifest['parameters']):
         validate_parameters(parameters)
-        with np.load(folder/f'condition_{index:03d}.npz') as stored:
+        with np.load(folder/f'condition_{index:03d}.npz', allow_pickle=False) as stored:
             ref = {k:stored[k] for k in stored.files if k != 'metadata_json'}
+            if kind == FD_REFERENCE_KIND:
+                validate_fd_sample(ref, index, np.asarray(parameters), times, points, slice_points)
+                ref['solid_fraction'] = ref['diffuse_fraction']
+                refs.append(ref)
+                continue
             info = json.loads(str(stored['metadata_json']))
         if info['maximum_time_refinement_error'] >= c.operator.reference_tolerance:
             raise ValueError(f'Unconverged reference input{index}')

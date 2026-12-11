@@ -17,6 +17,12 @@ from docs.tasks.ceramic_fem_comparison_figures import style
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "assets/pino-case-coverage"
 CHANNEL_SCORES = DATA / "channel-ranked64.csv"
+FIGURE_MM = (135, 68)
+DISPLAY_LABELS = {
+    "Confined Spinodal": "Spinodal",
+    "Two-phase channel": "Two-phase flow",
+}
+
 
 
 def read_rows(path):
@@ -59,12 +65,12 @@ def render_cohorts(output, cohorts):
     labels = []
     colors = ["#8491B4", "#4DBBD5", "#00A087", "#3C5488", "#F39B7F"]
     with mpl.rc_context(style()):
-        fig, ax = plt.subplots(figsize=(150/25.4, 75/25.4))
+        fig, ax = plt.subplots(figsize=tuple(mm / 25.4 for mm in FIGURE_MM))
         for pos, ((case, (ids, ratios)), color) in enumerate(zip(cohorts.items(), colors, strict=True)):
             if np.any(~np.isfinite(ratios)) or np.any(ratios <= 0):
                 raise ValueError(f"Expected positive finite relative errors for {case}")
             n = len(ratios)
-            labels.append(f"{case}\n(n = {n})")
+            labels.append(DISPLAY_LABELS.get(case, case))
             observations.extend(dict(case=case, sample_id=int(i), phase_relative_l2=v)
                                 for i, v in zip(ids, ratios, strict=True))
             summary = dict(case=case, n=n, median=np.median(ratios), minimum=min(ratios), maximum=max(ratios))
@@ -98,7 +104,7 @@ def render_cohorts(output, cohorts):
         ax.grid(axis="y", color="#E6E6E6", lw=.45)
         ax.tick_params(axis="x", length=0, pad=5)
         ax.spines[["top","right"]].set_visible(False)
-        fig.subplots_adjust(left=.12,right=.985,bottom=.21,top=.975)
+        fig.subplots_adjust(left=.14, right=.985, bottom=.16, top=.975)
         fig.savefig(base.with_suffix(".pdf"), metadata={"CreationDate":None,"ModDate":None})
         fig.savefig(base.with_suffix(".png"), dpi=300)
         plt.close(fig)
@@ -109,6 +115,7 @@ def render_cohorts(output, cohorts):
     metadata = dict(reference_metric="Equal-point full space-time phase relative L2 for each test ID",
                     smoothing="Gaussian KDE in log10(error), Scott bandwidth, three-bandwidth tails, equal maximum width",
                     quartiles="Linear empirical quartiles in raw error.",
+                    figure_mm=list(FIGURE_MM), display_labels=dict(zip(cohorts, labels, strict=True)),
                     statistics=statistics)
     base.with_suffix(".json").write_text(json.dumps(metadata, indent=2) + "\n")
 

@@ -4,6 +4,39 @@
 
 **Active task:** None.
 
+The [compact cross-case violin update](tasks/archive/case-phase-violin-layout.md)
+uses a 135 × 68 mm canvas and the original 6–7 pt text sizing. It shows
+Spinodal and Two-phase flow on the axis without repeated sample counts.
+Both 320-row data exports passed byte-for-byte comparisons.
+
+The [Ice Melting legend revision](tasks/archive/melting-reference-legend.md)
+sets the main figure legend to “reference interface”. The JVP ablation
+and ranked operating checkpoint use the same FD metric with distinct weights.
+
+The [Ice Melting FD reference and figure update](tasks/archive/melting-fd-promotion.md)
+uses local FD for two monitoring inputs and 64 test ellipsoids. The selected
+PINO averages 0.2244% pooled and 0.2837% at 5 s. The ranked gallery, companion
+figures, cross-case distributions and five ablation pairs are updated in the
+locally verified report.
+
+The [ice melting ablation FD reassessment](tasks/archive/melting-ablation-fd-evaluation.md)
+scores 33 archived checkpoints on the paired 64 ellipsoids. With FD, the
+pooled leaders change from BDF2-200 to JVP and from Local AD to FEM PINO in
+their matched groups. The three soft-IC endpoints remain above 16.6%.
+[All paired results](../artifacts/melting_ablation_fd_evaluation.json).
+
+The [selected ice melting PINO reassessment](tasks/archive/melting-pino-fd-evaluation.md)
+replayed the 10k checkpoint and scored the same 64 predictions. With the
+FD reference, five-frame volume error changes from 0.0980% to 0.2244%
+and the 5 s volume error changes from 0.1588% to 0.2837%.
+[Per-case results](../artifacts/melting_pino_fd_evaluation.json).
+
+The [ice melting local FD comparison](tasks/archive/melting-fd-reference.md)
+covers all 64 held-out ellipsoids. The five-frame FD versus direct gap is
+0.1425% on the volume sample and 0.3230% on the central slice. Three nested
+grid checks resolve the difference. On case 005, the local FD versus archived
+CG2 gap is 0.0106% on the volume sample. [Results](../artifacts/melting_fd_reference_results.json).
+
 The [redrawn Spinodal phase gallery](tasks/archive/spinodal-figure-scale.md) uses rank-only row labels and a fixed −1 to 1 phase scale shared with the 24-geometry companion. Both figures and their captions passed local website verification.
 
 The [two-phase website report](tasks/archive/channel-natural-website.md) and [README comparison figures](tasks/archive/channel-natural-comparison-links.md) feature the [natural scalar no-flux channel experiment](tasks/archive/channel-natural-neumann-dual.md), trained for 20,000 updates on two RTX 6000D GPUs in 4.76 hours. On 64 held-out FEM channels its mean phase error was 1.6717% (explicit control 1.7173%). Velocity error increased from 1.5754% to 1.8286% and pressure error from 7.5439% to 10.0961%. Use the named natural-flux training configuration to reproduce the featured result. [Results and provenance](../artifacts/channel_natural_neumann20k.json).

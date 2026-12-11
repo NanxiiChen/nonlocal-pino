@@ -284,7 +284,8 @@ def render_ranked_fields(case, root, spec, records, selection, fields, times, me
             fig.add_artist(Line2D([70/width, 76/width], [4.4/height]*2, transform=fig.transFigure,
                                   color=style['contour_color'], lw=style['contour_linewidth'],
                                   linestyle=style['contour_linestyle']))
-            fig.text(77.5/width, 4.4/height, 'Reference interface', va='center')
+            reference_label = spec['reference_interface_label'] if 'reference_interface_label' in spec else 'Reference interface'
+            fig.text(77.5/width, 4.4/height, reference_label, va='center')
             cax = fig.add_axes(np.asarray(style['colorbar_rect_mm']) / [width, height, width, height])
             bar = fig.colorbar(image, cax=cax, orientation='horizontal', ticks=style['colorbar_ticks'])
             fig.text(112.5/width, 4.7/height, 'φ', ha='right', va='center', fontsize=7)
