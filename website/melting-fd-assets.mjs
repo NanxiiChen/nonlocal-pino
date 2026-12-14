@@ -42,4 +42,24 @@ export async function publishMeltingFdAssets(root, assets) {
   assert.deepEqual(evaluation.times_seconds, manifest.times_seconds);
   await writeFile(join(assets, 'melting-pino-fd-evaluation.json'), paired);
   await writeFile(join(assets, 'melting-fd-ablation-figures.json'), raw);
+
+  const fullGrid = await readFile(join(repo, 'artifacts', 'melting_full_grid_time_figure.json'));
+  const study = JSON.parse(fullGrid);
+  assert.equal(study.steps, 10000);
+  assert.deepEqual(study.times_seconds, manifest.times_seconds);
+  assert.deepEqual(study.summaries.map(row => row.arm), ['jvp', 'bdf16', 'bdf32', 'bdf64', 'bdf128']);
+  for (const row of study.summaries) {
+    const cases = study.per_case.filter(item => item.arm === row.arm);
+    assert.deepEqual(cases.map(item => item.case), manifest.test_ids);
+    const mean = cases.reduce((sum, item) => sum + item.pooled, 0) / cases.length;
+    assert.ok(Math.abs(mean - row.mean_pooled) < 1e-12);
+    assert.ok(Number.isFinite(row.cold_seconds) && row.cold_seconds > 0);
+  }
+  for (const extension of ['png', 'pdf']) {
+    const name = `icemelting3d_full_grid_time.${extension}`;
+    const data = await readFile(join(repo, 'assets', 'pino-time-derivatives', name));
+    assert.ok(data.length > 0 && data.length <= 192 * 1024, `Unexpected Melting figure size: ${name}`);
+    await writeFile(join(assets, name), data);
+  }
+  await writeFile(join(assets, 'melting-full-grid-time-figure.json'), fullGrid);
 }
