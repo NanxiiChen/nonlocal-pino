@@ -139,3 +139,8 @@ settings, including coarse time grids, and the measured cold training cost.
 [Electropolish](electropolish.html#time-derivative-comparison) ·
 [Melting](ice-melting.html#time-derivative-comparison) ·
 [Ceramic FEM comparison](particle-corrosion.html#time-derivative-accuracy).
+
+In the [full-grid ice melting comparison](ice-melting.html#full-grid-training-time),
+JVP reached 0.0995% mean five-frame error against independent local FD in
+6.15 minutes. BDF2 training time increased from 6.47 to 13.69 minutes
+as the grid grew from 16 to 128 intervals.

@@ -176,6 +176,19 @@ the total clocks. Active peaks are about 1.50 versus 1.70 GiB.
 [Published time-derivative study](https://nanxiichen.github.io/nonlocal-pino/ice-melting.html#time-derivative-comparison) ·
 [Figure reproduction](../../assets/pino-time-derivatives/README.md).
 
+### Full time grids at each optimizer update
+
+At 10,000 updates on one RTX 4090, continuous JVP used eight fresh time
+samples per update. BDF2 used all positive endpoints of the 16-, 32-, 64-
+and 128-interval grids. Each violin shows the five-frame relative phase
+error against local FD on the same 64 ellipsoids. The BDF2 line joins the
+four measured training times. The horizontal line marks JVP at 6.15 min.
+
+![Ice melting phase error distributions and measured full-grid BDF2 training times with a horizontal JVP reference](../../assets/pino-time-derivatives/icemelting3d_full_grid_time.png)
+
+[Editable PDF](../../assets/pino-time-derivatives/icemelting3d_full_grid_time.pdf) ·
+[Per-case figure data and measured times](../../artifacts/melting_full_grid_time_figure.json).
+
 ### Run and reproduce
 
 ```bash
