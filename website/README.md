@@ -80,6 +80,19 @@ The two chapters also use the optimized time-JVP architecture comparisons.
 The Electro, Melting and Ceramic time-derivative studies retain their own
 cohorts, metrics and training costs.
 
+The overview and the Melting and Ceramic chapters share the log-time
+[full-grid figure](../assets/pino-full-grid/melting_ceramic_full_grid_time_log.pdf).
+Its [ice scores](../artifacts/melting_full_grid_time_figure.json) and
+[ceramic scores](../artifacts/ceramic_full_grid_time_figure.json) contain the
+per-case errors and cold training times. To reproduce the figure from the
+repository root, use the [plotting environment](../docs/PLOTTING_GUIDELINES.md)
+and run
+
+~~~bash
+python -m scripts.render_melting_ceramic_time --integrated --log-time \
+  --output reports/melting_ceramic_full_grid_time_log
+~~~
+
 The generated site loads its math fonts locally. [KaTeX API](https://katex.org/docs/api)
 
 ## Publishing

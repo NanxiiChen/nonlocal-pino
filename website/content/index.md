@@ -131,16 +131,19 @@ The separate [Melting temporal control](ice-melting.html#time-feature-fusion-com
 
 ## Time derivatives
 
-On 64 local finite-difference profiles, continuous-time JVP gave 1.4514%
-mean phase/concentration error in the 15k Electropolish study. On 64 native
-nonlocal ellipsoids, JVP gave 0.1418% phase error in the 10k Melting study
-and BDF2 with 200 intervals gave 0.0766%. Each chapter reports all six
-settings, including coarse time grids, and the measured cold training cost.
-[Electropolish](electropolish.html#time-derivative-comparison) ·
-[Melting](ice-melting.html#time-derivative-comparison) ·
-[Ceramic FEM comparison](particle-corrosion.html#time-derivative-accuracy).
+Continuous-time JVP gave the lowest mean error in both studies for seed 42.
+For [ice melting](ice-melting.html#full-grid-training-time), it was also the
+fastest run at 6.15 min. For [ceramic corrosion](particle-corrosion.html#full-grid-training-time),
+the two coarsest BDF2 grids finished sooner, but their mean errors exceeded
+32% compared with 3.92% for JVP.
 
-In the [full-grid ice melting comparison](ice-melting.html#full-grid-training-time),
-JVP reached 0.0995% mean five-frame error against independent local FD in
-6.15 minutes. BDF2 training time increased from 6.47 to 13.69 minutes
-as the grid grew from 16 to 128 intervals.
+<figure id="full-grid-training-time" class="wide-figure">
+  <a href="assets/melting_ceramic_full_grid_time_log.pdf"><img src="assets/melting_ceramic_full_grid_time_log.png" width="2007" height="744" alt="JVP has the lowest mean error in both studies. It is fastest for ice melting. For ceramic corrosion, BDF2-16 and BDF2-32 finish sooner but have much larger errors." loading="lazy"></a>
+  <figcaption>Each violin shows the space-time relative L² errors of 64 held-out cases at the run’s wall time. Both axes are logarithmic. Dashed lines mark the quartiles. An error of 0.05 means 5%. The left panel shows phase error against local FD. The right panel averages phase and concentration errors against local FEM. <a href="assets/melting_ceramic_full_grid_time_log.pdf">Editable PDF</a> · <a href="assets/melting-full-grid-time-figure.json">Ice melting data</a> · <a href="assets/ceramic-full-grid-time-figure.json">Ceramic corrosion data</a>.</figcaption>
+</figure>
+
+Each BDF2 update evaluated every positive endpoint of a grid with 16, 32,
+64 or 128 intervals. JVP sampled continuous times. Wall time covers the
+entire training process on one RTX 4090, including setup, compilation and
+monitoring. The [Electropolish comparison](electropolish.html#time-derivative-comparison)
+used a separate sampled-time protocol.

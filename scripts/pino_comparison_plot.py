@@ -73,8 +73,10 @@ def panels(data,distribution):
     return fig,axes,size
 
 
-def draw_log_violin(ax, values, position, color):
-    """Draw one equal-width Scott KDE with quartiles in the original units."""
+def draw_log_violin(ax, values, position, color, *, peak_half_width=.32):
+    """Draw a Scott KDE with peak half-width in linear or log10 axis units."""
+    if not np.isfinite(peak_half_width) or peak_half_width <= 0:
+        raise ValueError('Violin width must be finite and positive')
     values = np.asarray(values, dtype=float)
     if values.ndim != 1 or values.size < 2 or not np.isfinite(values).all() or np.any(values <= 0):
         raise ValueError('Log violins require at least two finite positive observations')
@@ -86,13 +88,19 @@ def draw_log_violin(ax, values, position, color):
     support = np.linspace(logs.min()-3*bandwidth, logs.max()+3*bandwidth, 256)
     density = kde(support)
     peak = density.max()
-    width = .32*density/peak
-    ax.fill_betweenx(10**support, position-width, position+width, color=color,
+    def edges(half_width):
+        if ax.get_xscale() == 'log':
+            factor = 10**half_width
+            return position/factor, position*factor
+        return position-half_width, position+half_width
+
+    width = peak_half_width*density/peak
+    ax.fill_betweenx(10**support, *edges(width), color=color,
                      alpha=.85, edgecolor='#333333', linewidth=.6)
     quartiles = np.quantile(values, [.25, .5, .75])
     for q in quartiles:
-        half_width = .32*float(kde(np.log10(q))[0])/peak
-        ax.plot([position-half_width, position+half_width], [q, q],
+        half_width = peak_half_width*float(kde(np.log10(q))[0])/peak
+        ax.plot(edges(half_width), [q, q],
                 color='#333333', lw=.6, ls=(0, (2, 1.5)))
     return dict(count=len(values), bandwidth_log10=bandwidth, scott_factor=float(kde.factor),
                 quartiles=quartiles.tolist(), support_log10=support.tolist(),

@@ -159,7 +159,9 @@ over phase, concentration and samples. The table uses the final checkpoint.
 | Decoder FiLM | 3.6922% | 4.4737% | 4.0829% | 2855.894 s |
 | Joint space-time query | 3.5969% | 4.3582% | 3.9775% | 10208.503 s |
 
-![Optimized JVP convergence for FiLM and joint space-time queries](assets/particle_corrosion2d_optimized_time_fusion_convergence.png)
+<figure>
+  <img src="assets/particle_corrosion2d_optimized_time_fusion_convergence.png" width="1003" height="708" alt="Optimized JVP convergence for FiLM and joint space-time queries" loading="lazy">
+</figure>
 
 Thin lines show the measured means and thick lines show log-LOWESS trends.
 Shading gives the pointwise 95% bootstrap interval over the 64 case
@@ -169,8 +171,31 @@ training, in-training evaluation, final saves and process exit.
 
 ## Time-derivative accuracy
 
-The same nonlocal spatial operator and training budget are used for continuous
-time JVP and uniform BDF2 grids with 25, 50, 100, 150 and 200 time intervals.
+### Full time grid at each optimizer update
+
+Five runs started from the same initialization (seed 42) and trained for
+20,000 updates on one RTX 4090. JVP sampled 32 continuous times per update.
+Each BDF2 run used every positive endpoint of its 16-, 32-, 64- or
+128-interval grid, with backward Euler on the first interval. For each of
+64 held-out geometries, we computed a relative \(L_2\) error for each field
+over all local FEM nodes and 11 times from 0 to 350 s, then averaged the
+phase and concentration errors equally.
+
+JVP reached 3.9242% mean error in 83.95 minutes. BDF2-16 and BDF2-32
+finished sooner, with mean errors of 33.2100% and 32.7322%. BDF2-64
+was the most accurate discrete run at 4.0844% in 110.87 minutes.
+Refining to 128 intervals took 202.70 minutes and gave 4.1735%.
+
+<figure id="full-grid-training-time" class="wide-figure">
+  <a href="assets/melting_ceramic_full_grid_time_log.pdf"><img src="assets/melting_ceramic_full_grid_time_log.png" width="2007" height="744" alt="JVP has the lowest mean error in both studies. It is fastest for ice melting. For ceramic corrosion, BDF2-16 and BDF2-32 finish sooner but have much larger errors." loading="lazy"></a>
+  <figcaption>Panel (b) shows the 64 ceramic corrosion errors at each run’s wall time, including setup, compilation and monitoring. Both axes are logarithmic. Dashed lines mark the quartiles. Panel (a) shows the separate <a href="ice-melting.html#full-grid-training-time">ice melting study</a>. <a href="assets/melting_ceramic_full_grid_time_log.pdf">Editable PDF</a> · <a href="assets/ceramic-full-grid-time-figure.json">Ceramic corrosion data</a>.</figcaption>
+</figure>
+
+### 32 sampled times per optimizer update
+
+In the earlier study, each BDF2 update drew 32 positive endpoints with
+replacement from a uniform grid of 25, 50, 100, 150 or 200 intervals.
+JVP sampled 32 continuous times per update.
 
 <figure>
   <a href="assets/particle_corrosion2d_time_derivatives.png"><img src="assets/particle_corrosion2d_time_derivatives.png" width="2007" height="755" alt="Log-scale distributions of final relative L2 errors for JVP and BDF2, alongside paired ratios to JVP for 50–200 intervals" loading="lazy"></a>

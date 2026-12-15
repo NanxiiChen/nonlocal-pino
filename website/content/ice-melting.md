@@ -222,21 +222,22 @@ and [reproduction guide](https://github.com/NanxiiChen/nonlocal-pino/blob/main/d
 
 ### Full time grid at each optimizer update
 
-Five models trained from the same initialization for 10,000 updates on one
-RTX 4090. JVP sampled eight continuous times per update. Each BDF2 model
+Five models trained from the same initialization (seed 42) for 10,000 updates
+on one RTX 4090. JVP sampled eight continuous times per update. Each BDF2 model
 evaluated the residual at every positive endpoint of its 16-, 32-, 64- or
-128-interval grid. Each test ellipsoid contributes one relative phase
+128-interval grid, with backward Euler on the first interval.
+Each test ellipsoid contributes one relative phase
 \(L_2\) error pooled over five times from 0 to 5 s and 13,824 volume points,
 using the independent local FD reference.
 
 JVP had lower pooled error than every BDF2 setting on each of the 64
-ellipsoids. Its mean was 0.0995%, compared with 0.1630%, 0.3599%,
-0.1847% and 0.1942% on the four increasingly fine grids. Complete BDF2
+ellipsoids. It reached a mean of 0.0995% in 6.15 minutes. BDF2 gave
+0.1630%, 0.3599%, 0.1847% and 0.1942% on increasingly fine grids. Complete BDF2
 training times rose from 6.47 to 13.69 minutes across these grids.
 
 <figure id="full-grid-training-time" class="wide-figure">
-  <a href="assets/icemelting3d_full_grid_time.pdf"><img src="assets/icemelting3d_full_grid_time.png" width="2007" height="720" alt="Five-frame phase error distributions and full training times. Four BDF2 measurements rise as the grid is refined, above the 6.15-minute horizontal JVP reference."></a>
-  <figcaption>Each violin shows 64 pooled phase errors on a logarithmic scale, with dashed lines at the quartiles. On the right, circles mark the four measured BDF2 training times and the horizontal line marks the JVP run at 6.15 minutes. <a href="assets/icemelting3d_full_grid_time.pdf">Editable PDF</a> · <a href="assets/melting-full-grid-time-figure.json">Per-case scores and timings</a>.</figcaption>
+  <a href="assets/melting_ceramic_full_grid_time_log.pdf"><img src="assets/melting_ceramic_full_grid_time_log.png" width="2007" height="744" alt="JVP has the lowest mean error in both studies. It is fastest for ice melting. For ceramic corrosion, BDF2-16 and BDF2-32 finish sooner but have much larger errors." loading="lazy"></a>
+  <figcaption>Panel (a) shows the 64 ice melting phase errors at each run’s wall time, including setup, compilation and monitoring. Both axes are logarithmic. Dashed lines mark the quartiles. Panel (b) shows the separate <a href="particle-corrosion.html#full-grid-training-time">ceramic corrosion study</a>. <a href="assets/melting_ceramic_full_grid_time_log.pdf">Editable PDF</a> · <a href="assets/melting-full-grid-time-figure.json">Ice melting data</a>.</figcaption>
 </figure>
 
 ### Eight sampled times per optimizer update
