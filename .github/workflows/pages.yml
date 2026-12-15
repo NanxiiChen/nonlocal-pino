@@ -25,6 +25,7 @@ on:
       - artifacts/pino_setup_figures.json
       - assets/pino-studies/**
       - assets/pino-time-derivatives/**
+      - assets/pino-full-grid/**
       - artifacts/pino_core_jvp_fusion_figures.json
       - artifacts/ceramic_library20k_results.json
       - artifacts/ceramic_rolling30k_results.json
@@ -32,6 +33,7 @@ on:
       - artifacts/electropolish_time_derivative_results.json
       - artifacts/melting_time_derivative_results.json
       - artifacts/melting_full_grid_time_figure.json
+      - artifacts/ceramic_full_grid_time_figure.json
       - artifacts/melting_fd_ablation_figures.json
       - artifacts/melting_pino_fd_evaluation.json
       - artifacts/pino_time_derivative_validation.json

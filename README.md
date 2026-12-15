@@ -369,6 +369,12 @@ updates gave 3.8433%.
 
 ## Time-derivative comparisons
 
+The [full-grid comparison](https://nanxiichen.github.io/nonlocal-pino/#time-derivatives)
+plots the distribution of space-time errors against wall time for ice
+melting and ceramic corrosion. Each BDF2 update uses all 16, 32, 64 or
+128 positive grid endpoints. [Editable PDF](assets/pino-full-grid/melting_ceramic_full_grid_time_log.pdf).
+
+Earlier experiments sampled times at each update.
 At 15k updates, continuous-time JVP gave a mean phase/concentration error of
 1.4514% across 64 Electropolish profiles with local finite-difference references.
 At 10k updates on 64 Melting ellipsoids with local FD references,
