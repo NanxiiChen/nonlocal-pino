@@ -28,7 +28,7 @@
           5
         ],
         "time_units": "seconds",
-        "source_receipt": "reports/pino-best-nonlocal-main-20261211/melting/melting_figure.json",
+        "source_receipt": "reports/melting-gallery-caption/melting/melting_figure.json",
         "ranking": [
           {
             "id": 57,
@@ -71,17 +71,17 @@
           "png": {
             "source": "assets/pino-main/icemelting3d.png",
             "website": "assets/icemelting3d.png",
-            "sha256": "215ee98c6cdcdf763193b3c05b2cf29a1cc8f2fdb9df0fb02795caffc6b1e4b7"
+            "sha256": "dea6e4a92c289505b8d9f0883e2b81c55a6885b29c57051386dbb63c24f11177"
           },
           "pdf": {
             "source": "assets/pino-main/icemelting3d.pdf",
             "website": "assets/icemelting3d.pdf",
-            "sha256": "3f530996ce0ca7df082b0ec2a649eb5d54a71e6fc22ebf5f69370c9f267b6441"
+            "sha256": "59de5886d8589513c9522cc57d8c8ea6c5f51bc8e329ca495e43eafa74e2c55e"
           }
         },
         "png_pixels": [
           2007,
-          944
+          874
         ]
       },
       "scores": [
@@ -879,17 +879,17 @@
           "png": {
             "source": "assets/pino-case-coverage/spinodal-evolution.png",
             "website": "assets/case-coverage/spinodal-evolution.png",
-            "sha256": "df3afccd998dcc2e0555c010ddec8adfbb08f6eafdbcaedb4de6526706d5eeb4"
+            "sha256": "46dbe08ac71bb434fded7dfe135a2fe3e5098433b78a0db3841a2104c02f6f2d"
           },
           "pdf": {
             "source": "assets/pino-case-coverage/spinodal-evolution.pdf",
             "website": "assets/case-coverage/spinodal-evolution.pdf",
-            "sha256": "207748d6458ac6c6166c1edffaf7e785887be249a22143e6aaa88caf51122f09"
+            "sha256": "45eb77684889790d83d4ba241920fb372a7c7fa7a7e9c23906ac1f2fc80acb76"
           }
         },
         "png_pixels": [
           2007,
-          1263
+          1062
         ]
       },
       "scores": [

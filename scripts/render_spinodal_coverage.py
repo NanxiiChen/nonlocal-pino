@@ -12,10 +12,12 @@ mpl.use("Agg")
 from matplotlib import pyplot as plt
 from matplotlib.collections import PolyCollection
 from matplotlib.colors import LinearSegmentedColormap, Normalize
+from matplotlib.tri import Triangulation
 import numpy as np
 
 from scripts.render_channel_fem_comparison import style
 from scripts.render_electropolish_main_figure import scientific_error_label
+from scripts.render_spinodal_main_figure import display_vertices
 
 
 def read_json(path):
@@ -33,7 +35,7 @@ def save(figure, output, stem):
     plt.close(figure)
 
 
-def draw_phase(axis, data, time_index, geometry, norm, cmap):
+def draw_phase(axis, data, time_index, geometry, norm, cmap, *, show_reference):
     cx, cy = geometry["center"]
     a, b = geometry["axes"]
     cells = PolyCollection(
@@ -43,7 +45,16 @@ def draw_phase(axis, data, time_index, geometry, norm, cmap):
     cells.set_array(data["phi"][time_index])
     axis.add_collection(cells)
     wall_style = dict(fill=False, linewidth=0.43, edgecolor="#333333")
+    if show_reference:
+        reference = data["vertex_fem"][time_index]
+        if not reference.min() < 0 < reference.max():
+            raise ValueError(f"Expected a FEM zero contour at frame {time_index}")
+        axis.tricontour(data["mesh"], reference, levels=[0], colors="#333333",
+                        linewidths=0.45, linestyles="--", zorder=2)
+        wall_style["zorder"] = 3
     axis.add_patch(mpl.patches.Ellipse((cx, cy), 2 * a, 2 * b, **wall_style))
+    if show_reference:
+        wall_style.update(fill=True, facecolor="white")
     for x, y, radius in data["holes"]:
         axis.add_patch(mpl.patches.Circle((x, y), radius, **wall_style))
     axis.set(xlim=(cx - a - 0.006, cx + a + 0.006),
@@ -62,10 +73,11 @@ def phase_scale(fig, position, norm, cmap, label):
 
 
 def field_gallery(predictions, selected, geometry, output, times, norm, cmap, font):
-    width_mm, height_mm = 170, 107
+    width_mm, height_mm = 170, 90
     fig, axes = plt.subplots(3, len(times), figsize=(width_mm / 25.4, height_mm / 25.4))
-    fig.subplots_adjust(left=0.04, right=0.995, bottom=0.147, top=0.944,
-                        wspace=0.065, hspace=0.16)
+    fig.subplots_adjust(left=6.8 / width_mm, right=153.5 / width_mm,
+                        bottom=5.3 / height_mm, top=1 - 5.3 / height_mm,
+                        wspace=0.065, hspace=0.24)
     error_style = dict(
         figure_mm=(width_mm, height_mm), font_file=font, font_size=6,
         math_italic_font_file=Path(mpl.get_data_path()) / "fonts/ttf/DejaVuSans-Oblique.ttf",
@@ -74,7 +86,7 @@ def field_gallery(predictions, selected, geometry, output, times, norm, cmap, fo
     for row, (rank, case) in enumerate(zip(("Best", "Middle", "Worst"), selected, strict=True)):
         for col, (t, error) in enumerate(zip(times, case["phase"]["by_time"], strict=True)):
             ax = axes[row, col]
-            draw_phase(ax, predictions[case["index"]], col, geometry, norm, cmap)
+            draw_phase(ax, predictions[case["index"]], col, geometry, norm, cmap, show_reference=True)
             if row == 0:
                 ax.set_title(f"t = {t:g}", pad=3)
             if col == 0:
@@ -82,15 +94,22 @@ def field_gallery(predictions, selected, geometry, output, times, norm, cmap, fo
                         rotation=90, ha="center", va="center")
             box = ax.get_position()
             scientific_error_label(fig, (box.x0 + box.x1) * width_mm / 2,
-                                   box.y0 * height_mm - 2.1, error, error_style)
-    phase_scale(fig, (0.36, 0.086, 0.37, 0.020), norm, cmap, "Predicted phase")
+                                   box.y0 * height_mm - 2.8, error, error_style)
+    # Match the right-hand phase scale of the other 170 mm ranked galleries.
+    bar_height = 65
+    cax = fig.add_axes([157 / width_mm, (height_mm - bar_height) / (2 * height_mm),
+                        2.2 / width_mm, bar_height / height_mm])
+    bar = fig.colorbar(mpl.cm.ScalarMappable(norm=norm, cmap=cmap), cax=cax,
+                       orientation="vertical", ticks=[norm.vmin, 0, norm.vmax])
+    bar.ax.tick_params(length=2, pad=2)
+    bar.ax.set_title("φ", fontsize=7, pad=4)
     save(fig, output, "spinodal-evolution")
 
 
 def terminal_gallery(predictions, selected, geometry, output, terminal_time, norm, cmap):
     fig, axes = plt.subplots(4, 6, figsize=(170 / 25.4, 120 / 25.4))
     for ax, case in zip(axes.flat, selected, strict=True):
-        draw_phase(ax, predictions[case], -1, geometry, norm, cmap)
+        draw_phase(ax, predictions[case], -1, geometry, norm, cmap, show_reference=False)
         ax.set_title(str(case), fontsize=6, pad=1.6)
     fig.subplots_adjust(left=0.012, right=0.988, bottom=0.100, top=0.971,
                         wspace=0.065, hspace=0.11)
@@ -162,6 +181,15 @@ def render(publication, output, font):
             np.testing.assert_array_equal(query["points"], data["points"])
             np.testing.assert_array_equal(query["holes"], data["holes"])
             data["triangles"] = triangles
+            if index in selected_ids:
+                # Reconstruct only the display contour. All scores above use the original centroids.
+                vertices, cells = query["mesh_points"], query["mesh_cells"]
+                areas = query["volumes"]
+                np.testing.assert_array_equal(areas, reference["volumes"])
+                edges = triangles[:, 1:] - triangles[:, :1]
+                np.testing.assert_allclose(np.abs(np.linalg.det(edges)) / 2, areas, rtol=1e-12, atol=0)
+                data["mesh"] = Triangulation(*vertices.T, triangles=cells)
+                data["vertex_fem"] = display_vertices(data["fem"], cells, areas, len(vertices))
             field_data[index] = data
     output.mkdir(parents=True, exist_ok=True)
     with (output / "spinodal-errors.csv").open("w", newline="") as stream:
