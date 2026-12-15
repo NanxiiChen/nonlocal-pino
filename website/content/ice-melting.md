@@ -52,8 +52,8 @@ The edge formula follows from the difference of two hyperbolic tangents divided 
 ## Field evolution
 
 <figure>
-  <a href="assets/icemelting3d.pdf"><img src="assets/icemelting3d.png" width="2007" height="944" alt="Ice retreat in ellipsoids 57, 19 and 56, pairing 3D PINO surfaces and XY slices over five times."></a>
-  <figcaption>Rows show the best, lower-middle and worst of 64 test ellipsoids (57, 19 and 56) for the final 10,000-step Nonlocal PINO from the continuous-JVP run. Each time column pairs the predicted φ = 0 surface with a central XY slice at z* = 64/127. Dashed contours trace the local FD reference interface. Surface visualizations use 128³ queries, and panel errors use 24³ volume queries at the displayed time. Ranking pools all five saved times from 0 to 5 s. <a href="assets/icemelting3d.pdf">Editable PDF</a> · <a href="https://github.com/NanxiiChen/nonlocal-pino/blob/main/artifacts/pino_best_nonlocal_table_main.json">Checkpoint, ranking and scores</a>.</figcaption>
+  <a href="assets/icemelting3d.pdf"><img src="assets/icemelting3d.png" width="2007" height="874" alt="Ice retreat in ellipsoids 57, 19 and 56, pairing 3D PINO surfaces and XY slices over five times."></a>
+  <figcaption>At each time, the left view shows the predicted 3D ice surface (φ = 0) and the right view shows the predicted phase on the central XY slice (z* = 64/127). The dashed line traces the φ = 0 contour of the local FD solution on that slice. Rows show the best, lower-middle and worst of 64 test ellipsoids (57, 19 and 56) for the final 10,000-step Nonlocal PINO from the continuous-JVP run. Surface visualizations use 128³ queries, and panel errors use 24³ volume queries at the displayed time. Ranking pools all five saved times from 0 to 5 s. <a href="assets/icemelting3d.pdf">Editable PDF</a> · <a href="https://github.com/NanxiiChen/nonlocal-pino/blob/main/artifacts/pino_best_nonlocal_table_main.json">Checkpoint, ranking and scores</a>.</figcaption>
 </figure>
 
 The companion figures and per-sample downloads below use the earlier seed-43 rolling-pool checkpoint.

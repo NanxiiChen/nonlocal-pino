@@ -1,6 +1,6 @@
 {
   "schema": "pino_main_publication_v2",
-  "date": "2026-12-11",
+  "date": "2026-12-15",
   "maximum_file_bytes": 2097152,
   "maximum_collection_bytes": 9437184,
   "scope": "Five approved best/middle/worst phase galleries in assets/pino-main, including the selected local-FD Ice Melting and Electropolish checkpoints and historical Spinodal, Channel, and Ceramic copies",
@@ -12,25 +12,25 @@
       "specification": "artifacts/pino_best_nonlocal_table_main.json",
       "validation": "artifacts/pino_best_nonlocal_table_main.json",
       "original_style_specification": "artifacts/melting_main_figure.json",
-      "source_figure": "/root/nonlocal-pinn/reports/pino-best-nonlocal-main-20261211/melting/melting_figure.json",
+      "source_figure": "/root/nonlocal-pinn/reports/melting-gallery-caption/melting/melting_figure.json",
       "historical_companion_source_figure": "/root/nonlocal-pinn/reports/melting-fd-gallery-20261211/melting_figure.json",
       "source": {
-        "pdf": "/root/nonlocal-pinn/reports/pino-best-nonlocal-main-20261211/melting/icemelting3d_phase_best_middle_worst.pdf",
-        "png": "/root/nonlocal-pinn/reports/pino-best-nonlocal-main-20261211/melting/icemelting3d_phase_best_middle_worst.png"
+        "pdf": "/root/nonlocal-pinn/reports/melting-gallery-caption/melting/icemelting3d_phase_best_middle_worst.pdf",
+        "png": "/root/nonlocal-pinn/reports/melting-gallery-caption/melting/icemelting3d_phase_best_middle_worst.png"
       },
       "pdf": "assets/pino-main/icemelting3d.pdf",
       "png": "assets/pino-main/icemelting3d.png",
       "bytes": {
-        "png": 379053,
-        "pdf": 510132
+        "png": 344099,
+        "pdf": 459694
       },
       "png_pixels": [
         2007,
-        944
+        874
       ],
       "figure_mm": [
         170,
-        80
+        74
       ],
       "cohort_count": 64,
       "samples": [

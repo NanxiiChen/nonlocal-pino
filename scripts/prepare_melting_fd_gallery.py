@@ -161,7 +161,6 @@ def main():
 
     spec = read(SPEC)
     spec["reference_kind"] = REFERENCE_KIND
-    spec["reference_interface_label"] = "reference interface"
     report = render_from_spec("melting", out, spec, output_dir=base)
     report.update(reference_kind=REFERENCE_KIND, reference_manifest=str(args.fd_bank.resolve() / "manifest.json"),
                   field_archive=str(out), replay_audit=str(out / "melting_replay_audit.json"),
