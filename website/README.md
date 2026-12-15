@@ -73,6 +73,22 @@ times. [Melting figure sources](../artifacts/melting_fd_ablation_figures.json).
 
 KaTeX renders standard LaTeX expressions at build time to HTML and MathML.
 
+## Training library comparison
+
+The overview, Electropolish and Ice melting chapters share the
+[unfilled comparison and exact-size scores](../assets/pino-library-size/README.md).
+To reproduce the paired PNG and editable PDF from the public CSV in the
+[plotting environment](../docs/PLOTTING_GUIDELINES.md), run from the root
+
+~~~bash
+python -m scripts.render_training_library --output reports/electro_ice_budget
+~~~
+
+The build checks the three public files against the reviewed hashes in
+`build.mjs`. Keep those hashes in sync when updating the figure or CSV.
+
+## Other study figures
+
 The Electropolish and Ceramic chapters each display a fixed-library study with
 its own training budget, rolling controls and 64-case evaluation. The build
 checks their published manifests and copies the corresponding PNG/PDF pairs.

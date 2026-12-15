@@ -350,6 +350,12 @@ Mesh generation additionally uses the explicit `mesh` extra:
 
 ## Fixed training-library comparison
 
+The [two-case comparison](https://nanxiichen.github.io/nonlocal-pino/#training-with-fixed-and-rolling-inputs)
+shows the lowest mean error among fixed libraries up to each size. At
+10,000 updates, the 128-ellipsoid run gave the lowest fixed mean for Ice
+melting (0.1337%). Online sampling gave 0.0995%.
+[Figure and exact-size scores](assets/pino-library-size/README.md).
+
 The completed [Electropolish 15k study](examples/electropolish2d/README.md#fixed-initial-condition-library-size-study)
 compares nested 32/64/128/256/512 fixed initial-profile libraries with continuous
 online sampling, retaining rolling spatial core/halo pools and 64 local-FD tests.

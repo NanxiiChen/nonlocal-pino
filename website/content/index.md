@@ -68,10 +68,16 @@ interval 4.1927–5.2217%). Twenty geometries exceeded 5%, with a worst case of
 
 ## Training with fixed and rolling inputs
 
-On 64 local finite-difference tests, the 15,000-update Electropolish run with
-fresh initial profiles averaged 1.5335% over phase and concentration. The
-largest fixed library (512 profiles) gave 2.0232%.
-[Electropolish library results](electropolish.html#fixed-initial-condition-library-size).
+Online sampling drew fresh inputs at every update. It gave the lowest
+final mean error in both studies. For [Electropolish](electropolish.html#fixed-initial-condition-library-size),
+the mean was **1.5335%** online and **2.0232%** with 512 fixed profiles.
+For [Ice melting](ice-melting.html#training-library-size), it was **0.0995%**
+online and **0.1337%** with 128 fixed ellipsoids.
+
+<figure class="wide-figure">
+  <a href="assets/electro_ice_budget.pdf"><img src="assets/electro_ice_budget.png" width="2007" height="708" alt="The lowest fixed-library mean improves through 512 profiles for Electropolishing and through 128 ellipsoids for Ice melting. Online sampling gives a lower mean in both cases." loading="lazy"></a>
+  <figcaption>Each blue point shows the lowest mean error among all tested fixed libraries up to that size. The last three points in panel (b) all use the 128-ellipsoid result. Red dashed lines show online sampling. Each final model was evaluated on 64 local finite-difference tests. Panel (a) averages phase and concentration errors. Panel (b) measures phase error. <a href="assets/electro_ice_budget.pdf">Editable PDF</a> · <a href="assets/electro_ice_library_scores.csv">Per-input scores at every size (CSV)</a>.</figcaption>
+</figure>
 
 For Ceramic corrosion, four fixed geometry libraries of 32, 64, 128 and 256
 geometries gave mean errors of 4.5620%, 4.1456%, 3.8523% and 3.7175% on

@@ -662,6 +662,20 @@ for (const kind of ['png', 'pdf']) {
 }
 if (libraryBytes >= libraryStudy.publication.maximum_collection_bytes) throw new Error('Library figure budget exceeded');
 
+// The two-case plot uses the running minimum. Its CSV retains every exact-size score.
+const pairedLibraryAssets = {
+  'electro_ice_budget.png': '4a819f66edcb5352a781d22af644c791f280f8a80e280453c41cb3f94c38e64e',
+  'electro_ice_budget.pdf': '64d8787520afbbc32bf9a718dd210b8116573cba591eb3a70a5df2552cb5f7c2',
+  'electro_ice_library_scores.csv': 'ce39730fe0e86cadf6868ec2d45e6cfe62aed402b2a37646ddb9facc64a3a059',
+};
+for (const [name, sha] of Object.entries(pairedLibraryAssets)) {
+  const data = await readFile(join(root, '..', 'assets', 'pino-library-size', name));
+  if (createHash('sha256').update(data).digest('hex') !== sha) {
+    throw new Error(`Training library comparison differs from the reviewed version: ${name}`);
+  }
+  await writeFile(join(assets, name), data);
+}
+
 const ceramicLibrary = JSON.parse(await readFile(join(root, '..', 'artifacts', 'ceramic_library20k_results.json'), 'utf8'));
 if (ceramicLibrary.status !== 'passed' || ceramicLibrary.example !== 'particle_corrosion2d' ||
     ceramicLibrary.budget !== 20000 || ceramicLibrary.seed !== 42 ||
