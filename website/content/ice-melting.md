@@ -218,6 +218,34 @@ more attention queries; parameter count alone does not determine memory or cost.
 [Direct checkpoint/configuration/figure provenance](https://github.com/NanxiiChen/nonlocal-pino/blob/main/artifacts/pino_time_fusion_figures.json)
 and [reproduction guide](https://github.com/NanxiiChen/nonlocal-pino/blob/main/docs/PINO_COMPARISON_FIGURES.md#nonlocal-time-feature-fusion-controls).
 
+## Training library size
+
+At 10,000 updates, the lowest fixed-library mean came from **128 ellipsoids**
+(0.1337%). The 256- and 512-ellipsoid runs had higher errors at this step.
+Online sampling averaged **0.0995%** on the same 64 local FD tests.
+
+<figure class="wide-figure">
+  <a href="assets/electro_ice_budget.pdf"><img src="assets/electro_ice_budget.png" width="2007" height="708" alt="The Ice melting curve reaches its lowest fixed-library mean of 0.1337% at 128 ellipsoids. The dashed online line is at 0.0995%." loading="lazy"></a>
+  <figcaption>Each blue point uses the lowest mean error among the fixed libraries tested up to that size. Panel (b) therefore carries the 128-ellipsoid result forward to 256 and 512. The table gives the actual error at each size. The dashed lines show online sampling. Panel (a) shows <a href="electropolish.html#fixed-initial-condition-library-size">Electropolishing</a>. <a href="assets/electro_ice_budget.pdf">Editable PDF</a> · <a href="assets/electro_ice_library_scores.csv">Per-input scores (CSV)</a>.</figcaption>
+</figure>
+
+| Training library size | Mean phase error at this size | Library used for the blue point |
+|---|---:|---:|
+| 32 | 0.2164% | 32 |
+| 64 | 0.2434% | 32 |
+| 128 | 0.1337% | 128 |
+| 256 | 0.2469% | 128 |
+| 512 | 0.2989% | 128 |
+
+The five libraries used nested subsets of one bank. Each update drew
+16 ellipsoids with replacement. The online run drew fresh ellipsoids.
+All runs shared the seed-42 initialization, time samples and spatial
+samples. The online checkpoint came from the JVP study below on a
+different RTX 4090 and driver. Each error pools 13,824 volume points at
+five times from 0 to 5 s before averaging over the 64 test inputs.
+These rankings describe a single stopping step and can change with
+further training.
+
 ## Time-derivative comparison
 
 ### Full time grid at each optimizer update

@@ -177,7 +177,9 @@ over phase, concentration and samples. The table uses the final checkpoint.
 | Decoder FiLM | 1.5378% | 1.8461% | 1.6919% | 1239.902 s |
 | Joint space-time query | 1.4322% | 1.7262% | 1.5792% | 2051.952 s |
 
-![Optimized JVP convergence for FiLM and joint space-time queries](assets/electropolish2d_optimized_time_fusion_convergence.png)
+<figure>
+  <a href="assets/electropolish2d_optimized_time_fusion_convergence.pdf"><img src="assets/electropolish2d_optimized_time_fusion_convergence.png" width="1003" height="708" alt="Optimized JVP convergence for FiLM and joint space-time queries" loading="lazy"></a>
+</figure>
 
 Thin lines show the measured means and thick lines show log-LOWESS trends.
 Shading gives the pointwise 95% bootstrap interval over the 64 case
@@ -197,8 +199,8 @@ not evolved reference fields. Online sampling draws fresh profiles each update.
 For each test input and each physical channel (phase and concentration), compute
 the equal-point relative L2 norm over the full 101×51 grid and 21 uniform times.
 Average the two channel errors within each input, then average 64 inputs.
-The table and graph use final 15k weights; spread is one across-input sample SD,
-not a confidence interval or cross-seed variability.
+The table uses final 15k weights and reports one sample standard deviation
+across the 64 inputs.
 
 | Training profiles | Phase | Concentration | Channel mean ± sample SD |
 |---|---:|---:|---:|
@@ -209,9 +211,9 @@ not a confidence interval or cross-seed variability.
 | 512 | 1.8466% | 2.1998% | 2.0232% ± 0.7165% |
 | Continuous online | 1.3960% | 1.6711% | 1.5335% ± 0.5809% |
 
-<figure>
-  <a href="assets/electropolish2d_library_size_error.png"><img src="assets/electropolish2d_library_size_error.png" width="1003" height="732" alt="Electropolish15k error versus fixed initial-condition count"></a>
-  <figcaption>Electropolish alone, final 15k weights and the same 64 test inputs. Markers show fixed-library means; the horizontal online line is a separate continuous-input control. Shading is one sample SD. Both axes use the declared counts/raw error ratios; no percentages are applied to the plotted errors. <a href="assets/electropolish2d_library_size_error.pdf">Editable PDF</a>.</figcaption>
+<figure class="wide-figure">
+  <a href="assets/electro_ice_budget.pdf"><img src="assets/electro_ice_budget.png" width="2007" height="708" alt="Electropolishing mean error decreases at every tested size from 32 to 512 profiles. Online sampling gives a mean of 1.5335%." loading="lazy"></a>
+  <figcaption>Blue points show the lowest mean error among fixed libraries up to each size. In panel (a) each larger library improved on the previous one, so every point matches its table row. Red dashed lines show online sampling. In <a href="ice-melting.html#training-library-size">Ice melting</a>, the best fixed mean came from 128 ellipsoids. <a href="assets/electro_ice_budget.pdf">Editable PDF</a> · <a href="assets/electro_ice_library_scores.csv">Per-input scores (CSV)</a> · <a href="assets/electropolish2d_library_size_error.pdf">Electropolishing with sample SD</a>.</figcaption>
 </figure>
 
 Online sampling has the lowest final mean in this run. Increasing the fixed
@@ -219,8 +221,8 @@ library from 256 to 512 gives a smaller improvement than the earlier increases.
 
 This is one initialization and one nested input library. Larger fixed libraries
 and online sampling do not guarantee a monotonic accuracy improvement at a finite
-budget. The earlier 10kstudy used a different GPU/runtime and remains historical;
-its endpoints are not mixed into this 15k figure. The shared prescribed-input
+budget. The earlier 10k Electropolish study used a different GPU and runtime.
+Panel (a) uses only the 15k Electropolish endpoints. The shared prescribed-input
 path evaluates encoder/IC/Dirichlet data in CPU FP64 then casts once to FP32;
 network training remains FP32. Defaults remain continuous online profiles.
 
