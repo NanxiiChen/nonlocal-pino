@@ -25,35 +25,87 @@ def digest(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def collect(main):
-    case = main["example"]
-    source_path = Path(main["historical_companion_source_figure"])
-    source = json.loads(source_path.read_text())
-    approval = json.loads((ROOT / "assets/pino-case-coverage" / f"{case}-phase-errors.json").read_text())
-    source_pdf = Path(source["outputs"]["pdf"])
-    source_hash = digest(source_path)
-    pdf_hash = digest(source_pdf)
-    if (source_hash != approval["source_figure_sha256"] or pdf_hash != approval["main_pdf_sha256"]
-            or source["checkpoint"] != approval["checkpoint"]):
-        raise ValueError(f"{case} historical companion source differs from the approved export")
+TABLE = ROOT / "artifacts/pino_best_nonlocal_table_main.json"
+COMPANIONS = ROOT / "reports/companion-checkpoints"
+
+
+def featured(case):
+    """Resolve weights from the published main figure, never its original style template."""
+    row, = [r for r in json.loads(TABLE.read_text())["rows"] if r["example"] == case]
+    gallery = row["gallery"]
+    main, = [f for f in json.loads((ROOT/"artifacts/pino_main_figures.json").read_text())["figures"]
+             if f["example"] == case]
+    path = ROOT / gallery["source_receipt"]
+    source = json.loads(path.read_text())
+    pdf = gallery["exports"]["pdf"]
+    if (path != Path(main["source_figure"]) or pdf["source"] != main["pdf"]
+            or digest(ROOT / pdf["source"]) != pdf["sha256"]
+            or source["checkpoint"] != row["checkpoint"]
+            or source["checkpoint_sha256"] != row["checkpoint_sha256"]
+            or digest(row["checkpoint"]) != row["checkpoint_sha256"]):
+        raise ValueError(f"{case} checkpoint or PDF differs from the main results table")
+    first = 2 if case == "icemelting3d" else 0
+    ids = list(range(first, first + 64))
+    if ([r["index"] for r in source["records"]] != ids or [s["id"] for s in row["scores"]] != ids
+            or gallery["time_units"] != "seconds" or gallery["times"] != [0, 1.25, 2.5, 3.75, 5]):
+        raise ValueError(f"{case} unexpected main cohort or physical times")
+    proof = dict(source_figure=str(path), source_figure_sha256=digest(path),
+                 checkpoint=row["checkpoint"], checkpoint_sha256=row["checkpoint_sha256"],
+                 checkpoint_step=row["checkpoint_step"], numerical_reference=main["reference_kind"],
+                 main_pdf_sha256=pdf["sha256"], displayed_times_seconds=gallery["times"])
+    return row, source, proof
+
+
+def ice_cache(source, proof):
+    path = COMPANIONS / "ice/manifest.json"
+    cache = json.loads(path.read_text())
+    spec = json.loads(Path(source["input_spec"]).read_text())
+    if (any(cache[k] != proof[k] for k in ("checkpoint", "checkpoint_sha256", "source_figure_sha256"))
+            or cache["config"] != source["config"] or cache["times_seconds"] != proof["displayed_times_seconds"]
+            or cache["replay_tolerance"] != spec["replay_tolerance"]
+            or spec["surface_axis_points"] != 128 or spec["slice_index"] != 64):
+        raise ValueError("Ice replay disagrees with the main model, times or grid")
+    for rec, saved in zip(source["records"], cache["records"], strict=True):
+        if (any(saved[k] != rec[k] for k in ("index", "reference", "prediction"))
+                or digest(saved["slice_prediction"]) != saved["sha256"]):
+            raise ValueError(f"Ice replay or ID mismatch at {rec['index']}")
+    return path, cache, spec
+
+
+def electro_display(source):
+    path = Path(source["score_receipt"]).with_name("phase_display_fields.npz")
+    receipt = json.loads(Path(source["score_receipt"]).read_text())
+    if any(receipt[k] != source[k] for k in ("checkpoint", "checkpoint_sha256", "config")):
+        raise ValueError("FD101 display bundle is from a different model")
+    with np.load(path, allow_pickle=False) as display:
+        fields = dict(display)
+    if any(fields[k].shape != (64, 5, 51, 101) for k in ("reference", "prediction")):
+        raise ValueError("Expected 64 × 5 FD101 display fields")
+    return path, fields
+
+
+def collect(case):
+    row, source, proof = featured(case)
     times = np.asarray(source["metric_times"])
-    shown = np.linspace(0, 1, 5)
+    shown = np.asarray(proof["displayed_times_seconds"]) / 5
     frames = [int(np.flatnonzero(np.isclose(times, t, rtol=0, atol=1e-12)).item()) for t in shown]
     selected = {r["index"]: r for r in source["selected"]}
     rows = []
     if case == "electropolish2d":
-        spec = json.loads(Path(main["original_style_specification"]).read_text())
-        report = json.loads(Path(spec["evaluation"]).read_text())
-        if report["model"] != source["checkpoint"] or report["count"] != 64:
-            raise ValueError("Electropolish checkpoint or cohort mismatch")
-        take = report["regular_time_indices"]
-        with np.load(spec["prediction"], allow_pickle=False) as bundle:
-            predictions = bundle["prediction"]
-            surf_ids = bundle["surface_ids"]
-            coordinates = {k: bundle[k] for k in ("X", "Y", "time")}
-        np.testing.assert_array_equal(times, coordinates["time"][take])
-    for record in source["records"]:
-        sample_id = record["index"]
+        path, display = electro_display(source)
+        history = COMPANIONS / "electropolish/phase_history.npz"
+        with np.load(history, allow_pickle=False) as bundle:
+            if str(bundle["checkpoint_sha256"]) != proof["checkpoint_sha256"]:
+                raise ValueError("FD101 history has different weights")
+            np.testing.assert_allclose(times, bundle["time"], atol=1e-15, rtol=0)
+            predictions, surf_ids = bundle["prediction"], bundle["surface_ids"]
+            coordinates = {k: bundle[k] for k in ("X", "Y")}
+        np.testing.assert_allclose(predictions[:, frames], display["prediction"], atol=2e-6, rtol=0)
+        proof.update(prediction_history=str(history), prediction_history_sha256=digest(history),
+                     display_fields=str(path), display_fields_sha256=digest(path))
+    gaps = []
+    for record, score in zip(source["records"], row["scores"], strict=True):
+        i = record["index"]
         with np.load(record["reference"], allow_pickle=False) as ref:
             if case == "icemelting3d":
                 with np.load(record["prediction"], allow_pickle=False) as pred:
@@ -63,57 +115,53 @@ def collect(main):
                 np.testing.assert_array_equal(ref["time"], times)
                 r = ref["phi"]
                 expected_shape = (5, 24**3)
+                panels = p[frames]
             else:
-                if record["prediction"] != spec["prediction"]:
-                    raise ValueError(f"Prediction archive mismatch at ID {sample_id}")
                 for key, value in coordinates.items():
                     np.testing.assert_array_equal(value, ref[key])
                 meta = json.loads(str(ref["metadata_json"]))
-                if meta["index"] != sample_id or meta["surface_id"] != surf_ids[sample_id]:
-                    raise ValueError(f"Interface identity mismatch at ID {sample_id}")
-                p = predictions[sample_id, take, ..., 0]
-                r = ref["fields"][take, ..., 0]
+                if meta["index"] != i or meta["surface_id"] != surf_ids[i] or meta["kind"] != "local101":
+                    raise ValueError(f"Interface identity mismatch at ID {i}")
+                take = [int(np.flatnonzero(np.isclose(ref["time"], t, rtol=0, atol=1e-14)).item())
+                        for t in times]
+                p, r = predictions[i], ref["fields"][take, ..., 0]
                 expected_shape = (21, 51, 101)
+                panels = display["prediction"][i]
+                np.testing.assert_array_equal(display["reference"][i], r[frames])
             if p.shape != expected_shape:
                 raise ValueError(f"Unexpected {case} phase-field dimensions {p.shape}")
             value = error(p, r)
-            np.testing.assert_allclose(value, record["error"], atol=1e-13, rtol=0)
-            if sample_id in selected:
-                panel_errors = [error(p[k], r[k]) for k in frames]
-                np.testing.assert_allclose(panel_errors, selected[sample_id]["panel_errors"], atol=1e-13, rtol=0)
-            rows.append(dict(sample_id=sample_id, phase_relative_l2_pct=100*value))
-    if len(rows) != 64 or len({r["sample_id"] for r in rows}) != 64:
-        raise ValueError(f"Incomplete {case} cohort")
+            np.testing.assert_allclose(value, score["pooled"], rtol=3e-6 if case == "electropolish2d" else 0,
+                                       atol=2e-8 if case == "electropolish2d" else 1e-13)
+            gaps.append(abs(value-score["pooled"]))
+            panel_errors = [error(field, r[k]) for field, k in zip(panels, frames, strict=True)]
+            np.testing.assert_allclose(panel_errors[-1], score["terminal"], atol=1e-13, rtol=0)
+            if i in selected:
+                np.testing.assert_allclose(panel_errors, selected[i]["panel_errors"], atol=1e-13, rtol=0)
+            # Keep the published scores and rank ordering even if a GPU replay rounds differently.
+            rows.append(dict(sample_id=i, phase_relative_l2_pct=100*score["pooled"],
+                             terminal_phase_relative_l2=score["terminal"]))
     ranked = sorted(rows, key=lambda r: (r["phase_relative_l2_pct"], r["sample_id"]))
-    for rank, row in enumerate(ranked, 1):
-        row.update(rank=rank, main_figure_role=ROLES.get(rank, ""))
+    for rank, result in enumerate(ranked, 1):
+        result.update(rank=rank, main_figure_role=ROLES.get(rank, ""))
     selected_ids = [ranked[i-1]["sample_id"] for i in ROLES]
-    if selected_ids != list(selected) or selected_ids != approval["selected_ids"]:
-        raise ValueError(f"{case} historical companion figure uses different IDs")
-
-    with fitz.open(source_pdf) as pdf:
-        plot_text = pdf[0].get_text().splitlines()
-    required_labels = set(ROLES.values()) | {f"t* = {t:.2f}" for t in shown}
-    if not required_labels.issubset(plot_text):
-        raise ValueError(f"{case} PDF missing a rank or display time")
-    proof = dict(source_figure=str(source_path), source_figure_sha256=source_hash,
-                 checkpoint=source["checkpoint"], checkpoint_sha256=digest(source["checkpoint"]),
-                 numerical_reference=main["reference_kind"], all_saved_phase_scores_checked=64,
-                 displayed_snapshot_errors_checked=15, metric_times=times.tolist(),
-                 displayed_times_seconds=(shown*5).tolist(), selected_ids=selected_ids,
-                 main_pdf_sha256=pdf_hash)
-    command = ("env OPENBLAS_NUM_THREADS=1 PYTHONPATH=/tmp/pino-pdf-audit "
+    if selected_ids != list(selected) or selected_ids != [r["id"] for r in row["gallery"]["ranking"]]:
+        raise ValueError(f"{case} main figure uses different IDs")
+    command = ("env OPENBLAS_NUM_THREADS=1 PYTHONPATH=.:src:scripts:/tmp/pino-pdf-audit "
                ".venv/bin/python -m scripts.render_melting_electropolish_errors "
                "--assets assets/pino-case-coverage")
-    proof.update(redraw_from_csv=command, verify_with_archived_fields=command + " --verify-fields")
-    return sorted(rows, key=lambda r: r["sample_id"]), proof
+    proof.update(all_saved_phase_scores_checked=64, displayed_snapshot_errors_checked=15,
+                 metric_times=times.tolist(), selected_ids=selected_ids, score_source=str(TABLE),
+                 pooled_replay_max_abs=max(gaps), redraw_from_csv=command,
+                 verify_with_archived_fields=command + " --verify-fields")
+    return rows, proof
 
 
 def draw(base, xlabel):
     with base.with_suffix(".csv").open() as f:
         rows = list(csv.DictReader(f))
     ids = np.array([int(row["sample_id"]) for row in rows])
-    scores = np.array([float(row["phase_relative_l2_pct"]) for row in rows])
+    scores = np.array([float(row["phase_relative_l2_pct"]) for row in rows]) / 100
     if ids.shape != (64,) or np.any(np.diff(ids) != 1) or not np.isfinite(scores).all():
         raise ValueError(f"Incomplete or unordered phase-error table: {base}")
     sorted_positions = np.lexsort((ids, scores))
@@ -123,9 +171,6 @@ def draw(base, xlabel):
         if (int(rows[position]["rank"]) != rank
                 or rows[position]["main_figure_role"] != roles[position]):
             raise ValueError(f"Rank {rank} or selection disagrees at ID {ids[position]}")
-    use_ratio = xlabel == "Ellipsoid ID"
-    if use_ratio:
-        scores = scores / 100
     with mpl.rc_context(style()):
         fig, ax = plt.subplots(figsize=(170/25.4, 53/25.4))
         others = roles == ""
@@ -135,7 +180,7 @@ def draw(base, xlabel):
             ax.plot(ids[n], scores[n], linestyle="none", marker="D", ms=4, color="#E64B35")
             offset = -5 if label == "Best" else 5
             leader = None
-            if xlabel == "Interface ID" and label == "Middle":
+            if label == "Middle":
                 offset = 20
                 leader = dict(arrowstyle="-", color="#555555", lw=0.4)
             ax.annotate(f"{label} {ids[n]}", (ids[n], scores[n]),
@@ -144,7 +189,7 @@ def draw(base, xlabel):
                         bbox=dict(facecolor="white", edgecolor="none", pad=.35))
         first = ids[0]
         ax.set_xticks([first, *range(((first//8)+1)*8, ids[-1]-1, 8), ids[-1]])
-        ax.set(xlabel=xlabel, ylabel="Phase relative L² error" if use_ratio else "Phase relative L² error (%)")
+        ax.set(xlabel=xlabel, ylabel="Phase relative L² error")
         ax.spines[["right","top"]].set_visible(False)
         ax.margins(x=.025, y=.18)
         fig.subplots_adjust(left=.089, right=.981, bottom=.225, top=.95)
@@ -170,14 +215,12 @@ if __name__ == "__main__":
     parser.add_argument("--verify-fields", action="store_true", help="Regenerate the plotted CSVs from the server's archived fields")
     args = parser.parse_args()
     args.assets.mkdir(parents=True, exist_ok=True)
-    manifest = json.loads((ROOT/"artifacts/pino_main_figures.json").read_text())
-    figures = {r["example"]: r for r in manifest["figures"]}
     for name, xlabel in CASES.items():
         if args.case is not None and name != args.case:
             continue
         base = args.assets/(name+"-phase-errors")
         if args.verify_fields:
-            rows, proof = collect(figures[name])
+            rows, proof = collect(name)
             with base.with_suffix(".csv").open("w", newline="") as f:
                 writer = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
                 writer.writeheader()

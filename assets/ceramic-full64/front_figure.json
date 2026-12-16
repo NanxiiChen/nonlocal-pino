@@ -1,92 +1,129 @@
 {
-  "caption": "Terminal corrosion fronts at 350 s on 24 of 64 independent local FEM test geometries. Gray polygons show the six fitted ceramic particles. The solid Nonlocal PINO and dash-dot local FEM curves are the phase-field 0.5 contours on the common triangular mesh. Rows Q1\u2013Q4 are strata of 16 geometries ordered by increasing minimum particle surface gap. Within each stratum, the 1st, 4th, 7th, 10th, 13th and 16th IDs in numerical order were fixed before loading predictions. Each panel spans 50 by 30 \u00b5m, with depth increasing downward.",
+  "caption": "Color shows the phase at 350 s from the featured 20k Nonlocal PINO trained on 256 fixed geometries. Figures 1 and 3 use the original three-model comparison. Dashed lines trace the local FEM \u03c6 = 0.5 contour. Beige regions mark the six inert particles. Each panel spans 50 \u00d7 30 \u00b5m with depth increasing downward. We drew 24 of the 64 test geometries uniformly at random without replacement. Sample numbers follow the draw order. Each relative L\u00b2 error compares the phase fields at 350 s with equal weight on all fitted nodes.",
   "figure_size_mm": [
     170.0,
-    98.0
+    96.0
   ],
   "font": "/root/.local/share/fonts/pino/Helvetica.ttf",
+  "math_italic_font_file": "/root/nonlocal-pinn/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSans-Oblique.ttf",
   "numpy": "2.4.6",
   "matplotlib": "3.11.0",
-  "checkpoint": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-old-source-pro6000-20261113-01/model_final.eqx",
-  "selection_receipt": "front_selection.json",
+  "checkpoint": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-library-size-causal-20261116-01-fixed256/model_final.eqx",
+  "checkpoint_sha256": "e80a222efdc8b20b6c006b5c328e143ff2e7613c1fe9d1c48f649d5e6f422899",
+  "publication": "/root/nonlocal-pinn/artifacts/pino_best_nonlocal_table_main.json",
+  "main_receipt": "reports/pino-best-nonlocal-main-20261211/ceramic/ceramic_figure.json",
+  "training_library_size": 256,
+  "geometry_source": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/manifest.json",
   "front_level": 0.5,
   "time_seconds": 350,
-  "triangulation": "Piecewise-linear isolines on fitted reference triangles",
-  "method_colors": {
-    "Nonlocal PINO": "#E64B35",
-    "Local FEM": "#333333",
-    "Particle": "#DADADA"
-  },
+  "triangulation": "Gouraud phase colors and linear FEM contours on fitted reference triangles",
+  "sampling": "numpy.random.default_rng(seed).choice(np.arange(64), size=24, replace=False)",
+  "sampling_seed": 42,
+  "pdf_dpi": 320,
+  "png_dpi": 300,
+  "sample_map": "front_samples.csv",
+  "cmap": "coolwarm",
+  "limits": [
+    0,
+    1
+  ],
+  "reference_color": "#222222",
+  "particle_color": "#EFE7D9",
+  "colorbar_mm": [
+    157,
+    15.0,
+    2.2,
+    66.0
+  ],
+  "seed": 42,
+  "config": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-library-size-causal-20261116-01-fixed256/config.json",
+  "checkpoint_step": 20000,
   "panels": [
     {
-      "test_id": 3,
-      "stratum": 1,
-      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_003.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_003.npz",
+      "display_sample": 1,
+      "test_id": 4,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_004.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-library-size-causal-20261116-01-fixed256/prediction_004.npz",
       "particle_count": 6,
-      "nodes": 8532,
-      "triangles": 15217,
-      "fronts": {
-        "Nonlocal PINO": {
-          "components": 5,
-          "total_length_um": 34.20936496176897
-        },
-        "Local FEM": {
-          "components": 5,
-          "total_length_um": 35.896809146036915
-        }
-      }
-    },
-    {
-      "test_id": 13,
-      "stratum": 1,
-      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_013.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_013.npz",
-      "particle_count": 6,
-      "nodes": 8300,
-      "triangles": 14753,
+      "reference_sha256": "3a4244a62222e22eba00f4c246d05032fff15f2fd6bf6c584d9a00c584d0638d",
+      "prediction_sha256": "78a4e5fc444c5f88ddb3d70ad7ca2249c4e2c57eafa807debfa654afe3b24ba6",
+      "phase_relative_l2": 0.07943832026480166,
+      "error_formula": "\\mathrm{Rel.}\\ L^{2} = 7.94 \\times 10^{-2}",
+      "nodes": 8350,
+      "triangles": 14853,
       "fronts": {
         "Nonlocal PINO": {
           "components": 4,
-          "total_length_um": 31.309097792043573
+          "total_length_um": 36.25415667994194
+        },
+        "Local FEM": {
+          "components": 5,
+          "total_length_um": 36.51312816810232
+        }
+      }
+    },
+    {
+      "display_sample": 2,
+      "test_id": 29,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_029.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-library-size-causal-20261116-01-fixed256/prediction_029.npz",
+      "particle_count": 6,
+      "reference_sha256": "d1dd0aff5298fa8570651c4f00b467e7b983e537f63506ebf8ee2faf47a32b65",
+      "prediction_sha256": "c0338e4c9f9eccba681c8dfdc185b9893839cdb59ef66439fcede5da58f91cb5",
+      "phase_relative_l2": 0.06389783957201454,
+      "error_formula": "\\mathrm{Rel.}\\ L^{2} = 6.39 \\times 10^{-2}",
+      "nodes": 8559,
+      "triangles": 15271,
+      "fronts": {
+        "Nonlocal PINO": {
+          "components": 4,
+          "total_length_um": 38.92373390636327
         },
         "Local FEM": {
           "components": 4,
-          "total_length_um": 33.82881773783396
+          "total_length_um": 42.67350205014407
         }
       }
     },
     {
-      "test_id": 27,
-      "stratum": 1,
-      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_027.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_027.npz",
+      "display_sample": 3,
+      "test_id": 50,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_050.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-library-size-causal-20261116-01-fixed256/prediction_050.npz",
       "particle_count": 6,
-      "nodes": 8302,
-      "triangles": 14757,
+      "reference_sha256": "e3cdfe9ee87beb96dfd9a03acfe3a7747919ea77cf62b4fb05be808ba3b3d9a0",
+      "prediction_sha256": "04e99b9544e68bc22bf64b56390df45294f955160531c2a69ec53e9ae968fd9f",
+      "phase_relative_l2": 0.059217445725434914,
+      "error_formula": "\\mathrm{Rel.}\\ L^{2} = 5.92 \\times 10^{-2}",
+      "nodes": 8393,
+      "triangles": 14939,
       "fronts": {
         "Nonlocal PINO": {
-          "components": 5,
-          "total_length_um": 30.63804665529698
+          "components": 3,
+          "total_length_um": 42.81659658685134
         },
         "Local FEM": {
-          "components": 5,
-          "total_length_um": 32.75447794627555
+          "components": 3,
+          "total_length_um": 44.544752010616506
         }
       }
     },
     {
+      "display_sample": 4,
       "test_id": 41,
-      "stratum": 1,
       "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_041.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_041.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-library-size-causal-20261116-01-fixed256/prediction_041.npz",
       "particle_count": 6,
+      "reference_sha256": "991b098fb47f72b670af246462153f841fe56691763325cca47be27851e7ac9b",
+      "prediction_sha256": "b0dbfb55693ae769cbc262cd2aaf619555dbf65967de32c16e4b8d8a47352fa1",
+      "phase_relative_l2": 0.10143031241877495,
+      "error_formula": "\\mathrm{Rel.}\\ L^{2} = 1.01 \\times 10^{-1}",
       "nodes": 8259,
       "triangles": 14671,
       "fronts": {
         "Nonlocal PINO": {
           "components": 4,
-          "total_length_um": 34.725720888554825
+          "total_length_um": 34.901996770602835
         },
         "Local FEM": {
           "components": 6,
@@ -95,226 +132,21 @@
       }
     },
     {
-      "test_id": 52,
-      "stratum": 1,
-      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_052.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_052.npz",
-      "particle_count": 6,
-      "nodes": 8336,
-      "triangles": 14825,
-      "fronts": {
-        "Nonlocal PINO": {
-          "components": 3,
-          "total_length_um": 39.38961131805927
-        },
-        "Local FEM": {
-          "components": 3,
-          "total_length_um": 41.4856072462221
-        }
-      }
-    },
-    {
-      "test_id": 63,
-      "stratum": 1,
-      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_063.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_063.npz",
-      "particle_count": 6,
-      "nodes": 8607,
-      "triangles": 15367,
-      "fronts": {
-        "Nonlocal PINO": {
-          "components": 5,
-          "total_length_um": 33.24889260205327
-        },
-        "Local FEM": {
-          "components": 5,
-          "total_length_um": 34.398424103112404
-        }
-      }
-    },
-    {
-      "test_id": 1,
-      "stratum": 2,
-      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_001.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_001.npz",
-      "particle_count": 6,
-      "nodes": 8264,
-      "triangles": 14681,
-      "fronts": {
-        "Nonlocal PINO": {
-          "components": 4,
-          "total_length_um": 33.925235057776185
-        },
-        "Local FEM": {
-          "components": 4,
-          "total_length_um": 34.42318365539142
-        }
-      }
-    },
-    {
-      "test_id": 8,
-      "stratum": 2,
-      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_008.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_008.npz",
-      "particle_count": 6,
-      "nodes": 8364,
-      "triangles": 14881,
-      "fronts": {
-        "Nonlocal PINO": {
-          "components": 4,
-          "total_length_um": 36.48768924538622
-        },
-        "Local FEM": {
-          "components": 4,
-          "total_length_um": 39.389025241308836
-        }
-      }
-    },
-    {
-      "test_id": 20,
-      "stratum": 2,
-      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_020.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_020.npz",
-      "particle_count": 6,
-      "nodes": 8491,
-      "triangles": 15135,
-      "fronts": {
-        "Nonlocal PINO": {
-          "components": 4,
-          "total_length_um": 39.15718394242823
-        },
-        "Local FEM": {
-          "components": 4,
-          "total_length_um": 40.91333541636195
-        }
-      }
-    },
-    {
-      "test_id": 25,
-      "stratum": 2,
-      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_025.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_025.npz",
-      "particle_count": 6,
-      "nodes": 8302,
-      "triangles": 14757,
-      "fronts": {
-        "Nonlocal PINO": {
-          "components": 3,
-          "total_length_um": 41.75184417718795
-        },
-        "Local FEM": {
-          "components": 5,
-          "total_length_um": 40.05190064749455
-        }
-      }
-    },
-    {
-      "test_id": 54,
-      "stratum": 2,
-      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_054.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_054.npz",
-      "particle_count": 6,
-      "nodes": 8295,
-      "triangles": 14743,
-      "fronts": {
-        "Nonlocal PINO": {
-          "components": 6,
-          "total_length_um": 28.211749252984987
-        },
-        "Local FEM": {
-          "components": 6,
-          "total_length_um": 26.883271415666435
-        }
-      }
-    },
-    {
-      "test_id": 60,
-      "stratum": 2,
-      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_060.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_060.npz",
-      "particle_count": 6,
-      "nodes": 8415,
-      "triangles": 14983,
-      "fronts": {
-        "Nonlocal PINO": {
-          "components": 4,
-          "total_length_um": 32.617658825285964
-        },
-        "Local FEM": {
-          "components": 5,
-          "total_length_um": 31.74867628223297
-        }
-      }
-    },
-    {
-      "test_id": 6,
-      "stratum": 3,
-      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_006.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_006.npz",
-      "particle_count": 6,
-      "nodes": 8376,
-      "triangles": 14905,
-      "fronts": {
-        "Nonlocal PINO": {
-          "components": 4,
-          "total_length_um": 39.93451120019557
-        },
-        "Local FEM": {
-          "components": 4,
-          "total_length_um": 41.049283111527366
-        }
-      }
-    },
-    {
-      "test_id": 17,
-      "stratum": 3,
-      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_017.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_017.npz",
-      "particle_count": 6,
-      "nodes": 8339,
-      "triangles": 14831,
-      "fronts": {
-        "Nonlocal PINO": {
-          "components": 4,
-          "total_length_um": 35.88675187618693
-        },
-        "Local FEM": {
-          "components": 4,
-          "total_length_um": 38.23303082325746
-        }
-      }
-    },
-    {
-      "test_id": 28,
-      "stratum": 3,
-      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_028.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_028.npz",
-      "particle_count": 6,
-      "nodes": 8373,
-      "triangles": 14899,
-      "fronts": {
-        "Nonlocal PINO": {
-          "components": 5,
-          "total_length_um": 29.618721585299525
-        },
-        "Local FEM": {
-          "components": 5,
-          "total_length_um": 30.291150841411916
-        }
-      }
-    },
-    {
+      "display_sample": 5,
       "test_id": 33,
-      "stratum": 3,
       "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_033.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_033.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-library-size-causal-20261116-01-fixed256/prediction_033.npz",
       "particle_count": 6,
+      "reference_sha256": "613720d3908381eae7861dc18d8a5d7d53919034896e9581383cf3f91617997c",
+      "prediction_sha256": "7e621af0deba4884bf53cb839556182745517696217ea0a59f1133764edac754",
+      "phase_relative_l2": 0.054882346581682555,
+      "error_formula": "\\mathrm{Rel.}\\ L^{2} = 5.49 \\times 10^{-2}",
       "nodes": 8436,
       "triangles": 15025,
       "fronts": {
         "Nonlocal PINO": {
           "components": 5,
-          "total_length_um": 34.028445522824626
+          "total_length_um": 34.3181491959498
         },
         "Local FEM": {
           "components": 5,
@@ -323,112 +155,21 @@
       }
     },
     {
-      "test_id": 40,
-      "stratum": 3,
-      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_040.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_040.npz",
-      "particle_count": 6,
-      "nodes": 8589,
-      "triangles": 15331,
-      "fronts": {
-        "Nonlocal PINO": {
-          "components": 4,
-          "total_length_um": 39.805153902111414
-        },
-        "Local FEM": {
-          "components": 5,
-          "total_length_um": 36.92439578854008
-        }
-      }
-    },
-    {
-      "test_id": 61,
-      "stratum": 3,
-      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_061.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_061.npz",
-      "particle_count": 6,
-      "nodes": 8395,
-      "triangles": 14943,
-      "fronts": {
-        "Nonlocal PINO": {
-          "components": 4,
-          "total_length_um": 34.46392225707848
-        },
-        "Local FEM": {
-          "components": 4,
-          "total_length_um": 36.94115107435757
-        }
-      }
-    },
-    {
-      "test_id": 0,
-      "stratum": 4,
-      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_000.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_000.npz",
-      "particle_count": 6,
-      "nodes": 8327,
-      "triangles": 14807,
-      "fronts": {
-        "Nonlocal PINO": {
-          "components": 4,
-          "total_length_um": 35.6469916896539
-        },
-        "Local FEM": {
-          "components": 4,
-          "total_length_um": 37.88382461423717
-        }
-      }
-    },
-    {
-      "test_id": 14,
-      "stratum": 4,
-      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_014.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_014.npz",
-      "particle_count": 6,
-      "nodes": 8388,
-      "triangles": 14929,
-      "fronts": {
-        "Nonlocal PINO": {
-          "components": 4,
-          "total_length_um": 36.915525833604356
-        },
-        "Local FEM": {
-          "components": 5,
-          "total_length_um": 39.73893456535967
-        }
-      }
-    },
-    {
-      "test_id": 34,
-      "stratum": 4,
-      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_034.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_034.npz",
-      "particle_count": 6,
-      "nodes": 8477,
-      "triangles": 15107,
-      "fronts": {
-        "Nonlocal PINO": {
-          "components": 4,
-          "total_length_um": 35.8144844807226
-        },
-        "Local FEM": {
-          "components": 4,
-          "total_length_um": 38.51261902181331
-        }
-      }
-    },
-    {
+      "display_sample": 6,
       "test_id": 44,
-      "stratum": 4,
       "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_044.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_044.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-library-size-causal-20261116-01-fixed256/prediction_044.npz",
       "particle_count": 6,
+      "reference_sha256": "7d1c13d0b58612d410c493d8656b6575fc1e076768559f1deb9061d77bedaf8c",
+      "prediction_sha256": "ab2d4dd8bc645fd4f82e5a00fd2213da7a45dae58bc66ef8dce3b6a507be509e",
+      "phase_relative_l2": 0.0597741261058103,
+      "error_formula": "\\mathrm{Rel.}\\ L^{2} = 5.98 \\times 10^{-2}",
       "nodes": 8629,
       "triangles": 15411,
       "fronts": {
         "Nonlocal PINO": {
           "components": 4,
-          "total_length_um": 42.040825678110814
+          "total_length_um": 42.477142391252585
         },
         "Local FEM": {
           "components": 4,
@@ -437,40 +178,416 @@
       }
     },
     {
-      "test_id": 48,
-      "stratum": 4,
-      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_048.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_048.npz",
+      "display_sample": 7,
+      "test_id": 11,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_011.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-library-size-causal-20261116-01-fixed256/prediction_011.npz",
       "particle_count": 6,
-      "nodes": 8538,
-      "triangles": 15229,
+      "reference_sha256": "9c9b254338bbcfede2a285654098876aea3987dfe26f32e86664fd6535ecdd4e",
+      "prediction_sha256": "4987ea1c3a4177e3995f076d23c9c8bda48aad4893ae3b7b3b9d65fb0a1c5fbb",
+      "phase_relative_l2": 0.08857602409273581,
+      "error_formula": "\\mathrm{Rel.}\\ L^{2} = 8.86 \\times 10^{-2}",
+      "nodes": 8369,
+      "triangles": 14891,
       "fronts": {
         "Nonlocal PINO": {
-          "components": 3,
-          "total_length_um": 43.70346701393764
+          "components": 4,
+          "total_length_um": 34.703342147881656
         },
         "Local FEM": {
-          "components": 4,
-          "total_length_um": 42.158551533445234
+          "components": 5,
+          "total_length_um": 32.984612122241096
         }
       }
     },
     {
-      "test_id": 57,
-      "stratum": 4,
-      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_057.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/ceramic-old-source-pro6000-20261113-01/eval64/prediction_057.npz",
+      "display_sample": 8,
+      "test_id": 55,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_055.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-library-size-causal-20261116-01-fixed256/prediction_055.npz",
       "particle_count": 6,
-      "nodes": 8419,
-      "triangles": 14991,
+      "reference_sha256": "bb1706c6e00418ed093123db50d1bc9cf23cf866ae147613dbe8b81fd5b4026c",
+      "prediction_sha256": "95b3a1f0abdf8aab4dba7d3ca483c3575dbab621cae3a142b4ceec84ba93904e",
+      "phase_relative_l2": 0.08612236310424494,
+      "error_formula": "\\mathrm{Rel.}\\ L^{2} = 8.61 \\times 10^{-2}",
+      "nodes": 8338,
+      "triangles": 14829,
       "fronts": {
         "Nonlocal PINO": {
           "components": 4,
-          "total_length_um": 38.48029739938097
+          "total_length_um": 36.66356269366137
+        },
+        "Local FEM": {
+          "components": 5,
+          "total_length_um": 37.68771286438921
+        }
+      }
+    },
+    {
+      "display_sample": 9,
+      "test_id": 39,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_039.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-library-size-causal-20261116-01-fixed256/prediction_039.npz",
+      "particle_count": 6,
+      "reference_sha256": "d1d060c35d4e2d0147749303b3add7c255555481bce0ef35e5ddbabce2615216",
+      "prediction_sha256": "b05e47d7d8f77650e99db2344ed2d1ba64df0c53b29cae7d5e92e39276316023",
+      "phase_relative_l2": 0.08883013508285509,
+      "error_formula": "\\mathrm{Rel.}\\ L^{2} = 8.88 \\times 10^{-2}",
+      "nodes": 8463,
+      "triangles": 15079,
+      "fronts": {
+        "Nonlocal PINO": {
+          "components": 4,
+          "total_length_um": 36.600875917352354
+        },
+        "Local FEM": {
+          "components": 5,
+          "total_length_um": 34.818457725456994
+        }
+      }
+    },
+    {
+      "display_sample": 10,
+      "test_id": 28,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_028.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-library-size-causal-20261116-01-fixed256/prediction_028.npz",
+      "particle_count": 6,
+      "reference_sha256": "3e7b43f70322b8f63b6fbf770a3cdcf35182472f69f795324b99caf54fcd10a8",
+      "prediction_sha256": "4b0ea9e98fea7009c3c68d7cdd764853385d8002e02a621a4f047323d6935067",
+      "phase_relative_l2": 0.056644800634277605,
+      "error_formula": "\\mathrm{Rel.}\\ L^{2} = 5.66 \\times 10^{-2}",
+      "nodes": 8373,
+      "triangles": 14899,
+      "fronts": {
+        "Nonlocal PINO": {
+          "components": 5,
+          "total_length_um": 29.738718998994372
+        },
+        "Local FEM": {
+          "components": 5,
+          "total_length_um": 30.291150841411916
+        }
+      }
+    },
+    {
+      "display_sample": 11,
+      "test_id": 49,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_049.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-library-size-causal-20261116-01-fixed256/prediction_049.npz",
+      "particle_count": 6,
+      "reference_sha256": "7597025185d5b049a0257aad18775c59f3bcb966b8ef38ea20f2aa5fe64e2758",
+      "prediction_sha256": "392ec170858ec4f8775c35d50236ae074775b7016dc41efed22a226a92642a28",
+      "phase_relative_l2": 0.06029115164531517,
+      "error_formula": "\\mathrm{Rel.}\\ L^{2} = 6.03 \\times 10^{-2}",
+      "nodes": 8512,
+      "triangles": 15177,
+      "fronts": {
+        "Nonlocal PINO": {
+          "components": 5,
+          "total_length_um": 34.64830918199104
+        },
+        "Local FEM": {
+          "components": 5,
+          "total_length_um": 37.271420800011754
+        }
+      }
+    },
+    {
+      "display_sample": 12,
+      "test_id": 27,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_027.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-library-size-causal-20261116-01-fixed256/prediction_027.npz",
+      "particle_count": 6,
+      "reference_sha256": "f7d8050baeadd2bb28b3111ee68537a615f39c11addfe35790f23e3a7b7fee7b",
+      "prediction_sha256": "cd2d8700f6c53f4e9c73edd054181c2e784bbb8be5ec0640ad30bcfcddf6dc60",
+      "phase_relative_l2": 0.058188247205048456,
+      "error_formula": "\\mathrm{Rel.}\\ L^{2} = 5.82 \\times 10^{-2}",
+      "nodes": 8302,
+      "triangles": 14757,
+      "fronts": {
+        "Nonlocal PINO": {
+          "components": 5,
+          "total_length_um": 30.417540765980785
+        },
+        "Local FEM": {
+          "components": 5,
+          "total_length_um": 32.75447794627555
+        }
+      }
+    },
+    {
+      "display_sample": 13,
+      "test_id": 3,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_003.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-library-size-causal-20261116-01-fixed256/prediction_003.npz",
+      "particle_count": 6,
+      "reference_sha256": "fcad08c43882a4b6ed175ab1e0291209f050c483a87a9a4e89cfabbc43311c61",
+      "prediction_sha256": "3eb7fb610944cdfff17d2f96ace3c01f95aa800979cbc50368f62fa955a8de1b",
+      "phase_relative_l2": 0.05807754489605032,
+      "error_formula": "\\mathrm{Rel.}\\ L^{2} = 5.81 \\times 10^{-2}",
+      "nodes": 8532,
+      "triangles": 15217,
+      "fronts": {
+        "Nonlocal PINO": {
+          "components": 5,
+          "total_length_um": 34.50700789877942
+        },
+        "Local FEM": {
+          "components": 5,
+          "total_length_um": 35.896809146036915
+        }
+      }
+    },
+    {
+      "display_sample": 14,
+      "test_id": 38,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_038.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-library-size-causal-20261116-01-fixed256/prediction_038.npz",
+      "particle_count": 6,
+      "reference_sha256": "54177d20da39b4c51cb827d2e1822cebf513f8f1198617d297133131f6a067ba",
+      "prediction_sha256": "7bf118c93b169a2a84bfed43497f96256f8a02203a353cd526bffd04b17c32b7",
+      "phase_relative_l2": 0.06468680774091841,
+      "error_formula": "\\mathrm{Rel.}\\ L^{2} = 6.47 \\times 10^{-2}",
+      "nodes": 8546,
+      "triangles": 15245,
+      "fronts": {
+        "Nonlocal PINO": {
+          "components": 5,
+          "total_length_um": 34.93221182330637
+        },
+        "Local FEM": {
+          "components": 5,
+          "total_length_um": 36.84499559398606
+        }
+      }
+    },
+    {
+      "display_sample": 15,
+      "test_id": 30,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_030.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-library-size-causal-20261116-01-fixed256/prediction_030.npz",
+      "particle_count": 6,
+      "reference_sha256": "074835525bb7e7e67987f8519f399e89deb5ba885ab54ac17e11e6b37da4da9d",
+      "prediction_sha256": "75a6daee15fec5ebc63bd11e524c90d8c1f24ed71b30ae02f300af34e0a46129",
+      "phase_relative_l2": 0.09135931945897724,
+      "error_formula": "\\mathrm{Rel.}\\ L^{2} = 9.14 \\times 10^{-2}",
+      "nodes": 8378,
+      "triangles": 14909,
+      "fronts": {
+        "Nonlocal PINO": {
+          "components": 5,
+          "total_length_um": 32.41096606513776
+        },
+        "Local FEM": {
+          "components": 6,
+          "total_length_um": 33.20256745447478
+        }
+      }
+    },
+    {
+      "display_sample": 16,
+      "test_id": 32,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_032.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-library-size-causal-20261116-01-fixed256/prediction_032.npz",
+      "particle_count": 6,
+      "reference_sha256": "d07a60224b4f3074b943c111297c19817e0d7935656e6b079ca666d8abeca757",
+      "prediction_sha256": "77e869e2e99ac67b8710285be16d3d4a19fe5f93e52e945ccc22615ba61446bd",
+      "phase_relative_l2": 0.05036375520740817,
+      "error_formula": "\\mathrm{Rel.}\\ L^{2} = 5.04 \\times 10^{-2}",
+      "nodes": 8406,
+      "triangles": 14965,
+      "fronts": {
+        "Nonlocal PINO": {
+          "components": 4,
+          "total_length_um": 36.81510411488301
         },
         "Local FEM": {
           "components": 4,
-          "total_length_um": 40.177942101881506
+          "total_length_um": 39.15076683272911
+        }
+      }
+    },
+    {
+      "display_sample": 17,
+      "test_id": 19,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_019.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-library-size-causal-20261116-01-fixed256/prediction_019.npz",
+      "particle_count": 6,
+      "reference_sha256": "366a58e02e91e656528e34c298faf1629b811a3f170d98e035455cc34f1a3970",
+      "prediction_sha256": "fb0312457f1964197a76344edc28159c61934f2a41c1cf3347cc79d07efb6028",
+      "phase_relative_l2": 0.06999643737434358,
+      "error_formula": "\\mathrm{Rel.}\\ L^{2} = 7.00 \\times 10^{-2}",
+      "nodes": 8218,
+      "triangles": 14589,
+      "fronts": {
+        "Nonlocal PINO": {
+          "components": 4,
+          "total_length_um": 34.88584246279917
+        },
+        "Local FEM": {
+          "components": 5,
+          "total_length_um": 34.59209173290941
+        }
+      }
+    },
+    {
+      "display_sample": 18,
+      "test_id": 59,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_059.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-library-size-causal-20261116-01-fixed256/prediction_059.npz",
+      "particle_count": 6,
+      "reference_sha256": "67ebac0aa98d99ab23cb0ccffe3e564bd9390e2aace36dfcebbd46ea2a4ce9ba",
+      "prediction_sha256": "39f0b1f83e9ca8ec91a0eb1f7817750ddf2e8b146aec46f33bbfa6711fe038ea",
+      "phase_relative_l2": 0.07382489979746855,
+      "error_formula": "\\mathrm{Rel.}\\ L^{2} = 7.38 \\times 10^{-2}",
+      "nodes": 8324,
+      "triangles": 14801,
+      "fronts": {
+        "Nonlocal PINO": {
+          "components": 4,
+          "total_length_um": 33.488525626073375
+        },
+        "Local FEM": {
+          "components": 5,
+          "total_length_um": 31.607481799705795
+        }
+      }
+    },
+    {
+      "display_sample": 19,
+      "test_id": 22,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_022.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-library-size-causal-20261116-01-fixed256/prediction_022.npz",
+      "particle_count": 6,
+      "reference_sha256": "4fdbbedc34be5aae5ecdba3c00cceb8db44e34e735ec320a84a3717cb45397b7",
+      "prediction_sha256": "70a0d07496526e505d2d553902a1a59181c2c1be071603ffb83317ca3da4e0c3",
+      "phase_relative_l2": 0.05116165865894727,
+      "error_formula": "\\mathrm{Rel.}\\ L^{2} = 5.12 \\times 10^{-2}",
+      "nodes": 8515,
+      "triangles": 15183,
+      "fronts": {
+        "Nonlocal PINO": {
+          "components": 4,
+          "total_length_um": 36.391893480916366
+        },
+        "Local FEM": {
+          "components": 4,
+          "total_length_um": 37.48324416990027
+        }
+      }
+    },
+    {
+      "display_sample": 20,
+      "test_id": 26,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_026.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-library-size-causal-20261116-01-fixed256/prediction_026.npz",
+      "particle_count": 6,
+      "reference_sha256": "56f4c645af29ddc64bbff96ef019375cbd83543914ebbc7cb3086d6ddedfed09",
+      "prediction_sha256": "4dfa6a71b1469ceba478884b945ec96169caf11f237e994cae9f44c1c9c65b3a",
+      "phase_relative_l2": 0.04696180911279724,
+      "error_formula": "\\mathrm{Rel.}\\ L^{2} = 4.70 \\times 10^{-2}",
+      "nodes": 8451,
+      "triangles": 15055,
+      "fronts": {
+        "Nonlocal PINO": {
+          "components": 4,
+          "total_length_um": 36.40592491884538
+        },
+        "Local FEM": {
+          "components": 4,
+          "total_length_um": 38.78786873780003
+        }
+      }
+    },
+    {
+      "display_sample": 21,
+      "test_id": 7,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_007.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-library-size-causal-20261116-01-fixed256/prediction_007.npz",
+      "particle_count": 6,
+      "reference_sha256": "96cef68d7f8da1df310362db8d4980702ed178e5efee54c0749ff569acfd7453",
+      "prediction_sha256": "5fa929207dd0673cf2b6e2488b5d21ceca6da8c4f6d0e77e376f28f4e119ffce",
+      "phase_relative_l2": 0.06597379850689573,
+      "error_formula": "\\mathrm{Rel.}\\ L^{2} = 6.60 \\times 10^{-2}",
+      "nodes": 8469,
+      "triangles": 15091,
+      "fronts": {
+        "Nonlocal PINO": {
+          "components": 4,
+          "total_length_um": 34.22266742648455
+        },
+        "Local FEM": {
+          "components": 5,
+          "total_length_um": 36.00055466495757
+        }
+      }
+    },
+    {
+      "display_sample": 22,
+      "test_id": 9,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_009.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-library-size-causal-20261116-01-fixed256/prediction_009.npz",
+      "particle_count": 6,
+      "reference_sha256": "fd59fbd596e0aced591af4d4cf31180d865d975ed2771aa9a157c4069ee65e13",
+      "prediction_sha256": "f864b144fbd1d099db3f5ee8f8d59b8990e8c46aab8972b97f38ff10d749e938",
+      "phase_relative_l2": 0.05850495379927565,
+      "error_formula": "\\mathrm{Rel.}\\ L^{2} = 5.85 \\times 10^{-2}",
+      "nodes": 8383,
+      "triangles": 14919,
+      "fronts": {
+        "Nonlocal PINO": {
+          "components": 3,
+          "total_length_um": 41.61235461395166
+        },
+        "Local FEM": {
+          "components": 4,
+          "total_length_um": 41.31590550244758
+        }
+      }
+    },
+    {
+      "display_sample": 23,
+      "test_id": 54,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_054.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-library-size-causal-20261116-01-fixed256/prediction_054.npz",
+      "particle_count": 6,
+      "reference_sha256": "f51130b8200e4ff9f8d70713a9048999d60d452590db32df467f45effe49738d",
+      "prediction_sha256": "78525c82fe59b1e156b747f1e772f004a698ee6e375cdb1fb6f03c9799e73fb8",
+      "phase_relative_l2": 0.07684338753025408,
+      "error_formula": "\\mathrm{Rel.}\\ L^{2} = 7.68 \\times 10^{-2}",
+      "nodes": 8295,
+      "triangles": 14743,
+      "fronts": {
+        "Nonlocal PINO": {
+          "components": 6,
+          "total_length_um": 27.592781820972313
+        },
+        "Local FEM": {
+          "components": 6,
+          "total_length_um": 26.883271415666435
+        }
+      }
+    },
+    {
+      "display_sample": 24,
+      "test_id": 58,
+      "reference": "/root/autodl-tmp/data/particle_corrosion2d/local_test64_20261111-01/case_058.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/particle_corrosion2d/ceramic-library-size-causal-20261116-01-fixed256/prediction_058.npz",
+      "particle_count": 6,
+      "reference_sha256": "a3a92bc9d3448e299c8e48afdf622de72f3a5911029659a61e0ff8ed2004c2e3",
+      "prediction_sha256": "1718ccc243fbb8148b9f3a13eb7453de4dff7e049a62382abf097c025c3dcbc9",
+      "phase_relative_l2": 0.06790008502539249,
+      "error_formula": "\\mathrm{Rel.}\\ L^{2} = 6.79 \\times 10^{-2}",
+      "nodes": 8405,
+      "triangles": 14963,
+      "fronts": {
+        "Nonlocal PINO": {
+          "components": 5,
+          "total_length_um": 30.115894579589177
+        },
+        "Local FEM": {
+          "components": 5,
+          "total_length_um": 29.83171894554458
         }
       }
     }

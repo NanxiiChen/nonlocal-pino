@@ -1,4 +1,4 @@
-"""Freeze a geometry-only ceramic test selection and draw matched terminal fronts."""
+"""Draw a random sample of ceramic phase fields with fitted FEM fronts."""
 import argparse
 import csv
 import hashlib
@@ -14,6 +14,8 @@ from examples.particle_corrosion2d.geometry import boundary
 
 
 PICKS = [0, 3, 6, 9, 12, 15]
+SAMPLE_SEED = 42
+REPO = Path(__file__).resolve().parents[1]
 
 
 def load_json(path):
@@ -86,6 +88,7 @@ def immutable(path, content):
 
 
 def freeze(path, output):
+    """Replay the historical spacing-group selection for its original archive only."""
     data = load_json(path)
     cases = sorted(data["cases"], key=lambda c: c["index"])
     if data["actual_boundary_points"] != 256 or [c["index"] for c in cases] != list(range(64)):
@@ -134,34 +137,52 @@ def freeze(path, output):
     return display
 
 
+def ranked_source(publication):
+    """Resolve the exact main-figure evaluation and fingerprint its weights and published pair."""
+    row, = [r for r in load_json(publication)["rows"] if r["example"] == "particle_corrosion2d"]
+    gallery = row["gallery"]
+    checkpoint = Path(row["checkpoint"])
+    source = load_json(REPO/gallery["source_receipt"])
+    audit = load_json(Path(source["independent_reload_audit"]))
+    pool = load_json(Path(audit["pool_audit"]))
+    if (row["n"] != 64 or row["reference"] != "FEM" or row["checkpoint_step"] != 20000
+            or source["checkpoint"] != str(checkpoint) or source["checkpoint_step"] != row["checkpoint_step"]
+            or source["checkpoint_sha256"] != row["checkpoint_sha256"]
+            or sha(checkpoint.read_bytes()) != row["checkpoint_sha256"]
+            or audit["checkpoint"] != str(checkpoint) or audit["status"] != "passed"
+            or audit["budget"] != 20000 or audit["sample_count"] != 64
+            or Path(audit["reference"])/"manifest.json" != Path(source["reference_manifest"])
+            or pool["status"] != "passed" or pool["run"] != str(checkpoint.parent)
+            or pool["distinct_sampled_geometries"] != 256 or pool["installed_new_geometries"] != 0
+            or pool["evaluation_overlap"] != 0):
+        raise ValueError("Expected the verified fixed-256 20k checkpoint and its main-figure FEM reference")
+    for export in gallery["exports"].values():
+        if sha((REPO/export["source"]).read_bytes()) != export["sha256"]:
+            raise ValueError("The featured Ceramic figure differs from its publication record")
+    if ([s["id"] for s in row["scores"]] != list(range(64))
+            or [r["index"] for r in source["records"]] != list(range(64))):
+        raise ValueError("The ranked Ceramic cohort must cover all test IDs in order")
+    return row, source
+
+
 def draw(publication, output, font):
     import matplotlib as mpl
     mpl.use("Agg")
     from matplotlib import font_manager, pyplot as plt, tri as mtri
-    from matplotlib.lines import Line2D
-    from matplotlib.patches import Patch, Polygon
+    from matplotlib.patches import Polygon
+    from scripts.render_electropolish_main_figure import phase_error, scientific_error_label
 
-    selection = load_json(output/"front_selection.json")
-    if sha((output/"front_selection.csv").read_bytes()) != selection["selection_csv_sha256"]:
-        raise ValueError("Geometry selection has changed")
-    phase_study = load_json(publication)
-    original = load_json(Path(phase_study["source_selection"]))
-    reference = Path(original["reference"]["manifest"])
-    if str(reference.resolve()) != selection["geometry_source"]:
-        raise ValueError("Selection and evaluated cohort differ")
-    reference_cases = {r["index"]: r for r in load_json(reference)["cases"]}
-    arms = [a for a in phase_study["arms"] if a["key"] == "nonlocal_replay"]
-    if len(arms) != 1 or phase_study["checkpoint_step"] != 20000:
-        raise ValueError("Expected one original final-20k Nonlocal arm")
-    arm = arms[0]
-    evaluation = Path(arm["evaluation"])
-    endpoint = load_json(evaluation)
-    if (Path(endpoint["run"])/endpoint["checkpoint"] != Path(arm["checkpoint"])
-            or endpoint["steps"] != 20000 or Path(endpoint["reference"]) != reference.parent
-            or sorted(row["index"] for row in endpoint["records"]) != list(range(64))):
-        raise ValueError("Nonlocal endpoint does not match the requested checkpoint or test set")
-    if freeze(reference, output) != selection["ids_by_figure_row"]:
-        raise ValueError("Recorded selection failed independent geometry-only replay")
+    # Draw independently of any score or particle spacing.
+    display = np.random.default_rng(SAMPLE_SEED).choice(np.arange(64), size=24, replace=False)
+    ranked, source = ranked_source(publication)
+    reference = Path(source["reference_manifest"])
+    study = load_json(reference)
+    ids = sorted(r["index"] for r in study["cases"])
+    if study["backend"] != "local_p1_lumped_fem" or study["actual_boundary_points"] != 256 or ids != list(range(64)):
+        raise ValueError("Expected the 64 original fitted FEM geometries")
+    reference_cases = {r["index"]: r for r in study["cases"]}
+    scale = study["config"]["nondim"]["L_c"] * 1e6
+    np.testing.assert_allclose(scale, 50, rtol=0, atol=1e-12)
 
     font = font.resolve(strict=True)
     font_manager.fontManager.addfont(str(font))
@@ -169,38 +190,35 @@ def draw(publication, output, font):
     if family != "Helvetica" or Path(font_manager.findfont(
             font_manager.FontProperties(family=family), fallback_to_default=False)).resolve() != font:
         raise ValueError(f"Unexpected font selection for {font}")
-    style = {"font.family": family, "font.size": 6, "legend.fontsize": 6,
-             "text.color": "#222222", "axes.edgecolor": "#595959",
-             "axes.linewidth": .4, "xtick.color": "#222222", "ytick.color": "#222222",
+    phase = source["style"]
+    if source["field_channel"] != "phase, index 0" or phase["limits"] != [0, 1]:
+        raise ValueError("The featured and companion figures must share the phase convention")
+    style = {"font.family": family, "font.size": 6,
+             "text.color": "#222222", "axes.edgecolor": "#222222",
+             "axes.linewidth": phase["axes_linewidth"], "xtick.color": "#222222", "ytick.color": "#222222",
              "xtick.direction": "in", "ytick.direction": "in",
-             "xtick.labelsize": 5.5, "ytick.labelsize": 5.5,
+             "xtick.labelsize": 6, "ytick.labelsize": 6,
              "mathtext.fontset": "dejavusans", "mathtext.fallback": None,
              "pdf.fonttype": 42, "ps.fonttype": 42, "pdf.use14corefonts": False}
-    colors = {"Nonlocal PINO": "#E64B35", "Local FEM": "#333333", "Particle": "#DADADA"}
-    # The dark short dash-dot line leaves the underlying Nonlocal front visible
-    # where both contours track the same interface.
-    fem_line = (0, (3.4, 1.7, 0.7, 1.7))
-    size = np.array([170., 98.])
-    scale = selection["physical_length_scale_um"]
+    size = np.array([170., 96.])
+    label_style = dict(phase, figure_mm=size.tolist(), font_file=str(font))
+    pdf_dpi = 320
+    width, height = 23.5, 14.1
+    bar_rect = [phase["colorbar_x_mm"], 15., phase["colorbar_width_mm"], 66.]
+    norm = mpl.colors.Normalize(*phase["limits"])
+    output.mkdir(parents=True, exist_ok=True)
     panels = []
     with mpl.rc_context(style):
         fig = plt.figure(figsize=size/25.4)
-        fig.text(13/size[0], .962, "Front at 350 s", fontsize=7, va="center")
-        legend = [Line2D([0],[0],color=colors["Nonlocal PINO"],lw=.95,label="Nonlocal PINO"),
-                  Line2D([0],[0],color=colors["Local FEM"],lw=.74,ls=fem_line,label="Local FEM"),
-                  Patch(facecolor=colors["Particle"],edgecolor="#999999",lw=.35,label="Ceramic particle")]
-        fig.legend(handles=legend, loc="center", bbox_to_anchor=(.62,.962), frameon=False,
-                   ncol=3, handlelength=2.7, columnspacing=2)
-        fig.text(.018,.50,"Depth (µm)", rotation=90, ha="center", va="center", fontsize=7)
-        fig.text(.53,.020,"x (µm)", ha="center", va="center", fontsize=7)
-        for row,group in enumerate(selection["ids_by_figure_row"]):
-            top = 84.8 - row*19.8
-            fig.text(6.2/size[0],(top+1.15)/size[1],f"Q{row+1}", fontsize=6,
-                     ha="left", va="bottom")
+        for row,group in enumerate(display.reshape(4, 6).tolist()):
+            bottom = 5.7 + (3-row)*23.5
             for col,test_id in enumerate(group):
                 case = reference_cases[test_id]
-                ref_path = reference.parent/case["file"]
-                pred_path = evaluation.parent/f"prediction_{test_id:03d}.npz"
+                pair = source["records"][test_id]
+                ref_path, pred_path = Path(pair["reference"]), Path(pair["prediction"])
+                if (ref_path != reference.parent/case["file"] or
+                        pred_path != Path(ranked["checkpoint"]).parent/f"prediction_{test_id:03d}.npz"):
+                    raise ValueError(f"Main field source mismatch for ID {test_id}")
                 with np.load(ref_path, allow_pickle=False) as truth, np.load(pred_path, allow_pickle=False) as pred:
                     xy, triangles = truth["points"], truth["triangles"]
                     np.testing.assert_array_equal(pred["points"], xy)
@@ -208,62 +226,91 @@ def draw(publication, output, font):
                     np.testing.assert_allclose(truth["physical_time"], np.arange(11)*35, rtol=0, atol=1e-12)
                     local = truth["fields"][-1,:,0]
                     predicted = pred["prediction"][-1,:,0]
+                error = phase_error(predicted, local)
+                np.testing.assert_allclose(error["relative_l2"],
+                                           [pair["terminal_error"], ranked["scores"][test_id]["terminal"]],
+                                           rtol=0, atol=1e-14)
+                if error["spatial_nodes"] != len(xy):
+                    raise ValueError(f"Missing phase samples on ID {test_id}")
                 np.testing.assert_allclose([xy[:,0].min(), xy[:,0].max(), xy[:,1].min(), xy[:,1].max()],
                                            [0,1,0,.6], rtol=0, atol=1e-12)
                 walls = fitted_polygons(case, xy, triangles)
                 tri = mtri.Triangulation(xy[:,0]*scale, xy[:,1]*scale, triangles)
-                left = 13 + col*26
-                ax = fig.add_axes([left/size[0], (top-14.4)/size[1], 24/size[0], 14.4/size[1]])
-                for polygon in walls:
-                    ax.add_patch(Polygon(polygon*scale, closed=True, facecolor=colors["Particle"],
-                                         edgecolor="#999999", lw=.28))
+                left = 3 + col*(width+2)
+                rect = [left, bottom, width, height]
+                ax = fig.add_axes(np.array(rect)/np.tile(size, 2))
+                if predicted.min() < norm.vmin or predicted.max() > norm.vmax:
+                    raise ValueError(f"Prediction outside the shared phase range on ID {test_id}")
+                image = ax.tripcolor(tri, predicted, shading="gouraud", cmap=phase["cmap"],
+                                     norm=norm, rasterized=True)
                 pieces = {}
-                for name, field, line, width in (("Nonlocal PINO", predicted, "-", .83),
-                                                  ("Local FEM", local, fem_line, .58)):
+                for name, field in (("Nonlocal PINO", predicted), ("Local FEM", local)):
                     if not np.isfinite(field).all() or not field.min() < .5 < field.max():
                         raise ValueError(f"Missing {name} front for ID {test_id}")
-                    contour = ax.tricontour(tri, field, levels=[.5], colors=[colors[name]],
-                                            linewidths=[width], linestyles=[line])
+                    contour = ax.tricontour(tri, field, levels=[.5], colors=phase["contour_color"],
+                                            linewidths=phase["contour_linewidth"],
+                                            linestyles=phase["contour_linestyle"])
+                    if name == "Nonlocal PINO":
+                        # Retain both contour lengths in the receipt. Color shows the prediction.
+                        contour.remove()
                     segments = contour.allsegs[0]
                     lengths = [float(np.linalg.norm(np.diff(seg,axis=0),axis=1).sum()) for seg in segments]
                     if not lengths or min(lengths) <= 0:
                         raise ValueError(f"Empty {name} contour on ID {test_id}")
                     pieces[name] = dict(components=len(lengths), total_length_um=sum(lengths))
-                ax.set(xlim=(0,50), ylim=(30,0), aspect="equal",
-                       xticks=[0,25,50], yticks=[0,15,30])
-                ax.tick_params(length=1.8, width=.4, pad=1.55, bottom=row==3, left=col==0,
-                               labelbottom=row==3, labelleft=col==0)
-                if row == 3:
-                    ticks = ax.get_xticklabels()
-                    ticks[0].set_ha("left")
-                    ticks[-1].set_ha("right")
-                fig.text(left/size[0],(top+1.15)/size[1],f"ID {test_id:03d}", fontsize=6,
-                         ha="left", va="bottom")
-                panels.append(dict(test_id=test_id, stratum=row+1, reference=str(ref_path),
+                for polygon in walls:
+                    ax.add_patch(Polygon(polygon*scale, closed=True, facecolor=phase["hole_color"],
+                                         edgecolor=phase["hole_edge_color"], lw=phase["hole_linewidth"], zorder=4))
+                ax.set(xlim=(0,50), ylim=(30,0), aspect="equal", xticks=[], yticks=[])
+                sample = len(panels)+1
+                ax.set_title(f"Sample {sample}", fontsize=6, pad=2.5)
+                label = scientific_error_label(fig, left+width/2, bottom-2.8, error["relative_l2"], label_style)
+                if label["width_mm"] > width:
+                    raise ValueError(f"Error label wider than panel for ID {test_id}")
+                panels.append(dict(display_sample=sample, test_id=test_id, reference=str(ref_path),
                                    prediction=str(pred_path), particle_count=len(walls),
+                                   reference_sha256=sha(ref_path.read_bytes()), prediction_sha256=sha(pred_path.read_bytes()),
+                                   phase_relative_l2=error["relative_l2"], error_formula=label["latex"],
                                    nodes=len(xy), triangles=len(triangles), fronts=pieces))
+        bar = fig.colorbar(image, cax=fig.add_axes(np.array(bar_rect)/np.tile(size, 2)), ticks=[0,.5,1])
+        bar.ax.set_title("φ", fontsize=7, pad=phase["colorbar_label_pad_pt"])
+        bar.ax.tick_params(width=phase["axes_linewidth"], length=2, pad=2)
+        bar.solids.set_rasterized(True)
         stem = output/"ceramic_fronts24"
-        fig.savefig(stem.with_suffix(".pdf"), metadata={"CreationDate": None, "ModDate": None})
-        fig.savefig(stem.with_suffix(".png"), dpi=300, pil_kwargs={"optimize":True})
+        fig.savefig(stem.with_suffix(".pdf"), dpi=pdf_dpi, metadata={"CreationDate": None, "ModDate": None})
+        fig.savefig(stem.with_suffix(".png"), dpi=phase["png_dpi"], pil_kwargs={"optimize":True})
         plt.close(fig)
-    caption = ("Terminal corrosion fronts at 350 s on 24 of 64 independent local FEM test geometries. "
-               "Gray polygons show the six fitted ceramic particles. The solid Nonlocal PINO and "
-               "dash-dot local FEM curves are the phase-field 0.5 contours on the common triangular mesh. "
-               "Rows Q1–Q4 are strata of 16 geometries ordered by increasing minimum particle surface gap. "
-               "Within each stratum, the 1st, 4th, 7th, 10th, 13th and 16th IDs in numerical order "
-               "were fixed before loading predictions. Each panel spans 50 by 30 µm, with depth increasing downward.")
+    with (output/"front_samples.csv").open("w", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=["display_sample", "test_id", "phase_relative_l2"],
+                                extrasaction="ignore", lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(panels)
+    caption = ("Color shows the phase at 350 s from the featured 20k Nonlocal PINO trained on 256 fixed "
+               "geometries. Figures 1 and 3 use the original three-model comparison. Dashed lines trace the local FEM "
+               "φ = 0.5 contour. Beige regions mark the six inert particles. Each panel spans 50 × 30 µm "
+               "with depth increasing downward. We drew 24 of the 64 test geometries uniformly at random "
+               "without replacement. Sample numbers follow the draw order. Each relative L² error compares "
+               "the phase fields at 350 s with equal weight on all fitted nodes.")
     record = dict(caption=caption, figure_size_mm=size.tolist(), font=str(font),
-                  numpy=np.__version__, matplotlib=mpl.__version__, checkpoint=arm["checkpoint"],
-                  selection_receipt="front_selection.json", front_level=.5, time_seconds=350,
-                  triangulation="Piecewise-linear isolines on fitted reference triangles",
-                  method_colors=colors, panels=panels)
+                  math_italic_font_file=phase["math_italic_font_file"],
+                  numpy=np.__version__, matplotlib=mpl.__version__, checkpoint=ranked["checkpoint"],
+                  checkpoint_sha256=ranked["checkpoint_sha256"], publication=str(publication.resolve()),
+                  main_receipt=ranked["gallery"]["source_receipt"], training_library_size=256,
+                  geometry_source=str(reference), front_level=.5, time_seconds=350,
+                  triangulation="Gouraud phase colors and linear FEM contours on fitted reference triangles",
+                  sampling="numpy.random.default_rng(seed).choice(np.arange(64), size=24, replace=False)",
+                  sampling_seed=SAMPLE_SEED, pdf_dpi=pdf_dpi, png_dpi=phase["png_dpi"],
+                  sample_map="front_samples.csv", cmap=phase["cmap"], limits=phase["limits"],
+                  reference_color=phase["contour_color"], particle_color=phase["hole_color"],
+                  colorbar_mm=bar_rect, seed=source["runtime_seed"], config=source["config"],
+                  checkpoint_step=ranked["checkpoint_step"], panels=panels)
     (output/"front_figure.json").write_text(json.dumps(record,indent=2)+"\n")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     ops = parser.add_subparsers(dest="command", required=True)
-    select = ops.add_parser("freeze")
+    select = ops.add_parser("freeze", help="Replay the archived spacing groups, independent of draw")
     select.add_argument("--reference-manifest", type=Path, required=True)
     select.add_argument("--output", type=Path, required=True)
     plot = ops.add_parser("draw")

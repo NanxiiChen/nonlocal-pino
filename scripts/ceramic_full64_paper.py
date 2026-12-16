@@ -16,12 +16,8 @@ def assemble(output, font):
          "Each ID pairs the three final 20,000-update PINOs with the same independent local FEM solution. "
          "Each percentage is the separate relative L2 norm for one channel over all fitted nodes and 11 "
          "saved times (0 to 350 s), with equal node and time weights. The markers retain every test ID."),
-        ("ceramic_fronts24.pdf", "Figure 2. Terminal corrosion fronts for 24 of the 64 test geometries.",
-         "The solid and dash-dot curves are the Nonlocal PINO and independent local FEM phase = 0.5 "
-         "fronts at 350 s. Gray regions mark the six inert particles. Before reading prediction errors, "
-         "we sorted cases by minimum fitted particle surface gap (ties by test ID), formed four strata "
-         "of 16, sorted IDs within each stratum, and took ranks 1, 4, 7, 10, 13 and 16. All panels "
-         "show the same 50 by 30 micrometre domain."),
+        ("ceramic_fronts24.pdf", "Figure 2. Terminal phase fields for 24 of the 64 test geometries.",
+         json.loads((output / "front_figure.json").read_text())["caption"]),
         ("particle-wall-flux.pdf", f"Figure 3. Particle-wall flux reconstruction passed on {n} of {total} test geometries.",
          "Each marker pools the squared one-sided normal flux over all six particle boundaries by arclength "
          "and equally over ten positive times (35 to 350 s), then takes the square root. The wall and inward "
@@ -46,9 +42,9 @@ def assemble(output, font):
         dest.subset_fonts()
         dest.save(output/"ceramic-main.pdf", deflate=True, garbage=4)
     with fitz.open(output/"ceramic-main.pdf") as book:
-        for page, (_, title, _) in zip(book, figures, strict=True):
-            if not page.search_for(title) or page.get_images():
-                raise ValueError("Missing editable caption or vector figure")
+        for page, (name, title, _) in zip(book, figures, strict=True):
+            if not page.search_for(title) or len(page.get_images()) != (25 if name == "ceramic_fronts24.pdf" else 0):
+                raise ValueError("Missing editable caption or unexpected image count")
 
 
 if __name__ == "__main__":

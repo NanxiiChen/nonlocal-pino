@@ -45,15 +45,15 @@ Each row averages per-input phase errors over 64 inputs held out from training. 
 
 ## Field evolution across geometries
 
-Each main figure follows **three of 64 test samples** at five times. The rows rank 1st, 32nd and 64th by full-trajectory phase error. The panel labels give the phase error at the displayed time. The table below gives the sample count and selection for each companion figure.
+Each main figure follows **three of 64 test samples** at five times. The rows rank 1st, 32nd and 64th by full-trajectory phase error. The panel labels give the phase error at the displayed time. Each companion gallery shows 24 samples at one time. The Ice melting and Electropolish histories and pooled error plots cover all 64 test samples.
 
-| Case | Main figure and companion |
-| --- | --- |
-| [Ice melting](ice-melting.html#field-evolution) | Melting surfaces, solid volume fraction histories for 64 ellipsoids and 24 terminal slices |
-| [Electropolish](electropolish.html#field-evolution) | Changing interface roughness and mean recession for 64 profiles |
-| [Spinodal](spinodal.html#independent-fem-generalization) | Phase separation and terminal phase fields at time 3 for 24 of 64 geometries, evenly spaced in draw-ID order |
-| [Two-phase flow](two-phase-flow.html#field-evolution) | Droplet evolution and mid-passage fields at time 4 for the first 24 of 64 channels (Samples 01–24) |
-| [Ceramic corrosion](particle-corrosion.html#field-evolution) | Front evolution around particles and PINO/FEM front overlays at 350 s for 24 of 64 geometries (six per particle-spacing group) |
+| Case | Selection for each gallery | Download PDFs |
+| --- | --- | --- |
+| [Ice melting](ice-melting.html#field-evolution) | Central slices at 5 s, evenly spaced by test ID | [Slices](assets/case-coverage/icemelting3d-terminal24.pdf) · [Solid fraction](assets/case-coverage/icemelting3d-solid-fraction.pdf) · [Errors](assets/case-coverage/icemelting3d-phase-errors.pdf) |
+| [Electropolish](electropolish.html#field-evolution) | Profiles at 5 s, evenly spaced by test ID | [Fields](assets/case-coverage/electropolish2d-terminal24.pdf) · [Roughness and recession](assets/case-coverage/electropolish2d-interface-evolution.pdf) · [Errors](assets/case-coverage/electropolish2d-phase-errors.pdf) |
+| [Spinodal](spinodal.html#independent-fem-generalization) | Geometries at time 3, evenly spaced by draw ID | [Fields](assets/case-coverage/spinodal-terminal24.pdf) · [Signed errors for 3 ranked cases](assets/confined_ch2d_online_fields.pdf) |
+| [Two-phase flow](two-phase-flow.html#field-evolution) | First 24 channels at time 4 | [Mid-passage fields](assets/channel-natural64/channel-natural-midpass24.pdf) |
+| [Ceramic corrosion](particle-corrosion.html#field-evolution) | Random draw without replacement at 350 s | [Fields and FEM fronts](assets/case-coverage/ceramic_fronts24.pdf) |
 
 <figure>
   <a href="assets/spatial-method-phase-errors/phase-error-violins.pdf"><img src="assets/spatial-method-phase-errors/phase-error-violins.png" width="1594" height="803" alt="Space–time phase error distributions for the selected Nonlocal PINO checkpoints on the 64 test inputs of each case."></a>

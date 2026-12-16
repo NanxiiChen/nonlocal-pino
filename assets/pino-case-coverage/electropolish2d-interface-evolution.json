@@ -1,10 +1,20 @@
 {
   "main_manifest": "artifacts/pino_main_figures.json",
-  "ranked_records": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/electropolish_figure.json",
-  "config": "/root/autodl-tmp/tf-logs/electropolish2d/pino-spatial-pools-20261111-01-electropolish2d-s42-rolling_pool/config.json",
-  "checkpoint": "/root/autodl-tmp/tf-logs/electropolish2d/pino-spatial-pools-20261111-01-electropolish2d-s42-rolling_pool/model_final.eqx",
-  "evaluation": "/root/autodl-tmp/tf-logs/electropolish2d/pino-spatial-pools-20261111-01-electropolish2d-s42-rolling_pool/spatial_evaluation64.json",
-  "prediction": "/root/autodl-tmp/tf-logs/electropolish2d/pino-spatial-pools-20261111-01-electropolish2d-s42-rolling_pool/spatial_evaluation64.npz",
+  "ranked_records": "/root/nonlocal-pinn/reports/pino-best-nonlocal-main-20261211/electropolish/electropolish_figure.json",
+  "config": "/root/autodl-tmp/tf-logs/electropolish2d/electro-core-jvp-20261120-01-film-full/config.json",
+  "checkpoint": "/root/autodl-tmp/tf-logs/electropolish2d/electro-core-jvp-20261120-01-film-full/model_final.eqx",
+  "checkpoint_sha256": "5e0908b70547c9b4a04e001073d010f15fa21e0e9bf344d02fed13a921f0369d",
+  "evaluation": "/root/autodl-tmp/tf-logs/electro-core-jvp-20261120-01/reloaded-film-full/result.json",
+  "prediction": "reports/companion-checkpoints/electropolish/phase_history.npz",
+  "prediction_sha256": "93c2d47c926f4d9e51a593639237a1f61230f6fa060564f02ceebae3750ec9cf",
+  "inputs": "/root/autodl-tmp/data/electropolish2d/operator_test64_20261028/prediction.npz",
+  "main_fields": "/root/nonlocal-pinn/reports/pino-best-nonlocal-main-20261211/electropolish/phase_display_fields.npz",
+  "source": "/root/autodl-tmp/tf-logs/electro-core-jvp-20261120-01/source",
+  "main_score_receipt": "/root/nonlocal-pinn/reports/pino-best-nonlocal-main-20261211/electropolish/electropolish_scores.json",
+  "verified_main_panels": 320,
+  "max_abs_phase_delta": 1.7583370208740234e-06,
+  "max_abs_pooled_error_delta": 2.4123896689293156e-08,
+  "max_abs_terminal_error_delta": 2.1682181388857358e-08,
   "reference_paths_by_test_id": [
     "/root/autodl-tmp/data/electropolish2d/operator_local_test64_20261029/condition_000/local101.npz",
     "/root/autodl-tmp/data/electropolish2d/operator_local_test64_20261029/condition_001/local101.npz",
@@ -71,7 +81,7 @@
     "/root/autodl-tmp/data/electropolish2d/operator_local_test64_20261029/condition_062/local101.npz",
     "/root/autodl-tmp/data/electropolish2d/operator_local_test64_20261029/condition_063/local101.npz"
   ],
-  "checkpoint_step": 10000,
+  "checkpoint_step": 15000,
   "time_indices": [
     0,
     5,
@@ -210,15 +220,15 @@
     "FD101"
   ],
   "median_initial_rms_um": [
-    4.201070069072269,
+    4.165577534045777,
     4.1705212120864275
   ],
   "median_terminal_rms_um": [
-    0.9894833479555307,
+    1.0004504681969753,
     1.0206588434122699
   ],
   "median_terminal_recession_um": [
-    7.26642989061196,
+    7.192330474708189,
     7.256406599305393
   ]
 }

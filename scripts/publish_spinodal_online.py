@@ -18,7 +18,7 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def publish(study,training,assets,output):
+def publish(study,training,assets,output,*,field_figures):
     primary=read(study/'results.json');comparison=read(study/'comparison.json')
     frozen=read(study/'cohort-freeze.json');reference=read(study/'reference-raw-audit.json')
     audit=read(study/'independent-audit.json');control=read(study/'baseline-fixed40k/freeze.json')
@@ -56,9 +56,17 @@ def publish(study,training,assets,output):
             or any(stage[name]['derivative']!='continuous-time JAX JVP' or stage[name]['training_labels']
                    or stage[name]['fem_fields_read'] for name in stage)):
         raise ValueError('Require the completed pure nonlocal cold rolling JVP schedule')
+    fields = read(field_figures/'figures.json')
+    ranked = sorted(primary['rows'], key=lambda row: (row['phase']['pooled'], row['index']))
+    selected = [ranked[i] for i in (0,31,63)]
+    if (fields['checkpoint_sha256'] != frozen['checkpoint_sha256']
+            or Path(fields['source']).resolve() != (study/'results.json').resolve()
+            or fields['ranked_fields']['indices'] != [row['index'] for row in selected]
+            or fields['ranked_fields']['errors'] != [row['phase']['pooled'] for row in selected]):
+        raise ValueError('Ranked field figure does not match the frozen 64-case study')
     assets.mkdir(parents=True,exist_ok=True)
     specification=[
-        ('fields',study/'figures/unseen64-ranked-fields',read(study/'figures/figures.json')['pdf']['unseen64-ranked-fields.pdf']),
+        ('fields',field_figures/'unseen64-ranked-fields',fields['pdf']['unseen64-ranked-fields.pdf']),
         ('comparison',study/'figures/unseen64-fixed-versus-rolling',read(study/'figures/comparison-figures.json')['pdf']),
         ('native_convergence',training/'figures/rolling-native-convergence',read(training/'figures/figures.json')['pdf']),
     ]
@@ -99,7 +107,7 @@ def publish(study,training,assets,output):
         figures=records,total_bytes=total,maximum_file_bytes=1024**2,maximum_collection_bytes=2*1024**2,
         visual_review='passed',metric=primary['metric'],raw_study=str(study),
         raw_training=str(training),sensitivity=read(study/'reference-error-sensitivity.json')['summaries'],
-        field_selection=read(study/'figures/figures.json')['ranked_fields'],
+        field_selection=fields['ranked_fields'],
         limitations=['20/64 current errors exceed5%; mean interval includes5%',
                      'Paired gain interval includes zero;34improve and30worsen',
                      'Width, geometry sampling and graph schedule change together',
@@ -112,4 +120,7 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ('study','training','assets','output'):
         parser.add_argument('--'+name,type=Path,required=True)
-    args=parser.parse_args();publish(args.study,args.training,args.assets,args.output)
+    parser.add_argument('--field-figures',type=Path,help='Ranked field export directory (default: original study figures)')
+    args=parser.parse_args()
+    fields = args.field_figures if args.field_figures is not None else args.study/'figures'
+    publish(args.study,args.training,args.assets,args.output,field_figures=fields)

@@ -35,26 +35,38 @@ def save(figure, output, stem):
     plt.close(figure)
 
 
-def draw_phase(axis, data, time_index, geometry, norm, cmap, *, show_reference):
+def display_mesh(data, query):
+    """Project only the reference contour. Colors and errors use the original centroids."""
+    vertices, cells = query["mesh_points"], query["mesh_cells"]
+    triangles = vertices[cells]
+    np.testing.assert_allclose(triangles.mean(axis=1), data["points"], atol=1e-12, rtol=0)
+    for name in ("points", "holes", "volumes"):
+        np.testing.assert_array_equal(query[name], data[name])
+    areas = query["volumes"]
+    edges = triangles[:, 1:] - triangles[:, :1]
+    np.testing.assert_allclose(np.abs(np.linalg.det(edges)) / 2, areas, rtol=1e-12, atol=0)
+    return dict(triangles=triangles, holes=data["holes"], mesh=Triangulation(*vertices.T, triangles=cells),
+                vertex_fem=display_vertices(data["fem"], cells, areas, len(vertices)))
+
+
+def draw_phase(axis, data, values, geometry, norm, cmap, *, reference):
     cx, cy = geometry["center"]
     a, b = geometry["axes"]
     cells = PolyCollection(
         data["triangles"], cmap=cmap, norm=norm, edgecolors="face",
         linewidths=0.04, antialiaseds=False,
     )
-    cells.set_array(data["phi"][time_index])
+    cells.set_array(values)
     axis.add_collection(cells)
     wall_style = dict(fill=False, linewidth=0.43, edgecolor="#333333")
-    if show_reference:
-        reference = data["vertex_fem"][time_index]
+    if reference is not None:
         if not reference.min() < 0 < reference.max():
-            raise ValueError(f"Expected a FEM zero contour at frame {time_index}")
+            raise ValueError("Expected the displayed FEM field to cross zero")
         axis.tricontour(data["mesh"], reference, levels=[0], colors="#333333",
                         linewidths=0.45, linestyles="--", zorder=2)
-        wall_style["zorder"] = 3
+    wall_style["zorder"] = 3
     axis.add_patch(mpl.patches.Ellipse((cx, cy), 2 * a, 2 * b, **wall_style))
-    if show_reference:
-        wall_style.update(fill=True, facecolor="white")
+    wall_style.update(fill=True, facecolor="white")
     for x, y, radius in data["holes"]:
         axis.add_patch(mpl.patches.Circle((x, y), radius, **wall_style))
     axis.set(xlim=(cx - a - 0.006, cx + a + 0.006),
@@ -62,14 +74,22 @@ def draw_phase(axis, data, time_index, geometry, norm, cmap, *, show_reference):
     axis.set_axis_off()
 
 
-def phase_scale(fig, position, norm, cmap, label):
-    bar = fig.colorbar(
-        mpl.cm.ScalarMappable(norm=norm, cmap=cmap),
-        cax=fig.add_axes(position), orientation="horizontal",
-        ticks=[norm.vmin, 0, norm.vmax],
+def field_scale(fig, norm, cmap, *, width_mm, height_mm, left_mm, bar_height, label):
+    cax = fig.add_axes([left_mm / width_mm, (height_mm - bar_height) / (2 * height_mm),
+                        2.2 / width_mm, bar_height / height_mm])
+    bar = fig.colorbar(mpl.cm.ScalarMappable(norm=norm, cmap=cmap), cax=cax,
+                       orientation="vertical", ticks=[norm.vmin, 0, norm.vmax])
+    bar.ax.tick_params(length=2, pad=2)
+    bar.ax.set_title(label, fontsize=7, pad=4)
+    return bar
+
+
+def error_label_style(width_mm, height_mm, font):
+    return dict(
+        figure_mm=(width_mm, height_mm), font_file=font, font_size=6,
+        math_italic_font_file=Path(mpl.get_data_path()) / "fonts/ttf/DejaVuSans-Oblique.ttf",
+        superscript_size=5, superscript_rise_pt=2.3, superscript_gap_pt=0.25,
     )
-    bar.ax.tick_params(length=2, pad=1)
-    bar.set_label(label, labelpad=0)
 
 
 def field_gallery(predictions, selected, geometry, output, times, norm, cmap, font):
@@ -78,15 +98,12 @@ def field_gallery(predictions, selected, geometry, output, times, norm, cmap, fo
     fig.subplots_adjust(left=6.8 / width_mm, right=153.5 / width_mm,
                         bottom=5.3 / height_mm, top=1 - 5.3 / height_mm,
                         wspace=0.065, hspace=0.24)
-    error_style = dict(
-        figure_mm=(width_mm, height_mm), font_file=font, font_size=6,
-        math_italic_font_file=Path(mpl.get_data_path()) / "fonts/ttf/DejaVuSans-Oblique.ttf",
-        superscript_size=5, superscript_rise_pt=2.3, superscript_gap_pt=0.25,
-    )
+    error_style = error_label_style(width_mm, height_mm, font)
     for row, (rank, case) in enumerate(zip(("Best", "Middle", "Worst"), selected, strict=True)):
         for col, (t, error) in enumerate(zip(times, case["phase"]["by_time"], strict=True)):
             ax = axes[row, col]
-            draw_phase(ax, predictions[case["index"]], col, geometry, norm, cmap, show_reference=True)
+            data = predictions[case["index"]]
+            draw_phase(ax, data, data["phi"][col], geometry, norm, cmap, reference=data["vertex_fem"][col])
             if row == 0:
                 ax.set_title(f"t = {t:g}", pad=3)
             if col == 0:
@@ -95,25 +112,28 @@ def field_gallery(predictions, selected, geometry, output, times, norm, cmap, fo
             box = ax.get_position()
             scientific_error_label(fig, (box.x0 + box.x1) * width_mm / 2,
                                    box.y0 * height_mm - 2.8, error, error_style)
-    # Match the right-hand phase scale of the other 170 mm ranked galleries.
-    bar_height = 65
-    cax = fig.add_axes([157 / width_mm, (height_mm - bar_height) / (2 * height_mm),
-                        2.2 / width_mm, bar_height / height_mm])
-    bar = fig.colorbar(mpl.cm.ScalarMappable(norm=norm, cmap=cmap), cax=cax,
-                       orientation="vertical", ticks=[norm.vmin, 0, norm.vmax])
-    bar.ax.tick_params(length=2, pad=2)
-    bar.ax.set_title("φ", fontsize=7, pad=4)
+    field_scale(fig, norm, cmap, width_mm=width_mm, height_mm=height_mm,
+                left_mm=157, bar_height=65, label="φ")
     save(fig, output, "spinodal-evolution")
 
 
-def terminal_gallery(predictions, selected, geometry, output, terminal_time, norm, cmap):
-    fig, axes = plt.subplots(4, 6, figsize=(170 / 25.4, 120 / 25.4))
-    for ax, case in zip(axes.flat, selected, strict=True):
-        draw_phase(ax, predictions[case], -1, geometry, norm, cmap, show_reference=False)
-        ax.set_title(str(case), fontsize=6, pad=1.6)
-    fig.subplots_adjust(left=0.012, right=0.988, bottom=0.100, top=0.971,
-                        wspace=0.065, hspace=0.11)
-    phase_scale(fig, (0.35, 0.070, 0.30, 0.016), norm, cmap, f"Predicted phase at t = {terminal_time:g}")
+def terminal_gallery(predictions, selected, geometry, output, norm, cmap, font):
+    width_mm, height_mm = 170, 110
+    error_style = error_label_style(width_mm, height_mm, font)
+    fig, axes = plt.subplots(4, 6, figsize=(width_mm / 25.4, height_mm / 25.4))
+    fig.subplots_adjust(left=2.5 / width_mm, right=153.5 / width_mm, bottom=5.5 / height_mm,
+                        top=1 - 5 / height_mm, wspace=0.115, hspace=0.475)
+    for panel, (ax, case) in enumerate(zip(axes.flat, selected, strict=True), start=1):
+        data = predictions[case]
+        draw_phase(ax, data, data["phi"][-1], geometry, norm, cmap, reference=data["vertex_fem"][-1])
+        ax.set_title(f"Sample {panel}", fontsize=6, pad=2)
+        box = ax.get_position()
+        label = scientific_error_label(fig, (box.x0 + box.x1) * width_mm / 2,
+                                       box.y0 * height_mm - 2.8, data["terminal_error"], error_style)
+        if label["width_mm"] > box.width * width_mm:
+            raise ValueError(f"Error label overflows for draw {case}")
+    field_scale(fig, norm, cmap, width_mm=width_mm, height_mm=height_mm,
+                left_mm=157, bar_height=78, label="φ")
     save(fig, output, "spinodal-terminal24")
 
 
@@ -176,21 +196,9 @@ def render(publication, output, font):
             by_time = np.linalg.norm(data["phi"] - data["fem"], axis=1) / np.linalg.norm(data["fem"], axis=1)
             np.testing.assert_allclose(by_time, row["phase"]["by_time"], rtol=1e-12, atol=0)
             query = read_fields(study / "fem" / str(index) / "queries.npz")
-            triangles = query["mesh_points"][query["mesh_cells"]]
-            np.testing.assert_allclose(triangles.mean(axis=1), data["points"], atol=1e-12, rtol=0)
-            np.testing.assert_array_equal(query["points"], data["points"])
-            np.testing.assert_array_equal(query["holes"], data["holes"])
-            data["triangles"] = triangles
-            if index in selected_ids:
-                # Reconstruct only the display contour. All scores above use the original centroids.
-                vertices, cells = query["mesh_points"], query["mesh_cells"]
-                areas = query["volumes"]
-                np.testing.assert_array_equal(areas, reference["volumes"])
-                edges = triangles[:, 1:] - triangles[:, :1]
-                np.testing.assert_allclose(np.abs(np.linalg.det(edges)) / 2, areas, rtol=1e-12, atol=0)
-                data["mesh"] = Triangulation(*vertices.T, triangles=cells)
-                data["vertex_fem"] = display_vertices(data["fem"], cells, areas, len(vertices))
-            field_data[index] = data
+            np.testing.assert_array_equal(query["volumes"], reference["volumes"])
+            field_data[index] = dict(phi=data["phi"], terminal_error=float(by_time[-1]),
+                                     **display_mesh(data, query))
     output.mkdir(parents=True, exist_ok=True)
     with (output / "spinodal-errors.csv").open("w", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
@@ -200,17 +208,19 @@ def render(publication, output, font):
     terminal_time = times[-1]
     with (output / "spinodal-terminal24.csv").open("w", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
-        writer.writerow(["panel", "draw_id", "cohort_id_position", "physical_time", "prediction_file"])
+        writer.writerow(["panel", "draw_id", "cohort_id_position", "physical_time", "prediction_file",
+                         "phase_relative_l2"])
         for panel, position in enumerate(positions, start=1):
             row = rows[position]
-            writer.writerow([panel, row["index"], position + 1, terminal_time, study / row["file"]])
+            writer.writerow([panel, row["index"], position + 1, terminal_time, study / row["file"],
+                             field_data[row["index"]]["terminal_error"]])
     geometry = read_json(study / "physics-config.json")["geometry"]
     norm = Normalize(vmin=-1.0, vmax=1.0)
     cmap = LinearSegmentedColormap.from_list("phase", ["#3C5488", "#F7F7F7", "#E64B35"])
     font = font.resolve(strict=True)
     with mpl.rc_context(style(font)):
         field_gallery(field_data, selected, geometry, output, times, norm, cmap, font)
-        terminal_gallery(field_data, terminal_ids, geometry, output, terminal_time, norm, cmap)
+        terminal_gallery(field_data, terminal_ids, geometry, output, norm, cmap, font)
         error_figure(rows, selected, output)
     print("Draw IDs:", selected_ids, "Times:", times, "Phase scale:", (norm.vmin, norm.vmax))
 

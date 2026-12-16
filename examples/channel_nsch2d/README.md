@@ -70,7 +70,14 @@ not by itself supply all physical BCs or exact mass/energy conservation.
 
 ### Representative results
 
-The report features the natural scalar no-flux PINO. Its mean phase error against independent FEM is **1.6717%** over the full trajectory and **1.9463%** at the final time on 64 held-out channels. [Three-method convergence and held-out distributions](#three-method-accuracy-and-cost) · [Best, middle and worst phase trajectories](../../assets/channel-natural64/channel-natural-ranked64.pdf) · [Mid-passage fields on 24 channels](../../assets/channel-natural64/channel-natural-midpass24.pdf) · [Five-case phase distributions](../../assets/channel-natural64/phase-error-violins.pdf).
+The report features the natural scalar no-flux PINO. Its mean phase error against independent FEM is **1.6717%** over the full trajectory and **1.9463%** at the final time on 64 held-out channels. [Three-method convergence and held-out distributions](#three-method-accuracy-and-cost) · [Best, middle and worst phase trajectories](../../assets/channel-natural64/channel-natural-ranked64.pdf) · [Mid-passage fields on 24 channels](../../assets/channel-natural64/channel-natural-midpass24.pdf) · [Five-case phase distributions](../../assets/pino-studies/spatial-method-phase-errors/phase-error-violins.pdf).
+
+![PINO phase and dashed FEM contours in 24 channels at time 4](../../assets/channel-natural64/channel-natural-midpass24.png)
+
+Samples 1–24 correspond to the first 24 test draws (IDs 3–26). White
+dashes trace the FEM zero contour against the dark phase transition.
+Each panel reports the relative L² phase error on the 3,840 points at time 4.
+[Sample mapping and field sources](../../assets/channel-natural64/channel-natural-fields.json).
 
 #### Explicit-Neumann control on the same 64 channels
 

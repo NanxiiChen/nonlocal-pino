@@ -78,19 +78,29 @@ and [JVP/BDF2 controls](#opt-in-time-derivative-comparison).
 
 ![Best, middle and worst phase-error samples from 64 unseen interfaces](../../assets/pino-main/electropolish2d.png)
 
-Rows are **Best / Middle / Worst**, inputs **30 / 5 / 56**, selected from all
+Rows are **Best / Middle / Worst**, inputs **39 / 24 / 56**, selected from all
 64 test interfaces by equal-point, phase-only relative L2 over the complete
 21-time space-time evaluation grid. Middle is the lower central actual sample
 after sorting by error (sample ID breaks ties). Columns are
 \(t^*=0,0.25,0.5,0.75,1\) (0..5s).
-Color shows the selected final rolling10k PINO phase. Dashed curves are the
+Color shows the 15k decoder-FiLM PINO phase with full time JVP. Dashed curves are the
 independent local-FD101 \(\phi=0.5\) interfaces. Each panel reports its own
 instantaneous spatial phase relative L2, with equal weights on original queries;
 it is distinct from the pooled values above. Fields are raster, text/contours
 editable vector;170mmwidth and equal physical scales are retained.
 [PDF](../../assets/pino-main/electropolish2d.pdf) ·
-[Ranked samples, weights and reproduction](../../artifacts/pino_ranked_main_preview.json) ·
+[Ranked samples, weights and scores](../../artifacts/pino_best_nonlocal_table_main.json) ·
 [Publication record](../../artifacts/pino_main_figures.json).
+
+The terminal fields, interface histories and per-sample errors use the same 15,000-step decoder-FiLM weights as the main figure.
+
+![Terminal PINO phase and local FD101 contours for 24 test profiles](../../assets/pino-case-coverage/electropolish2d-terminal24.png)
+
+At 5 s, color shows the predicted phase and dashed lines trace the FD101
+contour at φ = 0.5. Samples 1–24 span evenly spaced positions in the
+64 sorted test IDs. Errors compare both fields on the full 101 × 51 grid at 5 s.
+[Editable PDF](../../assets/pino-case-coverage/electropolish2d-terminal24.pdf) ·
+[Sample numbers and profile IDs](../../assets/pino-case-coverage/electropolish2d-terminal24.csv).
 
 ![Roughness histories of all 64 test interfaces for PINO and local FD101, alongside their mean surface recession over five seconds](../../assets/pino-case-coverage/electropolish2d-interface-evolution.png)
 
@@ -98,9 +108,9 @@ editable vector;170mmwidth and equal physical scales are retained.
 over 5 s. The smoothest initial FD101 profile is at the bottom, and each
 sample keeps the same row in both heatmaps. Color gives the RMS variation of
 interface height across the 100 µm specimen width. The median roughness falls
-from 4.20 to 0.99 µm for PINO and from 4.17 to 1.02 µm for FD101.
+from 4.17 to 1.00 µm for PINO and from 4.17 to 1.02 µm for FD101.
 The right panel measures how far the mean surface recedes from its own initial
-height. At 5 s its median is 7.27 µm for PINO and 7.26 µm for FD101.
+height. At 5 s its median is 7.19 µm for PINO and 7.26 µm for FD101.
 The shaded band spans the 10th–90th percentiles of the FD101 samples.
 
 At each saved time, both fields cross φ = 0.5 once in each of the 101 vertical
@@ -112,7 +122,7 @@ roughness. The CSV retains every ID, time and measurement.
 [Field sources and units](../../assets/pino-case-coverage/electropolish2d-interface-evolution.json) ·
 [Rendering script](../../scripts/render_electropolish_interface_evolution.py).
 
-[Phase-error distributions across cases (violin plot, PDF)](../../assets/channel-natural64/phase-error-violins.pdf) · [Phase errors for all 64 test samples by ID (CSV)](../../assets/pino-case-coverage/electropolish2d-phase-errors.csv).
+[Phase-error distributions across cases (violin plot, PDF)](../../assets/pino-studies/spatial-method-phase-errors/phase-error-violins.pdf) · [Phase errors for all 64 test samples by ID (CSV)](../../assets/pino-case-coverage/electropolish2d-phase-errors.csv).
 
 The separate [current nonlocal/local-AD comparison](#current-rolling-nonlocallocal-ad-research-control)
 below includes two cold initializations, convergence curves, three-input

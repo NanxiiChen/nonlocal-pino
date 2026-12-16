@@ -34,25 +34,26 @@ and blue electrolyte distinguish the three materials; no future interface is dra
 
 ![Nonlocal phase at five times on the best, middle and worst of 64 FEM test geometries](../../assets/pino-case-coverage/ceramic-evolution.png)
 
-**Phase evolution.** Rows show test IDs **050, 040 and 030**, ranked first,
+**Phase evolution.** Rows show test IDs **009, 060 and 030**, ranked first,
 32nd and last by the Nonlocal PINO’s full space-time phase error against
-independent local FEM. This is the final 20k model from the three-method
-comparison. Columns show 0, 70, 175, 280 and 350 s. Colors give predicted
+independent local FEM. The featured model trained for 20k updates on a
+fixed library of 256 geometries. Columns show 0, 70, 175, 280 and 350 s. Colors give predicted
 phase on the material mesh, dashed curves trace the FEM phase = 0.5 front,
 and panel labels give the instantaneous spatial error. Ranking uses all
 11 saved times. [Editable PDF](../../assets/pino-case-coverage/ceramic-evolution.pdf) ·
-[Checkpoint, ranks and reproduction](../../assets/pino-case-coverage/ceramic-evolution.json).
+[Checkpoint, ranks and scores](../../artifacts/pino_best_nonlocal_table_main.json).
 
-![Nonlocal and independent FEM terminal fronts on 24 of the same 64 Ceramic geometries](../../assets/ceramic-full64/ceramic_fronts24.png)
+![PINO phase and dashed FEM contours for 24 randomly selected ceramic geometries](../../assets/ceramic-full64/ceramic_fronts24.png)
 
-**Terminal fronts.** Each panel overlays the predicted and FEM fronts at
-350 s on the same six particles. Before inspecting errors, we grouped the
-64 geometries into four equal strata by minimum particle surface gap.
-Within each stratum we took ascending ID ranks 1, 4, 7, 10, 13 and 16.
+**Terminal fields.** At 350 s, color shows the predicted phase from the same
+20k fixed-library model (256 geometries) as the main figure. The six beige particles are
+masked. Dashed lines trace the independent FEM front at φ = 0.5. Samples
+1–24 follow the order of a random draw from all 64 geometries without
+replacement (seed 42). Errors use all material nodes at 350 s.
 [Editable PDF](../../assets/ceramic-full64/ceramic_fronts24.pdf) ·
-[Selection for all 64 IDs](../../assets/ceramic-full64/front_selection.csv) ·
-[Five-cohort phase violins](../../assets/channel-natural64/phase-error-violins.pdf) ·
-[All 64 phase and concentration errors (CSV)](../../assets/ceramic-full64/case_errors.csv).
+[Sample numbers and test IDs](../../assets/ceramic-full64/front_samples.csv) ·
+[Five-cohort phase violins](../../assets/pino-studies/spatial-method-phase-errors/phase-error-violins.pdf) ·
+[All 64 pooled and terminal phase errors](../../artifacts/pino_best_nonlocal_table_main.json).
 
 The earlier field-model gallery is available in the [original figure collection](../../assets/pino-main/README.md).
 

@@ -9,11 +9,11 @@ reference phase on the same evaluation points and times.
 
 | Case and main figure | Best / middle / worst sample | Multi-sample physical comparison | Reference |
 |---|---|---|---|
-| [Ice melting](../pino-main/icemelting3d.pdf) | 57 / 19 / 56 | [64 solid volume fraction histories](icemelting3d-solid-fraction.pdf) · [24 terminal interfaces](icemelting3d-terminal24.pdf) · [data](icemelting3d-solid-fraction.csv) | Independent local FD128 |
-| [Electropolish](../pino-main/electropolish2d.pdf) | 39 / 24 / 56 | [64 roughness and recession histories](electropolish2d-interface-evolution.pdf) · [data](electropolish2d-interface-evolution.csv) | Independent local finite differences (FD101) |
+| [Ice melting](../pino-main/icemelting3d.pdf) | 57 / 19 / 56 | [64 solid volume fraction histories](icemelting3d-solid-fraction.pdf) · [24 terminal fields](icemelting3d-terminal24.pdf) · [IDs and FD states](icemelting3d-terminal24.csv) · [data](icemelting3d-solid-fraction.csv) | Independent local FD128 |
+| [Electropolish](../pino-main/electropolish2d.pdf) | 39 / 24 / 56 | [24 terminal fields](electropolish2d-terminal24.pdf) · [IDs](electropolish2d-terminal24.csv) · [64 roughness and recession histories](electropolish2d-interface-evolution.pdf) · [data](electropolish2d-interface-evolution.csv) | Independent local finite differences (FD101) |
 | [Confined Spinodal](spinodal-evolution.pdf) | 2000060 / 2000031 / 2000055 | [Terminal phase fields for 24 of 64 geometries, evenly spaced in draw-ID order](spinodal-terminal24.pdf) · [IDs](spinodal-terminal24.csv) | Independent local FEM |
 | [Two-phase channel flow](../channel-natural64/channel-natural-ranked64.pdf) | 13 / 62 / 54 | [Mid-channel PINO fields with FEM interfaces for the first 24 of 64 channels](../channel-natural64/channel-natural-midpass24.pdf) · [sample data](../channel-natural64/channel-natural-fields.json) | Independent local mixed FEM on 64 held-out geometries |
-| [Ceramic-particle corrosion](ceramic-evolution.pdf) | 9 / 60 / 30 | [Terminal fronts for 24 of 64 geometries, six per particle-spacing group](../ceramic-full64/ceramic_fronts24.pdf) · [IDs](../ceramic-full64/front_selection.csv) | Independent local FEM |
+| [Ceramic-particle corrosion](ceramic-evolution.pdf) | 9 / 60 / 30 | [Terminal fields and FEM fronts on 24 random geometries](../ceramic-full64/ceramic_fronts24.pdf) · [IDs](../ceramic-full64/front_samples.csv) | Independent local FEM |
 
 ![Overall distribution of full-trajectory phase error](../pino-studies/spatial-method-phase-errors/phase-error-violins.png)
 
@@ -28,11 +28,25 @@ ranking CSV pairs each figure label (`sample_number`) with its `draw_id`.
 
 ## Reading the pairs
 
+Each gallery numbers its 24 panels from Sample 1 in reading order. These
+numbers identify positions within that gallery. Follow its CSV or JSON
+link to recover the original test IDs. Color shows the predicted phase
+and dashed contours show the independent local solution. The contour
+level is 0.5 for Electropolish and Ceramic and zero for the other cases.
+
+The relative L² error under each sample uses the entire spatial evaluation
+grid at the time shown, with equal weight per point. The denominator is the
+norm of the local reference phase on that grid. Ice melting evaluates the
+24³ volume even when the figure shows an enlarged slice. Electropolish uses
+101 × 51 nodes, Spinodal uses the original triangle centroids, Two-phase
+flow uses 3,840 channel queries and Ceramic uses the material mesh nodes.
+The linked sample tables and channel record retain the unrounded ratios.
+
 - **Ice melting and Electropolish.** Both show 0, 1.25, 2.5, 3.75 and 5 s. Melting ranks the 10k continuous-JVP checkpoint on the 24³ volume diagnostics against local FD128 at five evaluation times. Electropolish ranks the 15k decoder-FiLM checkpoint with full time JVP against local FD101 at all 21 evaluation times. Their test IDs span 2–65 and 0–63 respectively. [Featured checkpoints and ranking checks](../../artifacts/pino_best_nonlocal_table_main.json).
-- **Physical trajectory comparisons.** The companion figures and per-sample supplements use the earlier rolling-pool 10k checkpoints. Melting counts positive-phase nodes on the same 128³ full-volume grid in the PINO and local FD128 solution at all five evaluation times. Electropolish follows all 64 phase-0.5 interfaces on the 101-point lateral grid across 21 times. RMS height around the mean measures interface roughness, while mean recession measures material removal. [Melting solid fraction](icemelting3d-solid-fraction.json) · [Melting terminal interfaces](icemelting3d-terminal24.json) · [Electropolish interface histories](electropolish2d-interface-evolution.json) · [Melting phase errors](icemelting3d-phase-errors.json) · [Electropolish phase errors](electropolish2d-phase-errors.json).
-- **Spinodal.** The Best, Middle and Worst rows show the rolling 34k PINO on the 1st, 32nd and 64th ranked held-out geometries at times 0, 0.75, 1.5, 2.25 and 3. The companion shows the terminal predicted phase on 24 geometries evenly spaced in sorted draw-ID order. Both figures color each mesh triangle by its centroid prediction on a fixed scale from −1 to 1. The main figure overlays the FEM zero contour as a dashed line. For display, each vertex takes the area-weighted mean of its incident FEM centroid values. Linear interpolation follows the original triangles around the holes. All errors use the original centroid samples. [FEM and checkpoint provenance](../../artifacts/spinodal_online_publication.json).
-- **Channel.** The natural scalar no-flux model is ranked on all 64 trajectories at 3,840 points and 13 times. Five frames are shown at 0, 1.5, 3, 4.5 and 6. Samples 01–64 correspond to draw IDs 3–66. The passage gallery shows the first 24 in draw order with the independent fine FEM zero-phase contours. The three original FEM controls determined the common display time \(t=4\). Mean phase error at this time is 2.1598% across all 64 channels and 2.1505% on the 24 shown. [Checkpoint, ranks and contour checks](../channel-natural64/channel-natural-fields.json) · [All trajectory and frame errors](../channel-natural64/channel-natural-ranked64.csv).
-- **Ceramic.** The main figure uses the 20k Nonlocal PINO trained on a fixed library of 256 geometries. It shows 0, 70, 175, 280 and 350 s, with ranks based on all 11 saved times. The terminal-front companion pairs the original three-method comparison’s Nonlocal PINO with FEM for six samples in each of four particle-spacing groups. Selection uses geometry alone, before inspecting errors. [Featured checkpoint and ranking](../../artifacts/pino_best_nonlocal_table_main.json) · [Earlier ranked gallery](ceramic-evolution.json) · [Full companion report](../ceramic-full64/README.md).
+- **Physical trajectory comparisons.** Both physical comparisons and their per-sample error tables use the featured weights above. Melting counts positive-phase nodes on the same 128³ full-volume grid in the PINO and local FD128 solution at all five evaluation times. Electropolish follows all 64 phase-0.5 interfaces on the 101-point lateral grid across 21 times. RMS height around the mean measures interface roughness, while mean recession measures material removal. [Melting solid fraction](icemelting3d-solid-fraction.json) · [Melting terminal interfaces](icemelting3d-terminal24.json) · [Electropolish interface histories](electropolish2d-interface-evolution.json) · [Melting phase errors](icemelting3d-phase-errors.json) · [Electropolish phase errors](electropolish2d-phase-errors.json).
+- **Spinodal.** The Best, Middle and Worst rows show the rolling 34k PINO on the 1st, 32nd and 64th ranked held-out geometries at times 0, 0.75, 1.5, 2.25 and 3. The companion shows the terminal predicted phase on 24 geometries evenly spaced in sorted draw-ID order. Both figures color each mesh triangle by its centroid prediction on a fixed scale from −1 to 1. Both figures overlay the FEM zero contour as a dashed line. For display, each vertex takes the area-weighted mean of its incident FEM centroid values. Linear interpolation follows the original triangles around the holes. All errors use the original centroid samples. [FEM and checkpoint provenance](../../artifacts/spinodal_online_publication.json).
+- **Channel.** The natural scalar no-flux model is ranked on all 64 trajectories at 3,840 points and 13 times. Five frames are shown at 0, 1.5, 3, 4.5 and 6. Samples 1–64 correspond to draw IDs 3–66. The passage gallery shows the first 24 in draw order with the independent fine FEM zero-phase contours. The three original FEM controls determined the common display time \(t=4\). Mean phase error at this time is 2.1598% across all 64 channels and 2.1505% on the 24 shown. [Checkpoint, ranks and contour checks](../channel-natural64/channel-natural-fields.json) · [All trajectory and frame errors](../channel-natural64/channel-natural-ranked64.csv).
+- **Ceramic.** The main figure uses the 20k Nonlocal PINO trained on a fixed library of 256 geometries. It shows 0, 70, 175, 280 and 350 s, with ranks based on all 11 saved times. The 350 s companion uses the same checkpoint and shows 24 test IDs drawn without replacement from all 64 with NumPy’s default generator (seed 42), in draw order. See the [reproduction steps](../ceramic-full64/REPRODUCE.md). [Featured checkpoint and ranking](../../artifacts/pino_best_nonlocal_table_main.json) · [Earlier ranked gallery](ceramic-evolution.json) · [Full companion report](../ceramic-full64/README.md).
 
 The three-method convergence figure follows the natural scalar no-flux, Local AD and FEM PINOs on one development channel at 41 evaluations. The final distributions give the phase, velocity, pressure and chemical-potential errors against independent FEM on the same 64 held-out channels. [Convergence](../channel-natural64/channel-natural-convergence.pdf) · [Four-field distributions](../channel-natural64/channel-natural-distribution64.pdf) · [Paired scores by geometry](../channel-natural64/channel-natural-distribution64.csv).
 
@@ -63,8 +77,8 @@ To regenerate the current natural scalar no-flux comparisons, use the
 The [field figure record](../channel-natural64/channel-natural-fields.json) gives the gallery command and its inputs.
 
 The following commands reproduce the historical explicit-Neumann channel figures.
-Run from the repository root. The violin plot can be redrawn from the five
-checked-in error tables on CPU. The main channel figure and the contour
+Run from the repository root. The historical violin plot uses the archived 320-row CSV for the original
+melting and electropolish scores and the other three case tables on CPU. The main channel figure and the contour
 checks use the archived PINO and FEM fields on the study server. These
 commands write the channel outputs and the violin to a separate directory.
 
@@ -118,17 +132,42 @@ The 24-panel passage companion redraws from the frozen prefix.
   --output "$channel_output/channel-midpass24-fem-overlay-validation.json"
 ```
 
-The other physical companions can be redrawn from their declared field arrays
-and tables. Electropolish interface histories and both phase-error supplements
-use the manifest’s `historical_companion_source_figure` entries.
+The Ice melting and Electropolish renderers check the selected checkpoint
+paths, SHA-256 values and 64 test IDs against the ranked figures. Use
+the saved predictions and the independent FD solutions on the study
+server. The following GPU commands recover the missing ice cubes and
+the 21-frame electropolish histories from the frozen prediction code.
+The ice cache retains slice fields and positive-node counts. The
+electropolish terminal fields come directly from the main display bundle.
 
 ```bash
-.venv/bin/python -m scripts.render_melting_solid_fraction --assets assets/pino-case-coverage
-.venv/bin/python -m scripts.render_melting_electropolish_terminal --case icemelting3d --assets assets/pino-case-coverage
-.venv/bin/python -m scripts.render_electropolish_interface_evolution --manifest artifacts/pino_main_figures.json \
-  --output assets/pino-case-coverage --font /root/.local/share/fonts/pino/Helvetica.ttf
+export PYTHONPATH=.:src:scripts:/tmp/pino-pdf-audit OPENBLAS_NUM_THREADS=1
+export XLA_PYTHON_CLIENT_PREALLOCATE=false
+cache=reports/companion-checkpoints
+coverage=assets/pino-case-coverage
+XLA_FLAGS='--xla_gpu_autotune_level=0 --xla_gpu_enable_command_buffer=' \
+  .venv/bin/python -B -m scripts.prepare_melting_companions \
+  --table artifacts/pino_best_nonlocal_table_main.json --output "$cache/ice"
+src=/root/autodl-tmp/tf-logs/electro-core-jvp-20261120-01/source
+PYTHONPATH="$src:$src/src:.:scripts:/tmp/pino-pdf-audit" \
+  .venv/bin/python -B scripts/render_electropolish_interface_evolution.py --replay \
+  --manifest artifacts/pino_main_figures.json --prediction "$cache/electropolish/phase_history.npz" \
+  --output "$coverage" --font /root/.local/share/fonts/pino/Helvetica.ttf
+```
+
+With those caches available, render the remaining companions on CPU.
+To redraw the electropolish histories on CPU, use the last command above
+with the project module path and omit `--replay`. The two 64-ID tables
+keep the published pooled error in percent and the terminal error as a
+ratio. Both scatter plots and all terminal panels show ratios.
+
+```bash
+.venv/bin/python -m scripts.render_melting_solid_fraction --assets "$coverage" --recompute
+.venv/bin/python -m scripts.render_melting_electropolish_errors --assets "$coverage" --verify-fields
+.venv/bin/python -m scripts.render_melting_electropolish_terminal --case icemelting3d --assets "$coverage"
+.venv/bin/python -m scripts.render_melting_electropolish_terminal --case electropolish2d --assets "$coverage"
 .venv/bin/python -m scripts.render_spinodal_coverage --publication artifacts/spinodal_online_publication.json \
-  --output assets/pino-case-coverage --font /root/.local/share/fonts/pino/Helvetica.ttf
+  --output "$coverage" --font /root/.local/share/fonts/pino/Helvetica.ttf
 ```
 
 To reproduce the earlier Ceramic ranked gallery, use a separate output directory:

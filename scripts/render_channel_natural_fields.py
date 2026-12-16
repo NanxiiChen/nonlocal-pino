@@ -12,7 +12,7 @@ from examples.channel_nsch2d.problem import walls
 from scripts.check_channel_heldout64 import check_panels
 from scripts.check_channel_midpass_overlay import check_color, check_png_front, check_strokes, image_samples, pdf_frames
 from scripts.prepare_ranked_main_fields import error, select
-from scripts.render_channel_prediction_extension import ROOT, draw_grid, read
+from scripts.render_channel_prediction_extension import COMPANION_MM, ROOT, draw_grid, read
 from scripts.render_channel_ranked24 import MAIN_INDICES, TIMES, digest
 from scripts.render_channel_terminal_gallery import write_rows
 from scripts.render_ranked_main_figures import render_ranked_fields
@@ -52,14 +52,20 @@ def audit_gallery(stage, labels, coords, predictions, targets, palette):
     with fitz.open(stage / f"{GALLERY}.pdf") as doc:
         page = doc[0]
         masks = {im[0]: im[1] for im in page.get_images()}
+        expected = []
         for (frame, image, strokes), xy, predicted, target in zip(
-            pdf_frames(page, labels), coords, predictions, targets, strict=True
+            pdf_frames(page, labels, centered=True), coords, predictions, targets, strict=True
         ):
+            value = np.linalg.norm(predicted.astype(float) - target) / np.linalg.norm(target.astype(float))
+            mantissa, exponent = f"{value:.2e}".split("e")
+            expected.append(f"Rel. L2 = {mantissa} × 10{int(exponent)}".replace("-", "−"))
             rgb, _ = image_samples(doc, image, masks)
             color_errors.append(check_color(frame, image, rgb, xy, predicted, lut))
             _, distance = check_strokes(frame, strokes, xy.reshape(96, 40, 2), target.reshape(96, 40))
             distances.append(distance)
-            pixels.append(check_png_front(png, np.array([page.rect.width, page.rect.height]), strokes))
+            pixels.append(check_png_front(png, np.array([page.rect.width, page.rect.height]), strokes, dashed=True))
+        if [s for s in page.get_text().splitlines() if s.startswith("Rel.")] != expected:
+            raise ValueError("Printed channel errors differ from the instantaneous 3,840-point FEM comparison")
     return dict(max_fem_contour_vertex_distance=max(distances), max_png_front_distance_pixels=max(pixels),
                 max_pino_node_rgb_error_levels=max(color_errors))
 
@@ -141,8 +147,11 @@ def render():
     np.testing.assert_array_equal(numbers24, numbers[:24])
     t = frozen["model_time"]
     j = int(np.flatnonzero(TIMES == t).item())
+    if t != 4 or j != 8:
+        raise ValueError("Expected the original t = 4 channel snapshot")
+    panel_errors = [row["t4_phase_relative_l2"] for row in rows[:24]]
     normalized = (TIMES[frames] / TIMES[-1]).tolist()
-    labels24 = [f"Sample {n:02d}" for n in numbers24]
+    labels24 = [f"Sample {n}" for n in numbers24]
     OUTPUT.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=OUTPUT) as dirname:
         stage = Path(dirname)
@@ -151,14 +160,14 @@ def render():
             Path(name).replace(stage / f"{MAIN}.{suffix}")
         target24 = [r[j] for r in targets[:24]]
         _, contours = draw_grid(stage, GALLERY, spec, c, ids[:24], amplitudes[:24], coords[:24], phase[:24, j],
-                                t, labels=labels24, fem_phases=target24)
+                                t, labels=labels24, fem_phases=target24, panel_errors=panel_errors)
         # Match each newly drawn contour to the same geometry's frozen, independent FEM contour.
         for paths, source in zip(contours, frozen["sources"], strict=True):
             for path, old in zip(paths, source["zero_phase_paths_xy"], strict=True):
                 np.testing.assert_allclose(path, old, rtol=0, atol=1e-12)
         ranked_size = verify_figure(stage, MAIN, [r["rank_label"] for r in selected] +
                                     [f"t* = {value:.2f}" for value in normalized], 15)
-        gallery_size = verify_figure(stage, GALLERY, [*labels24, "FEM interface", "t = 4"], 24)
+        gallery_size = verify_figure(stage, GALLERY, [*labels24, "φ"], 24)
         main_vertex_error = check_panels(stage / f"{MAIN}.pdf", [
             (r["role"], r["sample_number"], references[r["sample_number"] - 1]["source"]) for r in ranks
         ], coords)
@@ -184,11 +193,12 @@ def render():
                         field="PINO phase, Gouraud shading on original points; dashed white FEM zero phase",
                         normalized_times=normalized, figure_mm=result["style"]["figure_mm"], png_size=ranked_size),
             gallery=dict(stem=GALLERY, time=t, normalized_time=t / TIMES[-1], sample_numbers=numbers24, draw_ids=gallery_ids,
-                         field="PINO phase at original points extended to walls; solid white FEM zero phase",
+                         field="PINO phase at original points extended to walls with a dashed white FEM zero contour",
                          fem_contours_per_sample=[len(paths) for paths in contours],
                          readback=gallery_check,
-                         t4_phase_relative_l2=[error(p, r) for p, r in zip(phase[:24, j], target24, strict=True)],
-                         figure_mm=[170, 105], png_size=gallery_size),
+                         panel_metric="Equal-point relative L2 of PINO phase against FEM on the 3,840 original queries at t = 4",
+                         t4_phase_relative_l2=panel_errors,
+                         figure_mm=COMPANION_MM, png_size=gallery_size),
         )
         record = "channel-natural-fields.json"
         (stage / record).write_text(json.dumps(receipt, indent=2, allow_nan=False) + "\n")

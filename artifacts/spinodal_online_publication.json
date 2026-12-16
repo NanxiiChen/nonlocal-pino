@@ -1416,17 +1416,17 @@
   "figures": [
     {
       "kind": "fields",
-      "source": "reports/spinodal-unseen64-fem-20261129/figures/unseen64-ranked-fields",
+      "source": "reports/companion-phase-galleries/spinodal-comparison/unseen64-ranked-fields",
       "bytes": {
-        "png": 989832,
-        "pdf": 379608
+        "png": 638088,
+        "pdf": 375149
       },
       "sha256": {
-        "png": "80546b8fbe8a76c181a8bbc004ab6735a6f8a62b8462534929446b7c2ba2efbe",
-        "pdf": "419ffc0b51f30134db4b793d194135684042dfe217a9b51dc8dea53cf6db8c21"
+        "png": "9991ec196dc34221d2f6d0b77ec4b3bbbcd6f00ae7125db190c6815b66c3914a",
+        "pdf": "716d62eec240998314142ce451c4dcad3088236a27b011791f5fd32503467da8"
       },
       "pdf_audit": {
-        "fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nEWRGHG+Helvetica                     CID TrueType      Identity-H       yes yes yes     15  0\n",
+        "fonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nNXOHNQ+Helvetica                     CID TrueType      Identity-H       yes yes yes     15  0\n",
         "point_sizes": [
           6.0,
           7.0
@@ -1437,7 +1437,7 @@
       "pdf": "assets/pino-spinodal-online/confined_ch2d_online_fields.pdf",
       "dimensions": [
         2007,
-        1511
+        1393
       ]
     },
     {
@@ -1493,7 +1493,7 @@
       ]
     }
   ],
-  "total_bytes": 1634476,
+  "total_bytes": 1278273,
   "maximum_file_bytes": 1048576,
   "maximum_collection_bytes": 2097152,
   "visual_review": "passed",
@@ -1535,9 +1535,10 @@
       0.040138148517904905,
       0.1196358661557312
     ],
-    "phase_limit": 0.8999999761581421,
+    "phase_limit": 1.0,
     "error_limit": 0.2,
-    "display": "Original cell-centroid values; no interpolation"
+    "display": "Original cell-centroid fields and signed errors",
+    "contour": "FEM zero level on PINO panels using area-weighted vertices on the query mesh"
   },
   "limitations": [
     "20/64 current errors exceed5%; mean interval includes5%",

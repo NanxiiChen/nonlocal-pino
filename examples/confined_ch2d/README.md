@@ -94,12 +94,15 @@ its centroid. The Best, Middle and Worst rows correspond to draws 2000060,
 for 24 geometries from the same test. Sorting all 64 draw IDs and sampling
 24 evenly spaced positions, rounded to the nearest index, includes both
 endpoints and selects the geometries independently of their errors. The
-panels share the main figure's fixed phase scale from −1 to 1. White cutouts mark the holes.
+panels share the main figure's fixed phase scale from −1 to 1. Samples 1–24
+follow display order. Dashed lines show the FEM zero contour reconstructed
+from area-weighted vertex values on the original mesh. White cutouts mark the holes.
+The error under each field uses equal weights on the original centroids at time 3.
 [Editable PDF](../../assets/pino-case-coverage/spinodal-terminal24.pdf) ·
 [24 panel IDs and source fields (CSV)](../../assets/pino-case-coverage/spinodal-terminal24.csv) ·
 [Figure source](../../scripts/render_spinodal_coverage.py).
 
-[Phase-error distributions across cases (PDF)](../../assets/channel-natural64/phase-error-violins.pdf) ·
+[Phase-error distributions across cases (PDF)](../../assets/pino-studies/spatial-method-phase-errors/phase-error-violins.pdf) ·
 [All 64 Spinodal IDs, ranks and FEM errors (CSV)](../../assets/pino-case-coverage/spinodal-errors.csv).
 
 For terminal FEM, PINO and signed difference fields on the same three geometries,

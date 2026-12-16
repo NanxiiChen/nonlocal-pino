@@ -1,8 +1,8 @@
 # README figures
 
 The [five case figure pairs](pino-case-coverage/README.md) show phase evolution
-and compare physical trajectories, mid-channel passage or terminal interfaces across geometries. The [violin figure](pino-case-coverage/phase-error-violins.pdf)
-shows all 320 full-trajectory errors, 64 per case. For channel flow, the [main figure](pino-case-coverage/channel-ranked64.pdf) ranks all 64 and the [mid-channel field gallery](pino-case-coverage/channel-midpass24-fem-overlay.pdf) shows the first 24 in draw order. The
+and compare physical trajectories, mid-channel passage or terminal interfaces across geometries. The [violin figure](pino-studies/spatial-method-phase-errors/phase-error-violins.pdf)
+shows all 320 full-trajectory errors, 64 per case. For channel flow, the [main figure](channel-natural64/channel-natural-ranked64.pdf) ranks all 64 and the [mid-channel field gallery](channel-natural64/channel-natural-midpass24.pdf) shows the first 24 in draw order. The
 six original PINO evolution figures are stored in `pino/`.
 
 | Figure | Example |
@@ -310,7 +310,7 @@ geometries found that the compact graph reduced the direct nonlocal solver's
 mean FEM gap from 31.73% to 2.07%.
 [Direct solver and refinement results](../docs/tasks/archive/spinodal-spatial-only-bdf.md#compact-direct-controls).
 
-The six files total 1,634,476 bytes, with a separate 2 MiB collection budget
+The six files total 1,278,273 bytes, with a separate 2 MiB collection budget
 and 1 MiB limit per file. The [publication manifest](../artifacts/spinodal_online_publication.json)
 records the cohort, settings, numerical sources, font checks and file hashes.
 `scripts/publish_spinodal_online.py` recomputes the errors and copies the

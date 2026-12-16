@@ -179,10 +179,10 @@ test set or compare fields at a common stage of the dynamics. [Figure index, sam
 | Case | Main figure | Multi-sample physical comparison |
 |---|---|--- |
 | 3D ice melting | [Melting surface and XY slice](assets/pino-main/icemelting3d.pdf) | [Solid volume through time](assets/pino-case-coverage/icemelting3d-solid-fraction.pdf) · [24 terminal fields](assets/pino-case-coverage/icemelting3d-terminal24.pdf) |
-| Electropolish | [Dissolving interface](assets/pino-main/electropolish2d.pdf) | [Roughness and mean recession across 64 profiles](assets/pino-case-coverage/electropolish2d-interface-evolution.pdf) |
+| Electropolish | [Dissolving interface](assets/pino-main/electropolish2d.pdf) | [24 terminal fields](assets/pino-case-coverage/electropolish2d-terminal24.pdf) · [Roughness and mean recession across 64 profiles](assets/pino-case-coverage/electropolish2d-interface-evolution.pdf) |
 | Confined Spinodal | [Phase separation on held-out FEM geometries](assets/pino-case-coverage/spinodal-evolution.pdf) | [Terminal phase fields for 24 of 64 geometries, evenly spaced in draw-ID order](assets/pino-case-coverage/spinodal-terminal24.pdf) |
 | Two-phase channel flow | [Best, middle and worst of 64 held-out channels](assets/channel-natural64/channel-natural-ranked64.pdf) | [First 24 of 64 PINO phase fields with FEM interface contours at time 4](assets/channel-natural64/channel-natural-midpass24.pdf) |
-| Ceramic-particle corrosion | [Corrosion around six particles](assets/pino-case-coverage/ceramic-evolution.pdf) | [Terminal PINO and FEM fronts for 24 of 64 geometries, six per particle-spacing group](assets/ceramic-full64/ceramic_fronts24.pdf) |
+| Ceramic-particle corrosion | [Corrosion around six particles](assets/pino-case-coverage/ceramic-evolution.pdf) | [Terminal PINO fields and FEM contours on 24 randomly selected geometries](assets/ceramic-full64/ceramic_fronts24.pdf) |
 
 ![Space-time phase error distributions for all five Nonlocal PINO test cohorts](assets/pino-studies/spatial-method-phase-errors/phase-error-violins.png)
 

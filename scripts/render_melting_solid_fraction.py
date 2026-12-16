@@ -3,14 +3,12 @@ import argparse
 import csv
 import importlib.util
 import json
-import time
 from pathlib import Path
 
 import numpy as np
 
-from scripts.render_melting_electropolish_errors import digest
+from scripts.render_melting_electropolish_errors import digest, featured, ice_cache
 
-ROOT = Path(__file__).resolve().parents[1]
 NAME = "icemelting3d-solid-fraction"
 N = 128
 TIMES = np.linspace(0, 1, 5)
@@ -43,95 +41,59 @@ def frozen_predictor(spec):
 
 
 def collect(base):
-    start = time.monotonic()
-    proof = read(ROOT / "assets/pino-case-coverage/icemelting3d-phase-errors.json")
-    source_path = Path(proof["source_figure"])
-    if digest(source_path) != proof["source_figure_sha256"]:
-        raise ValueError("Ranked gallery source changed")
-    archive = read(source_path)
-    spec = read(archive["original_spec"])
-    cfg = read(spec["config"])
-    if (spec["checkpoint"] != proof["checkpoint"] or digest(spec["checkpoint"]) != proof["checkpoint_sha256"]
-            or cfg["train"]["seed"] != spec["runtime_seed"] or cfg["train"]["iterations"] != spec["checkpoint_step"]
-            or spec["physical_time_scale_seconds"] != 5 or spec["surface_axis_points"] != N):
-        raise ValueError("Unexpected model, physical time scale or native grid")
-    records = sorted(archive["records"], key=lambda row: row["index"])
-    manifest_path = Path(records[0]["reference"]).parent / "manifest.json"
-    manifest = read(manifest_path)
-    ids = [row["index"] for row in records]
-    if ids != list(range(2, 66)) or ids != manifest["test_indices"] or manifest["identity"]["grid"] != [N]*3:
-        raise ValueError("Unexpected case IDs or reference grid")
-    known_dense = {row["index"] for row in archive["selected"]}
-    fd = "FD128" in proof["numerical_reference"]
-    reference_prefix = "fd" if fd else "direct"
-    field_root = Path(archive["field_archive"]) if fd else source_path.parent
-    axis = np.linspace(0, 1, N, dtype=np.float32)
-    points = np.stack(np.meshgrid(axis, axis, axis, indexing="ij"), axis=-1).reshape(-1, 3)
-    idx = np.rint(np.linspace(0, N-1, 24)).astype(int)
-    flattened = np.ravel_multi_index(np.meshgrid(idx, idx, idx, indexing="ij"), (N, N, N)).ravel()
-    predict, backend = frozen_predictor(spec)
-    rows, max_replay, inputs = [], 0., []
-    for rec in records:
+    _, source, proof = featured("icemelting3d")
+    manifest_path, cache, spec = ice_cache(source, proof)
+    rows, inputs, gaps = [], [], []
+    for rec in cache["records"]:
         i = rec["index"]
-        entry = {k: rec[k] for k in ("index", "reference", "prediction")}
-        with np.load(rec["reference"]) as ref, np.load(rec["prediction"]) as saved:
-            np.testing.assert_array_equal(saved["points"], ref["points"])
-            np.testing.assert_array_equal(points[flattened], saved["points"].astype(np.float32))
-            np.testing.assert_array_equal(saved["parameters"], manifest["parameters"][i])
-            np.testing.assert_array_equal(ref["parameters"], saved["parameters"])
+        with (np.load(rec["reference"]) as ref, np.load(rec["prediction"]) as original,
+              np.load(rec["slice_prediction"]) as replay):
+            if str(replay["checkpoint_sha256"]) != proof["checkpoint_sha256"]:
+                raise ValueError(f"Wrong ice weights for ID {i}")
+            for key in ("points", "time", "parameters"):
+                np.testing.assert_array_equal(original[key], ref[key])
+                np.testing.assert_array_equal(replay[key], ref[key])
             np.testing.assert_array_equal(TIMES, ref["time"])
-            np.testing.assert_array_equal(TIMES, saved["time"])
-            if i in known_dense:
-                cached_path = field_root / f"melting_dense_{i:03d}.npz"
-                with np.load(cached_path) as cached:
-                    np.testing.assert_array_equal(cached["axis"], axis)
-                    np.testing.assert_array_equal(cached["time"], TIMES)
-                    dense = cached["phi"].reshape(5, -1)
-                entry["archived_dense_prediction"] = str(cached_path)
-            else:
-                dense = predict(saved["parameters"], points)
-            if (dense.shape != (5, N**3) or not np.isfinite(dense).all()
-                    or np.min(dense) < -1 or np.max(dense) > 1):
-                raise ValueError(f"Invalid physical phase at ID {i}")
-            replay = float(np.abs(dense[:, flattened] - saved["prediction"]).max())
-            if replay > spec["replay_tolerance"]:
-                raise ValueError(f"GPU prediction differs from original diagnostic grid at ID {i}: {replay}")
-            max_replay = max(max_replay, replay)
-            count = np.count_nonzero(dense > 0, axis=1)
+            delta = float(np.max(np.abs(replay["replay"] - original["prediction"])))
+            if not np.isfinite(delta) or delta > spec["replay_tolerance"]:
+                raise ValueError(f"GPU replay differs from the original diagnostic grid at ID {i}")
+            gaps.append(delta)
+            count = replay["positive_nodes"]
+            np.testing.assert_array_equal(replay["positive_fraction"], count/N**3)
             direct = ref["positive_fraction"] * N**3
             sampled_direct = np.count_nonzero(ref["phi"] > 0, axis=1)
-            sampled_pino = np.count_nonzero(saved["prediction"] > 0, axis=1)
-            if (direct.shape != (5,) or not np.isfinite(direct).all() or (np.rint(direct) != direct).any()
-                    or (direct < 0).any() or (direct > N**3).any()
-                    or (sampled_direct > direct).any()):
-                raise ValueError(f"Invalid 128³ reference occupancy at ID {i}")
+            sampled_pino = np.count_nonzero(original["prediction"] > 0, axis=1)
+            for values, plane in ((direct, ref["slice_phi"]), (count, replay["slice_prediction"])):
+                if (values.shape != (5,) or not np.isfinite(values).all() or (np.rint(values) != values).any()
+                        or (values < 0).any() or (values > N**3).any()
+                        or (np.count_nonzero(plane > 0, axis=1) > values).any()):
+                    raise ValueError(f"Invalid 128³ ice occupancy at ID {i}")
             for k, t in enumerate(SECONDS):
                 rows.append(dict(sample_id=i, time_s=t, nodes=N**3, pino_positive_nodes=int(count[k]),
                                  pino_solid_fraction=count[k]/N**3, diagnostic_nodes=24**3,
                                  pino_diagnostic_positive_nodes=int(sampled_pino[k]),
-                                 **{reference_prefix+"_positive_nodes": int(direct[k]),
-                                    reference_prefix+"_solid_fraction": direct[k]/N**3,
-                                    reference_prefix+"_diagnostic_positive_nodes": int(sampled_direct[k])}))
-            inputs.append(entry)
-        print(f"ID {i:02d} verified at five times ({time.monotonic()-start:.1f} s)", flush=True)
+                                 fd_positive_nodes=int(direct[k]), fd_solid_fraction=direct[k]/N**3,
+                                 fd_diagnostic_positive_nodes=int(sampled_direct[k])))
+            inputs.append({k: rec[k] for k in ("index", "reference", "prediction", "slice_prediction", "sha256")})
 
     with base.with_suffix(".csv").open("w", newline="") as out:
         writer = csv.DictWriter(out, fieldnames=rows[0], lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
-    result = dict(definition="Equal-node volume fraction count(phi > 0) / 128³ on both full native cubes.",
-                  reference=proof["numerical_reference"],
-                  reference_code=f"examples/icemelting3d/{'fd_reference' if fd else 'operator_reference'}.py",
-                  manifest=str(manifest_path),
-                  source_figure=str(source_path), checkpoint=spec["checkpoint"], checkpoint_sha256=proof["checkpoint_sha256"],
-                  config=spec["config"], seed=spec["runtime_seed"], step=spec["checkpoint_step"],
-                  archived_full_field_ids=sorted(known_dense), new_forward_only_ids=sorted(set(ids)-known_dense),
+    command = ("env OPENBLAS_NUM_THREADS=1 PYTHONPATH=.:src:scripts:/tmp/pino-pdf-audit "
+               ".venv/bin/python -m scripts.render_melting_solid_fraction --assets assets/pino-case-coverage")
+    result = dict(**proof, definition="Equal-node volume fraction count(phi > 0) / 128³ on both full native cubes.",
+                  reference=proof["numerical_reference"], reference_code="examples/icemelting3d/fd_reference.py",
+                  manifest=str(manifest_path), manifest_sha256=digest(manifest_path),
+                  config=source["config"], seed=cache["seed"], step=cache["step"],
+                  archived_full_field_ids=cache["archived_full_field_ids"],
+                  new_forward_only_ids=cache["new_forward_only_ids"],
                   scope="64 held-out geometries, five saved snapshots, full x/y/z nodes including the cube faces",
-                  replay_count=len(ids), max_diagnostic_grid_replay_abs_phi=max_replay,
+                  replay_count=len(inputs), max_diagnostic_grid_replay_abs_phi=max(gaps),
                   replay_tolerance=spec["replay_tolerance"], reference_resolution_quantum=1/N**3,
-                  runtime_seconds=time.monotonic()-start, backend=backend, inputs=inputs,
-                  redraw="env PYTHONPATH=/tmp/pino-pdf-audit .venv/bin/python -m scripts.render_melting_solid_fraction --assets assets/pino-case-coverage",
-                  recompute="env OPENBLAS_NUM_THREADS=1 XLA_PYTHON_CLIENT_PREALLOCATE=false PYTHONPATH=.:src:/tmp/pino-pdf-audit .venv/bin/python -m scripts.render_melting_solid_fraction --assets assets/pino-case-coverage --recompute")
+                  runtime_seconds=cache["duration_seconds"], inputs=inputs,
+                  backend={k: cache[k] for k in ("device", "frozen_code", "frozen_code_sha256")},
+                  prepare=cache["command"], redraw=command, recompute=command + " --recompute")
     base.with_suffix(".json").write_text(json.dumps(result, indent=2, ensure_ascii=False) + "\n")
 
 
