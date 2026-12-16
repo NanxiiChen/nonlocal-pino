@@ -5,14 +5,13 @@ import json
 from pathlib import Path
 
 import matplotlib as mpl
-from matplotlib.collections import PolyCollection
-from matplotlib.colors import LinearSegmentedColormap,TwoSlopeNorm
-from matplotlib.patches import Circle,Ellipse
+from matplotlib.colors import LinearSegmentedColormap, Normalize
 from matplotlib.ticker import MaxNLocator
 import numpy as np
 
 from docs.tasks.spinodal_spatial_jvp_figures import audit_pdf,plt,save,style
 from docs.tasks.spinodal_unseen64_fem import arrays,read,MODEL_SHA
+from scripts.render_spinodal_coverage import display_mesh, draw_phase, field_scale, save as save_fields
 
 
 def plot(root,output,font,pdffonts):
@@ -50,44 +49,49 @@ def plot(root,output,font,pdffonts):
     for row in selected:
         data=arrays(root/row['file'])
         mesh=arrays(root/'fem'/str(row['index'])/'queries.npz')
-        np.testing.assert_array_equal(data['points'],mesh['points'])
-        mapped.append((row,mesh,data))
-    phase_limit=float(np.ceil(max(np.abs(data[key][-1]).max() for _,_,data in mapped for key in ('phi','fem'))*10)/10)
-    error_limit=float(np.ceil(max(np.abs(data['phi'][-1]-data['fem'][-1]).max() for _,_,data in mapped)*20)/20)
+        ref=arrays(root/'fem'/str(row['index'])/'reference.npz')
+        np.testing.assert_array_equal(data['fem'],ref['phi'])
+        np.testing.assert_array_equal(data['time'],time)
+        np.testing.assert_array_equal(ref['time'],time)
+        mapped.append((display_mesh(data,mesh),data))
+    phase_limit=1.0
+    error_limit=float(np.ceil(max(np.abs(data['phi'][-1]-data['fem'][-1]).max() for _,data in mapped)*20)/20)
     cmap=LinearSegmentedColormap.from_list('phase',['#3C5488','#F7F7F7','#E64B35'])
     with mpl.rc_context(style(font)):
-        figure,axes=plt.subplots(3,3,figsize=(170/25.4,128/25.4))
-        cx,cy=geometry['center'];a,b=geometry['axes']
-        for r,((row,mesh,data),rank) in enumerate(zip(mapped,('Best','Middle','Worst'),strict=True)):
-            polys=mesh['mesh_points'][mesh['mesh_cells']]
-            values=(data['fem'][-1],data['phi'][-1],data['phi'][-1]-data['fem'][-1])
-            for col,(ax,value) in enumerate(zip(axes[r],values,strict=True)):
-                limit=error_limit if col==2 else phase_limit
-                collection=PolyCollection(polys,cmap=cmap,norm=TwoSlopeNorm(vmin=-limit,vcenter=0,vmax=limit),edgecolors='face',linewidths=.04)
-                collection.set_array(value);ax.add_collection(collection)
-                ax.add_patch(Ellipse((cx,cy),2*a,2*b,fill=False,edgecolor='#333333',linewidth=.5))
-                for x,y,radius in data['holes']:
-                    ax.add_patch(Circle((x,y),radius,fill=False,edgecolor='#333333',linewidth=.5))
-                ax.set(xlim=(cx-a-.01,cx+a+.01),ylim=(cy-b-.01,cy+b+.01),aspect='equal')
-                ax.set_axis_off()
-                if r==0:
-                    ax.set_title(('FEM','PINO','PINO − FEM')[col])
-                if col==0:
-                    ax.text(-.04,.5,f"{rank} / {row['index']}",rotation=90,va='center',ha='center',transform=ax.transAxes,fontsize=6)
-        for position,limit,label in (([.12,.105,.45,.018],phase_limit,'Phase'),([.70,.105,.22,.018],error_limit,'Signed error')):
-            bar=figure.colorbar(mpl.cm.ScalarMappable(norm=TwoSlopeNorm(vmin=-limit,vcenter=0,vmax=limit),cmap=cmap),
-                               cax=figure.add_axes(position),orientation='horizontal',ticks=[-limit,0,limit])
-            bar.solids.set_rasterized(False);bar.set_label(label,labelpad=1)
-        figure.suptitle(f'Physical time {time[-1]:g}',fontsize=7)
-        figure.subplots_adjust(left=.08,right=.99,top=.90,bottom=.17,wspace=.08,hspace=.10)
-        save(figure,output/'unseen64-ranked-fields')
+        width, height = 170, 118
+        figure = plt.figure(figsize=(width / 25.4, height / 25.4))
+        phase = Normalize(-phase_limit, phase_limit)
+        error = Normalize(-error_limit, error_limit)
+        for r, ((mesh, data), rank) in enumerate(zip(mapped, ('Best', 'Middle', 'Worst'), strict=True)):
+            fem, pino = data['fem'][-1], data['phi'][-1]
+            columns = (
+                (6.5, 'FEM', fem, phase, None),
+                (52.5, 'PINO', pino, phase, mesh['vertex_fem'][-1]),
+                (110, 'PINO − FEM', pino - fem, error, None),
+            )
+            for left, heading, values, norm, reference in columns:
+                if not np.all((values >= norm.vmin) & (values <= norm.vmax)):
+                    raise ValueError(f'{rank} {heading} exceeds the fixed display range')
+                bottom = 2.5 + (2 - r) * 37.2
+                ax = figure.add_axes([left / width, bottom / height, 43.5 / width, 35 / height])
+                draw_phase(ax, mesh, values, geometry, norm, cmap, reference=reference)
+                if r == 0:
+                    ax.set_title(heading, pad=3)
+                if heading == 'FEM':
+                    ax.text(-.07, .5, rank, rotation=90, va='center', ha='center', transform=ax.transAxes)
+        for left, norm, label in ((99, phase, 'φ'), (157, error, 'Δφ')):
+            bar = field_scale(figure, norm, cmap, width_mm=width, height_mm=height,
+                              left_mm=left, bar_height=83, label=label)
+            bar.solids.set_rasterized(False)
+        save_fields(figure, output, 'unseen64-ranked-fields')
     provenance=dict(source=str(root/'results.json'),cohort=str(root/'cohort-freeze.json'),checkpoint_sha256=MODEL_SHA,
         font=str(font),count=64,time=time.tolist(),distribution='Empirical CDF, all64 pooled equal-query errors',
         temporal='All64 raw per-time errors; mean ± across-geometry sample SD, not a confidence band',
         ranked_fields=dict(rule='Ranks0,31,63 of the complete64-case phase-error cohort, ties by drawID',
                            indices=[row['index'] for row in selected],errors=[row['phase']['pooled'] for row in selected],
-                           phase_limit=phase_limit,error_limit=error_limit,display='Original cell-centroid values; no interpolation'),
-        pdf={path.name:audit_pdf(path,pdffonts,text_probe='Phase' if 'ranked' in path.stem else 'Physical time')
+                           phase_limit=phase_limit,error_limit=error_limit,display='Original cell-centroid fields and signed errors',
+                           contour='FEM zero level on PINO panels using area-weighted vertices on the query mesh'),
+        pdf={path.name:audit_pdf(path,pdffonts,text_probe='PINO' if 'ranked' in path.stem else 'Physical time')
              for path in sorted(output.glob('*.pdf'))})
     (output/'figures.json').write_text(json.dumps(provenance,indent=2)+'\n')
 

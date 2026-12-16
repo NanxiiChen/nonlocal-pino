@@ -102,8 +102,8 @@ recipe comparison rather than an isolated rolling-sampling experiment.
 </figure>
 
 <figure>
-  <a href="assets/case-coverage/spinodal-terminal24.png"><img src="assets/case-coverage/spinodal-terminal24.png" width="2007" height="1417" alt="Terminal PINO phase fields for 24 of 64 test geometries, selected in draw-ID order"></a>
-  <figcaption><strong>Companion figure.</strong> Predicted phase at physical time 3 in 24 of the 64 test geometries. The panels follow 24 evenly spaced positions in sorted draw-ID order, rounded to the nearest index and including both endpoints. The selection uses geometry IDs alone. All panels share the main figure's fixed phase scale from −1 to 1. The white cutouts mark the holes. <a href="assets/case-coverage/spinodal-terminal24.pdf">Editable PDF</a> · <a href="assets/case-coverage/spinodal-terminal24.csv">24 panel IDs and source fields (CSV)</a>.</figcaption>
+  <a href="assets/case-coverage/spinodal-terminal24.png"><img src="assets/case-coverage/spinodal-terminal24.png" width="2007" height="1299" alt="Terminal PINO phase for 24 perforated geometries with dashed FEM zero contours."></a>
+  <figcaption>At t = 3, color shows the PINO phase at each triangle centroid. Dashed lines trace the FEM zero contour, reconstructed on the physical mesh using area-weighted averages at the vertices. White cutouts mark the holes. Samples 1–24 span evenly spaced positions in the 64 sorted draw IDs, including both endpoints. The relative L² error uses the original centroid values at t = 3. <a href="assets/case-coverage/spinodal-terminal24.pdf">Editable PDF</a> · <a href="assets/case-coverage/spinodal-terminal24.csv">Draw IDs, field sources and errors (CSV)</a>.</figcaption>
 </figure>
 
 [Phase-error distributions across cases (PDF)](assets/spatial-method-phase-errors/phase-error-violins.pdf) ·
@@ -166,8 +166,8 @@ For PINO vs. graph BDF the median was 3.9272%, the 95th percentile was 9.6261%, 
 ## Current FEM and PINO fields
 
 <figure>
-  <a href="assets/confined_ch2d_online_fields.png"><img src="assets/confined_ch2d_online_fields.png" width="2007" height="1511" alt="Terminal FEM, PINO and signed phase errors for the three ranked independent geometries"></a>
-  <figcaption>At physical time 3, columns show FEM, PINO and PINO minus FEM for the three geometries in the main figure. Each triangle shows its centroid value. The phase and error scales are ±0.9 and ±0.2. <a href="assets/confined_ch2d_online_fields.pdf">Editable PDF</a>.</figcaption>
+  <a href="assets/confined_ch2d_online_fields.png"><img src="assets/confined_ch2d_online_fields.png" width="2007" height="1393" alt="FEM phase, PINO phase with the FEM zero contour, and signed phase error at t = 3."></a>
+  <figcaption>At t = 3, the three rows follow the main figure’s ranking. FEM and PINO share the phase scale from −1 to 1. Dashed lines on the PINO fields mark the FEM zero contour. The right column shows the signed difference Δφ = PINO − FEM on a separate scale from −0.2 to 0.2. All colors use the original centroid values. <a href="assets/confined_ch2d_online_fields.pdf">Editable PDF</a>.</figcaption>
 </figure>
 
 <figure>

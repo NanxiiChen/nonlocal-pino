@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import hashlib
 import json
 from pathlib import Path
 
@@ -41,24 +42,102 @@ def profile_measures(phase, x, y, level):
     return np.stack((mean, np.sqrt(variance), mean[0] - mean), axis=-1)
 
 
-def measure(manifest):
+def digest(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def replay_history(archive, cohort, config, source, prediction_path):
+    """Recover all 21 times with the main run's archived FiLM operator."""
+    import equinox as eqx
+    import jax
+    import jax.numpy as jnp
+    from ml_collections import ConfigDict
+
+    from examples.electropolish2d import operator_training
+    from examples.electropolish2d.operator_pairing import validate_reference_identity
+    from nonlocal_pinn.training.runtime import configure_gpu_policy
+
+    expected_operator = source / "examples/electropolish2d/operator_training.py"
+    if Path(operator_training.__file__).resolve() != expected_operator.resolve():
+        raise ValueError(f"Launch the replay with {source} and its src directory first on PYTHONPATH")
+    validate_reference_identity(config, read(cohort["source_config"]))
+    cfg = ConfigDict(config)
+    configure_gpu_policy(cfg.train.gpu_policy)
+    jax.config.update("jax_enable_x64", False)
+    jax.config.update("jax_default_matmul_precision", cfg.train.matmul_precision)
+    if jax.default_backend() != "gpu":
+        raise RuntimeError("Use the same JAX GPU backend as the main figure for replay")
+    net = operator_training._build_network(cfg.arch, cfg.operator.image_shape, jax.random.key(0))
+    net = eqx.tree_deserialise_leaves(archive["checkpoint"], net)
+    bank = Path(cohort["inputs"])
+    time = np.asarray(cohort["times"])
+    np.testing.assert_array_equal(time, np.linspace(0, 1, 21))
+    surface_ids = read(bank.with_name("manifest.json"))["surface_ids"]
+    with np.load(bank, allow_pickle=False) as inp:
+        xx, yy = inp["X"], inp["Y"]
+        images, initial = inp["images"], inp["initial"]
+        np.testing.assert_allclose(inp["time"], time, atol=np.finfo(np.float32).eps, rtol=0)
+    points = jnp.asarray(np.column_stack((xx.ravel(), yy.ravel())), dtype=jnp.float32)
+    times = jnp.asarray(time, dtype=jnp.float32)
+
+    @eqx.filter_jit
+    def predict(model, image, known):
+        return operator_training.predict_fields(model, image, points, times, known, cfg)
+
+    prediction = np.empty((64, 21, 51, 101), dtype=np.float64)
+    for i, image, known in zip(range(64), images, initial, strict=True):
+        fields = np.asarray(predict(net, jnp.asarray(image), jnp.asarray(known)))
+        prediction[i] = fields.reshape(21, 51, 101, 2)[..., 0]
+    prediction_path.parent.mkdir(parents=True, exist_ok=True)
+    np.savez_compressed(prediction_path, prediction=prediction, X=xx, Y=yy, time=time,
+                        surface_ids=surface_ids, checkpoint_sha256=archive["checkpoint_sha256"])
+
+
+def measure(manifest, prediction_path, replay):
     entry, = [row for row in read(manifest)["figures"] if row["example"] == "electropolish2d"]
     spec = read(entry["original_style_specification"])
-    config = read(spec["config"])
-    ranked_records = entry["historical_companion_source_figure"]
+    table, = [row for row in read(entry["specification"])["rows"] if row["example"] == entry["example"]]
+    ranked_records = entry["source_figure"]
     archive = read(ranked_records)
-    report = read(spec["evaluation"])
-    if (report["model"] != spec["checkpoint"] or archive["checkpoint"] != spec["checkpoint"]
-            or report["status"] != "passed" or report["iterations"] != 10000):
-        raise ValueError("Expected the published rolling 10k test evaluation")
-    indices = np.asarray(report["regular_time_indices"])
+    config = read(archive["config"])
+    scores = read(archive["score_receipt"])
+    report = read(scores["archived_evaluation"])
+    cohort = read(Path(scores["archived_evaluation"]).with_name("local_monitor.json"))
+    source = Path(scores["archived_evaluation"]).parents[1] / "source"
+    checkpoint_hash = digest(table["checkpoint"])
+    if (Path(ranked_records).resolve() != Path(table["gallery"]["source_receipt"]).resolve()
+            or any(item["checkpoint"] != table["checkpoint"] for item in (archive, scores, report))
+            or any(item["checkpoint_sha256"] != checkpoint_hash for item in (archive, scores, table))
+            or not config["train"]["iterations"] == table["checkpoint_step"] == 15000
+            or report["status"] != "passed" or report["samples"] != 64
+            or spec["phase_channel"] != 0 or spec["interface_level"] != .5):
+        raise ValueError("Expected the featured full-JVP FiLM 15k checkpoint and verified test cohort")
+    if replay:
+        replay_history(archive, cohort, config, source, prediction_path)
     scale = config["nondim"]
     length_um = scale["L_c"] * 1e6
-    with np.load(spec["prediction"], allow_pickle=False) as bundle:
-        prediction = bundle["prediction"][..., spec["phase_channel"]][:, indices]
+    with np.load(prediction_path, allow_pickle=False) as bundle:
+        if bundle["checkpoint_sha256"].item() != table["checkpoint_sha256"]:
+            raise ValueError("The phase history does not belong to the selected checkpoint")
+        prediction = bundle["prediction"]
         surface_ids = bundle["surface_ids"]
-        time = bundle["time"][indices]
+        time = bundle["time"]
         xx, yy = bundle["X"], bundle["Y"]
+    np.testing.assert_array_equal(time, scores["times"])
+    np.testing.assert_array_equal(time, cohort["times"])
+    np.testing.assert_array_equal(surface_ids, read(Path(cohort["inputs"]).with_name("manifest.json"))["surface_ids"])
+    panel_indices = np.searchsorted(time, spec["normalized_times"])
+    np.testing.assert_array_equal(time[panel_indices], spec["normalized_times"])
+    main_fields = Path(ranked_records).with_name("phase_display_fields.npz")
+    with np.load(main_fields, allow_pickle=False) as saved:
+        np.testing.assert_array_equal(xx[0], saved["x"])
+        np.testing.assert_array_equal(yy[:, 0], saved["y"])
+        # Independent float32 GPU evaluations can differ slightly. Check all
+        # 320 panels, then apply the main renderer's tolerance to every score.
+        main_prediction = saved["prediction"]
+        panel_delta = np.max(np.abs(prediction[:, panel_indices] - main_prediction))
+        np.testing.assert_allclose(prediction[:, panel_indices], main_prediction, atol=2e-6, rtol=0)
+        main_reference = saved["reference"]
     seconds = time * scale["T_c"]
     np.testing.assert_allclose(seconds, np.arange(21) / 4, atol=1e-12, rtol=0)
     np.testing.assert_allclose(length_um, 100, atol=1e-12, rtol=0)
@@ -69,13 +148,15 @@ def measure(manifest):
             or np.any(np.diff(y) <= 0) or len(np.unique(surface_ids)) != 64):
         raise ValueError("Expected 64 test profiles on the increasing 101 by 51 nodal grid")
     records = sorted(archive["records"], key=lambda row: row["index"])
-    if [r["index"] for r in records] != list(range(64)):
-        raise ValueError("Expected all original test IDs from 0 through 63")
-    data = []
+    if ([r["index"] for r in records] != list(range(64)) or cohort["indices"] != list(range(64))
+            or [r["id"] for r in table["scores"]] != list(range(64))
+            or [r["reference"] for r in records] != cohort["references"]):
+        raise ValueError("Expected all 64 matched profiles in original ID order")
+    with np.load(records[0]["reference"], allow_pickle=False) as first:
+        indices = np.searchsorted(first["time"], time)
+    data, score_deltas = [], []
     for record in records:
         i = record["index"]
-        if record["prediction"] != spec["prediction"]:
-            raise ValueError(f"Unexpected prediction bundle for test ID {i}")
         with np.load(record["reference"], allow_pickle=False) as ref:
             meta = json.loads(str(ref["metadata_json"]))
             if (meta["kind"] != "local101" or meta["index"] != i or meta["surface_id"] != surface_ids[i]
@@ -83,18 +164,31 @@ def measure(manifest):
                 raise ValueError(f"Unmatched local FD101 input or length/time scale for test ID {i}")
             np.testing.assert_array_equal(ref["X"], xx)
             np.testing.assert_array_equal(ref["Y"], yy)
-            np.testing.assert_array_equal(ref["time"][indices], time)
+            np.testing.assert_allclose(ref["time"][indices], time, atol=1e-15, rtol=0)
             np.testing.assert_allclose(ref["physical_time"][indices], seconds, atol=1e-12, rtol=0)
             phase = ref["fields"][..., spec["phase_channel"]][indices]
-        pooled = np.linalg.norm(prediction[i].astype(np.float64) - phase) / np.linalg.norm(phase)
-        np.testing.assert_allclose(pooled, record["error"], rtol=1e-12, atol=0)
+        np.testing.assert_array_equal(phase[panel_indices], main_reference[i])
+        pooled = np.linalg.norm(prediction[i] - phase) / np.linalg.norm(phase)
+        terminal = np.linalg.norm(prediction[i, -1] - phase[-1]) / np.linalg.norm(phase[-1])
+        actual = np.asarray([pooled, terminal])
+        expected = np.asarray([record["error"], record["terminal"]])
+        tabulated = [table["scores"][i]["pooled"], table["scores"][i]["terminal"]]
+        np.testing.assert_allclose(actual, expected, rtol=3e-6, atol=2e-8)
+        np.testing.assert_allclose(actual, tabulated, rtol=3e-6, atol=2e-8)
+        score_deltas.append(np.abs(actual - expected))
         pair = [profile_measures(field, x, y, spec["interface_level"]) for field in (prediction[i], phase)]
         data.append(pair)
     provenance = dict(
-        main_manifest=str(manifest), ranked_records=ranked_records, config=spec["config"],
-        checkpoint=spec["checkpoint"], evaluation=spec["evaluation"], prediction=spec["prediction"],
+        main_manifest=str(manifest), ranked_records=ranked_records, config=archive["config"],
+        checkpoint=archive["checkpoint"], checkpoint_sha256=archive["checkpoint_sha256"],
+        evaluation=scores["archived_evaluation"], prediction=str(prediction_path),
+        prediction_sha256=digest(prediction_path), inputs=cohort["inputs"], main_fields=str(main_fields),
+        source=str(source), main_score_receipt=archive["score_receipt"],
+        verified_main_panels=len(records)*len(panel_indices), max_abs_phase_delta=float(panel_delta),
+        max_abs_pooled_error_delta=float(np.max(score_deltas, axis=0)[0]),
+        max_abs_terminal_error_delta=float(np.max(score_deltas, axis=0)[1]),
         reference_paths_by_test_id=[r["reference"] for r in records],
-        checkpoint_step=report["iterations"], time_indices=indices.tolist(), time_s=seconds.tolist(),
+        checkpoint_step=table["checkpoint_step"], time_indices=indices.tolist(), time_s=seconds.tolist(),
         vertical_nodes=len(y), horizontal_nodes=len(x), profile_count=len(records),
         horizontal_length_um=float(np.ptp(x)), length_scale_um=length_um,
         interface_level=spec["interface_level"], verified_single_roots_per_method=len(x)*len(time)*len(records),
@@ -147,8 +241,8 @@ def draw(data, order, times, output):
     return [float(norm.vmin), float(norm.vmax)]
 
 
-def main(manifest, output, font):
-    data, surface_ids, times, info = measure(manifest)
+def main(manifest, output, font, prediction, replay):
+    data, surface_ids, times, info = measure(manifest, prediction, replay)
     ids = np.arange(len(data))
     order = np.lexsort((ids, data[:, 1, 0, 1]))
     ranks = np.argsort(order) + 1
@@ -176,6 +270,7 @@ def main(manifest, output, font):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    for key in ("manifest", "output", "font"):
+    for key in ("manifest", "output", "font", "prediction"):
         parser.add_argument("--" + key, type=Path, required=True)
+    parser.add_argument("--replay", action="store_true", help="Regenerate all phase fields on GPU before plotting")
     main(**vars(parser.parse_args()))

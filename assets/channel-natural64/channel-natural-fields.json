@@ -44,8 +44,8 @@
   "outputs": {
     "channel-natural-ranked64.pdf": "ef96fdc4f4f81321f973113438c2fb92ece5919f776dba29e1d36840fb58bd81",
     "channel-natural-ranked64.png": "4aa2e8d49208953726593d55086dcdb82544aa62bd2215060f2d5977875e3ad4",
-    "channel-natural-midpass24.pdf": "78df4baf1fd4f55257ff79416d382da10046b9d27da1913bf53c38e31289a089",
-    "channel-natural-midpass24.png": "bc6b157368a4594b49955aed05e6b6a8f705507369344045ac78f6a66f9b769b",
+    "channel-natural-midpass24.pdf": "bf52669b23b0bfac932a93b21fd2a05e7962f4d18422fc635c48fa4f01a3621d",
+    "channel-natural-midpass24.png": "3202b6abeb9ebaea23963f253ca473fbacfc11e7664961364abe8683571346c5",
     "channel-natural-ranked64.csv": "5ae1c4b56a136a66d66725d965f53b91bde01ff15274031a98b33b5fcbfbe839"
   },
   "ranked": {
@@ -180,7 +180,7 @@
       25,
       26
     ],
-    "field": "PINO phase at original points extended to walls; solid white FEM zero phase",
+    "field": "PINO phase at original points extended to walls with a dashed white FEM zero contour",
     "fem_contours_per_sample": [
       1,
       1,
@@ -208,10 +208,11 @@
       1
     ],
     "readback": {
-      "max_fem_contour_vertex_distance": 1.0215596468876762e-06,
-      "max_png_front_distance_pixels": 1.2198557544069102,
-      "max_pino_node_rgb_error_levels": 23.919588115247137
+      "max_fem_contour_vertex_distance": 1.120035663719446e-06,
+      "max_png_front_distance_pixels": 1.0116416028707274,
+      "max_pino_node_rgb_error_levels": 30.363253026038635
     },
+    "panel_metric": "Equal-point relative L2 of PINO phase against FEM on the 3,840 original queries at t = 4",
     "t4_phase_relative_l2": [
       0.0313534244385224,
       0.02559891882323908,
@@ -240,11 +241,11 @@
     ],
     "figure_mm": [
       170,
-      105
+      107
     ],
     "png_size": [
       2007,
-      1240
+      1263
     ]
   }
 }

@@ -38,11 +38,14 @@ def phase_ratios(rows, id_column, value_column, expected_ids, divisor=100.0):
 
 
 def cohort_data(channel64=CHANNEL_SCORES):
+    """Keep the rolling-pool observations used by both historical channel comparisons."""
     data = {}
-    for label, prefix, first in (("Ice melting", "icemelting3d", 2),
-                                 ("Electropolish", "electropolish2d", 0)):
-        data[label] = phase_ratios(read_rows(DATA / f"{prefix}-phase-errors.csv"),
-                                   "sample_id", "phase_relative_l2_pct", range(first, first + 64))
+    # The per-case tables now follow the ranked main figures. The archived
+    # five-case observations already contain the original errors as ratios.
+    archived = read_rows(DATA / "phase-error-violins.csv")
+    for label, first in (("Ice melting", 2), ("Electropolish", 0)):
+        data[label] = phase_ratios([r for r in archived if r["case"] == label],
+                                   "sample_id", "phase_relative_l2", range(first, first + 64), divisor=1.0)
     data["Confined Spinodal"] = phase_ratios(read_rows(DATA / "spinodal-errors.csv"),
         "draw_id", "phase_space_time_relative_l2_pct", range(2000000, 2000064))
     data["Two-phase channel"] = phase_ratios(read_rows(channel64),

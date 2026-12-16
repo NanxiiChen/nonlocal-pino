@@ -1,9 +1,22 @@
 {
-  "source_figure": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/electropolish_figure.json",
-  "source_figure_sha256": "1fc9d348ffc6ce2e440aeb7addec0ee2e81c5a1ad305fd5cf153ecdab808c165",
-  "checkpoint": "/root/autodl-tmp/tf-logs/electropolish2d/pino-spatial-pools-20261111-01-electropolish2d-s42-rolling_pool/model_final.eqx",
-  "checkpoint_sha256": "da4b3d3ac53c5e7caf9b4f44d10f0055bb79a199cdc21d0ed9fc35a39840cd54",
+  "source_figure": "/root/nonlocal-pinn/reports/pino-best-nonlocal-main-20261211/electropolish/electropolish_figure.json",
+  "source_figure_sha256": "929cadf1c6b666f7c2954754f1f810e0403c11e88550cb2410bd6176225961aa",
+  "checkpoint": "/root/autodl-tmp/tf-logs/electropolish2d/electro-core-jvp-20261120-01-film-full/model_final.eqx",
+  "checkpoint_sha256": "5e0908b70547c9b4a04e001073d010f15fa21e0e9bf344d02fed13a921f0369d",
+  "checkpoint_step": 15000,
   "numerical_reference": "Independent local FD101",
+  "main_pdf_sha256": "2a0326a7d63e415d8f19bbbff3b4d79dc5f4c7b9da2f0266ed41d609bbe1ebb2",
+  "displayed_times_seconds": [
+    0,
+    1.25,
+    2.5,
+    3.75,
+    5
+  ],
+  "prediction_history": "/root/nonlocal-pinn/reports/companion-checkpoints/electropolish/phase_history.npz",
+  "prediction_history_sha256": "93c2d47c926f4d9e51a593639237a1f61230f6fa060564f02ceebae3750ec9cf",
+  "display_fields": "/root/nonlocal-pinn/reports/pino-best-nonlocal-main-20261211/electropolish/phase_display_fields.npz",
+  "display_fields_sha256": "9a44bc2770a1634ff1fbf35d0bc7711339221c06def843615a1c34cb294dd74a",
   "all_saved_phase_scores_checked": 64,
   "displayed_snapshot_errors_checked": 15,
   "metric_times": [
@@ -29,19 +42,13 @@
     0.9500000000000001,
     1.0
   ],
-  "displayed_times_seconds": [
-    0.0,
-    1.25,
-    2.5,
-    3.75,
-    5.0
-  ],
   "selected_ids": [
-    30,
-    5,
+    39,
+    24,
     56
   ],
-  "main_pdf_sha256": "cf0e5b070f719e0772aeb954874fb6a99aa779e760f3ae95e93f28f48c3a005d",
-  "redraw_from_csv": "env OPENBLAS_NUM_THREADS=1 PYTHONPATH=/tmp/pino-pdf-audit .venv/bin/python -m scripts.render_melting_electropolish_errors --assets assets/pino-case-coverage",
-  "verify_with_archived_fields": "env OPENBLAS_NUM_THREADS=1 PYTHONPATH=/tmp/pino-pdf-audit .venv/bin/python -m scripts.render_melting_electropolish_errors --assets assets/pino-case-coverage --verify-fields"
+  "score_source": "/root/nonlocal-pinn/artifacts/pino_best_nonlocal_table_main.json",
+  "pooled_replay_max_abs": 3.560288430737302e-08,
+  "redraw_from_csv": "env OPENBLAS_NUM_THREADS=1 PYTHONPATH=.:src:scripts:/tmp/pino-pdf-audit .venv/bin/python -m scripts.render_melting_electropolish_errors --assets assets/pino-case-coverage",
+  "verify_with_archived_fields": "env OPENBLAS_NUM_THREADS=1 PYTHONPATH=.:src:scripts:/tmp/pino-pdf-audit .venv/bin/python -m scripts.render_melting_electropolish_errors --assets assets/pino-case-coverage --verify-fields"
 }

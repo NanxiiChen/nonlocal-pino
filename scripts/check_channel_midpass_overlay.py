@@ -80,17 +80,21 @@ def physical_segments(points, phase):
     return np.asarray(xy), segments
 
 
-def pdf_frames(page, panel_labels):
+def pdf_frames(page, panel_labels, *, centered=False):
     """Locate the physical frame immediately below each expected printed label."""
     drawings = page.get_cdrawings()
     images = [im for im in page.get_image_info(xrefs=True) if 3.9 < im["width"] / im["height"] < 4.1]
     if len(images) != len(panel_labels):
         raise ValueError(f"Expected {len(panel_labels)} channel color layers, found {len(images)}")
     panels = []
+    # Match whole spans so Sample 1 is distinct from Sample 10 through Sample 19.
+    text = page.get_text("dict", flags=fitz.TEXTFLAGS_DICT & ~fitz.TEXT_PRESERVE_IMAGES)
+    spans = [s for block in text["blocks"] for line in block["lines"] for s in line["spans"]]
     for panel_label in panel_labels:
-        label, = page.search_for(panel_label)
-        # The panel starts a few PDF points below its left-aligned label.
-        im, = [im for im in images if abs(im["bbox"][0] - label.x0) < 1
+        label, = [fitz.Rect(s["bbox"]) for s in spans if s["text"] == panel_label]
+        pos = (label.x0 + label.x1) / 2 if centered else label.x0
+        im, = [im for im in images
+               if abs((np.mean(im["bbox"][::2]) if centered else im["bbox"][0]) - pos) < 1
                and label.y1 - 1 < im["bbox"][1] < label.y1 + 8]
         img_box = fitz.Rect(im["bbox"])
         horizontals = []
@@ -170,7 +174,7 @@ def check_color(frame, image, rgb, points, phase, lut):
     return float(err.max())
 
 
-def check_png_front(png, page_size, lines):
+def check_png_front(png, page_size, lines, *, dashed=False):
     """Check the location of the white FEM stroke in the 300-dpi website preview."""
     height, width = png.shape[:2]
     scale = np.array([width, height]) / page_size
@@ -182,8 +186,24 @@ def check_png_front(png, page_size, lines):
     if not len(xx):
         raise ValueError("The PNG panel has no light interface stroke")
     pixel_centres = np.column_stack((xx + left + 0.5, yy + top + 0.5))
-    fractions = np.linspace(0, 1, 5)[None, :, None]
-    probes = segments[:, :1] * (1 - fractions) + segments[:, 1:] * fractions
+    if dashed:
+        # Test the centres of the drawn dashes. The intervening gaps expose the PINO field.
+        probes = []
+        for path in lines:
+            pattern, offset = path["dashes"].split("]")
+            on, off = map(float, pattern.strip("[ ").split())
+            if float(offset) != 0 or min(on, off) <= 0:
+                raise ValueError("Expected a repeating FEM dash pattern starting at zero")
+            vertices = np.array([path["items"][0][1], *(item[2] for item in path["items"])])
+            arc = np.r_[0, np.linalg.norm(np.diff(vertices, axis=0), axis=1).cumsum()]
+            positions = np.arange(on / 2, arc[-1], on + off)
+            if not len(positions):
+                raise ValueError("No visible FEM dash on this contour")
+            probes.append(np.column_stack([np.interp(positions, arc, v) for v in vertices.T]) * scale)
+        probes = np.concatenate(probes)
+    else:
+        fractions = np.linspace(0, 1, 5)[None, :, None]
+        probes = segments[:, :1] * (1 - fractions) + segments[:, 1:] * fractions
     maximum = cKDTree(pixel_centres).query(probes.reshape(-1, 2))[0].max()
     if maximum > 1.75:
         raise ValueError(f"PNG front and independently verified PDF contour differ by {maximum:.2f} pixels")

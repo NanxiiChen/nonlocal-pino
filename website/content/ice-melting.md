@@ -56,7 +56,7 @@ The edge formula follows from the difference of two hyperbolic tangents divided 
   <figcaption>At each time, the left view shows the predicted 3D ice surface (φ = 0) and the right view shows the predicted phase on the central XY slice (z* = 64/127). The dashed line traces the φ = 0 contour of the local FD solution on that slice. Rows show the best, lower-middle and worst of 64 test ellipsoids (57, 19 and 56) for the final 10,000-step Nonlocal PINO from the continuous-JVP run. Surface visualizations use 128³ queries, and panel errors use 24³ volume queries at the displayed time. Ranking pools all five saved times from 0 to 5 s. <a href="assets/icemelting3d.pdf">Editable PDF</a> · <a href="https://github.com/NanxiiChen/nonlocal-pino/blob/main/artifacts/pino_best_nonlocal_table_main.json">Checkpoint, ranking and scores</a>.</figcaption>
 </figure>
 
-The companion figures and per-sample downloads below use the earlier seed-43 rolling-pool checkpoint.
+The terminal fields, solid fractions and per-sample errors use the same 10,000-step continuous-JVP weights as the main figure.
 
 <figure>
   <a href="assets/case-coverage/icemelting3d-solid-fraction.pdf"><img src="assets/case-coverage/icemelting3d-solid-fraction.png" width="2007" height="862" alt="PINO and FD ice volume fractions for 64 ellipsoids over five saved times"></a>
@@ -64,8 +64,8 @@ The companion figures and per-sample downloads below use the earlier seed-43 rol
 </figure>
 
 <figure>
-  <a href="assets/case-coverage/icemelting3d-terminal24.pdf"><img src="assets/case-coverage/icemelting3d-terminal24.png" width="2007" height="1559" alt="Twenty-four terminal PINO XY phase slices with FD ice boundaries"></a>
-  <figcaption>Central XY slices at 5 s for 24 ellipsoids spaced in sample-ID order. Color shows the PINO phase. Solid red and dashed dark lines show the PINO and FD ice boundaries. The melted and off-plane labels describe the FD solution. <a href="assets/case-coverage/icemelting3d-terminal24.pdf">Editable PDF</a> · <a href="assets/case-coverage/icemelting3d-terminal24.csv">Selected inputs and errors (CSV)</a>.</figcaption>
+  <a href="assets/case-coverage/icemelting3d-terminal24.pdf"><img src="assets/case-coverage/icemelting3d-terminal24.png" width="2007" height="1535" alt="PINO phase at 5 s on 24 central XY slices with dashed FD zero contours where ice intersects the slice."></a>
+  <figcaption>At 5 s, color shows the predicted phase on the central XY slice (z* = 64/127), enlarged to the middle 40% of each axis. Samples 1–24 are evenly spaced in test-ID order. Dashed lines mark the FD zero contour in 10 slices. In the FD solution, the remaining ice lies outside the slice in Samples 5, 10, 15 and 23. The other 10 cases without a contour have melted completely. Each relative L² error compares the predicted phase with FD on the full 24³ volume grid at 5 s. <a href="assets/case-coverage/icemelting3d-terminal24.pdf">Editable PDF</a> · <a href="assets/case-coverage/icemelting3d-terminal24.csv">Sample IDs, FD ice states and errors (CSV)</a>.</figcaption>
 </figure>
 
 <p><a href="assets/spatial-method-phase-errors/phase-error-violins.pdf">Phase-error distributions across cases (PDF)</a> · <a href="assets/case-coverage/icemelting3d-phase-errors.csv">Phase errors for all 64 test samples (CSV)</a> · <a href="assets/case-coverage/icemelting3d-phase-errors.pdf">Per-sample error figure (PDF)</a>.</p>
@@ -83,7 +83,7 @@ local CG2 result.
 The featured continuous-JVP checkpoint averages **0.1066% pooled and 0.1778%
 terminal phase error** against FD. [Per-ellipsoid errors](https://github.com/NanxiiChen/nonlocal-pino/blob/main/artifacts/pino_best_nonlocal_table_main.json).
 
-The earlier seed-43 rolling 10k checkpoint used in the companion figures
+The earlier seed-43 rolling 10k checkpoint in the paired reference study
 averages 0.2244% pooled and 0.2837% terminal phase error against FD. Its
 central-slice averages are 0.5573% pooled and 0.8384% terminal. The same
 volume predictions scored 0.0980% pooled and 0.1588% terminal against direct

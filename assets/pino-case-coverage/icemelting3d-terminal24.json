@@ -1,9 +1,20 @@
 {
   "case": "icemelting3d",
-  "source_figure": "/root/nonlocal-pinn/reports/melting-fd-gallery-20261211/melting_figure.json",
-  "checkpoint": "/root/autodl-tmp/tf-logs/icemelting3d/melting-pools-cold10k-20261111-01-rolling_pool/model_final.eqx",
-  "checkpoint_sha256": "4d7a5bd1f3110a3fc84ae3cfa656c88e68c03df2c23cdb1e0e2f0e53b0473f6b",
-  "config": "/root/autodl-tmp/tf-logs/icemelting3d/melting-pools-cold10k-20261111-01-rolling_pool/config.json",
+  "source_figure": "/root/nonlocal-pinn/reports/melting-gallery-caption/melting/melting_figure.json",
+  "source_figure_sha256": "b9da4cfe851d1d7defa0ef181db50270c3e81c4173e0724d94085fb0132afecc",
+  "checkpoint": "/root/autodl-tmp/tf-logs/icemelting3d/melting-time-derivatives-20261118-01-jvp/model_final.eqx",
+  "checkpoint_sha256": "efd93df8b910f40dfca4609bf857d9ba050088422a9596c1d25020468ae43e2e",
+  "checkpoint_step": 10000,
+  "numerical_reference": "Independent local finite differences (FD128)",
+  "main_pdf_sha256": "59de5886d8589513c9522cc57d8c8ea6c5f51bc8e329ca495e43eafa74e2c55e",
+  "displayed_times_seconds": [
+    0,
+    1.25,
+    2.5,
+    3.75,
+    5
+  ],
+  "config": "/root/autodl-tmp/tf-logs/icemelting3d/melting-time-derivatives-20261118-01-jvp/config.json",
   "selection": "Sort the 64 test IDs, then take zero-based ranks rint(linspace(0, 63, 24)).",
   "sample_ids": [
     2,
@@ -36,164 +47,141 @@
   "inputs": [
     {
       "index": 2,
-      "reference": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_fd_test64_20261211_v1/condition_002.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_002.npz"
+      "reference": "/root/nonlocal-pinn/reports/melting-fd-reference-20261211/cohort-a/condition_002.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/icemelting3d/melting-time-derivatives-20261118-01-jvp/prediction_002.npz"
     },
     {
       "index": 5,
-      "reference": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_fd_test64_20261211_v1/condition_005.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_005.npz"
+      "reference": "/root/nonlocal-pinn/reports/melting-fd-reference-20261211/base/condition_005.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/icemelting3d/melting-time-derivatives-20261118-01-jvp/prediction_005.npz"
     },
     {
       "index": 7,
-      "reference": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_fd_test64_20261211_v1/condition_007.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_007.npz"
+      "reference": "/root/nonlocal-pinn/reports/melting-fd-reference-20261211/cohort-a/condition_007.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/icemelting3d/melting-time-derivatives-20261118-01-jvp/prediction_007.npz"
     },
     {
       "index": 10,
-      "reference": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_fd_test64_20261211_v1/condition_010.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_010.npz"
+      "reference": "/root/nonlocal-pinn/reports/melting-fd-reference-20261211/cohort-a/condition_010.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/icemelting3d/melting-time-derivatives-20261118-01-jvp/prediction_010.npz"
     },
     {
       "index": 13,
-      "reference": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_fd_test64_20261211_v1/condition_013.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_013.npz"
+      "reference": "/root/nonlocal-pinn/reports/melting-fd-reference-20261211/cohort-a/condition_013.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/icemelting3d/melting-time-derivatives-20261118-01-jvp/prediction_013.npz"
     },
     {
       "index": 16,
-      "reference": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_fd_test64_20261211_v1/condition_016.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_016.npz"
+      "reference": "/root/nonlocal-pinn/reports/melting-fd-reference-20261211/cohort-a/condition_016.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/icemelting3d/melting-time-derivatives-20261118-01-jvp/prediction_016.npz"
     },
     {
       "index": 18,
-      "reference": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_fd_test64_20261211_v1/condition_018.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_018.npz"
+      "reference": "/root/nonlocal-pinn/reports/melting-fd-reference-20261211/cohort-a/condition_018.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/icemelting3d/melting-time-derivatives-20261118-01-jvp/prediction_018.npz"
     },
     {
       "index": 21,
-      "reference": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_fd_test64_20261211_v1/condition_021.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_021.npz"
+      "reference": "/root/nonlocal-pinn/reports/melting-fd-reference-20261211/cohort-a/condition_021.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/icemelting3d/melting-time-derivatives-20261118-01-jvp/prediction_021.npz"
     },
     {
       "index": 24,
-      "reference": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_fd_test64_20261211_v1/condition_024.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_024.npz"
+      "reference": "/root/nonlocal-pinn/reports/melting-fd-reference-20261211/cohort-a/condition_024.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/icemelting3d/melting-time-derivatives-20261118-01-jvp/prediction_024.npz"
     },
     {
       "index": 27,
-      "reference": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_fd_test64_20261211_v1/condition_027.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_027.npz"
+      "reference": "/root/nonlocal-pinn/reports/melting-fd-reference-20261211/cohort-b/condition_027.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/icemelting3d/melting-time-derivatives-20261118-01-jvp/prediction_027.npz"
     },
     {
       "index": 29,
-      "reference": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_fd_test64_20261211_v1/condition_029.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_029.npz"
+      "reference": "/root/nonlocal-pinn/reports/melting-fd-reference-20261211/cohort-b/condition_029.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/icemelting3d/melting-time-derivatives-20261118-01-jvp/prediction_029.npz"
     },
     {
       "index": 32,
-      "reference": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_fd_test64_20261211_v1/condition_032.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_032.npz"
+      "reference": "/root/nonlocal-pinn/reports/melting-fd-reference-20261211/cohort-b/condition_032.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/icemelting3d/melting-time-derivatives-20261118-01-jvp/prediction_032.npz"
     },
     {
       "index": 35,
-      "reference": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_fd_test64_20261211_v1/condition_035.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_035.npz"
+      "reference": "/root/nonlocal-pinn/reports/melting-fd-reference-20261211/cohort-b/condition_035.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/icemelting3d/melting-time-derivatives-20261118-01-jvp/prediction_035.npz"
     },
     {
       "index": 38,
-      "reference": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_fd_test64_20261211_v1/condition_038.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_038.npz"
+      "reference": "/root/nonlocal-pinn/reports/melting-fd-reference-20261211/cohort-b/condition_038.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/icemelting3d/melting-time-derivatives-20261118-01-jvp/prediction_038.npz"
     },
     {
       "index": 40,
-      "reference": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_fd_test64_20261211_v1/condition_040.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_040.npz"
+      "reference": "/root/nonlocal-pinn/reports/melting-fd-reference-20261211/cohort-b/condition_040.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/icemelting3d/melting-time-derivatives-20261118-01-jvp/prediction_040.npz"
     },
     {
       "index": 43,
-      "reference": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_fd_test64_20261211_v1/condition_043.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_043.npz"
+      "reference": "/root/nonlocal-pinn/reports/melting-fd-reference-20261211/cohort-b/condition_043.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/icemelting3d/melting-time-derivatives-20261118-01-jvp/prediction_043.npz"
     },
     {
       "index": 46,
-      "reference": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_fd_test64_20261211_v1/condition_046.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_046.npz"
+      "reference": "/root/nonlocal-pinn/reports/melting-fd-reference-20261211/cohort-c/condition_046.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/icemelting3d/melting-time-derivatives-20261118-01-jvp/prediction_046.npz"
     },
     {
       "index": 49,
-      "reference": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_fd_test64_20261211_v1/condition_049.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_049.npz"
+      "reference": "/root/nonlocal-pinn/reports/melting-fd-reference-20261211/cohort-c/condition_049.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/icemelting3d/melting-time-derivatives-20261118-01-jvp/prediction_049.npz"
     },
     {
       "index": 51,
-      "reference": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_fd_test64_20261211_v1/condition_051.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_051.npz"
+      "reference": "/root/nonlocal-pinn/reports/melting-fd-reference-20261211/cohort-c/condition_051.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/icemelting3d/melting-time-derivatives-20261118-01-jvp/prediction_051.npz"
     },
     {
       "index": 54,
-      "reference": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_fd_test64_20261211_v1/condition_054.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_054.npz"
+      "reference": "/root/nonlocal-pinn/reports/melting-fd-reference-20261211/cohort-c/condition_054.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/icemelting3d/melting-time-derivatives-20261118-01-jvp/prediction_054.npz"
     },
     {
       "index": 57,
-      "reference": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_fd_test64_20261211_v1/condition_057.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_057.npz"
+      "reference": "/root/nonlocal-pinn/reports/melting-fd-reference-20261211/cohort-c/condition_057.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/icemelting3d/melting-time-derivatives-20261118-01-jvp/prediction_057.npz"
     },
     {
       "index": 60,
-      "reference": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_fd_test64_20261211_v1/condition_060.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_060.npz"
+      "reference": "/root/nonlocal-pinn/reports/melting-fd-reference-20261211/cohort-c/condition_060.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/icemelting3d/melting-time-derivatives-20261118-01-jvp/prediction_060.npz"
     },
     {
       "index": 62,
-      "reference": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_fd_test64_20261211_v1/condition_062.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_062.npz"
+      "reference": "/root/nonlocal-pinn/reports/melting-fd-reference-20261211/cohort-c/condition_062.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/icemelting3d/melting-time-derivatives-20261118-01-jvp/prediction_062.npz"
     },
     {
       "index": 65,
-      "reference": "/root/autodl-tmp/data/icemelting3d/operator_ellipsoids_fd_test64_20261211_v1/condition_065.npz",
-      "prediction": "/root/autodl-tmp/tf-logs/pino-ranked-main-20261115-01/melting-gpu/melting_prediction_065.npz"
+      "reference": "/root/nonlocal-pinn/reports/melting-fd-reference-20261211/cohort-c/condition_065.npz",
+      "prediction": "/root/autodl-tmp/tf-logs/icemelting3d/melting-time-derivatives-20261118-01-jvp/prediction_065.npz"
     }
   ],
   "physics": {
-    "device": "Qualified archived GPU slice replay",
-    "slice_sources": [
-      "/root/nonlocal-pinn/reports/melting-pino-fd-evaluation-20261211/prediction_002.npz",
-      "/root/nonlocal-pinn/reports/melting-pino-fd-evaluation-20261211/prediction_005.npz",
-      "/root/nonlocal-pinn/reports/melting-pino-fd-evaluation-20261211/prediction_007.npz",
-      "/root/nonlocal-pinn/reports/melting-pino-fd-evaluation-20261211/prediction_010.npz",
-      "/root/nonlocal-pinn/reports/melting-pino-fd-evaluation-20261211/prediction_013.npz",
-      "/root/nonlocal-pinn/reports/melting-pino-fd-evaluation-20261211/prediction_016.npz",
-      "/root/nonlocal-pinn/reports/melting-pino-fd-evaluation-20261211/prediction_018.npz",
-      "/root/nonlocal-pinn/reports/melting-pino-fd-evaluation-20261211/prediction_021.npz",
-      "/root/nonlocal-pinn/reports/melting-pino-fd-evaluation-20261211/prediction_024.npz",
-      "/root/nonlocal-pinn/reports/melting-pino-fd-evaluation-20261211/prediction_027.npz",
-      "/root/nonlocal-pinn/reports/melting-pino-fd-evaluation-20261211/prediction_029.npz",
-      "/root/nonlocal-pinn/reports/melting-pino-fd-evaluation-20261211/prediction_032.npz",
-      "/root/nonlocal-pinn/reports/melting-pino-fd-evaluation-20261211/prediction_035.npz",
-      "/root/nonlocal-pinn/reports/melting-pino-fd-evaluation-20261211/prediction_038.npz",
-      "/root/nonlocal-pinn/reports/melting-pino-fd-evaluation-20261211/prediction_040.npz",
-      "/root/nonlocal-pinn/reports/melting-pino-fd-evaluation-20261211/prediction_043.npz",
-      "/root/nonlocal-pinn/reports/melting-pino-fd-evaluation-20261211/prediction_046.npz",
-      "/root/nonlocal-pinn/reports/melting-pino-fd-evaluation-20261211/prediction_049.npz",
-      "/root/nonlocal-pinn/reports/melting-pino-fd-evaluation-20261211/prediction_051.npz",
-      "/root/nonlocal-pinn/reports/melting-pino-fd-evaluation-20261211/prediction_054.npz",
-      "/root/nonlocal-pinn/reports/melting-pino-fd-evaluation-20261211/prediction_057.npz",
-      "/root/nonlocal-pinn/reports/melting-pino-fd-evaluation-20261211/prediction_060.npz",
-      "/root/nonlocal-pinn/reports/melting-pino-fd-evaluation-20261211/prediction_062.npz",
-      "/root/nonlocal-pinn/reports/melting-pino-fd-evaluation-20261211/prediction_065.npz"
-    ],
     "original_grid_replay_tolerance": 2e-05,
     "reference_grid": "128 × 128 × 128",
     "xy_limits": [
       0.3,
       0.7
-    ]
+    ],
+    "slice_manifest": "/root/nonlocal-pinn/reports/companion-checkpoints/ice/manifest.json",
+    "slice_manifest_sha256": "137619d488c692b95bc84e564e008b56e7018d5c3e962398e25bf089538a3217",
+    "prepare": "env OPENBLAS_NUM_THREADS=1 XLA_PYTHON_CLIENT_PREALLOCATE=false PYTHONPATH=.:src:scripts:/tmp/pino-pdf-audit 'XLA_FLAGS=--xla_gpu_autotune_level=0 --xla_gpu_enable_command_buffer=' .venv/bin/python -B -m scripts.prepare_melting_companions --table artifacts/pino_best_nonlocal_table_main.json --output reports/companion-checkpoints/ice",
+    "device": "NVIDIA GeForce RTX 4090"
   },
   "figure": {
     "figure_mm": [
       170,
-      132
+      130
     ],
     "colormap": "RdBu",
     "display_interpolation": "Bilinear, at native grid points",
@@ -201,12 +189,27 @@
     "color_limits": [
       -1,
       1
-    ]
+    ],
+    "reference_contour": {
+      "colors": "#333333",
+      "linestyles": "--",
+      "linewidths": 0.5
+    },
+    "colorbar_rect_mm": [
+      157,
+      20.0,
+      2.2,
+      90
+    ],
+    "error_grid": "24³ original volume nodes",
+    "error_metric": "Equal-point phase relative L2 at 5 s against local FD",
+    "math_italic_font_file": "/root/nonlocal-pinn/.venv/lib/python3.12/site-packages/matplotlib/mpl-data/fonts/ttf/DejaVuSans-Oblique.ttf",
+    "sample_order": "Sample 1 through Sample 24 in row-major order. See display_sample and sample_id in CSV."
   },
   "font": "/root/.local/share/fonts/pino/Helvetica.ttf",
   "numpy": "2.4.6",
   "matplotlib": "3.11.0",
-  "plot_command": "env OPENBLAS_NUM_THREADS=1 XLA_PYTHON_CLIENT_PREALLOCATE=false PYTHONPATH=.:src:/tmp/pino-pdf-audit .venv/bin/python -m scripts.render_melting_electropolish_terminal --assets assets/pino-case-coverage --case icemelting3d",
+  "plot_command": "env OPENBLAS_NUM_THREADS=1 PYTHONPATH=.:src:scripts:/tmp/pino-pdf-audit .venv/bin/python -m scripts.render_melting_electropolish_terminal --assets assets/pino-case-coverage --case icemelting3d",
   "outputs": {
     "png": "assets/pino-case-coverage/icemelting3d-terminal24.png",
     "pdf": "assets/pino-case-coverage/icemelting3d-terminal24.pdf",

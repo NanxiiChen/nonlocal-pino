@@ -1,40 +1,53 @@
 {
-  "geometry_check": "Independent GEOSDistance on 960 disjoint pairs of closed fitted 256-sided polygons. Use the original generator boundary at the fitted contour vertices.",
-  "validated_ids": 64,
-  "tested_pairs": 960,
-  "maximum_gap_disagreement_um": 1.7763568394002505e-15,
-  "quartile_gap_ranges_um": [
-    [
-      2.8036090472956197,
-      3.0854828345204344
-    ],
-    [
-      3.0898807210253896,
-      3.4395934452587413
-    ],
-    [
-      3.4431163177846287,
-      3.792270481649287
-    ],
-    [
-      3.860526063610074,
-      5.237559741448021
-    ]
+  "test_count": 64,
+  "sampling_seed": 42,
+  "selected_test_ids": [
+    4,
+    29,
+    50,
+    41,
+    33,
+    44,
+    11,
+    55,
+    39,
+    28,
+    49,
+    27,
+    3,
+    38,
+    30,
+    32,
+    19,
+    59,
+    22,
+    26,
+    7,
+    9,
+    54,
+    58
   ],
-  "selected_figures_match": true,
-  "pdf_edit_test": "Substituted ID 003 and x (\u00b5m) in an in-memory PDF copy and reopened the edited text.",
+  "checkpoint_sha256": "e80a222efdc8b20b6c006b5c328e143ff2e7613c1fe9d1c48f649d5e6f422899",
+  "validated_field_files": 48,
+  "terminal_mean": 0.06803948206423853,
+  "max_terminal_difference": 0.0,
+  "number_of_fields": 24,
+  "plateau_color_probes": 125822,
+  "dashed_fem_paths": 24,
+  "fitted_particle_masks": 144,
   "pdf_fixed_dimensions_mm": [
     170,
-    98
+    96
   ],
+  "validated_phase_errors": 24,
   "fonts": [
-    "embedded Helvetica CID TrueType"
+    "DejaVuSans-Oblique",
+    "Helvetica"
   ],
   "point_sizes": [
-    5.5,
+    5.0,
     6.0,
     7.0
   ],
-  "number_vector_panels": 24,
-  "pdf_raster_objects": 0
+  "pdf_edit_test": "Replaced Sample 24 and \u03c6 on an in-memory copy and reopened it."
 }

@@ -1,9 +1,18 @@
 {
-  "source_figure": "/root/nonlocal-pinn/reports/melting-fd-gallery-20261211/melting_figure.json",
-  "source_figure_sha256": "29e197f678d13a7f69ec6fb42d4c67df32f3be6ee076d3cbb749dfcb91ac606d",
-  "checkpoint": "/root/autodl-tmp/tf-logs/icemelting3d/melting-pools-cold10k-20261111-01-rolling_pool/model_final.eqx",
-  "checkpoint_sha256": "4d7a5bd1f3110a3fc84ae3cfa656c88e68c03df2c23cdb1e0e2f0e53b0473f6b",
+  "source_figure": "/root/nonlocal-pinn/reports/melting-gallery-caption/melting/melting_figure.json",
+  "source_figure_sha256": "b9da4cfe851d1d7defa0ef181db50270c3e81c4173e0724d94085fb0132afecc",
+  "checkpoint": "/root/autodl-tmp/tf-logs/icemelting3d/melting-time-derivatives-20261118-01-jvp/model_final.eqx",
+  "checkpoint_sha256": "efd93df8b910f40dfca4609bf857d9ba050088422a9596c1d25020468ae43e2e",
+  "checkpoint_step": 10000,
   "numerical_reference": "Independent local finite differences (FD128)",
+  "main_pdf_sha256": "59de5886d8589513c9522cc57d8c8ea6c5f51bc8e329ca495e43eafa74e2c55e",
+  "displayed_times_seconds": [
+    0,
+    1.25,
+    2.5,
+    3.75,
+    5
+  ],
   "all_saved_phase_scores_checked": 64,
   "displayed_snapshot_errors_checked": 15,
   "metric_times": [
@@ -13,19 +22,13 @@
     0.75,
     1.0
   ],
-  "displayed_times_seconds": [
-    0.0,
-    1.25,
-    2.5,
-    3.75,
-    5.0
-  ],
   "selected_ids": [
-    52,
-    11,
+    57,
+    19,
     56
   ],
-  "main_pdf_sha256": "4ae3e8a1fcd8069f27be83ff850867c3a7a047efcc56cb765cb2fd39ab446c2e",
-  "redraw_from_csv": "env OPENBLAS_NUM_THREADS=1 PYTHONPATH=/tmp/pino-pdf-audit .venv/bin/python -m scripts.render_melting_electropolish_errors --assets assets/pino-case-coverage --case icemelting3d",
-  "verify_with_archived_fields": "env OPENBLAS_NUM_THREADS=1 PYTHONPATH=/tmp/pino-pdf-audit .venv/bin/python -m scripts.render_melting_electropolish_errors --assets assets/pino-case-coverage --verify-fields --case icemelting3d"
+  "score_source": "/root/nonlocal-pinn/artifacts/pino_best_nonlocal_table_main.json",
+  "pooled_replay_max_abs": 8.890457814381136e-18,
+  "redraw_from_csv": "env OPENBLAS_NUM_THREADS=1 PYTHONPATH=.:src:scripts:/tmp/pino-pdf-audit .venv/bin/python -m scripts.render_melting_electropolish_errors --assets assets/pino-case-coverage",
+  "verify_with_archived_fields": "env OPENBLAS_NUM_THREADS=1 PYTHONPATH=.:src:scripts:/tmp/pino-pdf-audit .venv/bin/python -m scripts.render_melting_electropolish_errors --assets assets/pino-case-coverage --verify-fields"
 }

@@ -84,8 +84,8 @@ historical reference check and its SOAP control are recorded below.
 
 ![Ice retreat in the best, middle and worst ellipsoids, with a 3D surface and an XY slice at each of five times](../../assets/pino-main/icemelting3d.png)
 
-The original selected rolling10k model is evaluated on the established 64-shape
-test bank. Sample groups are **Best / Middle / Worst**, inputs **52 / 11 / 56**,
+The featured continuous-JVP model at 10k updates uses the established 64-shape
+test bank. Sample groups are **Best / Middle / Worst**, inputs **57 / 19 / 56**,
 ranked by equal-point, phase-only relative L2 over all five times and all original
 3D volume queries. Middle is the lower central actual sample, not a mean field.
 Each sample occupies one row. The five columns track melting from 0 to 5 s
@@ -98,12 +98,13 @@ The ice-blue surface shading is separate from the shared RdBu slice color scale.
 Panel errors are instantaneous phase relative L2 on the original24^3volume
 queries, while surfaces use128^3dense predictions and slices128^2queries.
 The first-frame dotted plane identifies the slice; no surface smoothing or
-prescribed shrink law is applied. Sample52has no positive-phase ice surface at
-the final frame, labelled `Melted`. GPU inference passes the historical-field
-replay check; CPU diagnostic predictions are excluded from this ranking.
+prescribed shrink law is applied. Inputs 57 and 19 have no positive-phase ice
+surface in the last frame, labelled `Melted`.
 [Editable 170 mm PDF](../../assets/pino-main/icemelting3d.pdf) ·
-[Ranked FD scores and checkpoint](../../artifacts/overview_phase_cohorts64.json) ·
+[Ranked FD scores and checkpoint](../../artifacts/pino_best_nonlocal_table_main.json) ·
 [Publication record](../../artifacts/pino_main_figures.json).
+
+The terminal fields, solid fractions and per-sample errors use the same 10,000-step continuous-JVP weights as the main figure.
 
 ![Ice volume fractions and PINO minus FD discrepancies for all 64 test ellipsoids](../../assets/pino-case-coverage/icemelting3d-solid-fraction.png)
 
@@ -117,15 +118,17 @@ solutions retain ice. FD ice fills 6.68–16.55% of the cube initially and
 
 ![Terminal PINO phase fields with local FD interface contours for 24 ellipsoids](../../assets/pino-case-coverage/icemelting3d-terminal24.png)
 
-The 24 terminal XY slices are spaced in sample-ID order. Color shows PINO
-phase and dashed lines show the FD interface. The melted and off-plane labels
-refer to the FD solution.
+Samples 1–24 are evenly spaced in test-ID order. The central XY slices at
+5 s show the predicted phase, enlarged to the middle 40% of each axis.
+Ten slices contain a dashed FD zero contour. In the FD solution, ice lies
+outside the slice for Samples 5, 10, 15 and 23. The other ten cases without
+a contour have melted completely. Panel errors use the full 24³ volume at 5 s.
 [Editable PDF](../../assets/pino-case-coverage/icemelting3d-terminal24.pdf) ·
-[Sample IDs and errors (CSV)](../../assets/pino-case-coverage/icemelting3d-terminal24.csv).
+[Sample IDs, FD ice states and errors (CSV)](../../assets/pino-case-coverage/icemelting3d-terminal24.csv).
 
 [FD phase errors by sample (PDF)](../../assets/pino-case-coverage/icemelting3d-phase-errors.pdf) ·
 [64 per-sample values (CSV)](../../assets/pino-case-coverage/icemelting3d-phase-errors.csv) ·
-[Cross-case phase-error distributions (PDF)](../../assets/channel-natural64/phase-error-violins.pdf).
+[Cross-case phase-error distributions (PDF)](../../assets/pino-studies/spatial-method-phase-errors/phase-error-violins.pdf).
 
 The [historical fixed5k 3D gallery](../../assets/pino/icemelting3d.png) remains
 available; it is not the model shown above.

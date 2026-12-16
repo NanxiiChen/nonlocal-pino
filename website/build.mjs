@@ -185,13 +185,14 @@ const coverageFiles = [
     'electropolish2d-interface-evolution', 'channel-ranked24', 'channel-midpass24-fem-overlay',
     'channel-midpass24-fem-overlay-validation', 'channel-test64', 'channel-ranked64',
     'channel-heldout64-validation', 'phase-error-violins'], ['json']],
-  ['pino-case-coverage', ['icemelting3d-phase-errors', 'icemelting3d-terminal24'], ['png', 'pdf', 'json']],
-  ['pino-case-coverage', ['icemelting3d-terminal24'], ['csv']],
+  ['pino-case-coverage', ['icemelting3d-phase-errors', 'electropolish2d-phase-errors'], ['png', 'pdf', 'json']],
+  ['pino-case-coverage', ['icemelting3d-terminal24', 'electropolish2d-terminal24'], ['png', 'pdf', 'csv', 'json']],
   ['pino-case-coverage', ['icemelting3d-phase-errors', 'electropolish2d-phase-errors',
     'spinodal-errors'], ['csv']],
   ['pino-case-coverage', ['channel_nsch2d_phase_errors'], ['pdf', 'csv']],
   ['ceramic-full64', ['ceramic_fronts24'], ['png', 'pdf']],
-  ['ceramic-full64', ['front_selection', 'case_errors'], ['csv']],
+  ['ceramic-full64', ['front_figure'], ['json']],
+  ['ceramic-full64', ['front_samples', 'front_selection', 'case_errors'], ['csv']],
 ];
 for (const [source, stems, extensions] of coverageFiles) {
   for (const stem of stems) {
@@ -426,6 +427,51 @@ const tableRows = new Map(tableCsv.trimEnd().split(/\r?\n/).slice(1).map(line =>
     n: Number(n), step: Number(step), checkpoint }];
 }));
 const benchmark = JSON.parse(await readFile(join(root, '..', 'artifacts', 'pino_best_nonlocal_table_main.json'), 'utf8'));
+// The main and companion receipts must describe the same trained model.
+// Only use checked-in files here so the build needs no training directory.
+const companions = new Map([
+  ['icemelting3d', ['icemelting3d-terminal24', 'icemelting3d-solid-fraction', 'icemelting3d-phase-errors']],
+  ['electropolish2d', ['electropolish2d-terminal24', 'electropolish2d-interface-evolution', 'electropolish2d-phase-errors']],
+  ['particle_corrosion2d', ['front_figure']],
+]);
+async function checkCompanions(row, scores) {
+  const names = companions.get(row.example);
+  const ceramic = row.example === 'particle_corrosion2d';
+  const receipts = await Promise.all(names.map(async stem =>
+    JSON.parse(await readFile(join(coverage, `${stem}.json`), 'utf8'))));
+  for (const [i, receipt] of receipts.entries()) {
+    if (receipt.checkpoint !== row.checkpoint || receipt.checkpoint_sha256 !== row.checkpoint_sha256 ||
+        receipt.checkpoint_step !== row.checkpoint_step) {
+      throw new Error(`Companion ${names[i]} differs from the featured weights`);
+    }
+  }
+  const ids = ceramic ? receipts[0].panels.map(panel => panel.test_id) : receipts[0].sample_ids;
+  const csv = await readFile(join(coverage, ceramic ? 'front_samples.csv' : `${names[0]}.csv`), 'utf8');
+  const [header, ...rows] = csv.trimEnd().split(/\r?\n/);
+  const fields = header.split(',');
+  const idColumn = fields.indexOf(ceramic ? 'test_id' : 'sample_id');
+  const errorColumn = fields.indexOf('phase_relative_l2');
+  if (ids.length !== 24 || new Set(ids).size !== 24 || rows.length !== 24 || rows.some((line, i) => {
+    const values = line.split(',');
+    const error = Number(values[errorColumn]);
+    const score = scores.get(ids[i]);
+    return Number(values[0]) !== i + 1 || Number(values[idColumn]) !== ids[i] || !score ||
+      !Number.isFinite(error) || Math.abs(error - score.terminal) > 1e-13;
+  })) {
+    throw new Error(`Terminal gallery sample or error mismatch for ${row.example}`);
+  }
+  if (!ceramic) {
+    const errors = await readFile(join(coverage, `${row.example}-phase-errors.csv`), 'utf8');
+    const rows = errors.trimEnd().split(/\r?\n/).slice(1);
+    if (rows.length !== 64 || rows.some((line, i) => {
+      const [id, pooledPercent, terminal] = line.split(',').map(Number);
+      const score = row.scores[i];
+      return id !== score.id || pooledPercent !== score.pooled * 100 || terminal !== score.terminal;
+    })) {
+      throw new Error(`Per-sample scores disagree with the featured model for ${row.example}`);
+    }
+  }
+}
 const chapterHtml = new Map(rendered);
 if (benchmark.schema !== 'pino_best_nonlocal_website_v1' || tableRows.size !== 5 ||
     benchmark.rows.length !== 5 || new Set(benchmark.rows.map(row => row.example)).size !== 5) {
@@ -435,6 +481,7 @@ for (const row of benchmark.rows) {
   const scores = benchmarkScores.get(row.example);
   const table = tableRows.get(row.case);
   const recorded = new Map(row.scores.map(score => [score.id, score]));
+  if (companions.has(row.example)) await checkCompanions(row, recorded);
   const stamp = `${row.pooled_percent.toFixed(4)}% / ${row.terminal_percent.toFixed(4)}%`;
   if (!scores || scores.length !== 64 || recorded.size !== 64 || row.scores.length !== 64 ||
       !table || row.n !== 64 || table.n !== 64 ||

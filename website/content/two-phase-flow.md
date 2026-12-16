@@ -52,8 +52,8 @@ Each of the **64 held-out channels** has an independent mixed FEM trajectory eva
 </figure>
 
 <figure>
-  <a href="assets/channel-natural64/channel-natural-midpass24.pdf"><img src="assets/channel-natural64/channel-natural-midpass24.png" width="2007" height="1240" alt="Natural-flux PINO phase in 24 held-out channels at time 4 with white FEM interface contours."></a>
-  <figcaption><strong>Droplet passage through the constriction at time 4.</strong> Samples 01–24 are the first 24 draws. Each panel overlays the independent FEM interface on the PINO phase. The mean phase error at this time is 2.1505% for the 24 shown and 2.1598% for all 64. The three original controls determined the display time before the 64 held-out channels were scored. <a href="assets/channel-natural64/channel-natural-midpass24.pdf">Editable PDF</a> · <a href="assets/channel-natural64/channel-natural-fields.json">Field sources and reproduction</a>.</figcaption>
+  <a href="assets/channel-natural64/channel-natural-midpass24.pdf"><img src="assets/channel-natural64/channel-natural-midpass24.png" width="2007" height="1263" alt="Natural-flux PINO phase in 24 channels at time 4 with white dashed FEM contours."></a>
+  <figcaption><strong>Droplet passage through the constriction at time 4.</strong> Samples 1–24 follow the first 24 test draws (IDs 3–26). Color shows the PINO phase and white dashes trace the independent FEM zero contour. The mean phase error at this time is 2.1505% for the 24 shown and 2.1598% for all 64. The three original controls determined the display time before the 64 held-out channels were scored. The relative L² error below each panel uses all 3,840 phase samples at t = 4. <a href="assets/channel-natural64/channel-natural-midpass24.pdf">Editable PDF</a> · <a href="assets/channel-natural64/channel-natural-fields.json">Field sources, errors and reproduction</a>.</figcaption>
 </figure>
 
 ## Held-out phase error distribution

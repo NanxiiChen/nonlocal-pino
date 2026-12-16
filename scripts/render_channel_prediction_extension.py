@@ -16,6 +16,7 @@ from examples.channel_nsch2d.problem import boundary, initial_field, quadrature,
 ROOT = Path(__file__).resolve().parents[1]
 COVERAGE = ROOT / "assets/pino-case-coverage"
 STEM = "channel-midpass24-predictions"
+COMPANION_MM = (170, 107)
 
 
 def read(path):
@@ -142,12 +143,14 @@ def load_predictions(archive):
     return spec, c, ids, amplitudes, coords, values, time, receipt
 
 
-def draw_grid(output, stem, spec, c, ids, amplitudes, coords, values, time, *, labels=None, fem_phases=None):
+def draw_grid(output, stem, spec, c, ids, amplitudes, coords, values, time, *, labels=None, fem_phases=None,
+              panel_errors=None):
     import matplotlib as mpl
     mpl.use("Agg")
     from matplotlib import pyplot as plt, patheffects
     from matplotlib.colors import ListedColormap, Normalize
     from docs.tasks.ceramic_fem_comparison_figures import style
+    from scripts.render_electropolish_main_figure import scientific_error_label
     from scripts.render_channel_terminal_gallery import centroid_history
 
     settings = spec["style"]
@@ -156,7 +159,16 @@ def draw_grid(output, stem, spec, c, ids, amplitudes, coords, values, time, *, l
         raise ValueError("Expected the same icefire phase scale as the paired gallery")
     cmap = ListedColormap(colors["colors"][::-1])
     norm = Normalize(*settings["limits"])
-    ww, hh, pw = 170., 105., 39.
+    ranked_style = panel_errors is not None
+    if ranked_style:
+        if fem_phases is None or labels is None or len(ids) != 24 or len(panel_errors) != len(ids):
+            raise ValueError("The ranked companion requires 24 labelled channels and FEM references")
+        ww, hh = COMPANION_MM
+        pw, col_step, row_step, first_bottom = 35.6, 38.1, 17.4, 92.5
+        error_style = {**settings, "figure_mm": COMPANION_MM}
+    else:
+        ww, hh = 170., 105.
+        pw, col_step, row_step, first_bottom = 39., 41.3, 15.65, 91.5
     ph = pw * c.geometry.height / c.geometry.length
     rows, contours, wall_fills = [], [], []
     if labels is None:
@@ -166,7 +178,7 @@ def draw_grid(output, stem, spec, c, ids, amplitudes, coords, values, time, *, l
         for index, (i, a, node, phase, label) in enumerate(zip(ids, amplitudes, coords, values, labels, strict=True)):
             np.testing.assert_array_equal(node, query(a, c))
             row, col = divmod(index, 4)
-            left, bottom = 3.5 + 41.3 * col, 91.5 - 15.65 * row
+            left, bottom = 3.5 + col_step * col, first_bottom - row_step * row
             x, y = node.reshape(96, 40, 2).transpose(2, 0, 1)
             phase = phase.reshape(96, 40)
             px = np.r_[0, x[:, 0], c.geometry.length]
@@ -185,9 +197,13 @@ def draw_grid(output, stem, spec, c, ids, amplitudes, coords, values, time, *, l
             field = ax.pcolormesh(mesh_x, mesh_y, np.pad(phase, 1, mode="edge"), cmap=cmap,
                                   norm=norm, shading="gouraud", rasterized=True)
             line_phase = phase if fem_phases is None else fem_phases[index].reshape(96, 40)
-            front = ax.contour(x, y, line_phase, levels=[0], colors="white", linewidths=.44)
-            if fem_phases is not None:
-                front.set_path_effects([patheffects.withStroke(linewidth=.85, foreground="#353535")])
+            if ranked_style:
+                front = ax.contour(x, y, line_phase, levels=[0], colors=settings["contour_color"],
+                                   linewidths=settings["contour_linewidth"], linestyles=settings["contour_linestyle"])
+            else:
+                front = ax.contour(x, y, line_phase, levels=[0], colors="white", linewidths=.44)
+                if fem_phases is not None:
+                    front.set_path_effects([patheffects.withStroke(linewidth=.85, foreground="#353535")])
             segments = [segment.copy() for segment in front.allsegs[0] if len(segment) > 2]
             if not segments or any(not np.isfinite(segment).all() for segment in segments):
                 raise ValueError(f"Invalid zero-phase interface for draw {i}")
@@ -200,13 +216,28 @@ def draw_grid(output, stem, spec, c, ids, amplitudes, coords, values, time, *, l
                 ax.plot(wall_x, boundary, color=settings["wall_edge_color"], lw=.35, zorder=4)
             ax.set(xlim=(0, c.geometry.length), ylim=(0, c.geometry.height),
                    aspect="equal", xticks=[], yticks=[])
-            fig.text(left / ww, (bottom + ph + .55) / hh, label, va="bottom", fontsize=6)
-        bar = fig.colorbar(field, cax=fig.add_axes([74 / ww, 6.7 / hh, 30 / ww, 1.6 / hh]),
-                           orientation="horizontal", ticks=[-1.2, 0, 1.2])
-        bar.ax.tick_params(length=2, pad=1.5)
-        fig.text(71 / ww, 7.5 / hh, "Predicted phase", va="center", ha="right", fontsize=6)
-        fig.text(108 / ww, 7.5 / hh, "t = 4", va="center", ha="left", fontsize=6)
-        if fem_phases is not None:
+            if ranked_style:
+                ax.set_title(label, fontsize=6, pad=2.5)
+                error_label = scientific_error_label(fig, left + pw / 2, bottom - settings["error_gap_mm"],
+                                                     panel_errors[index], error_style)
+                if error_label["width_mm"] > pw:
+                    raise ValueError(f"Phase error label overflows for draw {i}")
+            else:
+                fig.text(left / ww, (bottom + ph + .55) / hh, label, va="bottom", fontsize=6)
+        if ranked_style:
+            bar_height = 80
+            cax = fig.add_axes([settings["colorbar_x_mm"] / ww, (hh - bar_height) / (2 * hh),
+                                settings["colorbar_width_mm"] / ww, bar_height / hh])
+            bar = fig.colorbar(field, cax=cax, ticks=settings["colorbar_ticks"])
+            bar.ax.set_title("φ", fontsize=7, pad=settings["colorbar_label_pad_pt"])
+            bar.ax.tick_params(length=2, pad=2)
+        else:
+            bar = fig.colorbar(field, cax=fig.add_axes([74 / ww, 6.7 / hh, 30 / ww, 1.6 / hh]),
+                               orientation="horizontal", ticks=[-1.2, 0, 1.2])
+            bar.ax.tick_params(length=2, pad=1.5)
+            fig.text(71 / ww, 7.5 / hh, "Predicted phase", va="center", ha="right", fontsize=6)
+            fig.text(108 / ww, 7.5 / hh, "t = 4", va="center", ha="left", fontsize=6)
+        if fem_phases is not None and not ranked_style:
             sample = mpl.lines.Line2D([125 / ww, 131 / ww], [7.5 / hh] * 2, color="white",
                                       lw=.44, transform=fig.transFigure)
             sample.set_path_effects([patheffects.withStroke(linewidth=.85, foreground="#353535")])
