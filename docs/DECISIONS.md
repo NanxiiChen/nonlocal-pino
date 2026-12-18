@@ -14433,3 +14433,23 @@ Remove redundant sample counts from the plot and shorten the displayed
 case names to Spinodal and Two-phase flow. Preserve the existing case
 keys and observations in both data exports for reproducibility and the
 cross-case validator. [Task](tasks/archive/case-phase-violin-layout.md).
+
+## 2026-12-18 — Complete the four Case II cells with the original trainer
+
+The user selected the blue-green design and just the missing seed-42
+controls. The working trainer, operator data, spatial sampling and online
+condition sources have changed. Use a read-only Git export at 0d3dba8
+in a new study directory. Its 29 recorded training files match both
+original same-grid controls byte for byte. Keep the working tree intact,
+use each baseline's saved settings and vary the radius, required graph
+capacities and output location. Retain final 10k scores only. Use a fixed
+0.015 horizon for panel (c) to compare the same three grids as panel (a).
+[Sweep completion](tasks/archive/horizon-complete.md).
+
+## 2026-12-18 — Retain the selected Case II figure and its data in Git
+
+Use the existing study assets directory for the approved PDF, preview,
+LaTeX and both CSV tables. The local reports directory is ignored and
+contains other drafts. Keep the raw training fields and checkpoints in
+their existing external locations. Include the four audited evaluations
+and the scripts that reproduce the [completed sweep](tasks/archive/horizon-complete.md).

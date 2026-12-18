@@ -4,6 +4,11 @@
 
 **Active task:** None.
 
+The [completed Case II horizon sweep](tasks/archive/horizon-complete.md)
+fills the four missing seed-42 settings in the 3 × 6 matrix. At fixed
+horizon 0.015, the means fell from 4.398% to 3.355% to 2.476%. All
+64 profiles improved between the coarsest and finest grids.
+
 The [compact cross-case violin update](tasks/archive/case-phase-violin-layout.md)
 uses a 135 × 68 mm canvas and the original 6–7 pt text sizing. It shows
 Spinodal and Two-phase flow on the axis without repeated sample counts.

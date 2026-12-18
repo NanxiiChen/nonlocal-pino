@@ -1,0 +1,52 @@
+% Suggested placement in Appendix I. Requires graphicx and the adjacent PDF.
+% In Appendix G, scope the RTX PRO 6000 statement to the timing experiments.
+% Suggested cross-reference in Section 4.6
+% In Case~II, the effect of refining the training grid depends on the
+% horizon-to-spacing ratio (Fig.~\ref{fig:case-ii-sensitivity}).
+
+\subsection{Sensitivity to the nonlocal horizon and grid spacing in Case II}
+\label{sec:case-ii-sensitivity}
+
+We trained a separate operator for each of 18 combinations of the
+dimensionless grid spacing \(h\) and horizon ratio \(r=\delta/h\).
+We kept the interface thickness, kernel normalization, network
+architecture and sampling budget of 256 core nodes per update fixed.
+Each run used seed~42 and 10\,000 Adam updates on an RTX~4090.
+We evaluated the final models on the same 64 held-out profiles at
+all 5\,151 FD101 nodes and 21 uniform times (Appendix~D.2).
+For each profile we averaged the pooled space--time relative \(L^2\)
+errors of the phase and concentration fields (Appendix~B).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{case_ii_sensitivity.pdf}
+  \caption{Sensitivity to grid spacing and nonlocal horizon in
+  electropolishing. (a) Mean error over 64 profiles for each pair
+  of \(h\) and \(\delta/h\). (b) Profile errors at fixed \(h=1/200\).
+  (c) Profile errors at fixed \(\delta=0.015\), with
+  \(r=1.5,2.25,3\) from left to right. All fills encode the group
+  mean on the same linear scale (\(0.01=1\%\)). Blue and green
+  indicate lower errors and red indicates higher errors. Violins
+  show Gaussian kernel density estimates in \(\log_{10}\) error
+  with equal peak widths. Dashed lines mark the 25th, 50th and
+  75th percentiles. Horizontal positions denote discrete settings.}
+  \label{fig:case-ii-sensitivity}
+\end{figure}
+
+The effect of grid refinement depended on the horizon ratio.
+Halving \(h\) from \(1/100\) to \(1/200\) at fixed \(r\) also
+halved \(\delta\). At \(r=1.75\), this increased the mean error
+from \(2.351\%\) to \(2.907\%\), with higher errors on 55 of
+64 profiles. At \(r=2.25\), the mean fell from \(3.637\%\) to
+\(2.723\%\), with lower errors on 63 profiles. The lowest mean
+occurred at \(r=2\) on the coarsest and finest grids and at
+\(r=2.5\) on the intermediate grid. On the finest grid, \(r=2\)
+gave the lowest error on 54 profiles and a mean of \(1.728\%\).
+
+Holding \(\delta=0.015\) fixed instead gave mean errors of
+\(4.398\%\), \(3.355\%\) and \(2.476\%\) as the grid was refined.
+All 64 profiles improved from the coarsest to the finest grid,
+and 51 improved at both refinement steps. These single-seed
+comparisons describe prediction accuracy at a fixed training
+budget. They do not establish a discretization convergence rate
+or quantify variability across training seeds.
