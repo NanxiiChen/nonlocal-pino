@@ -122,6 +122,21 @@ for process-wide timing, including initialization, compilation, in-training
 evaluation and final writes. Warm-update costs are reported separately;
 historical GPU and timing-resolution differences remain explicit.
 
+## Nonlocal horizon and grid spacing
+
+In [Electropolish](electropolish.html#nonlocal-horizon-and-grid-spacing),
+refining the training grid at a fixed horizon \(\delta=0.015\) reduced
+the mean error from **4.398%** to **3.355%** to **2.476%**.
+All 64 test profiles improved from the coarsest to the finest grid.
+Holding the ratio \(\delta/h\) fixed gave a different pattern.
+Halving the grid spacing \(h\) raised the mean error at a ratio of
+1.75 and lowered it at 2.25.
+
+<figure class="wide-figure">
+  <a href="assets/electropolish-horizon/case_ii_sensitivity.pdf"><img src="assets/electropolish-horizon/case_ii_sensitivity.png" width="1950" height="602" alt="Mean errors for three grid spacings and six horizon ratios, with error distributions at fixed spacing and fixed horizon. The lowest mean is 1.728% at h = 1/200 and δ/h = 2." loading="lazy"></a>
+  <figcaption>Each score averages the space–time relative L² errors of phase and concentration against local finite differences after 10,000 updates. Color shows the mean over 64 profiles on a common scale (0.01 = 1%). Violins show the individual errors on a log scale. Dashed lines mark the quartiles. <a href="assets/electropolish-horizon/case_ii_sensitivity.pdf">Editable PDF</a> · <a href="assets/electropolish-horizon/sensitivity.csv">All 18 settings (CSV)</a> · <a href="assets/electropolish-horizon/scores.csv">Per-profile errors (CSV)</a>.</figcaption>
+</figure>
+
 ## Temporal feature controls
 
 The [Electropolish temporal comparison](electropolish.html#time-feature-fusion-comparison) uses optimized time JVP. FiLM and joint query give **1.692% / 1.579%** mean error and **20.67 / 34.20 min** of complete cold wall time.

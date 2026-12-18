@@ -89,6 +89,13 @@ The build checks the three public files against the reviewed hashes in
 
 ## Other study figures
 
+The overview and Electropolish chapter share the
+[horizon and grid spacing study](../assets/pino-studies/electropolish-horizon/).
+The build checks the approved PNG, PDF, 18-setting summary and 1,152
+profile scores against their hashes in `build.mjs`. The
+[study record](../docs/tasks/archive/horizon-complete.md) describes the
+10,000-update two-channel metric and reproduction steps.
+
 The Electropolish and Ceramic chapters each display a fixed-library study with
 its own training budget, rolling controls and 64-case evaluation. The build
 checks their published manifests and copies the corresponding PNG/PDF pairs.

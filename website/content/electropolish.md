@@ -163,6 +163,42 @@ peaks, not the approximately 76 GiB preallocated pool. No universal speed claim 
 The earlier attempt with roundoff-sized input mismatches remains recorded;
 the figures above use only the corrected fully paired run.
 
+## Nonlocal horizon and grid spacing
+
+We varied the training grid spacing \(h\) and the ratio \(r=\delta/h\)
+of the nonlocal horizon to that spacing. Each of the 18 runs used seed 42,
+10,000 Adam updates and 256 core nodes per update. The interface thickness,
+kernel normalization and network architecture stayed fixed.
+
+We evaluated each final model on the same 64 held-out interfaces at all
+5,151 nodes of the local finite-difference grid and 21 equally spaced times.
+For each interface we computed the space–time relative \(L^2\) error
+separately for phase and concentration, then averaged the two errors.
+[Table 1](index.html#table-1) reports phase error alone for the featured model.
+
+<figure class="wide-figure">
+  <a href="assets/electropolish-horizon/case_ii_sensitivity.pdf"><img src="assets/electropolish-horizon/case_ii_sensitivity.png" width="1950" height="602" alt="The lowest mean error occurs at a horizon ratio of 2 on the coarsest and finest grids and 2.5 on the intermediate grid. At fixed horizon 0.015 the error distributions shift downward with refinement." loading="lazy"></a>
+  <figcaption>Panel (a) shows all 18 means. Panel (b) compares the six ratios at <var>h</var> = 1/200. Panel (c) holds <var>δ</var> = 0.015 fixed, with ratios of 1.5, 2.25 and 3 from left to right. Color encodes the mean on one linear scale (0.01 = 1%). Each violin shows 64 profile errors on a log scale. Dashed lines mark the 25th, 50th and 75th percentiles. <a href="assets/electropolish-horizon/case_ii_sensitivity.pdf">Editable PDF</a> · <a href="assets/electropolish-horizon/sensitivity.csv">All 18 settings (CSV)</a> · <a href="assets/electropolish-horizon/scores.csv">Per-profile errors (CSV)</a>.</figcaption>
+</figure>
+
+**Fixed spacing.** On the finest grid, \(r=2\) gave the lowest mean
+error (**1.728%**) and the lowest error on 54 of 64 profiles. The
+lowest mean occurred at \(r=2\) on the coarsest grid and \(r=2.5\)
+on the intermediate grid.
+
+**Fixed ratio.** Halving \(h\) from \(1/100\) to \(1/200\) also halved
+\(\delta\). At \(r=1.75\), the mean rose from 2.351% to 2.907% and
+55 profiles had higher errors. At \(r=2.25\), the mean fell from
+3.637% to 2.723% and 63 profiles had lower errors.
+
+**Fixed horizon.** At \(\delta=0.015\), the mean fell from 4.398% to
+3.355% to 2.476% as \(h\) decreased from \(1/100\) to \(1/150\) to
+\(1/200\). All 64 profiles improved between the endpoints and 51
+improved at both steps. These single-seed results measure prediction
+accuracy at a fixed training budget. They do not establish a convergence
+rate for the spatial discretization.
+[Study protocol and reproduction](https://github.com/NanxiiChen/nonlocal-pino/blob/main/docs/tasks/archive/horizon-complete.md).
+
 ## Time-feature fusion comparison
 
 Both architectures use optimized time JVP. Time derivatives are computed at

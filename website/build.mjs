@@ -133,6 +133,22 @@ for (const name of ['thin-baffle-visibility.png', 'thin-baffle-visibility.pdf',
     join(assets, baffleVisibility, name));
 }
 
+const horizonStudy = 'electropolish-horizon';
+const horizonAssets = {
+  'case_ii_sensitivity.pdf': '14374d0721e6d6b606ff83b70adb05c8f4d14ad5bdfc6463132ace59e997d131',
+  'case_ii_sensitivity.png': '38c67d99e7e7ef295d5dd0fa013831486c4f120926b0ec49f0cde445667ce9d7',
+  'sensitivity.csv': '48934e09189781f1dccc0ba5bfa03d5b6ee804e5cf8e0b60cb8dcbe1f22636db',
+  'scores.csv': '1378fbdc2b0a78e5da31bddd7d47910b83bdc028092ec387b4f306c9f72b4fe1',
+};
+await mkdir(join(assets, horizonStudy), { recursive: true });
+for (const [name, sha] of Object.entries(horizonAssets)) {
+  const data = await readFile(join(root, '..', 'assets', 'pino-studies', horizonStudy, name));
+  if (createHash('sha256').update(data).digest('hex') !== sha) {
+    throw new Error(`Electropolish horizon study differs from the reviewed version: ${name}`);
+  }
+  await writeFile(join(assets, horizonStudy, name), data);
+}
+
 const spatialPhaseErrors = 'spatial-method-phase-errors';
 const spatialPhaseTarget = join(assets, spatialPhaseErrors);
 const spatialComparison = 'pino_spatial_phase_error_distributions';
