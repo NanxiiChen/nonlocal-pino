@@ -250,6 +250,18 @@ meshes and weights remain external. See the collection README for regeneration.
 
 ## Parameter-study figures
 
+The [Case II horizon sensitivity figure](pino-studies/electropolish-horizon/case_ii_sensitivity.pdf)
+compares six horizon ratios on three training grids for electropolishing.
+Each model used seed 42 and 10,000 updates. The violins show variation
+across the same 64 held-out profiles. The two tables use relative errors
+as fractions and `inverse_h` denotes the reciprocal training grid spacing.
+
+[Preview](pino-studies/electropolish-horizon/case_ii_sensitivity.png) ·
+[LaTeX](pino-studies/electropolish-horizon/sensitivity.tex) ·
+[18 settings](pino-studies/electropolish-horizon/sensitivity.csv) ·
+[1,152 profile scores](pino-studies/electropolish-horizon/scores.csv) ·
+[Protocol and reproduction](../docs/tasks/archive/horizon-complete.md)
+
 `pino-studies/` retains the approved Electropolish cost–error result:
 [PNG preview](pino-studies/electropolish2d_cost_error.png) and
 [editable PDF](pino-studies/electropolish2d_cost_error.pdf). These two files total
